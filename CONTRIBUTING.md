@@ -75,6 +75,13 @@ are changing:
 | `src/isa-dependency-graph.json` | dependencies, conflicts and parameters, with a citation on every edge | `node scripts/seed-dependency-graph.mjs --udb <path>` |
 | `src/profiles.js` | supported profiles | by hand, from the specification |
 
+An extension's `state`, `version` and ratification date come from
+`riscv-unified-db` through `npm run sync:udb`. Do not set them by hand here: if
+a value is wrong or missing, including for an extension UDB does not carry yet,
+fix it in [riscv-unified-db](https://github.com/riscv/riscv-unified-db) and the
+weekly sync brings it in. The one exception is a ratification the ISA manual
+records and UDB has not caught up with (see `tests/manual-status.test.mjs`).
+
 `riscv-unified-db` is the normative source for dependencies. clang is the check
 that our output is usable in practice. `riscv-config`, RISC-V International's own
 validator, disagrees with clang in places; where it does, both opinions are

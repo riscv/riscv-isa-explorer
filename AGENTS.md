@@ -148,6 +148,14 @@ Then `npm run sync` and `npm run check`.
   entries upstream lacks (252 expanded vector segment load/store forms; expanded MOP/C.MOP). A
   regenerate would delete them. `npm run opcodes:check` only *reports* drift and
   leaves the call to a human — never auto-apply it.
+- **Extension metadata comes from riscv-unified-db, never from a hand edit.**
+  `state`, `version` and `ratification_date` in `src/riscv_extensions.json` are
+  written by `npm run sync:udb`. A PR that types them in by hand, even for an
+  extension UDB does not carry yet, is redirected to riscv-unified-db: a hand
+  value has no upstream to follow, so every freeze, version bump or ratification
+  would need someone to remember it, and the explorer drifts from UDB (#670;
+  #667 and #668 were closed for this). The one exception is the ISA manual
+  outranking UDB on what is ratified (below).
 - **The weekly UDB sync cannot ADD an extension.** `scripts/sync_udb_extensions.cjs`
   iterates the catalogue, so it enriches entries that already exist and is blind
   to anything upstream has that we do not. `npm run udb:check` watches that

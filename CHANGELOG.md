@@ -24,6 +24,13 @@ someone silently. Each release below records its catalogue size.
   posted for one that has not landed, with its versions, people, review and a
   summary.
 
+### Changed
+
+- **Extension state and version come from riscv-unified-db only** (#670). The
+  contributing guide, AGENTS.md and the pull request template now say so: a
+  wrong or missing state, version or ratification date is fixed in UDB, and the
+  weekly sync brings it in.
+
 ## [1.18.1] - 2026-11-27
 
 Catalogue: 215 entries, unchanged; nothing is added or removed. No profile
