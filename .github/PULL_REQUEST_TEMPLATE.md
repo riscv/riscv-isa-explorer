@@ -27,6 +27,8 @@ For interface changes, please say which themes and widths you checked.
 - [ ] Cited the source: specification section, `riscv-unified-db` file, or `riscv-opcodes` entry
 - [ ] Regenerated rather than hand-edited, where a generator exists
       (`npm run sync`, `npm run sync:udb`, `scripts/seed-dependency-graph.mjs`)
+- [ ] No hand-set `state`, `version` or ratification date: those come from
+      `riscv-unified-db`, so a wrong or missing value is fixed there first
 
 ## Sign-off
 
