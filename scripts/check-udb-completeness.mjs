@@ -233,12 +233,11 @@ export const UPSTREAM_ERRATA = {};
  * for them found no definition. The ISA manual outranks UDB on what is
  * ratified, so the catalogue leaves them out (#631). tests/sync-tooling.test.mjs
  * fails once UDB drops one, as with UPSTREAM_ERRATA.
+ *
+ * Empty since UDB removed Ssu32xl, Ssube and Sstvecv (riscv-unified-db#2825,
+ * 2026-11-24), the three this list was made for.
  */
-export const UPSTREAM_PHANTOM_EXTENSIONS = {
-  Ssu32xl: 'no definition in the ISA manual or profiles (riscv-unified-db#1202, #2822)',
-  Ssube: 'no definition in the ISA manual or profiles (riscv-unified-db#1203, #2822)',
-  Sstvecv: 'no definition in the ISA manual or profiles (riscv-unified-db#1201, #2822)',
-};
+export const UPSTREAM_PHANTOM_EXTENSIONS = {};
 
 /*
  * Exit codes match check-opcodes-drift.mjs, which the reporting workflow keys
