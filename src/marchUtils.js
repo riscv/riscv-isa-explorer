@@ -401,10 +401,11 @@ export function parseMarchString(marchStr, allExts) {
   let lastHeadIndex = 0;
   let headMatch;
   // The first multi-letter name may directly follow the single letters, as in the
-  // manual's own example RV32IMACZicsr_Zifencei. z, s and x start such
-  // a name and are never -march letters of their own.
+  // manual's own example RV32IMACZicsr_Zifencei. It starts with z, s or x, but an
+  // s can also be the misa letter: the riscv-config export writes
+  // RV64IMAFDCVSHUZicbom, so a run of S, U, H, N and V is still single letters.
   const firstPart = parts[0] || '';
-  const multiAt = firstPart.search(/[zsx][a-z]/);
+  const multiAt = firstPart.search(/[zx][a-z]|s(?![uhnv]*(?:[zx]|$))[a-z]/);
   const headStr = multiAt === -1 ? firstPart : firstPart.slice(0, multiAt);
   while ((headMatch = headRe.exec(headStr)) !== null) {
     if (headMatch.index > lastHeadIndex) {

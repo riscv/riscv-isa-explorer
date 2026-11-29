@@ -177,6 +177,14 @@ test('decoder reads a multi-letter name that directly follows the single letters
   assert.deepEqual(p2.resolvedIds, parseMarchString('rv64gc', ALL).resolvedIds);
   assert.deepEqual(p2.unknownTokens, ['xtheadba']);
 
+  // S and U can also be misa letters, as the riscv-config export writes them.
+  const p3 = parseMarchString('RV64IMAFDCVSHUZicbom_Zicsr', ALL);
+  assert.deepEqual(
+    p3.resolvedIds,
+    parseMarchString('rv64imafdcvh_zicbom_zicsr', ALL).resolvedIds,
+  );
+  assert.deepEqual(p3.unknownTokens, ['s', 'u']);
+
   // Every other name reads the same with and without the underscore.
   const names = ALL.map((ext) => ext.id.toLowerCase()).filter((id) => /^[zsx][a-z]/.test(id));
   assert.ok(names.length > 100);
