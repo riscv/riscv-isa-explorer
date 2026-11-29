@@ -400,7 +400,12 @@ export function parseMarchString(marchStr, allExts) {
   const headRe = /([a-z])(\d+p\d+|\d+)?/g;
   let lastHeadIndex = 0;
   let headMatch;
-  const headStr = parts[0] || '';
+  // The first multi-letter name may directly follow the single letters, as in the
+  // manual's own example RV32IMACZicsr_Zifencei. z, s and x start such
+  // a name and are never -march letters of their own.
+  const firstPart = parts[0] || '';
+  const multiAt = firstPart.search(/[zsx][a-z]/);
+  const headStr = multiAt === -1 ? firstPart : firstPart.slice(0, multiAt);
   while ((headMatch = headRe.exec(headStr)) !== null) {
     if (headMatch.index > lastHeadIndex) {
       tokens.push(headStr.slice(lastHeadIndex, headMatch.index));
@@ -431,6 +436,7 @@ export function parseMarchString(marchStr, allExts) {
   }
 
   // Multi-letter tokens
+  if (multiAt !== -1) tokens.push(firstPart.slice(multiAt));
   for (let i = 1; i < parts.length; i++) {
     if (parts[i]) tokens.push(parts[i]);
   }

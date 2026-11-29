@@ -167,6 +167,29 @@ test('decoder handles extension version suffixes on base and sub-extensions (RIS
   assert.deepEqual(p4.unknownTokens, ['unknown1p0']);
 });
 
+test('decoder reads a multi-letter name that directly follows the single letters (RISC-V §27)', () => {
+  // The manual's own example: only multi-letter names need underscores between them.
+  const p1 = parseMarchString('RV32IMACZicsr_Zifencei', ALL);
+  assert.deepEqual(p1.resolvedIds, ['RV32I', 'M', 'A', 'C', 'Zicsr', 'Zifencei']);
+  assert.deepEqual(p1.unknownTokens, []);
+
+  const p2 = parseMarchString('rv64gcxtheadba', ALL);
+  assert.deepEqual(p2.resolvedIds, parseMarchString('rv64gc', ALL).resolvedIds);
+  assert.deepEqual(p2.unknownTokens, ['xtheadba']);
+
+  // Every other name reads the same with and without the underscore.
+  const names = ALL.map((ext) => ext.id.toLowerCase()).filter((id) => /^[zsx][a-z]/.test(id));
+  assert.ok(names.length > 100);
+  for (const base of ['rv32i', 'rv64im', 'rv64gc', 'rv64i2p1m2p0']) {
+    for (const name of names) {
+      const { resolvedIds, unknownTokens } = parseMarchString(`${base}_${name}`, ALL);
+      const joined = parseMarchString(`${base}${name}`, ALL);
+      assert.deepEqual(joined.resolvedIds, resolvedIds, `${base}${name}`);
+      assert.deepEqual(joined.unknownTokens, unknownTokens, `${base}${name}`);
+    }
+  }
+});
+
 test('suffix-stripping does not resolve naming-prefix/umbrella typos (e.g. zve32, zve64)', () => {
   // zve32 and zve64 are typos for zve32x, zve64d, etc. Suffix-stripping must NOT
   // fall back to matching the umbrella/prefix tag Zve, preserving unrecognised tokens.
