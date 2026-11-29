@@ -13,6 +13,13 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+### Fixed
+
+- **An `-march` string whose first multi-letter name joins the single letters
+  reads correctly** (#677). RV32IMACZicsr_Zifencei, the manual's own example, and
+  the ISA line of the riscv-config export, such as RV64IMACSUSvnapot, no longer
+  load the wrong extensions.
+
 ## [1.19.0] - 2026-11-28
 
 Catalogue: 215 entries, unchanged; nothing is added or removed. No profile

@@ -20,6 +20,7 @@ import {
   absorbedByShorthand,
   DATA_PROVENANCE,
 } from '../src/marchUtils.js';
+import { buildIsaConfigYaml } from '../src/exportUtils.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const catalog = JSON.parse(readFileSync(join(here, '..', 'src', 'riscv_extensions.json'), 'utf8'));
@@ -185,6 +186,11 @@ test('decoder reads a multi-letter name that directly follows the single letters
   );
   assert.deepEqual(p3.unknownTokens, ['s', 'u']);
 
+  // Without a Z name, the export puts the S name straight after them.
+  const p4 = parseMarchString('RV64IMACSUSvnapot', ALL);
+  assert.deepEqual(p4.resolvedIds, ['RV64I', 'M', 'A', 'C', 'Svnapot']);
+  assert.deepEqual(p4.unknownTokens, ['s', 'u']);
+
   // Every other name reads the same with and without the underscore.
   const names = ALL.map((ext) => ext.id.toLowerCase()).filter((id) => /^[zsx][a-z]/.test(id));
   assert.ok(names.length > 100);
@@ -196,6 +202,37 @@ test('decoder reads a multi-letter name that directly follows the single letters
       assert.deepEqual(joined.unknownTokens, unknownTokens, `${base}${name}`);
     }
   }
+});
+
+test('decoder reads back the riscv-config ISA line', () => {
+  const isaLine = (ids) =>
+    buildIsaConfigYaml(ids, ALL, { format: 'riscv-config' }).yaml.match(/^ {2}ISA: (\S+)/m)[1];
+
+  // The builder's selection S, U, Svnapot and Sv39, which has no Z name.
+  assert.equal(
+    isaLine(['RV64I', 'M', 'A', 'C', 'S', 'U', 'Svnapot', 'Sv39']),
+    'RV64IMACSUSvnapot',
+  );
+
+  const multi = ALL.map((ext) => ext.id).filter((id) => /^[ZSX][a-z]/.test(id));
+  let checked = 0;
+  for (const singles of [[], ['S'], ['U'], ['S', 'U'], ['S', 'H', 'U'], ['V', 'S', 'H', 'U']]) {
+    for (const id of multi) {
+      const isa = isaLine(['RV64I', 'M', 'A', 'C', ...singles, id]);
+      // The export leaves out the names riscv-config does not know.
+      if (!isa.endsWith(id)) continue;
+      checked += 1;
+      const { resolvedIds, unknownTokens } = parseMarchString(isa, ALL);
+      assert.ok(resolvedIds.includes(id), `${isa} lost ${id}`);
+      const letters = isa.slice('RV64I'.length, -id.length).split('');
+      assert.deepEqual(
+        [...resolvedIds, ...unknownTokens.map((t) => t.toUpperCase())].sort(),
+        ['RV64I', ...letters, id].sort(),
+        isa,
+      );
+    }
+  }
+  assert.ok(checked > 300, `only ${checked} ISA lines checked`);
 });
 
 test('suffix-stripping does not resolve naming-prefix/umbrella typos (e.g. zve32, zve64)', () => {
