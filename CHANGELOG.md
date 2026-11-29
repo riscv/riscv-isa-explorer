@@ -30,6 +30,9 @@ someone silently. Each release below records its catalogue size.
   contributing guide, AGENTS.md and the pull request template now say so: a
   wrong or missing state, version or ratification date is fixed in UDB, and the
   weekly sync brings it in.
+- **Ssu32xl, Ssube and Sstvecv are no longer watched as UDB-only extensions**
+  (#673): riscv-unified-db removed all three, so the list that kept them out of
+  the catalogue is empty and the weekly UDB sync passes again.
 
 ## [1.18.1] - 2026-11-27
 

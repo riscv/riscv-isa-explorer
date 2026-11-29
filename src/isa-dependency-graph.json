@@ -4,7 +4,7 @@
   "sources": {
     "udb": {
       "repo": "riscv/riscv-unified-db",
-      "commit": "5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e",
+      "commit": "af3eaf91a20d19d6d4ead9110f1ba3fb56a8035c",
       "branch": "main",
       "path": "spec/std/isa/ext"
     },
@@ -2246,7 +2246,7 @@
     "Zvkt": {
       "requires": [
         {
-          "ext": "Zvl32b",
+          "ext": "Zve32x",
           "src": "udb",
           "ref": "Zvkt.yaml requirements.extension"
         }
