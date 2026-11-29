@@ -4,7 +4,7 @@
   "sources": {
     "udb": {
       "repo": "riscv/riscv-unified-db",
-      "commit": "5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e",
+      "commit": "af3eaf91a20d19d6d4ead9110f1ba3fb56a8035c",
       "branch": "main",
       "path": "spec/std/isa/param"
     }
@@ -4365,7 +4365,7 @@
     },
     "NUM_USABLE_PMP_ENTRIES": {
       "name": "NUM_USABLE_PMP_ENTRIES",
-      "long_name": null,
+      "long_name": "Number of usable PMP entries",
       "description": "Number of implemented PMP entries that are actually usable. An implementation may implement PMP entries (NUM_PMP_ENTRIES) but hardwire some of them to zero (read-only zero). Such entries exist -- their `pmpaddrN`/`pmpNcfg` registers are accessible and will not cause an exception from M-mode -- but they cannot be configured to guard a region. NUM_USABLE_PMP_ENTRIES gives the number of low-numbered entries that are writable/usable. Entries `0` through `NUM_USABLE_PMP_ENTRIES-1` are usable; entries `NUM_USABLE_PMP_ENTRIES` through `NUM_PMP_ENTRIES-1` are read-only zero. Must be between 0 and NUM_PMP_ENTRIES, inclusive.",
       "schema": {
         "type": "integer",
@@ -4422,7 +4422,7 @@
     },
     "PMP_GRANULARITY": {
       "name": "PMP_GRANULARITY",
-      "long_name": null,
+      "long_name": "log2 of the smallest PMP region size",
       "description": "log2 of the smallest supported PMP region. Generally, for systems with an MMU, should not be smaller than 12, as that would preclude caching PMP results in the TLB along with virtual memory translations Note that PMP_GRANULARITY is equal to G+2 (not G) as described in the privileged architecture.",
       "schema": {
         "type": "integer",
@@ -7035,7 +7035,7 @@
     },
     "SXLEN": {
       "name": "SXLEN",
-      "long_name": null,
+      "long_name": "XLENs supported in S-mode",
       "description": "Set of XLENs supported in S-mode. Can be one of: * [32]: SXLEN is always 32 * [64]: SXLEN is always 64 * [32, 64]: SXLEN can be changed (via mstatus.SXL) between 32 and 64",
       "schema": {
         "type": "array",
@@ -7114,7 +7114,7 @@
     "TDATA3_IMPLEMENTED": {
       "name": "TDATA3_IMPLEMENTED",
       "long_name": "tdata3 CSR is implemented",
-      "description": "Specifies if the tdata3 CSR is implemented. Debug spec 1.0, tdata3: \"This register is optional if no implemented triggers use it.\" Must be true if any trigger supports type 2-6 (mcontrol, icount, itrigger, etrigger, mcontrol6).",
+      "description": "Specifies if the tdata3 CSR is implemented. Debug spec 1.0, tdata3: \"This register is optional if no implemented triggers use it.\" tdata3 is optional if no implemented triggers use it.",
       "schema": {
         "type": "boolean"
       },
@@ -7122,10 +7122,6 @@
         "extension": {
           "name": "Sdtrig"
         }
-      },
-      "requirements": {
-        "idl()": "(\n  $array_includes?(SDTRIG_MCONTROL6_SUPPORTED_TRIGGERS, true) ||\n  $array_includes?(SDTRIG_ICOUNT_SUPPORTED_TRIGGERS, true) ||\n  $array_includes?(SDTRIG_ITRIGGER_SUPPORTED_TRIGGERS, true) ||\n  $array_includes?(SDTRIG_ETRIGGER_SUPPORTED_TRIGGERS, true)\n) -> TDATA3_IMPLEMENTED;\n",
-        "reason": "Trigger types 2-6 (mcontrol, icount, itrigger, etrigger, mcontrol6) use tdata3."
       },
       "src": "TDATA3_IMPLEMENTED.yaml"
     },
@@ -7634,7 +7630,7 @@
     },
     "UXLEN": {
       "name": "UXLEN",
-      "long_name": null,
+      "long_name": "XLENs supported in U-mode",
       "description": "Set of XLENs supported in U-mode. When both 32 and 64 are supported, UXLEN can be changed, via mstatus.UXL, between 32 and 64.",
       "schema": {
         "type": "array",
@@ -7970,7 +7966,7 @@
     },
     "VMID_WIDTH": {
       "name": "VMID_WIDTH",
-      "long_name": null,
+      "long_name": "Number of implemented hgatp.VMID bits",
       "description": "Number of bits supported in `hgatp.VMID` (i.e., the supported width of a virtual machine ID).",
       "schema": {
         "type": "integer",
@@ -8044,7 +8040,7 @@
     },
     "VSXLEN": {
       "name": "VSXLEN",
-      "long_name": null,
+      "long_name": "XLENs supported in VS-mode",
       "description": "Set of XLENs supported in VS-mode. Can be one of: * [32]: VSXLEN is always 32 * [64]: VSXLEN is always 64 * [32, 64]: VSXLEN can be changed (via `hstatus.VSXL`) between 32 and 64",
       "schema": {
         "type": "array",
@@ -8090,7 +8086,7 @@
     },
     "VUXLEN": {
       "name": "VUXLEN",
-      "long_name": null,
+      "long_name": "XLENs supported in VU-mode",
       "description": "Set of XLENs supported in VU-mode. When both 32 and 64 are supported, VUXLEN can be changed via `vsstatus.UXL`.",
       "schema": {
         "type": "array",
