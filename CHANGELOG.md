@@ -13,26 +13,49 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-11-28
+
+Catalogue: 215 entries, unchanged; nothing is added or removed. No profile
+`-march` string or exported file changes.
+
 ### Added
 
-- **The upstream history covers every extension Linux supports** (#665).
+- **The upstream history covers every extension Linux supports** (#665, #666).
   Commits that added a family at once (scalar and vector crypto, Zve, Zc,
   Zicntr/Zicsr/Zifencei/Zihpm) now give those extensions the history of the
   series that landed them, instead of "listed only". Sscofpmf, RV32I and RV64I
   are mapped by hand; Q says plainly that Linux has no quad-precision support.
 - **"In review"** for extensions Linux does not support yet: the patch series
   posted for one that has not landed, with its versions, people, review and a
-  summary.
+  summary (#666).
 
 ### Changed
 
 - **Extension state and version come from riscv-unified-db only** (#670). The
   contributing guide, AGENTS.md and the pull request template now say so: a
   wrong or missing state, version or ratification date is fixed in UDB, and the
-  weekly sync brings it in.
+  weekly sync brings it in (#671).
 - **Ssu32xl, Ssube and Sstvecv are no longer watched as UDB-only extensions**
   (#673): riscv-unified-db removed all three, so the list that kept them out of
-  the catalogue is empty and the weekly UDB sync passes again.
+  the catalogue is empty and the weekly UDB sync passes again. The data is
+  synced from riscv-unified-db af3eaf91 (#674).
+
+### Fixed
+
+- **Intrinsic examples under the vector subsets compile.** An instruction listed
+  under Zve32x, Zve64x, Zve32f, Zve64f, Zvfh or Zvfhmin now gets a `-march` that
+  enables the vector types its intrinsic uses: Zve32f for float32 elements,
+  Zve64x or Zve64d for 64-bit ones, and Zve64x for a fractional LMUL that an
+  ELEN of 32 cannot hold. Before, 463 of the 2555 examples under those subsets
+  failed to compile, and their Compiler Explorer links opened on an error
+  (#669).
+
+### Contributors
+
+Thanks to everyone who wrote code or reported an issue for this release:
+
+- @Mani7527: intrinsic examples that compile under the Zve subsets
+- @rpsene: Linux coverage for every extension and "in review", the UDB sync, release
 
 ## [1.18.1] - 2026-11-27
 
