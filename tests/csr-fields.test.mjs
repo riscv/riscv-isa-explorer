@@ -110,6 +110,7 @@ function walkYaml(dir) {
  */
 function buildUdbTruth() {
   const names = new Set();
+  const xlenSized = new Set();
   const truth = new Map();
   for (const file of walkYaml(csrDir)) {
     let doc;
@@ -120,6 +121,9 @@ function buildUdbTruth() {
     }
     if (!doc || !doc.name) continue;
     names.add(doc.name);
+    if (typeof doc.length === 'string' && doc.length.includes('XLEN')) {
+      xlenSized.add(doc.name);
+    }
     if (!doc.fields || typeof doc.fields !== 'object') continue;
     const order = [];
     const byName = {};
@@ -130,7 +134,7 @@ function buildUdbTruth() {
     }
     truth.set(doc.name, { order, byName });
   }
-  return { names, truth };
+  return { names, truth, xlenSized };
 }
 
 const udb = haveUdb ? buildUdbTruth() : null;
@@ -287,6 +291,20 @@ test('a CSR with fields in UDB is never emitted as an empty map', (t) => {
   }
 });
 
+test('every CSR UDB marks as *XLEN carries length MXLEN in the catalog', (t) => {
+  if (!haveUdb) return t.skip(SKIP);
+  for (const [extId, csrs] of allCsrs()) {
+    for (const [name, csr] of Object.entries(csrs)) {
+      if (!udb.xlenSized.has(name)) continue;
+      assert.equal(
+        csr.length,
+        'MXLEN',
+        `${extId}/${name}: UDB defines *XLEN length, expected "MXLEN"`,
+      );
+    }
+  }
+});
+
 // ---------------------------------------------------------------------------
 // The bit-field backfill pass follows upstream corrections (issue #243).
 //
@@ -311,7 +329,7 @@ const SCRIPT = join(here, '..', 'scripts', 'sync_udb_extensions.cjs');
  * testcsr is the CSR entry from the resulting catalog. Cleans up both temp
  * trees. Never touches the real catalog or the real riscv-unified-db checkout.
  */
-function runSyncOnFixture(catalogFields, udbCsrYaml) {
+function runSyncOnFixture(catalogFields, udbCsrYaml, catalogLength = '32') {
   const ws = mkdtempSync(join(os.tmpdir(), 'csr-sync-ws-'));
   const udb = mkdtempSync(join(os.tmpdir(), 'csr-sync-udb-'));
   try {
@@ -319,7 +337,7 @@ function runSyncOnFixture(catalogFields, udbCsrYaml) {
     const testcsr = {
       address: '0x001',
       priv_mode: 'U',
-      length: '32',
+      length: catalogLength,
       desc: 'Test CSR',
     };
     if (catalogFields) testcsr.fields = catalogFields;
@@ -394,4 +412,24 @@ test('sync leaves an already-matching field untouched and reports zero', () => {
     /Bit-field pass: 0 CSR\(s\) gained a fields map, 0 corrected to match UDB/,
     `expected zero backfills and zero corrections; got:\n${stdout}`,
   );
+});
+
+test('sync updates stale length 64 to MXLEN when UDB defines *XLEN', () => {
+  const { stdout, testcsr } = runSyncOnFixture(
+    { FOO: { ...FOO_UPSTREAM } },
+    UDB_TESTCSR.replace('length: 32', 'length: SXLEN'),
+    64,
+  );
+  assert.equal(testcsr.length, 'MXLEN');
+  assert.match(stdout, /CSR length pass: 1 XLEN-dependent CSR\(s\) updated to MXLEN/);
+});
+
+test('sync keeps MXLEN when UDB defines length 64 (e.g. sstateen0..3)', () => {
+  const { stdout, testcsr } = runSyncOnFixture(
+    { FOO: { ...FOO_UPSTREAM } },
+    UDB_TESTCSR.replace('length: 32', 'length: 64'),
+    'MXLEN',
+  );
+  assert.equal(testcsr.length, 'MXLEN');
+  assert.match(stdout, /CSR length pass: 0 XLEN-dependent CSR\(s\) updated to MXLEN/);
 });

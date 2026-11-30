@@ -6074,7 +6074,7 @@
         "vsepc": {
           "address": "0x241",
           "priv_mode": "VS",
-          "length": 64,
+          "length": "MXLEN",
           "desc": "Virtual Supervisor Exception Program Counter",
           "fields": {
             "PC": {
@@ -6218,7 +6218,7 @@
         "vstvec": {
           "address": "0x205",
           "priv_mode": "S",
-          "length": 64,
+          "length": "MXLEN",
           "desc": "Supervisor Trap Vector",
           "fields": {
             "BASE": {
@@ -7607,7 +7607,7 @@
         "senvcfg": {
           "address": "0x10a",
           "priv_mode": "S",
-          "length": 64,
+          "length": "MXLEN",
           "desc": "Supervisor Environment Configuration",
           "fields": {
             "CBZE": {
@@ -7681,7 +7681,7 @@
         "sepc": {
           "address": "0x141",
           "priv_mode": "S",
-          "length": 64,
+          "length": "MXLEN",
           "desc": "Supervisor Exception Program Counter",
           "fields": {
             "PC": {
@@ -7732,7 +7732,7 @@
         "sip": {
           "address": "0x144",
           "priv_mode": "S",
-          "length": 64,
+          "length": "MXLEN",
           "desc": "Supervisor Interrupt Pending",
           "fields": {
             "SSIP": {
@@ -7781,7 +7781,7 @@
         "sscratch": {
           "address": "0x140",
           "priv_mode": "S",
-          "length": 64,
+          "length": "MXLEN",
           "desc": "Supervisor Scratch Register",
           "fields": {
             "SCRATCH": {
@@ -7903,7 +7903,7 @@
         "stval": {
           "address": "0x143",
           "priv_mode": "S",
-          "length": 64,
+          "length": "MXLEN",
           "desc": "Supervisor Trap Value",
           "fields": {
             "VALUE": {
@@ -7920,7 +7920,7 @@
         "stvec": {
           "address": "0x105",
           "priv_mode": "S",
-          "length": 64,
+          "length": "MXLEN",
           "desc": "Supervisor Trap Vector",
           "fields": {
             "BASE": {
@@ -8292,7 +8292,7 @@
         "senvcfg": {
           "address": "0x10a",
           "priv_mode": "S",
-          "length": 64,
+          "length": "MXLEN",
           "desc": "Supervisor Environment Configuration",
           "fields": {
             "CBZE": {

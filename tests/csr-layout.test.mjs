@@ -77,6 +77,30 @@ test('RV64-only fields are left out of the RV32 view and counted', () => {
   assert.ok(csrDependsOnXlen(mstatus));
 });
 
+test('supervisor and hypervisor XLEN CSRs lay out as 32 bits at RV32 and 64 at RV64', () => {
+  for (const [extId, csrName] of [
+    ['S', 'sepc'],
+    ['S', 'stvec'],
+    ['S', 'stval'],
+    ['S', 'sscratch'],
+    ['S', 'senvcfg'],
+    ['S', 'sip'],
+    ['U', 'senvcfg'],
+    ['H', 'vsepc'],
+    ['H', 'vstvec'],
+  ]) {
+    const csr = csrOf(extId, csrName);
+    assert.equal(csrWidth(csr, 32), 32, `${extId}/${csrName} width at RV32`);
+    assert.equal(csrWidth(csr, 64), 64, `${extId}/${csrName} width at RV64`);
+    assert.equal(csrDependsOnXlen(csr), true, `${extId}/${csrName} should depend on XLEN`);
+    assert.equal(
+      csrRows(csrFields(csr, 32).fields, 32).length,
+      1,
+      `${extId}/${csrName} at RV32 should be a single 32-bit row`,
+    );
+  }
+});
+
 test('UDB values read as words', () => {
   assert.equal(resetLabel('UNDEFINED_LEGAL'), 'Any legal value');
   assert.equal(resetLabel('dynamic'), 'Config-dependent');
