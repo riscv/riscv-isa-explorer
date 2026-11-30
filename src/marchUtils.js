@@ -131,7 +131,7 @@ const SPEC_VERSION_TAG_PATTERN = /^(Sm|Ss)\d+p\d+$/;
 // Non-ISA / platform specification entries that live in the catalog for
 // browsing but must never be emitted as -march tokens.
 // Source: Server SoC / Platform Specs (not in unprivileged/privileged ISA specs)
-const NON_ISA_EXTENSION_IDS = new Set(['RERI', 'HTI']);
+export const NON_ISA_EXTENSION_IDS = new Set(['RERI', 'HTI']);
 
 /**
  * Tags that exist in riscv_extensions.json as UI/category labels or

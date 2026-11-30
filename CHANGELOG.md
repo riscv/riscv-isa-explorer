@@ -24,6 +24,10 @@ someone silently. Each release below records its catalogue size.
   hook's `GIT_DIR` instead of their temporary repository, and left a test
   identity, unsigned commits and two tags in the clone. The hook now clears
   git's per-repository variables, and the tests ignore them.
+- **The exported `isa_string` no longer names RERI or HTI** (#686). They are
+  platform specifications, not ISA extensions; `march` and the riscv-config
+  ISA line already left them out, but `isa_string` wrote `RV64IReri`, which
+  the builder read back as RV64E. They stay under `extensions:`.
 
 ## [1.19.0] - 2026-11-28
 

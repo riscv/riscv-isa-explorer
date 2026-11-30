@@ -21,6 +21,7 @@ import {
   BASE_ISA_PREFIX_MAP,
   absorbedByShorthand,
   COMPILER_COMPAT_NOTES,
+  NON_ISA_EXTENSION_IDS,
   SINGLE_LETTER_CANONICAL_ORDER,
 } from './marchUtils.js';
 import { buildCombinedCatalog } from './marchUtils.js';
@@ -397,8 +398,11 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
   const singlesStr = filteredSingles.filter((l) => l !== 'X').join('');
   const customExts = [...filteredSingles.filter(isCustom), ...zExts.filter(isCustom)].sort();
   const sExts = zExts.filter(isPrivilegeTag).sort(sExtensionLevelSort);
+  // RERI and HTI are platform specifications, not ISA extensions: they stay in
+  // the extensions list but never in the ISA string, as with march (#686).
+  const isIsaName = (name) => !NON_ISA_EXTENSION_IDS.has(name.toUpperCase());
   const multiLetter = [
-    ...zExts.filter((z) => !isCustom(z) && !isPrivilegeTag(z)).sort(zCategorySort),
+    ...zExts.filter((z) => !isCustom(z) && !isPrivilegeTag(z) && isIsaName(z)).sort(zCategorySort),
     ...sExts,
     ...customExts,
   ];

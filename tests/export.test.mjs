@@ -11,7 +11,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildIsaConfigYaml } from '../src/exportUtils.js';
-import { COMPILER_COMPAT_NOTES, SHORTHAND_BUNDLES } from '../src/marchUtils.js';
+import {
+  COMPILER_COMPAT_NOTES,
+  NON_ISA_EXTENSION_IDS,
+  parseMarchString,
+  SHORTHAND_BUNDLES,
+} from '../src/marchUtils.js';
 import { resolveSelection } from '../src/isaGraph.js';
 import { PROFILES } from '../src/profiles.js';
 
@@ -716,4 +721,44 @@ test('a constraint on a parameter UDB does not define here is a comment, not a k
     format: 'udb',
   }).yaml;
   assert.ok(udbParamKeys(withLrsc).includes('LRSC_RESERVATION_STRATEGY'));
+});
+
+// RERI and HTI are platform specifications. isa_string wrote them as
+// extensions (RV64IReri, RV64IHti), which no tool accepts and which the
+// builder read back as RV64E and H (#686).
+test('isa_string leaves out the non-ISA RERI and HTI specs, and keeps them listed', () => {
+  for (const id of NON_ISA_EXTENSION_IDS) {
+    for (const sel of [
+      ['RV64I', id],
+      ['RV32I', 'M', 'Zba', id],
+    ]) {
+      const yaml = buildIsaConfigYaml(sel, ALL).yaml;
+      const isa = yaml.match(/^isa_string: (\S+)/m)[1];
+      assert.doesNotMatch(isa, new RegExp(id, 'i'), `${sel.join('+')}: ${isa}`);
+      assert.match(yaml, new RegExp(`^  - ${id}$`, 'im'), `${id} stays under extensions:`);
+    }
+  }
+});
+
+test('isa_string reads back as the selection, for every catalogue extension', () => {
+  const misread = [];
+  for (const base of ['RV32I', 'RV64I']) {
+    for (const ext of ALL) {
+      const sel = [...new Set([base, ext.id])];
+      const yaml = buildIsaConfigYaml(sel, ALL).yaml;
+      const isa = yaml.match(/^isa_string: (\S+)/m)?.[1];
+      if (!isa) continue;
+      const back = parseMarchString(isa, ALL);
+      const lower = new Set(sel.map((id) => id.toLowerCase()));
+      // Ids that are not -march tokens (S, Sv39, Sm1p11) are read back as
+      // unknown by design; anything else unknown, or any extension the
+      // selection did not hold, is a misread. B brings its parts with it.
+      const unknown = back.unknownTokens.filter((t) => !lower.has(t));
+      const extra = back.resolvedIds.filter(
+        (id) => !sel.includes(id) && !(sel.includes('B') && ['Zba', 'Zbb', 'Zbs'].includes(id)),
+      );
+      if (unknown.length || extra.length) misread.push(`${isa}: ${[...unknown, ...extra]}`);
+    }
+  }
+  assert.deepEqual(misread, []);
 });
