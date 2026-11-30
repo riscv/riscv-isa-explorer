@@ -2633,9 +2633,7 @@ const RISCVExplorer = () => {
       return;
     }
 
-    const allExts = Object.values(extensions)
-      .flat()
-      .filter((ext) => !isDimmed(ext.id));
+    const allExts = allExtsList.filter((ext) => !isDimmed(ext.id));
     // A selection outside the filter must not be searched first either.
     const searchFirst = selectedExt && !isDimmed(selectedExt.id) ? selectedExt : null;
     let matchedMnemonic = null;
@@ -2765,7 +2763,7 @@ const RISCVExplorer = () => {
       setSelectedCsrName(null);
       setSearchMatches(null);
     }
-  }, [searchQuery, extensionSearchIndexById, selectedExt, isDimmed]);
+  }, [searchQuery, allExtsList, extensionSearchIndexById, selectedExt, isDimmed]);
 
   // Compute stat bar numbers from loaded JSON
   const totalExtensions = React.useMemo(
@@ -4201,7 +4199,7 @@ const RISCVExplorer = () => {
                         <ExtensionTile
                           key={item.id}
                           data={item}
-                          searchIndex={extensionSearchIndexById.get(item.id)}
+                          matchesSearch={searchMatchIds.has(item.id)}
                           {...tileProps}
                           onToggleWorkspace={undefined}
                           colorClass="border-blue-500/40 bg-blue-950/30 text-blue-100"

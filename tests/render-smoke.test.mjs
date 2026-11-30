@@ -1259,3 +1259,62 @@ test('pasting "Zba" still opens Zba', async () => {
   assert.equal(panelExt(d), 'Zba');
   assert.equal(query(d).get('ext'), 'Zba');
 });
+
+const SANDBOX_KEY = 'riscv-landscape-sandbox';
+const seededSandbox = {
+  [SANDBOX_KEY]: JSON.stringify([
+    {
+      id: 'Xext1',
+      opcode: 0x0b,
+      instructions: [
+        {
+          mnemonic: 'XQWOP',
+          encoding: '0000000----------000-----0001011',
+          match: '0x0000000b',
+          mask: '0xfe00707f',
+          format: 'R',
+        },
+      ],
+    },
+  ]),
+};
+const tileClasses = (d, id) => d.window.document.getElementById(`ext-${id}`)?.classList;
+
+test('pasting "Xext1" opens the sandbox extension and highlights its tile', async () => {
+  const { dom: d, errors } = await mountAt('https://example.test/', { storage: seededSandbox });
+  assert.ok(tileClasses(d, 'Xext1'), 'the sandbox tile should render');
+  pasteSearch(d, 'Xext1');
+  await waitFor(() => panelExt(d) === 'Xext1' && query(d).get('ext') === 'Xext1');
+  assert.equal(panelExt(d), 'Xext1', 'the details panel should open Xext1');
+  assert.equal(query(d).get('ext'), 'Xext1', 'the address bar should carry ?ext=Xext1');
+  assert.ok(tileClasses(d, 'Xext1').contains('ext-tile-active'), 'the Xext1 tile should be marked');
+  assert.deepEqual(realErrors(errors), [], 'console errors while searching');
+});
+
+test('pasting a sandbox mnemonic opens its extension', async () => {
+  const { dom: d } = await mountAt('https://example.test/', { storage: seededSandbox });
+  pasteSearch(d, 'XQWOP');
+  await waitFor(() => panelExt(d) === 'Xext1' && query(d).get('ext') === 'Xext1');
+  assert.equal(panelExt(d), 'Xext1', 'the details panel should open Xext1');
+  assert.equal(query(d).get('ext'), 'Xext1');
+});
+
+test('with a sandbox extension saved, pasting "Zba" still opens Zba', async () => {
+  const { dom: d } = await mountAt('https://example.test/', { storage: seededSandbox });
+  pasteSearch(d, 'Zba');
+  await waitFor(() => panelExt(d) === 'Zba' && query(d).get('ext') === 'Zba');
+  assert.equal(panelExt(d), 'Zba');
+  assert.equal(query(d).get('ext'), 'Zba');
+  assert.ok(!tileClasses(d, 'Xext1').contains('ext-tile-highlighted'));
+});
+
+test('a sandbox tile is highlighted when it matches but another extension opens', async () => {
+  const { dom: d } = await mountAt('https://example.test/', { storage: seededSandbox });
+  pasteSearch(d, 'V');
+  await waitFor(() => panelExt(d) === 'V' && query(d).get('ext') === 'V');
+  assert.equal(panelExt(d), 'V', 'the details panel should open V');
+  assert.ok(
+    tileClasses(d, 'Xext1').contains('ext-tile-highlighted'),
+    'the Xext1 tile should be highlighted as a search match',
+  );
+});
