@@ -709,6 +709,7 @@ const csrIndex = new Map();
 // add `fields` to CSRs that already exist in the catalog (issue #243).
 const csrFieldsByName = {};
 const csrAddressesByName = {};
+const csrLengthsByName = {};
 const csrSourcesByName = {};
 for (const filepath of walkCsrFiles(UDB_CSR_DIR)) {
   let doc;
@@ -723,6 +724,7 @@ for (const filepath of walkCsrFiles(UDB_CSR_DIR)) {
 
   const entry = buildCsrEntry(doc);
   csrAddressesByName[doc.name] = entry.address;
+  csrLengthsByName[doc.name] = entry.length;
   if (udbCommit) {
     csrSourcesByName[doc.name] =
       'https://github.com/riscv/riscv-unified-db/blob/' +
@@ -787,6 +789,7 @@ console.log('Version pass: ' + versionsWritten + ' extension(s) gained a version
 let fieldsBackfilled = 0; // CSRs that had no map and gained one
 let fieldsCorrected = 0; // CSRs whose existing map diverged from UDB and was rewritten
 let addressesCorrected = 0;
+let lengthsCorrected = 0;
 let sourcesAttached = 0;
 const csrsWithoutFields = [];
 for (const [id, loc] of entryIndex) {
@@ -798,6 +801,13 @@ for (const [id, loc] of entryIndex) {
     if (address && csrEntry.address !== address) {
       csrEntry.address = address;
       addressesCorrected++;
+    }
+    // Only upgrade hardcoded 64 to 'MXLEN' when UDB declares an *XLEN width
+    // (SXLEN, VSXLEN, MXLEN). Leave existing 'MXLEN' entries untouched when UDB
+    // says 64 (e.g. sstateen0..3 have no sstateen*h high halves on RV32).
+    if (csrLengthsByName[csrName] === 'MXLEN' && Number(csrEntry.length) === 64) {
+      csrEntry.length = 'MXLEN';
+      lengthsCorrected++;
     }
     const source = csrSourcesByName[csrName];
     if (source && csrEntry.source !== source) {
@@ -825,8 +835,10 @@ if (
   fieldsBackfilled > 0 ||
   fieldsCorrected > 0 ||
   addressesCorrected > 0 ||
+  lengthsCorrected > 0 ||
   sourcesAttached > 0
-) updated++;
+)
+  updated++;
 
 console.log(
   'Bit-field pass: ' +
@@ -836,6 +848,7 @@ console.log(
     ' corrected to match UDB',
 );
 console.log('CSR address pass: ' + addressesCorrected + ' address(es) normalized to hexadecimal');
+console.log('CSR length pass: ' + lengthsCorrected + ' XLEN-dependent CSR(s) updated to MXLEN');
 console.log('CSR provenance pass: ' + sourcesAttached + ' source link(s) pinned to UDB');
 if (csrsWithoutFields.length) {
   console.log('  no UDB fields found for: ' + csrsWithoutFields.join(', '));
