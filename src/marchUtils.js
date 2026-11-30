@@ -400,7 +400,24 @@ export function parseMarchString(marchStr, allExts) {
   const headRe = /([a-z])(\d+p\d+|\d+)?/g;
   let lastHeadIndex = 0;
   let headMatch;
-  const headStr = parts[0] || '';
+  // The first multi-letter name may directly follow the single letters, as in the
+  // manual's own example RV32IMACZicsr_Zifencei. It starts with z, s or x, but an
+  // s can also be the misa letter: the riscv-config export writes RV64IMACSUSvnapot.
+  // So unless the rest is a known name, an s is a single letter when only S, U, H, N
+  // and V come before a z or x name, a known s name or the end.
+  const isKnownName = (name) =>
+    lookup.has(name) || lookup.has(name.replace(/\d+(p\d+)?$/, ''));
+  const isMisaS = (rest) => {
+    if (isKnownName(rest)) return false;
+    const [, next] = rest.match(/^s[uhnv]*(.*)$/) ?? [];
+    return next === '' || /^[zx]/.test(next) || (/^s./.test(next) && isKnownName(next));
+  };
+  const firstPart = parts[0] || '';
+  const multiAt =
+    [...firstPart.matchAll(/[zsx](?=[a-z])/g)]
+      .map((m) => m.index)
+      .find((at) => firstPart[at] !== 's' || !isMisaS(firstPart.slice(at))) ?? -1;
+  const headStr = multiAt === -1 ? firstPart : firstPart.slice(0, multiAt);
   while ((headMatch = headRe.exec(headStr)) !== null) {
     if (headMatch.index > lastHeadIndex) {
       tokens.push(headStr.slice(lastHeadIndex, headMatch.index));
@@ -431,6 +448,7 @@ export function parseMarchString(marchStr, allExts) {
   }
 
   // Multi-letter tokens
+  if (multiAt !== -1) tokens.push(firstPart.slice(multiAt));
   for (let i = 1; i < parts.length; i++) {
     if (parts[i]) tokens.push(parts[i]);
   }
