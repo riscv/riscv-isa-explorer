@@ -34,6 +34,9 @@ someone silently. Each release below records its catalogue size.
   replaced, and "loaded to builder" shows only when it loaded.
 - **Importing a UDB config no longer warns about a version that differs only by
   trailing zeros** (#692). 2.0 and 2.0.0 are the same version, as in UDB.
+- **A parameter value that is not a list, where UDB has one, no longer blanks the
+  page** (#693). SXLEN: 64, from a UDB config or a share link, loads and is shown
+  as invalid.
 
 ## [1.19.0] - 2026-11-28
 
