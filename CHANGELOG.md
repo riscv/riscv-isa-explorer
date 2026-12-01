@@ -32,6 +32,8 @@ someone silently. Each release below records its catalogue size.
   rv64i_zcf with RV64I selected reported the conflict but still cleared the
   selection and its profile; the import is now checked before anything is
   replaced, and "loaded to builder" shows only when it loaded.
+- **Importing a UDB config no longer warns about a version that differs only by
+  trailing zeros** (#692). 2.0 and 2.0.0 are the same version, as in UDB.
 
 ## [1.19.0] - 2026-11-28
 
