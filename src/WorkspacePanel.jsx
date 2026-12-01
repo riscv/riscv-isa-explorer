@@ -567,8 +567,8 @@ export default function WorkspacePanel({
 
   function handleParse() {
     const result = parseMarchString(marchInput, allExts);
-    setParseResult(result);
-    if (result.resolvedIds.length > 0) onLoadIds(result.resolvedIds);
+    const loaded = result.resolvedIds.length > 0 && onLoadIds(result.resolvedIds);
+    setParseResult({ ...result, loaded });
   }
 
   function handleCopyMarch() {
@@ -1937,7 +1937,7 @@ export default function WorkspacePanel({
                       <div
                         style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 4 }}
                       >
-                        {parseResult.resolvedIds.length > 0 && (
+                        {parseResult.loaded && (
                           <div
                             style={{
                               borderRadius: 8,

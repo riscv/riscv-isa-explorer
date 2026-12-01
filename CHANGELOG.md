@@ -28,6 +28,10 @@ someone silently. Each release below records its catalogue size.
   platform specifications, not ISA extensions; `march` and the riscv-config
   ISA line already left them out, but `isa_string` wrote `RV64IReri`, which
   the builder read back as RV64E. They stay under `extensions:`.
+- **A rejected `-march` import leaves the builder as it was** (#690). Importing
+  rv64i_zcf with RV64I selected reported the conflict but still cleared the
+  selection and its profile; the import is now checked before anything is
+  replaced, and "loaded to builder" shows only when it loaded.
 
 ## [1.19.0] - 2026-11-28
 
