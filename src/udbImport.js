@@ -25,6 +25,8 @@ const versionOf = (spec) =>
   String(spec ?? '')
     .replace(/^\s*[=~>< ]+\s*/, '')
     .trim();
+// UDB reads a missing minor or patch number as 0, so 2.1 and 2.1.0 are one version.
+const fullVersion = (v) => [...v.split('.'), '0', '0'].slice(0, 3).join('.');
 const plain = (v) =>
   typeof v === 'bigint' && v <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(v) : v;
 const deep = (v) => (Array.isArray(v) ? v.map(deep) : plain(v));
@@ -99,7 +101,7 @@ export function importUdbConfig(doc, catalog) {
       continue;
     }
     if (ext.id !== name) info.push(`${name} read as ${ext.id}.`);
-    if (version && ext.version && version !== ext.version) {
+    if (version && ext.version && fullVersion(version) !== fullVersion(ext.version)) {
       warnings.push(`${ext.id}: the file pins ${version}; the catalogue has ${ext.version}.`);
     }
     ids.push(ext.id);
