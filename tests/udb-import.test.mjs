@@ -120,6 +120,30 @@ test('what the file lacks, misnames or adds is reported', () => {
   assert.ok(r.ids.includes('F'));
 });
 
+test('a version written without its trailing zeros is the same version', () => {
+  const mismatches = (extensions) =>
+    importUdbConfig(doc({ implemented_extensions: extensions }), ALL).warnings.filter((w) =>
+      /the file pins/.test(w),
+    );
+  // As riscv-arch-test's configurations write them; Sv39 is 1.0 in the catalogue.
+  const listed = [
+    { name: 'I', version: '= 2.1' },
+    { name: 'Sm', version: '= 1.13' },
+    { name: 'M', version: '2' },
+    { name: 'Zicsr', version: '= 2.0' },
+    { name: 'S', version: '1.13.0' },
+    { name: 'Sv39', version: '= 1.0.0' },
+  ];
+  assert.deepEqual(mismatches(listed), []);
+  for (const version of ['= 2.1', '2.0.1', '= 3', '2.0.0-pre']) {
+    assert.equal(
+      mismatches([...listed, { name: 'Zmmul' }, { name: 'C', version }]).length,
+      1,
+      version,
+    );
+  }
+});
+
 test('a value an extension fixes is not stored as a choice', () => {
   const ids = resolve(['RV64I', 'S', 'U', 'Sv39', 'Sstvala']);
   const r = read(buildIsaConfigYaml(ids, ALL, { format: 'udb' }).yaml);
