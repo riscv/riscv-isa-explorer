@@ -41,6 +41,8 @@ import {
   tableIds,
   commitAt,
   firstRelease,
+  git,
+  gitEnv,
   splitDiff,
   tableCommits,
 } from '../scripts/kernel-git.mjs';
@@ -1062,7 +1064,7 @@ function fakeKernel() {
   const run = (args, env = {}) =>
     execFileSync('git', ['-C', repo, ...args], {
       encoding: 'utf8',
-      env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', ...env },
+      env: gitEnv({ GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', ...env }),
     });
   const at = (date) => ({ GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date });
   run(['init', '-q', '-b', 'master']);
@@ -1132,37 +1134,66 @@ test('the first release containing a commit is a vX.Y tag, never an -rc, with it
   const { repo, zbb, zbaZbs } = fakeKernel();
   assert.deepEqual(firstRelease(repo, zbb), { version: '6.0', date: '2022-05-01' }, 'not v6.0-rc1');
   assert.deepEqual(firstRelease(repo, zbaZbs), { version: '6.0', date: '2022-05-01' });
-  const head = execFileSync('git', ['-C', repo, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  const head = execFileSync('git', ['-C', repo, 'rev-parse', 'HEAD'], {
+    encoding: 'utf8',
+    env: gitEnv(),
+  }).trim();
   assert.deepEqual(firstRelease(repo, head), { version: '6.1', date: '2022-07-01' });
   // Tagged late in a time zone west of UTC: the date is the UTC one.
   execFileSync('git', ['-C', repo, 'tag', '-a', 'v6.2', '-m', 'Linux 6.2'], {
-    env: {
-      ...process.env,
+    env: gitEnv({
       GIT_CONFIG_GLOBAL: '/dev/null',
       GIT_COMMITTER_DATE: '2022-09-04T17:30:00-0700',
-    },
+    }),
   });
-  execFileSync('git', ['-C', repo, 'tag', '-d', 'v6.1'], { stdio: 'ignore' });
+  execFileSync('git', ['-C', repo, 'tag', '-d', 'v6.1'], { stdio: 'ignore', env: gitEnv() });
   assert.deepEqual(
     firstRelease(repo, head),
     { version: '6.2', date: '2022-09-05' },
     "UTC, not the tagger's day",
   );
   execFileSync('git', ['-C', repo, 'commit', '-q', '--allow-empty', '-m', 'after'], {
-    env: {
-      ...process.env,
+    env: gitEnv({
       GIT_CONFIG_GLOBAL: '/dev/null',
       GIT_COMMITTER_NAME: 'x',
       GIT_COMMITTER_EMAIL: 'x@x',
       GIT_AUTHOR_NAME: 'x',
       GIT_AUTHOR_EMAIL: 'x@x',
-    },
+    }),
   });
   const unreleased = execFileSync('git', ['-C', repo, 'rev-parse', 'HEAD'], {
     encoding: 'utf8',
+    env: gitEnv(),
   }).trim();
   assert.equal(firstRelease(repo, unreleased), null, 'applied, not released yet');
   fs.rmSync(repo, { recursive: true, force: true });
+});
+
+test('run from a git hook, the fake kernel leaves the pushed repository alone (#687)', () => {
+  // A hook exports GIT_DIR, which wins over -C. Point it at a throwaway
+  // repository standing in for the one being pushed.
+  const pushed = fs.mkdtempSync(path.join(os.tmpdir(), 'pushed-repo-'));
+  execFileSync('git', ['init', '-q', pushed], { env: gitEnv() });
+  const config = () => fs.readFileSync(path.join(pushed, '.git', 'config'), 'utf8');
+  const before = config();
+  const saved = process.env.GIT_DIR;
+  process.env.GIT_DIR = path.join(pushed, '.git');
+  let repo;
+  try {
+    ({ repo } = fakeKernel());
+    assert.equal(firstRelease(repo, git(repo, ['rev-parse', 'HEAD']).trim())?.version, '6.1');
+  } finally {
+    if (saved === undefined) delete process.env.GIT_DIR;
+    else process.env.GIT_DIR = saved;
+  }
+  assert.equal(config(), before, 'the pushed repository config is unchanged');
+  const tags = execFileSync('git', ['-C', pushed, 'tag', '-l'], {
+    encoding: 'utf8',
+    env: gitEnv(),
+  });
+  assert.equal(tags, '', 'no tags were created in the pushed repository');
+  fs.rmSync(repo, { recursive: true, force: true });
+  fs.rmSync(pushed, { recursive: true, force: true });
 });
 
 test('a diff splits into the per-file patches addedIds reads', () => {

@@ -19,6 +19,11 @@ someone silently. Each release below records its catalogue size.
   reads correctly** (#677). RV32IMACZicsr_Zifencei, the manual's own example, and
   the ISA line of the riscv-config export, such as RV64IMACSUSvnapot, no longer
   load the wrong extensions.
+- **The tests no longer write into the repository being pushed** (#687). Run
+  from the pre-push hook, the upstream-history tests' git commands followed the
+  hook's `GIT_DIR` instead of their temporary repository, and left a test
+  identity, unsigned commits and two tags in the clone. The hook now clears
+  git's per-repository variables, and the tests ignore them.
 
 ## [1.19.0] - 2026-11-28
 

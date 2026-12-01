@@ -14,11 +14,32 @@ import { addedIds } from './upstream-history-lib.mjs';
 /** The files that list extensions: riscv_isa_ext[] moved from cpu.c to cpufeature.c. */
 export const TABLE_FILES = ['arch/riscv/kernel/cpufeature.c', 'arch/riscv/kernel/cpu.c'];
 
+/**
+ * The environment for a git command aimed at `repo` with -C. Git exports
+ * GIT_DIR and its siblings to hooks, and GIT_DIR wins over -C, so run from a
+ * pre-push hook every command went to the repository being pushed: the
+ * tests' fake kernel wrote its identity, unsigned-commit setting and tags
+ * there (#687). `git rev-parse --local-env-vars` lists exactly those
+ * variables.
+ */
+const LOCAL_GIT_VARS = execFileSync('git', ['rev-parse', '--local-env-vars'], {
+  encoding: 'utf8',
+})
+  .split('\n')
+  .filter(Boolean);
+
+export function gitEnv(extra = {}) {
+  const env = { ...process.env, ...extra };
+  for (const name of LOCAL_GIT_VARS) delete env[name];
+  return env;
+}
+
 export function git(repo, args) {
   return execFileSync('git', ['-C', repo, ...args], {
     encoding: 'utf8',
     maxBuffer: 1 << 28,
     stdio: ['ignore', 'pipe', 'pipe'],
+    env: gitEnv(),
   });
 }
 
