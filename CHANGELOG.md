@@ -37,6 +37,8 @@ someone silently. Each release below records its catalogue size.
 - **A parameter value that is not a list, where UDB has one, no longer blanks the
   page** (#693). SXLEN: 64, from a UDB config or a share link, loads and is shown
   as invalid.
+- **A share link keeps a text value that looks like a number** (#694).
+  VECTOR_LS_INDEX_MAX_EEW "64" arrived as the number 64, which is invalid.
 
 ## [1.19.0] - 2026-11-28
 
