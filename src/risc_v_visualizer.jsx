@@ -1365,8 +1365,8 @@ const RISCVExplorer = () => {
 
   // Smart dependency and mutually-exclusive handler
   const addWorkspaceIdsSmart = React.useCallback(
-    (idsToAdd, isToggle = false) => {
-      setWorkspaceIds((prev) => {
+    (idsToAdd, mode = 'add') => {
+      const resolveUpdate = (prev) => {
         const next = new Set(prev);
         const autoAdded = [];
         let baseChanged = false;
@@ -1391,7 +1391,7 @@ const RISCVExplorer = () => {
             continue;
           }
 
-          if (isToggle && next.has(id)) {
+          if (mode === 'toggle' && next.has(id)) {
             // If locked, we cannot toggle it off
             if (currentLocked.has(id)) {
               showToast(`Cannot remove ${id}: required by ${currentLocked.get(id).join(', ')}`);
@@ -1436,7 +1436,7 @@ const RISCVExplorer = () => {
           const c = resolution.conflicts[0];
           const via = c.path.length > 1 ? ` (pulled in by ${c.path.join(' -> ')})` : '';
           showToast(`Architecturally Invalid: ${c.with} is incompatible with ${c.ext}${via}`);
-          return prev; // revert the whole batch, as before
+          return null;
         }
         const unsatisfiedChoice = resolution.choices.find(
           (choice) => !choice.satisfiedBy && !choice.applied,
@@ -1446,7 +1446,7 @@ const RISCVExplorer = () => {
             `Architecturally Incomplete: ${unsatisfiedChoice.node} requires one of ` +
               unsatisfiedChoice.options.join(', '),
           );
-          return prev;
+          return null;
         }
 
         for (const dep of resolution.resolved) {
@@ -1464,7 +1464,17 @@ const RISCVExplorer = () => {
         }
 
         return next;
-      });
+      };
+
+      if (mode === 'replace') {
+        // Validate against an empty candidate before committing a replacement.
+        const next = resolveUpdate(new Set());
+        if (!next) return false;
+        setWorkspaceIds(next);
+        return true;
+      }
+
+      setWorkspaceIds((prev) => resolveUpdate(prev) ?? prev);
     },
     [showToast, seedProfile, baselineLocked],
   );
@@ -2252,7 +2262,7 @@ const RISCVExplorer = () => {
 
   const handleToggleWorkspace = React.useCallback(
     (id) => {
-      addWorkspaceIdsSmart(id, true);
+      addWorkspaceIdsSmart(id, 'toggle');
     },
     [addWorkspaceIdsSmart],
   );
@@ -6476,7 +6486,7 @@ const RISCVExplorer = () => {
                 setBaselineLocked(true);
               }
             }}
-            onAddId={(id) => addWorkspaceIdsSmart(id, true)}
+            onAddId={(id) => addWorkspaceIdsSmart(id, 'toggle')}
             onAddIds={(ids) => addWorkspaceIdsSmart(ids)}
             onAskContext={setParamAskContext}
             onImportConfig={({ ids, paramChoices: imported, source }) => {
@@ -6544,11 +6554,11 @@ const RISCVExplorer = () => {
               }
             }}
             onLoadIds={(ids, profileName) => {
-              setWorkspaceIds(new Set()); // clear
-              addWorkspaceIdsSmart(ids); // smartly add all
+              if (!addWorkspaceIdsSmart(ids, 'replace')) return false;
               setSeedProfile(profileName || null);
               setCustomFromProfile(null); // fresh load resets origin tracking
               setBaselineLocked(true);
+              return true;
             }}
             onSelectInstruction={({ extId, mnemonic, encoding, variable_fields, match, mask }) => {
               // Navigate the main view to the specified extension + instruction

@@ -681,6 +681,52 @@ test('a configuration link opens the builder when nothing is saved', async () =>
   assert.deepEqual(realErrors(errors), []);
 });
 
+test('a rejected -march import preserves the builder and a valid import replaces it', async () => {
+  const { dom: d, errors } = await mountAt('https://example.test/?cfg=1;p:RVI20U64;a:Zba;u');
+  await loadLazyChunks(d);
+  await waitFor(() => builderStudio(d));
+  const studio = builderStudio(d);
+  assert.ok(studio, 'the builder did not open');
+
+  const saved = () => JSON.parse(d.window.localStorage.getItem(BUILDER_KEY));
+  const before = saved();
+  assert.deepEqual(before.workspaceIds, ['RV64I', 'Zba']);
+  assert.equal(before.seedProfile, 'RVI20U64');
+  assert.equal(before.baselineLocked, false);
+
+  const button = (label) =>
+    [...studio.querySelectorAll('button')].find((el) => el.textContent.trim() === label);
+  button('Decode / Import').click();
+  await waitFor(() => button('Parse'));
+  const input = studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr"]');
+  assert.ok(input, 'the decoder input did not render');
+  const setValue = Object.getOwnPropertyDescriptor(
+    d.window.HTMLInputElement.prototype,
+    'value',
+  ).set;
+  const parse = (march) => {
+    setValue.call(input, march);
+    input.dispatchEvent(new d.window.Event('input', { bubbles: true }));
+    button('Parse').click();
+  };
+
+  const conflict = 'Architecturally Invalid: Zcf is incompatible with RV64I';
+  parse('rv64i_zcf');
+  await waitFor(() => d.window.document.body.textContent.includes(conflict));
+  assert.ok(d.window.document.body.textContent.includes(conflict), 'the conflict should be shown');
+  assert.deepEqual(saved(), before, 'a rejected import must preserve the saved configuration');
+  assert.match(studio.textContent, /Profile: RVI20U64/);
+  assert.doesNotMatch(studio.textContent, /loaded to\s+builder/i);
+
+  parse('rv32im');
+  await waitFor(() => saved().workspaceIds.includes('RV32I'));
+  assert.deepEqual(saved().workspaceIds, ['RV32I', 'M', 'Zmmul']);
+  assert.equal(saved().seedProfile, null);
+  assert.equal(saved().baselineLocked, true);
+  assert.match(studio.textContent, /loaded to\s+builder/i);
+  assert.deepEqual(realErrors(errors), []);
+});
+
 test('a configuration link asks before replacing a different saved one', async () => {
   const mine = JSON.stringify({
     workspaceIds: ['RV64I', 'M'],
