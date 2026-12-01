@@ -93,6 +93,18 @@ test('parameter values that need escaping cannot break the format', () => {
   assert.deepEqual(roundTrip(state).paramChoices, { ODD: 'a,b;c=d e' });
 });
 
+test('text that looks like a number or another type comes back as text', () => {
+  const schemas = require('../src/isa-params.json').params;
+  for (const eew of schemas.VECTOR_LS_INDEX_MAX_EEW.schema.enum) {
+    const state = { workspaceIds: ['RV64I'], paramChoices: { VECTOR_LS_INDEX_MAX_EEW: eew } };
+    assert.deepEqual(roundTrip(state).paramChoices, { VECTOR_LS_INDEX_MAX_EEW: eew });
+  }
+  for (const text of ['-1', '1.50', 'true', '[a', '{"$int":"1"}', '"64"', '"', '']) {
+    const state = { workspaceIds: ['RV64I'], paramChoices: { P: text } };
+    assert.deepEqual(roundTrip(state).paramChoices, { P: text });
+  }
+});
+
 test('an empty builder has nothing to share', () => {
   assert.equal(encodeBuilderConfig({ workspaceIds: [] }, PROFILES), '');
   assert.equal(encodeBuilderConfig({}, PROFILES), '');

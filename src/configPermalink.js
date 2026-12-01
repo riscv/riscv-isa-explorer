@@ -75,11 +75,16 @@ export const findProfileName = (name, profiles) => {
  */
 // Lists and 64-bit integers ({"$int": "..."}) travel as JSON, URI-encoded so
 // their commas cannot split the `o:` segment's own comma list (#600). Scalars
-// keep their old plain form, so existing links still decode.
-const encodeValue = (value) =>
-  encodeURIComponent(
-    value !== null && typeof value === 'object' ? JSON.stringify(value) : String(value),
-  );
+// keep their old plain form, so existing links still decode, except text that
+// would read back as something else: VECTOR_LS_INDEX_MAX_EEW's "64" is a string.
+const encodeValue = (value) => {
+  const plain = encodeURIComponent(String(value));
+  const asJson =
+    typeof value === 'string'
+      ? decodeValue(plain) !== value
+      : value !== null && typeof value === 'object';
+  return asJson ? encodeURIComponent(JSON.stringify(value)) : plain;
+};
 const decodeValue = (text) => {
   let raw;
   try {
@@ -87,7 +92,7 @@ const decodeValue = (text) => {
   } catch {
     return undefined;
   }
-  if (raw.startsWith('[') || raw.startsWith('{')) {
+  if (raw.startsWith('[') || raw.startsWith('{') || raw.startsWith('"')) {
     try {
       return JSON.parse(raw);
     } catch {
