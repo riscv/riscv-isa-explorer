@@ -13,8 +13,26 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+## [1.19.1] - 2026-12-01
+
+Catalogue: 215 entries, unchanged; nothing is added or removed. No profile
+`-march` string changes. One exported field does: `isa_string` no longer names
+RERI or HTI (#689).
+
+### Changed
+
+- **Data synced from upstream**: the ISA manual's ratified list, which now
+  includes Ssctr (#683), and how each extension got into Linux (#684).
+
 ### Fixed
 
+- **Search finds, highlights and opens sandbox extensions** (#678, #681). A
+  match was found but nothing opened, because the panel looked only at the
+  catalogue.
+- **Supervisor and hypervisor CSRs are drawn at their real width under
+  RV32** (#679, #682). sepc, stvec, stval, sscratch, sip, senvcfg, vsepc and
+  vstvec were stored as 64 bits; the UDB sync now writes MXLEN where UDB gives
+  an XLEN width.
 - **An `-march` string whose first multi-letter name joins the single letters
   reads correctly** (#677). RV32IMACZicsr_Zifencei, the manual's own example, and
   the ISA line of the riscv-config export, such as RV64IMACSUSvnapot, no longer
@@ -39,6 +57,16 @@ someone silently. Each release below records its catalogue size.
   as invalid.
 - **A share link keeps a text value that looks like a number** (#694).
   VECTOR_LS_INDEX_MAX_EEW "64" arrived as the number 64, which is invalid.
+
+### Contributors
+
+Thanks to everyone who wrote code or reported an issue for this release:
+
+- @Mani7527: `-march` strings with a joined multi-letter name, UDB import versions,
+  parameter values that are not lists, text values in share links
+- @NeoSamyak: sandbox extensions in search
+- @rpsene: RERI and HTI in `isa_string`, the tests' git environment, release
+- @tuhinbuilds: CSR widths under RV32, rejected `-march` imports
 
 ## [1.19.0] - 2026-11-28
 
