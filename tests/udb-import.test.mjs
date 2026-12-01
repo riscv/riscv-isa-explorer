@@ -97,6 +97,19 @@ test('invalid values load and are listed; they do not block', () => {
   assert.deepEqual(r.paramChoices.MSTATUS_FS_LEGAL_VALUES, [0]);
 });
 
+test('a single number where UDB has a list loads and is listed as invalid', () => {
+  const r = importUdbConfig(
+    doc({
+      implemented_extensions: ['I', 'Sm', 'S', 'U', 'Sv39'].map((name) => ({ name })),
+      params: { MXLEN: 64, SXLEN: 64 },
+    }),
+    ALL,
+  );
+  assert.equal(r.ok, true);
+  assert.match(r.invalid.join(' '), /SXLEN: must be a list/);
+  assert.equal(r.paramChoices.SXLEN, 64);
+});
+
 test('what the file lacks, misnames or adds is reported', () => {
   const r = importUdbConfig(
     doc({

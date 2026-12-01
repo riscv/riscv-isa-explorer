@@ -140,7 +140,9 @@ function checkConstraint(value, constraint) {
     case 'equal':
       return same(value, want) ? [] : [`must be ${JSON.stringify(want)}`];
     case 'includes': {
-      const missing = [].concat(want).filter((w) => !(value ?? []).some((v) => same(v, w)));
+      // A value that is not a list (SXLEN: 64) holds none of them; checkSchema says why.
+      const held = Array.isArray(value) ? value : [];
+      const missing = [].concat(want).filter((w) => !held.some((v) => same(v, w)));
       return missing.length ? [`must include ${missing.join(', ')}`] : [];
     }
     case 'oneOf':

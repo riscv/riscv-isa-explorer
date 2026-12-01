@@ -150,3 +150,16 @@ test("a broken rule is reported with UDB's reason, and counted", () => {
   assert.ok(r.summary.invalid >= 1);
   assert.ok(r.summary.required > r.summary.set, 'most required parameters are unset');
 });
+
+test('a value that is not a list, where one is needed, is an error and does not throw', () => {
+  const constraints = [{ name: 'SXLEN', kind: 'includes', value: [64], from: ['Sv39'] }];
+  const extensions = new Set(['I', 'Sm', 'S', 'U', 'Sv39']);
+  for (const value of [64, 64n, '64', true, {}]) {
+    const { errors } = stateOf(
+      paramStates({ extensions, constraints, values: { SXLEN: value } }),
+      'SXLEN',
+    );
+    assert.match(errors.join(' '), /must be a list/);
+    assert.match(errors.join(' '), /must include 64 \(Sv39\)/);
+  }
+});
