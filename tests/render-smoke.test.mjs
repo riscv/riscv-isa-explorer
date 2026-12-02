@@ -1316,6 +1316,31 @@ const selectedCsr = (d) =>
     .replace(/ CSR details$/, '')
     .toUpperCase();
 
+test('after a search, the standard and compressed equivalents open', async () => {
+  const { dom: d, errors } = await mountAt('https://example.test/');
+  const open = (tooltip) =>
+    [...d.window.document.querySelectorAll('#detail-panel button')]
+      .filter((el) => el.getAttribute('data-tooltip') === tooltip)
+      .at(-1)
+      .click();
+  const at = () => `${query(d).get('ext')} ${query(d).get('insn')}`;
+
+  pasteSearch(d, 'c.addi');
+  await waitFor(() => at() === 'C C.ADDI');
+  assert.equal(at(), 'C C.ADDI');
+  open('Open standard instruction details');
+  await waitFor(() => at() === 'RV32I ADDI');
+  assert.equal(at(), 'RV32I ADDI', 'the standard equivalent should open');
+  assert.equal(d.window.document.querySelector('input[type="search"]').value, '');
+
+  pasteSearch(d, 'addw');
+  await waitFor(() => at() === 'RV64I ADDW');
+  open('Open C.ADDW details');
+  await waitFor(() => at() === 'C C.ADDW');
+  assert.equal(at(), 'C C.ADDW', 'the compressed equivalent should open');
+  assert.deepEqual(realErrors(errors), []);
+});
+
 test('pasting "vector" opens V, with no register selected', async () => {
   const { dom: d, errors } = await mountAt('https://example.test/');
   pasteSearch(d, 'vector');
