@@ -83,6 +83,8 @@ const SWITCH_FORMS = [
   [/ISA_INTERNAL_EXT_DATA_ENTRY\(\s*(\w+)/g, null],
   [/ISA_EXT_DATA_ENTRY\(\s*(\w+)/g, (n) => n],
   [/MISA_EXT_INFO\(\s*RV\w+\s*,\s*"([a-z])"/g, (n) => n],
+  // The paging modes: riscv_add_satp_mode_properties() (sv32 on RV32 only).
+  [/object_property_add\(\s*obj\s*,\s*"(sv\d+)"/g, (n) => n],
   [/(?:DEFINE_PROP_BOOL|MULTI_EXT_CFG_BOOL)\(\s*"(x-[A-Za-z]\w*)"/g, (n) => n],
   [/(?:DEFINE_PROP_BOOL|MULTI_EXT_CFG_BOOL)\(\s*"([A-Za-z]\w*)"/g, (n) => n],
 ];

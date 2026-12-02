@@ -14350,6 +14350,114 @@
     ]
    }
   },
+  "dc5bd18fa572": {
+   "commit": {
+    "sha": "dc5bd18fa572",
+    "subject": "RISC-V CPU Core Definition",
+    "applied": "2018-03-06",
+    "committer": "Michael Clark"
+   },
+   "release": {
+    "version": "2.12",
+    "date": "2018-04-24"
+   },
+   "title": "RISC-V QEMU Port Submission",
+   "partial": false,
+   "curated": true,
+   "archive": "qemu-devel",
+   "people": {
+    "author": "Michael Clark",
+    "coDevelopedBy": [],
+    "reviewedBy": [
+     "Richard Henderson"
+    ],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Michael Clark"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2018-01-03",
+     "author": "Michael Clark",
+     "resends": 0,
+     "href": "https://lore.kernel.org/all/1514940265-18093-1-git-send-email-mjc@sifive.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2018-01-10",
+     "author": "Michael Clark",
+     "resends": 0,
+     "href": "https://lore.kernel.org/all/1515628000-93285-1-git-send-email-mjc@sifive.com/"
+    },
+    {
+     "version": "v3",
+     "date": "2018-01-11",
+     "author": "Michael Clark",
+     "resends": 0,
+     "href": "https://lore.kernel.org/all/1515637324-96034-1-git-send-email-mjc@sifive.com/"
+    },
+    {
+     "version": "v4",
+     "date": "2018-02-04",
+     "author": "Michael Clark",
+     "resends": 0,
+     "href": "https://lore.kernel.org/all/1517787119-74569-1-git-send-email-mjc@sifive.com/"
+    },
+    {
+     "version": "v5",
+     "date": "2018-02-08",
+     "author": "Michael Clark",
+     "resends": 0,
+     "href": "https://lore.kernel.org/all/1518053328-34687-1-git-send-email-mjc@sifive.com/"
+    },
+    {
+     "version": "v6",
+     "date": "2018-02-23",
+     "author": "Michael Clark",
+     "resends": 0,
+     "href": "https://lore.kernel.org/all/1519344729-73482-1-git-send-email-mjc@sifive.com/"
+    },
+    {
+     "version": "v7",
+     "date": "2018-02-26",
+     "author": "Michael Clark",
+     "resends": 0,
+     "href": "https://lore.kernel.org/all/1519683480-33201-1-git-send-email-mjc@sifive.com/"
+    },
+    {
+     "version": "v8",
+     "date": "2018-03-02",
+     "author": "Michael Clark",
+     "resends": 0,
+     "href": "https://lore.kernel.org/all/1519998711-73430-1-git-send-email-mjc@sifive.com/"
+    }
+   ],
+   "review": {
+    "replies": 142,
+    "people": 27
+   },
+   "earlier": [],
+   "firstPatch": "2018-01-03",
+   "adds": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "M",
+    "S",
+    "U",
+    "RV32I",
+    "RV64I",
+    "Sv32",
+    "Sv39",
+    "Sv48",
+    "Sv57"
+   ],
+   "ai": null
+  },
   "dc8bffc4eb0a": {
    "commit": {
     "sha": "dc8bffc4eb0a",
@@ -17124,6 +17232,24 @@
   }
  },
  "extensions": {
+  "A": {
+   "series": "dc5bd18fa572",
+   "landedWith": [
+    "C",
+    "D",
+    "F",
+    "M",
+    "S",
+    "U",
+    "RV32I",
+    "RV64I",
+    "Sv32",
+    "Sv39",
+    "Sv48",
+    "Sv57"
+   ],
+   "switch": "a"
+  },
   "B": {
    "series": "2317ba9fa7f3",
    "landedWith": [],
@@ -17141,6 +17267,60 @@
    },
    "switch": "b"
   },
+  "C": {
+   "series": "dc5bd18fa572",
+   "landedWith": [
+    "A",
+    "D",
+    "F",
+    "M",
+    "S",
+    "U",
+    "RV32I",
+    "RV64I",
+    "Sv32",
+    "Sv39",
+    "Sv48",
+    "Sv57"
+   ],
+   "switch": "c"
+  },
+  "D": {
+   "series": "dc5bd18fa572",
+   "landedWith": [
+    "A",
+    "C",
+    "F",
+    "M",
+    "S",
+    "U",
+    "RV32I",
+    "RV64I",
+    "Sv32",
+    "Sv39",
+    "Sv48",
+    "Sv57"
+   ],
+   "switch": "d"
+  },
+  "F": {
+   "series": "dc5bd18fa572",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "M",
+    "S",
+    "U",
+    "RV32I",
+    "RV64I",
+    "Sv32",
+    "Sv39",
+    "Sv48",
+    "Sv57"
+   ],
+   "switch": "f"
+  },
   "H": {
    "series": "c9eefe05a42d",
    "landedWith": [],
@@ -17157,6 +17337,78 @@
     "switch": "x-h"
    },
    "switch": "h"
+  },
+  "M": {
+   "series": "dc5bd18fa572",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "S",
+    "U",
+    "RV32I",
+    "RV64I",
+    "Sv32",
+    "Sv39",
+    "Sv48",
+    "Sv57"
+   ],
+   "switch": "m"
+  },
+  "RV32I": {
+   "series": "dc5bd18fa572",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "M",
+    "S",
+    "U",
+    "RV64I",
+    "Sv32",
+    "Sv39",
+    "Sv48",
+    "Sv57"
+   ],
+   "switch": null
+  },
+  "RV64I": {
+   "series": "dc5bd18fa572",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "M",
+    "S",
+    "U",
+    "RV32I",
+    "Sv32",
+    "Sv39",
+    "Sv48",
+    "Sv57"
+   ],
+   "switch": null
+  },
+  "S": {
+   "series": "dc5bd18fa572",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "M",
+    "U",
+    "RV32I",
+    "RV64I",
+    "Sv32",
+    "Sv39",
+    "Sv48",
+    "Sv57"
+   ],
+   "switch": "s"
   },
   "Sdtrig": {
    "series": "1acdb3b013f4",
@@ -17458,6 +17710,78 @@
    ],
    "switch": "supm"
   },
+  "Sv32": {
+   "series": "dc5bd18fa572",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "M",
+    "S",
+    "U",
+    "RV32I",
+    "RV64I",
+    "Sv39",
+    "Sv48",
+    "Sv57"
+   ],
+   "switch": "sv32"
+  },
+  "Sv39": {
+   "series": "dc5bd18fa572",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "M",
+    "S",
+    "U",
+    "RV32I",
+    "RV64I",
+    "Sv32",
+    "Sv48",
+    "Sv57"
+   ],
+   "switch": "sv39"
+  },
+  "Sv48": {
+   "series": "dc5bd18fa572",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "M",
+    "S",
+    "U",
+    "RV32I",
+    "RV64I",
+    "Sv32",
+    "Sv39",
+    "Sv57"
+   ],
+   "switch": "sv48"
+  },
+  "Sv57": {
+   "series": "dc5bd18fa572",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "M",
+    "S",
+    "U",
+    "RV32I",
+    "RV64I",
+    "Sv32",
+    "Sv39",
+    "Sv48"
+   ],
+   "switch": "sv57"
+  },
   "Svade": {
    "series": "48531f5adb2a",
    "landedWith": [],
@@ -17501,6 +17825,24 @@
    "series": "5b8764193be0",
    "landedWith": [],
    "switch": "svvptc"
+  },
+  "U": {
+   "series": "dc5bd18fa572",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "M",
+    "S",
+    "RV32I",
+    "RV64I",
+    "Sv32",
+    "Sv39",
+    "Sv48",
+    "Sv57"
+   ],
+   "switch": "u"
   },
   "V": {
    "series": "6bf91617f47c",
@@ -18731,71 +19073,7 @@
    "switch": "zvkt"
   }
  },
- "listed": {
-  "A": {
-   "release": {
-    "version": "4.1",
-    "date": "2019-08-15"
-   },
-   "others": 9,
-   "commit": "b55d7d34f6ad",
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  },
-  "C": {
-   "release": {
-    "version": "4.1",
-    "date": "2019-08-15"
-   },
-   "others": 9,
-   "commit": "b55d7d34f6ad",
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  },
-  "D": {
-   "release": {
-    "version": "4.1",
-    "date": "2019-08-15"
-   },
-   "others": 9,
-   "commit": "b55d7d34f6ad",
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  },
-  "F": {
-   "release": {
-    "version": "4.1",
-    "date": "2019-08-15"
-   },
-   "others": 9,
-   "commit": "b55d7d34f6ad",
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  },
-  "M": {
-   "release": {
-    "version": "4.1",
-    "date": "2019-08-15"
-   },
-   "others": 9,
-   "commit": "b55d7d34f6ad",
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  },
-  "S": {
-   "release": {
-    "version": "4.1",
-    "date": "2019-08-15"
-   },
-   "others": 9,
-   "commit": "b55d7d34f6ad",
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  },
-  "U": {
-   "release": {
-    "version": "4.1",
-    "date": "2019-08-15"
-   },
-   "others": 9,
-   "commit": "b55d7d34f6ad",
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  }
- },
+ "listed": {},
  "bundles": {},
  "pending": {
   "Sdext": {

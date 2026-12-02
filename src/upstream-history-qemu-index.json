@@ -1,10 +1,23 @@
 {
  "A": {
-  "listed": {
-   "release": "4.1",
-   "others": 9,
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  }
+  "release": "2.12",
+  "firstPatch": "2018-01-03",
+  "versions": 8,
+  "replies": 142,
+  "landedWith": [
+   "C",
+   "D",
+   "F",
+   "M",
+   "S",
+   "U",
+   "RV32I",
+   "RV64I",
+   "Sv32",
+   "Sv39",
+   "Sv48",
+   "Sv57"
+  ]
  },
  "B": {
   "release": "9.0",
@@ -15,25 +28,64 @@
   "experimentalUntil": "9.1"
  },
  "C": {
-  "listed": {
-   "release": "4.1",
-   "others": 9,
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  }
+  "release": "2.12",
+  "firstPatch": "2018-01-03",
+  "versions": 8,
+  "replies": 142,
+  "landedWith": [
+   "A",
+   "D",
+   "F",
+   "M",
+   "S",
+   "U",
+   "RV32I",
+   "RV64I",
+   "Sv32",
+   "Sv39",
+   "Sv48",
+   "Sv57"
+  ]
  },
  "D": {
-  "listed": {
-   "release": "4.1",
-   "others": 9,
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  }
+  "release": "2.12",
+  "firstPatch": "2018-01-03",
+  "versions": 8,
+  "replies": 142,
+  "landedWith": [
+   "A",
+   "C",
+   "F",
+   "M",
+   "S",
+   "U",
+   "RV32I",
+   "RV64I",
+   "Sv32",
+   "Sv39",
+   "Sv48",
+   "Sv57"
+  ]
  },
  "F": {
-  "listed": {
-   "release": "4.1",
-   "others": 9,
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  }
+  "release": "2.12",
+  "firstPatch": "2018-01-03",
+  "versions": 8,
+  "replies": 142,
+  "landedWith": [
+   "A",
+   "C",
+   "D",
+   "M",
+   "S",
+   "U",
+   "RV32I",
+   "RV64I",
+   "Sv32",
+   "Sv39",
+   "Sv48",
+   "Sv57"
+  ]
  },
  "H": {
   "release": "5.0",
@@ -44,18 +96,84 @@
   "experimentalUntil": "7.0"
  },
  "M": {
-  "listed": {
-   "release": "4.1",
-   "others": 9,
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  }
+  "release": "2.12",
+  "firstPatch": "2018-01-03",
+  "versions": 8,
+  "replies": 142,
+  "landedWith": [
+   "A",
+   "C",
+   "D",
+   "F",
+   "S",
+   "U",
+   "RV32I",
+   "RV64I",
+   "Sv32",
+   "Sv39",
+   "Sv48",
+   "Sv57"
+  ]
+ },
+ "RV32I": {
+  "release": "2.12",
+  "firstPatch": "2018-01-03",
+  "versions": 8,
+  "replies": 142,
+  "landedWith": [
+   "A",
+   "C",
+   "D",
+   "F",
+   "M",
+   "S",
+   "U",
+   "RV64I",
+   "Sv32",
+   "Sv39",
+   "Sv48",
+   "Sv57"
+  ]
+ },
+ "RV64I": {
+  "release": "2.12",
+  "firstPatch": "2018-01-03",
+  "versions": 8,
+  "replies": 142,
+  "landedWith": [
+   "A",
+   "C",
+   "D",
+   "F",
+   "M",
+   "S",
+   "U",
+   "RV32I",
+   "Sv32",
+   "Sv39",
+   "Sv48",
+   "Sv57"
+  ]
  },
  "S": {
-  "listed": {
-   "release": "4.1",
-   "others": 9,
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  }
+  "release": "2.12",
+  "firstPatch": "2018-01-03",
+  "versions": 8,
+  "replies": 142,
+  "landedWith": [
+   "A",
+   "C",
+   "D",
+   "F",
+   "M",
+   "U",
+   "RV32I",
+   "RV64I",
+   "Sv32",
+   "Sv39",
+   "Sv48",
+   "Sv57"
+  ]
  },
  "Sdext": {
   "pending": {
@@ -408,6 +526,86 @@
    "Sspm"
   ]
  },
+ "Sv32": {
+  "release": "2.12",
+  "firstPatch": "2018-01-03",
+  "versions": 8,
+  "replies": 142,
+  "landedWith": [
+   "A",
+   "C",
+   "D",
+   "F",
+   "M",
+   "S",
+   "U",
+   "RV32I",
+   "RV64I",
+   "Sv39",
+   "Sv48",
+   "Sv57"
+  ]
+ },
+ "Sv39": {
+  "release": "2.12",
+  "firstPatch": "2018-01-03",
+  "versions": 8,
+  "replies": 142,
+  "landedWith": [
+   "A",
+   "C",
+   "D",
+   "F",
+   "M",
+   "S",
+   "U",
+   "RV32I",
+   "RV64I",
+   "Sv32",
+   "Sv48",
+   "Sv57"
+  ]
+ },
+ "Sv48": {
+  "release": "2.12",
+  "firstPatch": "2018-01-03",
+  "versions": 8,
+  "replies": 142,
+  "landedWith": [
+   "A",
+   "C",
+   "D",
+   "F",
+   "M",
+   "S",
+   "U",
+   "RV32I",
+   "RV64I",
+   "Sv32",
+   "Sv39",
+   "Sv57"
+  ]
+ },
+ "Sv57": {
+  "release": "2.12",
+  "firstPatch": "2018-01-03",
+  "versions": 8,
+  "replies": 142,
+  "landedWith": [
+   "A",
+   "C",
+   "D",
+   "F",
+   "M",
+   "S",
+   "U",
+   "RV32I",
+   "RV64I",
+   "Sv32",
+   "Sv39",
+   "Sv48"
+  ]
+ },
  "Svade": {
   "release": "9.0",
   "firstPatch": "2023-11-23",
@@ -466,11 +664,24 @@
   "landedWith": []
  },
  "U": {
-  "listed": {
-   "release": "4.1",
-   "others": 9,
-   "note": "In QEMU since its RISC-V port (2.12, 2018); listed as a switch in 4.1, with the other letters"
-  }
+  "release": "2.12",
+  "firstPatch": "2018-01-03",
+  "versions": 8,
+  "replies": 142,
+  "landedWith": [
+   "A",
+   "C",
+   "D",
+   "F",
+   "M",
+   "S",
+   "RV32I",
+   "RV64I",
+   "Sv32",
+   "Sv39",
+   "Sv48",
+   "Sv57"
+  ]
  },
  "V": {
   "release": "5.1",

@@ -61,6 +61,7 @@ import {
   hasHistory,
   historyQuestion,
   statCards,
+  archiveOf,
   labelColumn,
   laneLabel,
   LABEL_MAX,
@@ -1410,6 +1411,10 @@ test('the history cards lead with the release a reader can rely on (#706)', () =
   assert.equal(svukte[0].value, 'Experimental');
   assert.equal(svukte[0].code, '-cpu rv64,x-svukte=on');
   assert.equal(svukte.at(-3).label, 'first patch to today');
+  assert.equal(
+    statCards({ h, project: 'QEMU', list: 'qemu-devel', switchNow: 'sv32', today })[0].code,
+    '-cpu rv32,sv32=on',
+  );
   // An internal QEMU extension has no switch to type.
   const internal = statCards({ h, project: 'QEMU', switchNow: null, today });
   assert.equal(internal[0].label, 'released 2024-04-23; always on, no switch');
@@ -1422,4 +1427,13 @@ test('the history cards lead with the release a reader can rely on (#706)', () =
   );
   assert.equal(linux[0].label, 'first release with it, 2024-04-23');
   assert.match(linux.at(-1).label, /archive lacks some versions/);
+});
+
+test('a series is said to be found on the list its versions came from (#710)', () => {
+  const on = (list) => ({ versions: [{ href: `https://lore.kernel.org/${list}/a@x/` }] });
+  assert.equal(archiveOf(on('qemu-devel'), 'qemu-riscv'), 'qemu-devel');
+  assert.equal(archiveOf(on('linux-riscv'), 'linux-riscv'), 'linux-riscv');
+  assert.equal(archiveOf(on('all'), 'qemu-riscv'), 'qemu-riscv');
+  assert.equal(archiveOf({ versions: [{}] }, 'linux-riscv'), 'linux-riscv');
+  assert.equal(archiveOf({ ...on('all'), archive: 'qemu-devel' }, 'qemu-riscv'), 'qemu-devel');
 });

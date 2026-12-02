@@ -13,6 +13,15 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+### Added
+
+- **QEMU's history starts at its RISC-V port** (#710). A, C, D, F, M, S, U,
+  RV32I, RV64I and the Sv32, Sv39, Sv48 and Sv57 paging modes now open the
+  history of Michael Clark's port series (v1 to v8 on qemu-devel, 142 review
+  replies from 27 people, QEMU 2.12 in 2018). Before, the letters were listed
+  only, dated to QEMU 4.1's commit making them switches, and the bases and
+  paging modes had no QEMU history at all.
+
 ### Changed
 
 - **The upstream history's cards lead with the release a reader can rely on**
