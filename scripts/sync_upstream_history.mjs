@@ -294,9 +294,13 @@ export async function seriesHistory(
       committer: commit.commit.committer.name,
     },
     release,
-    title: partial ? curated.title : group.title,
+    // A curated series goes by its curated name: QEMU's port posted v1 as
+    // "RISC-V QEMU Port Submission v1" (#710).
+    title: curated ? curated.title : group.title,
     partial,
     curated: Boolean(curated),
+    // The list a curated series went to, where its search covered all of lore.
+    ...(curated?.list ? { archive: curated.list } : {}),
     people: {
       author: commit.commit.author.name,
       coDevelopedBy: trailers(message, 'Co-developed-by'),

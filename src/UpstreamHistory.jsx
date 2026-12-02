@@ -15,6 +15,7 @@ import {
   placeDates,
   progressionAxis,
   span,
+  archiveOf,
   statCards,
   timelineItems,
 } from './upstreamHistory.js';
@@ -1289,9 +1290,9 @@ function HistoryBody({ h, landedWith, experimental, switchNow = null, project, o
         </section>
       </div>
       <p className="m-0 text-[11px]" style={{ color: 'var(--riscv-text-3)' }}>
-        Dates, people and counts come from git and the {project.list} archive. The summary is
-        written by an AI model from the review messages; each number links to the message it rests
-        on.
+        Dates, people and counts come from git and the {archiveOf(h, project.list)} archive. The
+        summary is written by an AI model from the review messages; each number links to the message
+        it rests on.
       </p>
     </div>
   );

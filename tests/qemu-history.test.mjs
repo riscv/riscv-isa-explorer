@@ -18,7 +18,7 @@ import {
   tableNames,
   tableSwitches,
 } from '../scripts/qemu-git.mjs';
-import { qemuProject, QEMU_DATA, QEMU_INDEX } from '../scripts/sync_qemu_history.mjs';
+import { qemuProject, QEMU_CURATED, QEMU_DATA, QEMU_INDEX } from '../scripts/sync_qemu_history.mjs';
 import { buildIndex } from '../scripts/sync_upstream_history.mjs';
 import { groupSeries, selectLanded } from '../scripts/upstream-history-lib.mjs';
 
@@ -63,6 +63,10 @@ test('each form QEMU has listed extensions in is read, with its tier', () => {
   assert.deepEqual(
     tableSwitches('    ISA_INTERNAL_EXT_DATA_ENTRY(ziccif, PRIV_VERSION_1_11_0, has_priv_1_11),'),
     [],
+  );
+  assert.deepEqual(
+    tableSwitches('        object_property_add(obj, "sv48", "bool", &bool_type_info,'),
+    [{ name: 'sv48', option: 'sv48' }],
   );
   // Code that mentions an extension is not the table.
   assert.deepEqual(tableNames('    if (cpu->cfg.ext_zba && !cpu->cfg.ext_zbb) {'), []);
@@ -290,4 +294,26 @@ test('a series filed under its first title is still found by the applied cover l
   );
   assert.ok(landed);
   assert.equal(landed.partial, false);
+});
+
+test("QEMU's RISC-V port gives the base letters, bases and paging modes their history (#710)", () => {
+  const data = JSON.parse(fs.readFileSync(QEMU_DATA, 'utf8'));
+  // Every curated extension has a history, never the 4.1 bookkeeping listing.
+  for (const [id, c] of Object.entries(QEMU_CURATED)) {
+    const e = data.extensions[id];
+    assert.ok(e, `${id} has a QEMU history`);
+    assert.equal(data.listed[id], undefined, `${id} is not listed only`);
+    const s = data.series[e.series];
+    assert.equal(s.commit.sha, c.sha.slice(0, 12), `${id} comes from its curated commit`);
+    if (c.title) assert.equal(s.title, c.title);
+  }
+  const port = data.series[data.extensions.A.series];
+  assert.equal(port.release.version, '2.12');
+  assert.equal(port.archive, 'qemu-devel', 'the port went to qemu-devel, not qemu-riscv');
+  assert.ok(port.versions.length >= 8, 'v1 to v8 of the port');
+  for (const id of ['C', 'RV64I', 'Sv39', 'Sv57'])
+    assert.equal(data.extensions[id].series, data.extensions.A.series, `${id} shares the port`);
+  // Not experimental: the port's letters were never x- switches.
+  assert.equal(data.extensions.A.experimental, undefined);
+  assert.ok(data.extensions.B.experimental, 'B, also curated, arrived as x-b');
 });

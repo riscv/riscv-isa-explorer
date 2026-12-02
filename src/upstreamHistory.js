@@ -220,6 +220,21 @@ export function labelColumn(labels) {
 }
 
 /**
+ * The list a series was found on: the one a curated series names (QEMU's
+ * port went to qemu-devel, #710), else the one its versions' lore links
+ * name, else the project's own.
+ */
+export function archiveOf(series, fallback) {
+  if (series.archive) return series.archive;
+  const lists = new Set(
+    series.versions
+      .map((v) => (v.href ?? '').match(/^https:\/\/lore\.kernel\.org\/([\w.-]+)\//)?.[1])
+      .filter((l) => l && l !== 'all'),
+  );
+  return lists.size === 1 ? [...lists][0] : fallback;
+}
+
+/**
  * The cards at the top of a landed history (#706), most useful first: the
  * release a reader can rely on, with the QEMU option that turns it on; for
  * an extension that arrived as an "x-" switch, that period and its option;
@@ -232,7 +247,8 @@ export function labelColumn(labels) {
  */
 export function statCards({ h, project, list, experimental = null, switchNow, today }) {
   const qemu = project === 'QEMU';
-  const option = (sw) => (sw ? `-cpu rv64,${sw}=on` : null);
+  // Sv32 exists only on RV32; every other switch is shown on rv64.
+  const option = (sw) => (sw ? `-cpu ${sw === 'sv32' ? 'rv32' : 'rv64'},${sw}=on` : null);
   const until = experimental?.until ?? null;
   const stillExperimental = Boolean(experimental) && !until;
   // The release that counts: where it stopped being experimental, else the first.
@@ -278,7 +294,7 @@ export function statCards({ h, project, list, experimental = null, switchNow, to
   cards.push({
     value: `${h.versions.length} version${h.versions.length === 1 ? '' : 's'}`,
     // What was found, not a claim of completeness.
-    label: `found on ${list}; ${h.review.replies} review replies from ${h.review.people} ${h.review.people === 1 ? 'person' : 'people'}${h.partial ? '; the archive lacks some versions' : ''}`,
+    label: `found on ${archiveOf(h, list)}; ${h.review.replies} review replies from ${h.review.people} ${h.review.people === 1 ? 'person' : 'people'}${h.partial ? '; the archive lacks some versions' : ''}`,
   });
   return cards;
 }

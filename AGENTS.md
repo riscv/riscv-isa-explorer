@@ -385,7 +385,9 @@ Then `npm run sync` and `npm run check`.
   `ISA_*EXT_DATA_ENTRY`), counting a name as added only when no earlier
   version of the file named it, so moves, macro changes and reorders add
   nothing. An extension that arrived as an `x-` switch records when it became
-  a plain one (`experimental.until`). QEMU commits carry a `Message-ID:`
+  a plain one (`experimental.until`). QEMU's 2018 port is curated
+  (`QEMU_CURATED`): the base letters, RV32I/RV64I and the paging modes date
+  from it, not from 4.1's commit listing ten letters as switches. QEMU commits carry a `Message-ID:`
   trailer, which names the applied series directly. The data is its own pair
   of files (`src/upstream-history-qemu*.json`); `summarize_upstream_history.mjs
   --qemu` writes its summaries. The interface is one dialog for both
