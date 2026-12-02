@@ -6,6 +6,7 @@
  *   node scripts/summarize_upstream_history.mjs            # new or changed series only
  *   node scripts/summarize_upstream_history.mjs --dry-run  # say what would be sent, send nothing
  *   node scripts/summarize_upstream_history.mjs --force V  # rewrite these extensions' summaries
+ *   node scripts/summarize_upstream_history.mjs --qemu     # QEMU's history (#700) instead of Linux's
  *
  * The model is Claude Haiku 5.5 on Amazon Bedrock, through the AWS CLI with
  * whatever credentials it finds (the weekly workflow assumes an OIDC role).
@@ -37,6 +38,7 @@ import {
   versionLabel,
 } from './upstream-history-lib.mjs';
 import { DATA, thread, writeData } from './sync_upstream_history.mjs';
+import { QEMU_DATA, QEMU_INDEX } from './sync_qemu_history.mjs';
 
 export const MODEL_NAME = 'Claude Haiku 5.5';
 const MODEL = process.env.UPSTREAM_MODEL || 'us.anthropic.claude-haiku-5-5';
@@ -46,7 +48,12 @@ const REGION = process.env.AWS_REGION || 'us-east-1';
 export const PROMPT_VERSION = 1;
 const CHUNK_CHARS = 300_000; // about 75k tokens, under the model's 100k price step
 
-export const SYSTEM = `You summarise Linux kernel patch review threads for a public reference site about RISC-V ISA extensions. Use only what the numbered messages say: no background knowledge, no speculation, and no judgement of people or of how fast anyone worked.`;
+export const systemFor = (project) =>
+  `You summarise ${project} patch review threads for a public reference site about RISC-V ISA extensions. Use only what the numbered messages say: no background knowledge, no speculation, and no judgement of people or of how fast anyone worked.`;
+export const SYSTEM = systemFor('Linux kernel');
+// The prompt in use: Linux's unless main() is asked for QEMU's history. Linux's
+// text is unchanged, so its summaries keep their input hashes.
+let system = SYSTEM;
 
 export function instructions(extensions, series, scope = '') {
   return `Extensions: ${extensions.join(', ')}
@@ -89,7 +96,7 @@ const render = (m) =>
 export function inputHash(extensions, series, messages) {
   return crypto
     .createHash('sha256')
-    .update(JSON.stringify({ v: PROMPT_VERSION, model: MODEL_NAME, system: SYSTEM }))
+    .update(JSON.stringify({ v: PROMPT_VERSION, model: MODEL_NAME, system }))
     .update(instructions(extensions, series))
     .update(messages.map(render).join('\n'))
     .digest('hex')
@@ -100,7 +107,7 @@ export function inputHash(extensions, series, messages) {
 function converse(user) {
   const request = {
     modelId: MODEL,
-    system: [{ text: SYSTEM }],
+    system: [{ text: system }],
     messages: [{ role: 'user', content: [{ text: user }] }],
     inferenceConfig: { maxTokens: 1200 },
     // Haiku 5.5 thinks by default, and the thinking would eat the budget.
@@ -226,7 +233,10 @@ export async function main(argv = process.argv.slice(2)) {
   const dryRun = argv.includes('--dry-run');
   const force = argv.includes('--force');
   const only = new Set(argv.filter((a) => !a.startsWith('--')));
-  const data = JSON.parse(fs.readFileSync(DATA, 'utf8'));
+  const qemu = argv.includes('--qemu');
+  system = qemu ? systemFor('QEMU') : SYSTEM;
+  const files = qemu ? { file: QEMU_DATA, index: QEMU_INDEX } : undefined;
+  const data = JSON.parse(fs.readFileSync(files?.file ?? DATA, 'utf8'));
   const members = new Map();
   for (const [id, e] of Object.entries(data.extensions)) {
     if (!members.has(e.series)) members.set(e.series, []);
@@ -271,9 +281,9 @@ export async function main(argv = process.argv.slice(2)) {
     totals.input += result.usage.input;
     totals.output += result.usage.output;
     totals.calls += result.usage.calls;
-    writeData(data); // after each, so an interrupted run keeps what it paid for
+    writeData(data, files); // after each, so an interrupted run keeps what it paid for
   }
-  if (!dryRun) writeData(data);
+  if (!dryRun) writeData(data, files);
   console.log(
     `summaries written ${totals.written}, unchanged ${totals.kept}, failed the citation check ${totals.failed.length}${totals.failed.length ? ` (${totals.failed.join(', ')})` : ''}; ${totals.calls} calls, ${totals.input} tokens in, ${totals.output} out`,
   );

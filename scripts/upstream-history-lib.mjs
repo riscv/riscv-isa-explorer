@@ -101,7 +101,9 @@ export function parseAtom(xml) {
       const href = tag(/<link\s+href="([^"]+)"/);
       const parent = tag(/<thr:in-reply-to[^>]*\bhref="([^"]+)"/);
       return {
-        subject: decodeHtml(tag(/<title>([^<]*)<\/title>/)),
+        // Lore writes <title type="html"> when the subject carries an entity
+        // (an apostrophe, an ampersand), split over two lines (#700).
+        subject: decodeHtml(tag(/<title(?:\s[^>]*)?>([^<]*)<\/title>/)),
         href,
         id: loreId(href),
         inReplyTo: parent ? loreId(parent) : null,
@@ -333,7 +335,17 @@ export function selectLanded(groups, commitSubject, namedTitle = null) {
   const byPatch = latest(groups.filter((g) => g.postings.some((p) => p.titles.has(key))));
   // A named series the archive cannot find by title keeps its name, and says
   // the versions found are not all of them.
-  return byPatch ? { group: byPatch, partial: Boolean(namedTitle) } : null;
+  if (byPatch) return { group: byPatch, partial: Boolean(namedTitle) };
+  // The applied cover letter's title is one of the series' titles, though the
+  // series is filed under another: QEMU's Smcntrpmf series began as "risc-v:
+  // Add ISA extension smcntrpmf support" and landed as "Add RISC-V ISA
+  // extension smcntrpmf support" (#700).
+  if (namedTitle) {
+    const wanted = norm(title(namedTitle));
+    const byName = latest(groups.filter((g) => g.postings.some((p) => p.titles.has(wanted))));
+    if (byName) return { group: byName, partial: false };
+  }
+  return null;
 }
 
 // Another subsystem using an extension is not an attempt to add it: KVM

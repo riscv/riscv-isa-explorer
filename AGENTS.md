@@ -47,6 +47,7 @@ For live-reload development: `npm run dev` (serves on :8080 with source maps).
 | `npm run sync:manual-status -- <riscv-isa-manual>` | Regenerate `src/isa-manual-status.json` (the manual's ratified list) |
 | `npm run sync:toolchains` | Regenerate `src/toolchain-support.json` (fetches from GitHub and sourceware) |
 | `npm run sync:upstream -- <path-to-linux>` | Regenerate `src/upstream-history.json` and its index: how each extension got into Linux (a kernel clone, blobless is enough, and lore.kernel.org) |
+| `npm run sync:upstream:qemu -- <path-to-qemu>` | Regenerate `src/upstream-history-qemu.json` and its index: how each extension got into QEMU (a blobless QEMU clone and lore.kernel.org) |
 | `npm run summarize:upstream` | Write AI summaries for new or changed series (Bedrock, needs AWS credentials; `--dry-run` sends nothing) |
 | `npm run sync:params -- <path-to-udb>` | Regenerate `src/isa-params.json` (UDB parameter definitions) |
 | `npm run graph:check -- <path-to-udb>` | Check dependency graph vs UDB |
@@ -376,6 +377,18 @@ Then `npm run sync` and `npm run check`.
   through the explorer's inference profile; both ARNs are repository secrets.
   The dialog's Ask AI question is about the extension and its family, never the
   thread (`historyQuestion`).
+  QEMU's history (#700) is collected the same way by
+  `scripts/sync_qemu_history.mjs`, which passes its own project settings
+  (list, subject prefix, release tags) to the same `seriesHistory()`.
+  `scripts/qemu-git.mjs` reads `target/riscv/cpu.c`'s history in every form
+  QEMU has listed extensions in (`DEFINE_PROP_BOOL`, `MULTI_EXT_CFG_BOOL`,
+  `ISA_*EXT_DATA_ENTRY`), counting a name as added only when no earlier
+  version of the file named it, so moves, macro changes and reorders add
+  nothing. An extension that arrived as an `x-` switch records when it became
+  a plain one (`experimental.until`). QEMU commits carry a `Message-ID:`
+  trailer, which names the applied series directly. The data is its own pair
+  of files (`src/upstream-history-qemu*.json`); `summarize_upstream_history.mjs
+  --qemu` writes its summaries.
 - **`dist/` and `node_modules/` are generated** (dist is git-ignored / rebuilt;
   eslint ignores both). Don't hand-edit `dist/`.
 - **`gh-pages` branch is machine-published** by CI on every push to `main`.

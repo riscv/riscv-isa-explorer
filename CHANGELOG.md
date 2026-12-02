@@ -13,6 +13,24 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+### Added
+
+- **How each extension got into QEMU is collected, as for Linux** (#700). For
+  the 137 extensions QEMU names, the data records the commit that made each one
+  selectable, the patch series behind it on qemu-riscv, its versions, review
+  and release, and, for one that arrived as an experimental `x-` switch, when
+  it became a plain one (43 did: V, H and Zba/Zbb/Zbc/Zbs in 7.0, the vector
+  crypto set in 8.2, Zvfh in 9.0, B in 9.1).
+  Seven extensions QEMU has not merged show their series in review. The weekly
+  upstream-history workflow refreshes it and writes its summaries; showing it
+  in the interface is a follow-up.
+
+### Fixed
+
+- **A patch subject with an apostrophe or ampersand is read from lore** (#700).
+  Lore marks such a title as HTML, and the history sync read it as empty, so
+  QEMU's B series ("Add support for 'B' extension") was not found.
+
 ## [1.19.1] - 2026-12-01
 
 Catalogue: 215 entries, unchanged; nothing is added or removed. No profile
