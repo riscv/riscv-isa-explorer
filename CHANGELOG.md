@@ -13,17 +13,23 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-02
+
+Catalogue: 215 entries, unchanged; nothing is added or removed. No profile
+`-march` string or exported file changes.
+
 ### Added
 
-- **How each extension got into QEMU is collected, as for Linux** (#700). For
+- **How each extension got into QEMU is collected, as for Linux** (#700, #701). For
   the 137 extensions QEMU names, the data records the commit that made each one
   selectable, the patch series behind it on qemu-riscv, its versions, review
   and release, and, for one that arrived as an experimental `x-` switch, when
   it became a plain one (43 did: V, H and Zba/Zbb/Zbc/Zbs in 7.0, the vector
   crypto set in 8.2, Zvfh in 9.0, B in 9.1).
   Seven extensions QEMU has not merged show their series in review. The weekly
-  upstream-history workflow refreshes it and writes its summaries.
-- **The upstream history shows QEMU beside Linux** (#700). The details panel's
+  upstream-history workflow refreshes it and writes its summaries; the first
+  run wrote 93 of them (#703).
+- **The upstream history shows QEMU beside Linux** (#700, #702). The details panel's
   QEMU chip, and a QEMU line under the toolchain rows, open the same history
   dialog on QEMU, and a Linux | QEMU switch moves between the two. An extension
   that arrived as an `x-` switch shows when it became a plain one, on the
@@ -31,9 +37,15 @@ someone silently. Each release below records its catalogue size.
 
 ### Fixed
 
-- **A patch subject with an apostrophe or ampersand is read from lore** (#700).
+- **A patch subject with an apostrophe or ampersand is read from lore** (#701).
   Lore marks such a title as HTML, and the history sync read it as empty, so
   QEMU's B series ("Add support for 'B' extension") was not found.
+
+### Contributors
+
+Thanks to everyone who wrote code or reported an issue for this release:
+
+- @rpsene: the QEMU upstream history, release
 
 ## [1.19.1] - 2026-12-01
 
