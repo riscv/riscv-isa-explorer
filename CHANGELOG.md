@@ -22,8 +22,12 @@ someone silently. Each release below records its catalogue size.
   it became a plain one (43 did: V, H and Zba/Zbb/Zbc/Zbs in 7.0, the vector
   crypto set in 8.2, Zvfh in 9.0, B in 9.1).
   Seven extensions QEMU has not merged show their series in review. The weekly
-  upstream-history workflow refreshes it and writes its summaries; showing it
-  in the interface is a follow-up.
+  upstream-history workflow refreshes it and writes its summaries.
+- **The upstream history shows QEMU beside Linux** (#700). The details panel's
+  QEMU chip, and a QEMU line under the toolchain rows, open the same history
+  dialog on QEMU, and a Linux | QEMU switch moves between the two. An extension
+  that arrived as an `x-` switch shows when it became a plain one, on the
+  chart and in the timeline. `?history=qemu` links to it.
 
 ### Fixed
 

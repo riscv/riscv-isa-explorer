@@ -45,8 +45,14 @@ export function bundleRelease(index, parts) {
   return releases.sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).at(-1);
 }
 
-/** Earlier attempts, each version, applied and released, oldest first. */
-export function timelineItems(series) {
+/**
+ * Earlier attempts, each version, applied and released, oldest first.
+ * `project` names the releases (Linux, QEMU); `experimental` is a QEMU
+ * extension's x- period (#700): when it became a plain switch, and in which
+ * release.
+ */
+export function timelineItems(series, { project = 'Linux', experimental = null } = {}) {
+  const until = experimental?.until ?? null;
   const items = [
     ...series.earlier.map((e) => ({
       kind: 'earlier',
@@ -68,7 +74,9 @@ export function timelineItems(series) {
             kind: 'applied',
             date: series.commit.applied,
             text: `Applied by ${series.commit.committer}`,
-            sub: series.commit.sha,
+            sub: experimental
+              ? `${series.commit.sha}, as an experimental x- switch`
+              : series.commit.sha,
           },
         ]
       : series.merged
@@ -76,7 +84,7 @@ export function timelineItems(series) {
             {
               kind: 'applied',
               date: series.merged.applied,
-              text: 'Merged, not in a Linux release yet',
+              text: `Merged, not in a ${project} release yet`,
               sub: series.merged.commit,
             },
           ]
@@ -86,13 +94,32 @@ export function timelineItems(series) {
           {
             kind: 'release',
             date: series.release.date,
-            text: `Released in Linux ${series.release.version}`,
+            text: `Released in ${project} ${series.release.version}`,
           },
+        ]
+      : []),
+    ...(until
+      ? [
+          {
+            kind: 'promoted',
+            date: until.applied,
+            text: 'Became a plain switch',
+            sub: `${until.commit} ${until.subject}`,
+          },
+          ...(until.release
+            ? [
+                {
+                  kind: 'release',
+                  date: until.release.date,
+                  text: `Released as a plain switch in ${project} ${until.release.version}`,
+                },
+              ]
+            : []),
         ]
       : []),
   ];
   // Stable: on one day, an attempt before a version before applied before released.
-  const rank = { earlier: 0, landed: 1, applied: 2, release: 3 };
+  const rank = { earlier: 0, landed: 1, applied: 2, promoted: 3, release: 4 };
   return items
     .map((it, i) => ({ it, i }))
     .sort(

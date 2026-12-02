@@ -2,6 +2,7 @@ import React from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import historyIndex from './upstream-history-index.json';
+import qemuIndex from './upstream-history-qemu-index.json';
 import { focusableWithin, nextFocus } from './focusTrap.js';
 import {
   bundleRelease,
@@ -18,19 +19,39 @@ import {
 } from './upstreamHistory.js';
 
 /*
- * How an extension got into Linux (#649), opened from the details panel's
- * Linux chip. The index (a few numbers per extension) ships with the bundle;
- * the full history, with its AI summary, is a separate chunk loaded the first
- * time a dialog opens, so the bundle does not grow with the data.
- * ?history=linux, beside ?ext=, opens the dialog.
+ * How an extension got into Linux (#649) and into QEMU (#700), opened from
+ * the details panel's Linux and QEMU chips. Each project's index (a few
+ * numbers per extension) ships with the bundle; its full history, with the AI
+ * summaries, is a separate chunk loaded the first time a dialog shows it, so
+ * the bundle does not grow with the data. ?history=linux or ?history=qemu,
+ * beside ?ext=, opens the dialog on that project.
  */
 export const HISTORY_PARAM = 'history';
-export const hasHistory = (id) => indexHasHistory(historyIndex, id);
-let fullData = null;
-const loadHistory = () =>
-  (fullData ??= import(/* webpackChunkName: "upstream-history" */ './upstream-history.json').then(
-    (m) => m.default ?? m,
-  ));
+export const PROJECTS = {
+  linux: {
+    key: 'linux',
+    name: 'Linux',
+    index: historyIndex,
+    list: 'linux-riscv',
+    listed: "In the kernel's extension list",
+    load: () => import(/* webpackChunkName: "upstream-history" */ './upstream-history.json'),
+  },
+  qemu: {
+    key: 'qemu',
+    name: 'QEMU',
+    index: qemuIndex,
+    list: 'qemu-riscv',
+    listed: 'A QEMU switch',
+    load: () =>
+      import(/* webpackChunkName: "upstream-history-qemu" */ './upstream-history-qemu.json'),
+  },
+};
+export const hasHistory = (id, project = 'linux') => indexHasHistory(PROJECTS[project].index, id);
+/** The projects with a history for `id`, Linux first. */
+export const historyProjects = (id) => Object.keys(PROJECTS).filter((k) => hasHistory(id, k));
+const loaded = {};
+const loadHistory = (project) =>
+  (loaded[project] ??= PROJECTS[project].load().then((m) => m.default ?? m));
 
 const MONO = "'JetBrains Mono', monospace";
 
@@ -69,32 +90,57 @@ const SECTION = 'text-[11px] uppercase tracking-widest font-semibold mb-2';
 const dormant = (lastPosted) => Date.now() - Date.parse(lastPosted) > 365 * 24 * 3600 * 1000;
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-/** The line under the toolchain rows, with the button that opens the dialog. */
-export function HistorySummary({ id, onOpen }) {
-  const h = historyIndex[id];
+/** One project's line of the path to an extension, for the panel. */
+export function summaryText(project, id) {
+  const { index, name, listed } = PROJECTS[project];
+  const h = index[id];
   if (!h) return null;
-  let text;
   if (h.pending?.merged)
-    text = `Merged for the next Linux release: ${h.pending.title} (${plural(h.pending.versions, 'version')})`;
-  else if (h.pending && dormant(h.pending.lastPosted))
-    text = `Not in Linux yet · last series: ${h.pending.title} (${plural(h.pending.versions, 'version')}, last posted ${month(h.pending.lastPosted)}, nothing since)`;
-  else if (h.pending)
-    text = `Not in Linux yet · in review: ${h.pending.title} (${plural(h.pending.versions, 'version')}, last posted ${month(h.pending.lastPosted)})`;
-  else if (h.listed)
-    text = h.listed.note
-      ? `In the kernel's extension list since Linux ${h.listed.release}. ${h.listed.note}`
-      : `In the kernel's extension list since Linux ${h.listed.release}, added there with ${h.listed.others} others in one commit; the work that made it supported is older and not collected yet.`;
-  else if (h.parts)
-    text = `Detected through ${h.parts.map((p) => (historyIndex[p]?.release ? `${p} (${historyIndex[p].release})` : p)).join(', ')}`;
-  else
-    text = `First Linux patch ${month(h.firstPatch)} · ${plural(h.versions, 'version')} · ${h.replies} review replies${h.landedWith.length ? ` · landed with ${h.landedWith.join(', ')}` : ''}`;
+    return `Merged for the next ${name} release: ${h.pending.title} (${plural(h.pending.versions, 'version')})`;
+  if (h.pending && dormant(h.pending.lastPosted))
+    return `Not in ${name} yet · last series: ${h.pending.title} (${plural(h.pending.versions, 'version')}, last posted ${month(h.pending.lastPosted)}, nothing since)`;
+  if (h.pending)
+    return `Not in ${name} yet · in review: ${h.pending.title} (${plural(h.pending.versions, 'version')}, last posted ${month(h.pending.lastPosted)})`;
+  if (h.listed)
+    return h.listed.note
+      ? `${listed} since ${name} ${h.listed.release}. ${h.listed.note}`
+      : `${listed} since ${name} ${h.listed.release}, added there with ${h.listed.others} others in one commit; the work that made it supported is older and not collected yet.`;
+  if (h.parts)
+    return `Detected through ${h.parts.map((p) => (index[p]?.release ? `${p} (${index[p].release})` : p)).join(', ')}`;
+  const experimental =
+    h.experimentalUntil === undefined
+      ? ''
+      : h.experimentalUntil
+        ? ` · experimental (x-) until ${name} ${h.experimentalUntil}`
+        : ' · still experimental (x-)';
+  return `First ${name} patch ${month(h.firstPatch)} · ${plural(h.versions, 'version')} · ${h.replies} review replies${experimental}${h.landedWith.length ? ` · landed with ${h.landedWith.join(', ')}` : ''}`;
+}
+
+/**
+ * The lines under the toolchain rows, one per project with a history, each
+ * with the button that opens the dialog on it. `onOpen(project)` opens it.
+ */
+export function HistorySummary({ id, onOpen }) {
+  const projects = historyProjects(id);
+  if (!projects.length) return null;
+  return projects.map((project) => (
+    <SummaryLine
+      key={project}
+      project={project}
+      text={summaryText(project, id)}
+      onOpen={onOpen ? () => onOpen(project) : null}
+    />
+  ));
+}
+
+function SummaryLine({ project, text, onOpen }) {
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] mt-1.5">
       <span
         className="w-10 text-[10px] uppercase tracking-widest font-semibold"
         style={{ color: 'var(--riscv-text-3)' }}
       >
-        Path
+        {PROJECTS[project].name}
       </span>
       <span className="min-w-0" style={{ color: 'var(--riscv-text-2)' }}>
         {text}
@@ -103,6 +149,7 @@ export function HistorySummary({ id, onOpen }) {
         <button
           type="button"
           onClick={onOpen}
+          aria-label={`View the ${PROJECTS[project].name} history`}
           className="font-semibold underline underline-offset-2"
           style={{ color: 'var(--riscv-violet)' }}
         >
@@ -115,15 +162,16 @@ export function HistorySummary({ id, onOpen }) {
 
 const readUrl = () => {
   try {
-    return new URLSearchParams(window.location.search).get(HISTORY_PARAM) === 'linux';
+    const project = new URLSearchParams(window.location.search).get(HISTORY_PARAM);
+    return PROJECTS[project] ? project : null;
   } catch {
-    return false;
+    return null;
   }
 };
-function writeUrl(open) {
+function writeUrl(project) {
   try {
     const url = new URL(window.location.href);
-    if (open) url.searchParams.set(HISTORY_PARAM, 'linux');
+    if (project) url.searchParams.set(HISTORY_PARAM, project);
     else url.searchParams.delete(HISTORY_PARAM);
     if (url.href !== window.location.href)
       window.history.replaceState(window.history.state, '', url);
@@ -132,9 +180,15 @@ function writeUrl(open) {
   }
 }
 
-/** Open state for one extension's dialog, kept in the address bar. */
+/**
+ * Which project's dialog is open for one extension (null when none), kept in
+ * the address bar.
+ */
 export function useHistoryDialog(id) {
-  const [open, setOpen] = React.useState(() => hasHistory(id) && readUrl());
+  const [open, setOpen] = React.useState(() => {
+    const project = readUrl();
+    return project && hasHistory(id, project) ? project : null;
+  });
   const first = React.useRef(true);
   React.useEffect(() => {
     // Another extension starts closed, unless the link that opened the page asked.
@@ -142,13 +196,13 @@ export function useHistoryDialog(id) {
       first.current = false;
       return;
     }
-    setOpen(false);
+    setOpen(null);
   }, [id]);
   React.useEffect(() => {
-    writeUrl(open && hasHistory(id));
+    writeUrl(open && hasHistory(id, open) ? open : null);
   }, [open, id]);
   // Closing the panel unmounts this; the address bar should stop asking for the dialog.
-  React.useEffect(() => () => writeUrl(false), []);
+  React.useEffect(() => () => writeUrl(null), []);
   return [open, setOpen];
 }
 
@@ -197,39 +251,85 @@ function GroupNav({ group, at, prev, next, onPick }) {
   );
 }
 
-export function HistoryDialog({ id, onClose }) {
+/** Linux | QEMU, for an extension both have a history of. */
+function ProjectSwitch({ projects, project, onPick }) {
+  return (
+    <div
+      role="radiogroup"
+      aria-label="Project"
+      className="inline-flex rounded-md border overflow-hidden text-[12px]"
+      style={{ borderColor: 'var(--riscv-border-2)' }}
+    >
+      {projects.map((k) => (
+        <button
+          key={k}
+          type="button"
+          role="radio"
+          aria-checked={k === project}
+          onClick={() => onPick(k)}
+          className="px-2.5 py-0.5 font-semibold"
+          style={
+            k === project
+              ? { background: 'var(--riscv-gold)', color: 'var(--riscv-bg)' }
+              : { color: 'var(--riscv-text-2)' }
+          }
+        >
+          {PROJECTS[k].name}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function HistoryDialog({ id, project: opened = 'linux', onProject, onClose }) {
   // The extension the dialog shows: the panel's, or one reached from it.
   const [current, setCurrent] = React.useState(id);
+  // The project it shows: the chip's, or the one picked in the dialog.
+  const [project, setProjectState] = React.useState(opened);
+  const P = PROJECTS[project];
+  const index = P.index;
+  const projectRef = React.useRef(project);
+  React.useEffect(() => {
+    projectRef.current = project;
+  }, [project]);
+  const setProject = (k) => {
+    setProjectState(k);
+    // Another project may not know the extension reached in this one.
+    if (!hasHistory(current, k)) setCurrent(id);
+    onProject?.(k);
+  };
   // The element that opened the dialog, read before any effect moves focus,
   // so closing returns there (the Linux chip or the View history button).
   const [opener] = React.useState(() =>
     typeof document === 'undefined' ? null : document.activeElement,
   );
-  const [data, setData] = React.useState(null);
+  const [all, setAll] = React.useState({});
   const [error, setError] = React.useState(null);
+  const data = all[project] ?? null;
   const dialogRef = React.useRef(null);
   const onCloseRef = React.useRef(onClose);
   React.useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
-  const group = groupFor(historyIndex, id, current);
+  const group = groupFor(index, id, current);
   const at = group ? group.items.indexOf(current) : -1;
   const prev = group && at > 0 ? group.items[at - 1] : null;
   const next = group && at < group.items.length - 1 ? group.items[at + 1] : null;
 
   React.useEffect(() => {
     let live = true;
-    loadHistory()
-      .then((all) => live && setData(all))
+    setError(null);
+    loadHistory(project)
+      .then((d) => live && setAll((before) => ({ ...before, [project]: d })))
       .catch((e) => live && setError(String(e?.message ?? e)));
     return () => {
       live = false;
     };
-  }, []);
+  }, [project]);
   React.useEffect(() => {
     dialogRef.current?.focus();
-    setAskContext({ query: historyQuestion(historyIndex, current), submit: true });
-  }, [current]);
+    setAskContext({ query: historyQuestion(index, current), submit: true });
+  }, [current, index]);
   React.useEffect(() => () => setAskContext(null), []);
 
   React.useEffect(() => {
@@ -248,7 +348,7 @@ export function HistoryDialog({ id, onClose }) {
         // than React renders would otherwise all step from the same place.
         const delta = e.key === 'ArrowLeft' ? -1 : 1;
         setCurrent((shown) => {
-          const g = groupFor(historyIndex, id, shown);
+          const g = groupFor(PROJECTS[projectRef.current].index, id, shown);
           const i = g ? g.items.indexOf(shown) + delta : -1;
           return g && i >= 0 && i < g.items.length ? g.items[i] : shown;
         });
@@ -273,6 +373,7 @@ export function HistoryDialog({ id, onClose }) {
   }, []);
 
   const lanes = group ? group.items : [current];
+  const projects = historyProjects(id);
   // Into document.body: the details panel is transformed, which would pin a
   // fixed overlay inside it to the panel instead of the window.
   return createPortal(
@@ -306,7 +407,7 @@ export function HistoryDialog({ id, onClose }) {
           >
             <h2
               id="history-title"
-              className="text-[14px] font-bold flex flex-wrap items-baseline gap-2"
+              className="min-w-0 text-[14px] font-bold flex flex-wrap items-baseline gap-2"
             >
               {current !== id && (
                 <>
@@ -324,17 +425,22 @@ export function HistoryDialog({ id, onClose }) {
               <span className="font-mono" style={{ color: 'var(--riscv-gold)' }}>
                 {current}
               </span>
-              <span style={{ color: 'var(--riscv-text-2)' }}>Upstream history · Linux</span>
+              <span style={{ color: 'var(--riscv-text-2)' }}>Upstream history · {P.name}</span>
             </h2>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close history"
-              className="p-1.5 rounded"
-              style={{ color: 'var(--riscv-text-2)' }}
-            >
-              <X size={16} />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              {projects.length > 1 && (
+                <ProjectSwitch projects={projects} project={project} onPick={setProject} />
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close history"
+                className="p-1.5 rounded"
+                style={{ color: 'var(--riscv-text-2)' }}
+              >
+                <X size={16} />
+              </button>
+            </div>
           </div>
           {group && <GroupNav group={group} at={at} prev={prev} next={next} onPick={setCurrent} />}
           <div className="p-5">
@@ -347,17 +453,27 @@ export function HistoryDialog({ id, onClose }) {
                 ids={lanes.filter((x) => data.extensions[x])}
                 current={current}
                 data={data}
+                project={P}
                 onPick={setCurrent}
               />
             )}
-            {data && historyIndex[current]?.parts && (
-              <BundleBody id={current} parts={historyIndex[current].parts} onPick={setCurrent} />
+            {data && index[current]?.parts && (
+              <BundleBody
+                id={current}
+                parts={index[current].parts}
+                project={P}
+                onPick={setCurrent}
+              />
             )}
-            {data && data.pending?.[current] && <PendingBody p={data.pending[current]} />}
+            {data && data.pending?.[current] && (
+              <PendingBody p={data.pending[current]} project={P} />
+            )}
             {data && data.extensions[current] && (
               <HistoryBody
                 h={data.series[data.extensions[current].series]}
                 landedWith={data.extensions[current].landedWith}
+                experimental={data.extensions[current].experimental ?? null}
+                project={P}
                 onPick={setCurrent}
               />
             )}
@@ -387,7 +503,7 @@ const laneEnd = (l) => l.s.release?.date ?? l.s.commit?.applied ?? l.s.lastPoste
  * that landed from its first posting to when it was applied (gold, a tick per
  * version), applied (violet) and released (green), with dates under them.
  */
-function Progression({ ids, current, data, onPick }) {
+function Progression({ ids, current, data, project, onPick }) {
   const bySeries = new Map();
   for (const x of ids) {
     const key = data.extensions[x].series;
@@ -399,6 +515,9 @@ function Progression({ ids, current, data, onPick }) {
     members,
     id: members.includes(current) ? current : members[0],
     label: laneLabel(members),
+    // QEMU (#700): the lane's extension that arrived as an x- switch, if any.
+    experimental:
+      data.extensions[members.includes(current) ? current : members[0]].experimental ?? null,
   }));
   // An extension still in review: one lane, ending at its last posting.
   if (!lanes.length && data.pending?.[current])
@@ -423,9 +542,14 @@ function Progression({ ids, current, data, onPick }) {
   const laneH = 60;
   const top = 26;
   const H = top + lanes.length * laneH + 4;
+  const today = new Date().toISOString().slice(0, 10);
   const axis = progressionAxis(
     lanes.map((l) => l.s.firstPatch),
-    lanes.map(laneEnd),
+    lanes.map((l) =>
+      l.experimental && !l.experimental.until
+        ? today
+        : [laneEnd(l), l.experimental?.until?.applied].filter(Boolean).sort().at(-1),
+    ),
     { width: W, left: labelColumn(lanes.map((l) => l.label)) },
   );
   const { x, xt } = axis;
@@ -456,7 +580,12 @@ function Progression({ ids, current, data, onPick }) {
         )}
         {lanes.some((l) => l.s.release) && (
           <Swatch style={{ background: 'var(--riscv-success)' }} cls="w-2 h-2 rounded-sm">
-            Linux release
+            {project.name} release
+          </Swatch>
+        )}
+        {lanes.some((l) => l.experimental) && (
+          <Swatch style={{ borderTop: '2px dashed var(--riscv-violet)' }} cls="w-5 h-0">
+            Experimental x- switch, until it became a plain one
           </Swatch>
         )}
       </div>
@@ -470,7 +599,7 @@ function Progression({ ids, current, data, onPick }) {
             .map((l) =>
               l.s.pending
                 ? `${l.members.join(', ')}: first patch ${l.s.firstPatch}, last posted ${l.s.lastPosted}, not merged`
-                : `${l.members.join(', ')}: first patch ${l.s.firstPatch}, applied ${l.s.commit.applied}, ${l.s.release ? `Linux ${l.s.release.version}` : 'not in a release yet'}`,
+                : `${l.members.join(', ')}: first patch ${l.s.firstPatch}, applied ${l.s.commit.applied}, ${l.s.release ? `${project.name} ${l.s.release.version}` : 'not in a release yet'}${l.experimental ? (l.experimental.until ? `, experimental until ${l.experimental.until.applied}` : ', still experimental') : ''}`,
             )
             .join('; ')}
         >
@@ -615,6 +744,32 @@ function Lane({ lane, cy, laneH, width, x, selected, onPick }) {
           <title>{`${v.version} · ${v.date} · ${v.author}`}</title>
         </rect>
       ))}
+      {lane.experimental && s.commit && (
+        <line
+          x1={x(s.commit.applied)}
+          x2={x(lane.experimental.until?.applied ?? new Date().toISOString().slice(0, 10))}
+          y1={cy - 15}
+          y2={cy - 15}
+          stroke="var(--riscv-violet)"
+          strokeWidth="2"
+          strokeDasharray="4 3"
+        >
+          <title>
+            {lane.experimental.until
+              ? `Experimental x- switch from ${s.commit.applied}, plain from ${lane.experimental.until.applied} (${lane.experimental.until.commit})`
+              : `Experimental x- switch since ${s.commit.applied}`}
+          </title>
+        </line>
+      )}
+      {lane.experimental?.until && (
+        <rect
+          x={x(lane.experimental.until.applied) - 1.5}
+          y={cy - 19}
+          width="3"
+          height="8"
+          fill="var(--riscv-violet)"
+        />
+      )}
       {s.commit && (
         <rect
           x={x(s.commit.applied) - 1.5}
@@ -682,6 +837,7 @@ const DOT = {
   earlier: { borderColor: 'var(--riscv-text-3)', background: 'var(--riscv-panel)' },
   landed: { borderColor: 'var(--riscv-gold)', background: 'var(--riscv-gold)' },
   applied: { borderColor: 'var(--riscv-violet)', background: 'var(--riscv-violet)' },
+  promoted: { borderColor: 'var(--riscv-violet)', background: 'var(--riscv-panel)' },
   release: {
     borderColor: 'var(--riscv-success)',
     background: 'var(--riscv-success)',
@@ -731,9 +887,9 @@ function TimelineRow({ it }) {
   );
 }
 
-function Timeline({ h }) {
+function Timeline({ h, project, experimental = null }) {
   const [all, setAll] = React.useState(false);
-  const items = timelineItems(h);
+  const items = timelineItems(h, { project: project.name, experimental });
   const landed = items.filter((i) => i.kind === 'landed');
   const hide = !all && landed.length > 8 ? new Set(landed.slice(3, -3)) : new Set();
   const rows = [];
@@ -949,8 +1105,8 @@ function PickButton({ id, onPick }) {
   );
 }
 
-function BundlePart({ p, onPick }) {
-  const h = historyIndex[p];
+function BundlePart({ p, project, onPick }) {
+  const h = project.index[p];
   const known = h && !h.listed && !h.parts;
   return (
     <div
@@ -966,7 +1122,7 @@ function BundlePart({ p, onPick }) {
       </span>
       <span style={{ color: 'var(--riscv-text-2)' }}>
         {known
-          ? `Linux ${h.release} · first patch ${month(h.firstPatch)} · ${plural(h.versions, 'version')} · ${h.replies} review replies${h.landedWith.length ? ` · landed with ${h.landedWith.join(', ')}` : ''}`
+          ? `${project.name} ${h.release} · first patch ${month(h.firstPatch)} · ${plural(h.versions, 'version')} · ${h.replies} review replies${h.landedWith.length ? ` · landed with ${h.landedWith.join(', ')}` : ''}`
           : 'No history collected yet'}
       </span>
       {known ? (
@@ -986,25 +1142,26 @@ function BundlePart({ p, onPick }) {
 }
 
 /** A bundle has no history of its own: each part's, side by side. */
-function BundleBody({ id, parts, onPick }) {
-  const complete = bundleRelease(historyIndex, parts);
+function BundleBody({ id, parts, project, onPick }) {
+  const complete = bundleRelease(project.index, parts);
   return (
     <div className="grid gap-4">
       <p className="m-0" style={{ color: 'var(--riscv-text-2)' }}>
-        Linux has no entry for {id} itself. It detects {id} through its parts, so {id} is available
-        once all of them are{complete ? `: Linux ${complete}` : ''}.
+        {project.name} has no entry for {id} itself. It detects {id} through its parts, so {id} is
+        available once all of them are{complete ? `: ${project.name} ${complete}` : ''}.
       </p>
       <div className="grid gap-2">
         {parts.map((p) => (
-          <BundlePart key={p} p={p} onPick={onPick} />
+          <BundlePart key={p} p={p} project={project} onPick={onPick} />
         ))}
       </div>
     </div>
   );
 }
 
-/** An extension Linux does not support yet: the series in review for it. */
-function PendingBody({ p }) {
+/** An extension the project does not support yet: the series in review for it. */
+function PendingBody({ p, project }) {
+  const { name } = project;
   return (
     <div className="grid gap-5">
       <p
@@ -1016,10 +1173,10 @@ function PendingBody({ p }) {
         }}
       >
         {p.merged
-          ? `Merged on ${p.merged.applied} (${p.merged.commit}), not in a Linux release yet.`
+          ? `Merged on ${p.merged.applied} (${p.merged.commit}), not in a ${name} release yet.`
           : dormant(p.lastPosted)
-            ? `Not in Linux yet. This series was posted for it and not merged; nothing has been posted since ${p.lastPosted}.`
-            : `Not in Linux yet. This series is working towards it and has not been merged; the last version was posted ${p.lastPosted}.`}
+            ? `Not in ${name} yet. This series was posted for it and not merged; nothing has been posted since ${p.lastPosted}.`
+            : `Not in ${name} yet. This series is working towards it and has not been merged; the last version was posted ${p.lastPosted}.`}
       </p>
       <div
         className="grid gap-2"
@@ -1035,7 +1192,7 @@ function PendingBody({ p }) {
           <h3 className={SECTION} style={{ color: 'var(--riscv-text-3)' }}>
             Timeline
           </h3>
-          <Timeline h={p} />
+          <Timeline h={p} project={project} />
         </section>
         <section className="min-w-0 grid gap-5 content-start">
           <div>
@@ -1058,14 +1215,14 @@ function PendingBody({ p }) {
         </section>
       </div>
       <p className="m-0 text-[11px]" style={{ color: 'var(--riscv-text-3)' }}>
-        Versions and people come from the linux-riscv archive. The summary is written by an AI model
-        from the review messages; each number links to the message it rests on.
+        Versions and people come from the {project.list} archive. The summary is written by an AI
+        model from the review messages; each number links to the message it rests on.
       </p>
     </div>
   );
 }
 
-function HistoryBody({ h, landedWith, onPick }) {
+function HistoryBody({ h, landedWith, experimental, project, onPick }) {
   const landed = h.versions[0].date;
   return (
     <div className="grid gap-5">
@@ -1084,7 +1241,21 @@ function HistoryBody({ h, landedWith, onPick }) {
         className="grid gap-2"
         style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}
       >
-        <Stat value={`Linux ${h.release.version}`} label={`released ${h.release.date}`} />
+        <Stat value={`${project.name} ${h.release.version}`} label={`released ${h.release.date}`} />
+        {experimental && (
+          <Stat
+            value={
+              experimental.until
+                ? `${project.name} ${experimental.until.release?.version ?? 'next'}`
+                : 'Experimental'
+            }
+            label={
+              experimental.until
+                ? 'a plain switch since; experimental (x-) before'
+                : 'still an experimental x- switch'
+            }
+          />
+        )}
         <Stat value={span(h.firstPatch, h.release.date)} label="first patch to release" />
         <Stat
           value={span(landed, h.commit.applied)}
@@ -1105,7 +1276,7 @@ function HistoryBody({ h, landedWith, onPick }) {
           <h3 className={SECTION} style={{ color: 'var(--riscv-text-3)' }}>
             Timeline
           </h3>
-          <Timeline h={h} />
+          <Timeline h={h} project={project} experimental={experimental} />
         </section>
         <section className="min-w-0 grid gap-5 content-start">
           <div>
@@ -1118,8 +1289,9 @@ function HistoryBody({ h, landedWith, onPick }) {
         </section>
       </div>
       <p className="m-0 text-[11px]" style={{ color: 'var(--riscv-text-3)' }}>
-        Dates, people and counts come from git and the linux-riscv archive. The summary is written
-        by an AI model from the review messages; each number links to the message it rests on.
+        Dates, people and counts come from git and the {project.list} archive. The summary is
+        written by an AI model from the review messages; each number links to the message it rests
+        on.
       </p>
     </div>
   );
