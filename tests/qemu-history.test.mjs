@@ -32,7 +32,7 @@ test('each form QEMU has listed extensions in is read, with its tier', () => {
     'supported:zacas',
   ]);
   assert.deepEqual(tableNames('    ISA_EXT_DATA_ENTRY(zba, PRIV_VERSION_1_12_0, ext_zba),'), [
-    'supported:zba',
+    'listed:zba',
   ]);
   assert.deepEqual(
     tableNames('    ISA_EXPERIMENTAL_EXT_DATA_ENTRY(zvabd, PRIV_VERSION_1_13_0, ext_zvabd),'),
@@ -127,20 +127,41 @@ function fakeQemu() {
     'ISA_EXT_DATA_ENTRY(zba, PRIV_VERSION_1_12_0, ext_zba)',
   ]);
   const zacas = commit('target/riscv: Add support for Zacas extension', '2024-01-10T10:00:00Z');
+  // Before 2026 a device-tree entry sat beside an "x-" switch: still experimental.
+  write([
+    ...letters,
+    'ISA_EXT_DATA_ENTRY(zacas, PRIV_VERSION_1_12_0, ext_zacas)',
+    'ISA_EXT_DATA_ENTRY(zba, PRIV_VERSION_1_12_0, ext_zba)',
+    'ISA_EXT_DATA_ENTRY(zvfh, PRIV_VERSION_1_12_0, ext_zvfh)',
+    'MULTI_EXT_CFG_BOOL("x-zvfh", ext_zvfh, false)',
+  ]);
+  const zvfh = commit('target/riscv: Expose properties for Zv* extensions', '2024-02-01T10:00:00Z');
   run(['tag', '-a', 'v9.0.0', '-m', 'v9.0.0'], at('2024-04-23T10:00:00Z'));
-  // A reorder adds nothing.
+  write([
+    ...letters,
+    'ISA_EXT_DATA_ENTRY(zacas, PRIV_VERSION_1_12_0, ext_zacas)',
+    'ISA_EXT_DATA_ENTRY(zba, PRIV_VERSION_1_12_0, ext_zba)',
+    'ISA_EXT_DATA_ENTRY(zvfh, PRIV_VERSION_1_12_0, ext_zvfh)',
+    'MULTI_EXT_CFG_BOOL("zvfh", ext_zvfh, false)',
+  ]);
+  const zvfhPlain = commit(
+    'target/riscv: move ratified exts to the plain list',
+    '2024-03-01T10:00:00Z',
+  );
+  // A reorder adds nothing; since 2026 the array is the switch list itself.
   write([
     ...letters,
     'ISA_EXT_DATA_ENTRY(zba, PRIV_VERSION_1_12_0, ext_zba)',
     'ISA_EXT_DATA_ENTRY(zacas, PRIV_VERSION_1_12_0, ext_zacas)',
+    'ISA_EXT_DATA_ENTRY(zvfh, PRIV_VERSION_1_12_0, ext_zvfh)',
     'ISA_EXPERIMENTAL_EXT_DATA_ENTRY(zvabd, PRIV_VERSION_1_13_0, ext_zvabd)',
   ]);
   const zvabd = commit('target/riscv: Add support for the Zvabd extension', '2026-10-26T10:00:00Z');
-  return { repo, bulk, zba, promoted, zacas, zvabd };
+  return { repo, bulk, zba, promoted, zacas, zvfh, zvfhPlain, zvabd };
 }
 
 test('first appearances, promotions and releases come from the table history', () => {
-  const { repo, bulk, zba, promoted, zacas, zvabd } = fakeQemu();
+  const { repo, bulk, zba, promoted, zacas, zvfh, zvfhPlain, zvabd } = fakeQemu();
   try {
     const commits = tableCommits(repo);
     const bySha = new Map(commits.map((c) => [c.sha, c]));
@@ -153,9 +174,11 @@ test('first appearances, promotions and releases come from the table history', (
     assert.deepEqual(bySha.get(promoted).adds, []);
     assert.deepEqual(bySha.get(promoted).promotes, ['zba']);
     assert.deepEqual(bySha.get(zacas).adds, [{ id: 'zacas', tier: 'supported' }]);
+    assert.deepEqual(bySha.get(zvfh).adds, [{ id: 'zvfh', tier: 'experimental' }]);
+    assert.deepEqual(bySha.get(zvfhPlain).promotes, ['zvfh']);
     assert.deepEqual(bySha.get(zvabd).adds, [{ id: 'zvabd', tier: 'experimental' }]);
     // The device-tree array and the reorder added nothing, so neither is listed.
-    assert.equal(commits.length, 5);
+    assert.equal(commits.length, 7);
 
     assert.deepEqual(firstRelease(repo, zba), { version: '6.2', date: '2021-12-14' });
     assert.deepEqual(firstRelease(repo, zacas), { version: '9.0', date: '2024-04-23' });
@@ -163,6 +186,7 @@ test('first appearances, promotions and releases come from the table history', (
     const table = currentTable(repo);
     assert.equal(table.get('zba'), 'supported');
     assert.equal(table.get('zvabd'), 'experimental');
+    assert.equal(table.get('zvfh'), 'supported');
   } finally {
     fs.rmSync(repo, { recursive: true, force: true });
   }

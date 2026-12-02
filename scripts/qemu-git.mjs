@@ -38,11 +38,26 @@ export const QEMU_RENAMES = { aia: ['smaia', 'ssaia'], epmp: ['smepmp'], debug: 
 const FORMS = [
   [/ISA_EXPERIMENTAL_EXT_DATA_ENTRY\(\s*(\w+)/g, 'experimental'],
   [/ISA_INTERNAL_EXT_DATA_ENTRY\(\s*(\w+)/g, 'internal'],
-  [/ISA_EXT_DATA_ENTRY\(\s*(\w+)/g, 'supported'],
+  [/ISA_EXT_DATA_ENTRY\(\s*(\w+)/g, 'listed'],
   [/MISA_EXT_INFO\(\s*RV\w+\s*,\s*"([a-z])"/g, 'supported'],
   [/(?:DEFINE_PROP_BOOL|MULTI_EXT_CFG_BOOL)\(\s*"x-([A-Za-z]\w*)"/g, 'experimental'],
   [/(?:DEFINE_PROP_BOOL|MULTI_EXT_CFG_BOOL)\(\s*"([A-Za-z]\w*)"/g, 'supported'],
 ];
+const TIERS = ['supported', 'experimental', 'internal', 'listed'];
+
+/**
+ * The tier an extension is in, from the tiers its lines carry. The switch
+ * decides: until 2026 isa_edata_arr[] only fed the device tree, and an entry
+ * there sat beside an "x-" switch for years (Zvfh, the vector crypto set,
+ * the Zc* set). Since QEMU builds its switches from that array (e499a42786c4,
+ * 2026-05), a plain entry there is a plain switch.
+ */
+export function tierOf(tiers) {
+  if (tiers.includes('supported')) return 'supported';
+  if (tiers.includes('experimental')) return 'experimental';
+  if (tiers.includes('internal')) return 'internal';
+  return tiers.includes('listed') ? 'supported' : null;
+}
 
 /** The extensions one line of cpu.c names, as `tier:name` (name lower case). */
 export function tableNames(line) {
@@ -82,10 +97,7 @@ export function tableCommits(repo) {
   const arrived = new Map(); // name -> tier it first arrived in
   const plain = new Set(); // names that have appeared outside the experimental tier
   const total = (name) =>
-    ['supported', 'internal', 'experimental'].reduce(
-      (n, tier) => n + Math.max(0, present.get(`${tier}:${name}`) ?? 0),
-      0,
-    );
+    TIERS.reduce((n, tier) => n + Math.max(0, present.get(`${tier}:${name}`) ?? 0), 0);
   const out = [];
   for (const chunk of log.split(START).slice(1)) {
     const [sha, author, committer, date, ...rest] = chunk.split(SEP);
@@ -103,18 +115,15 @@ export function tableCommits(repo) {
     for (const [key, d] of delta) present.set(key, (present.get(key) ?? 0) + d);
     for (const name of touched) {
       const now = total(name);
-      const tiers = ['supported', 'internal', 'experimental'].filter(
-        (tier) => (present.get(`${tier}:${name}`) ?? 0) > 0,
-      );
+      const tier = tierOf(TIERS.filter((t) => (present.get(`${t}:${name}`) ?? 0) > 0));
       if (!now) continue;
       if (!before.get(name) && !arrived.has(name)) {
-        const tier = tiers[0];
         adds.push({ id: name, tier });
         arrived.set(name, tier);
         if (tier !== 'experimental') plain.add(name);
         continue;
       }
-      if (tiers[0] !== 'experimental' && !plain.has(name)) {
+      if (tier !== 'experimental' && !plain.has(name)) {
         plain.add(name);
         if (arrived.get(name) === 'experimental') promotes.push(name);
       }
@@ -152,13 +161,13 @@ export function commitAt(repo, sha) {
 
 /** What cpu.c names at `ref`: name (lower case) -> its tier. */
 export function currentTable(repo, ref = 'HEAD') {
-  const table = new Map();
+  const tiers = new Map();
   for (const line of git(repo, ['show', `${ref}:${TABLE_FILE}`]).split('\n'))
     for (const key of tableNames(line)) {
       const [tier, name] = key.split(':');
-      if (!table.has(name) || table.get(name) === 'experimental') table.set(name, tier);
+      tiers.set(name, [...(tiers.get(name) ?? []), tier]);
     }
-  return table;
+  return new Map([...tiers].map(([name, t]) => [name, tierOf(t)]));
 }
 
 /** The patch a commit was applied from: its Message-ID trailer, without the brackets. */

@@ -7088,12 +7088,12 @@
    ],
    "experimental": {
     "until": {
-     "commit": "dc9acc9ce4ad",
-     "subject": "target/riscv: Use official extension names for AIA CSRs",
-     "applied": "2022-09-07",
+     "commit": "249e0905d053",
+     "subject": "target/riscv: move ratified/frozen exts to non-experimental",
+     "applied": "2024-03-08",
      "release": {
-      "version": "7.2",
-      "date": "2022-12-13"
+      "version": "9.0",
+      "date": "2024-04-23"
      }
     }
    }
@@ -7129,9 +7129,9 @@
    "landedWith": [],
    "experimental": {
     "until": {
-     "commit": "03d7bbfd04c2",
-     "subject": "target/riscv/cpu.c: add smepmp isa string",
-     "applied": "2023-09-11",
+     "commit": "095fe72a128b",
+     "subject": "Add epmp to extensions list and rename it to smepmp",
+     "applied": "2023-11-07",
      "release": {
       "version": "8.2",
       "date": "2023-12-19"
@@ -7172,12 +7172,12 @@
    ],
    "experimental": {
     "until": {
-     "commit": "dc9acc9ce4ad",
-     "subject": "target/riscv: Use official extension names for AIA CSRs",
-     "applied": "2022-09-07",
+     "commit": "249e0905d053",
+     "subject": "target/riscv: move ratified/frozen exts to non-experimental",
+     "applied": "2024-03-08",
      "release": {
-      "version": "7.2",
-      "date": "2022-12-13"
+      "version": "9.0",
+      "date": "2024-04-23"
      }
     }
    }
@@ -7328,7 +7328,10 @@
   },
   "Svukte": {
    "series": "093c613cb69a",
-   "landedWith": []
+   "landedWith": [],
+   "experimental": {
+    "until": null
+   }
   },
   "Svvptc": {
    "series": "5b8764193be0",
@@ -7367,7 +7370,18 @@
    "series": "79b50e2c80e5",
    "landedWith": [
     "Zalrsc"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "249e0905d053",
+     "subject": "target/riscv: move ratified/frozen exts to non-experimental",
+     "applied": "2024-03-08",
+     "release": {
+      "version": "9.0",
+      "date": "2024-04-23"
+     }
+    }
+   }
   },
   "Zabha": {
    "series": "8aebaa259132",
@@ -7385,7 +7399,18 @@
    "series": "79b50e2c80e5",
    "landedWith": [
     "Zaamo"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "249e0905d053",
+     "subject": "target/riscv: move ratified/frozen exts to non-experimental",
+     "applied": "2024-03-08",
+     "release": {
+      "version": "9.0",
+      "date": "2024-04-23"
+     }
+    }
+   }
   },
   "Zama16b": {
    "series": "a60ce58fd971",
@@ -7530,7 +7555,18 @@
     "Zcd",
     "Zcmp",
     "Zcmt"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "6672e29d3bc8",
+     "subject": "target/riscv: Move zc* out of the experimental properties",
+     "applied": "2023-06-13",
+     "release": {
+      "version": "8.1",
+      "date": "2023-08-22"
+     }
+    }
+   }
   },
   "Zcb": {
    "series": "d364c0ab6879",
@@ -7540,7 +7576,18 @@
     "Zcd",
     "Zcmp",
     "Zcmt"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "6672e29d3bc8",
+     "subject": "target/riscv: Move zc* out of the experimental properties",
+     "applied": "2023-06-13",
+     "release": {
+      "version": "8.1",
+      "date": "2023-08-22"
+     }
+    }
+   }
   },
   "Zcd": {
    "series": "d364c0ab6879",
@@ -7550,11 +7597,33 @@
     "Zcf",
     "Zcmp",
     "Zcmt"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "6672e29d3bc8",
+     "subject": "target/riscv: Move zc* out of the experimental properties",
+     "applied": "2023-06-13",
+     "release": {
+      "version": "8.1",
+      "date": "2023-08-22"
+     }
+    }
+   }
   },
   "Zce": {
    "series": "00d312bd78c9",
-   "landedWith": []
+   "landedWith": [],
+   "experimental": {
+    "until": {
+     "commit": "6672e29d3bc8",
+     "subject": "target/riscv: Move zc* out of the experimental properties",
+     "applied": "2023-06-13",
+     "release": {
+      "version": "8.1",
+      "date": "2023-08-22"
+     }
+    }
+   }
   },
   "Zcf": {
    "series": "d364c0ab6879",
@@ -7564,7 +7633,18 @@
     "Zcd",
     "Zcmp",
     "Zcmt"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "6672e29d3bc8",
+     "subject": "target/riscv: Move zc* out of the experimental properties",
+     "applied": "2023-06-13",
+     "release": {
+      "version": "8.1",
+      "date": "2023-08-22"
+     }
+    }
+   }
   },
   "Zclsd": {
    "series": "4975960510c3",
@@ -7584,7 +7664,18 @@
     "Zcf",
     "Zcd",
     "Zcmt"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "6672e29d3bc8",
+     "subject": "target/riscv: Move zc* out of the experimental properties",
+     "applied": "2023-06-13",
+     "release": {
+      "version": "8.1",
+      "date": "2023-08-22"
+     }
+    }
+   }
   },
   "Zcmt": {
    "series": "d364c0ab6879",
@@ -7594,7 +7685,18 @@
     "Zcf",
     "Zcd",
     "Zcmp"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "6672e29d3bc8",
+     "subject": "target/riscv: Move zc* out of the experimental properties",
+     "applied": "2023-06-13",
+     "release": {
+      "version": "8.1",
+      "date": "2023-08-22"
+     }
+    }
+   }
   },
   "Zdinx": {
    "series": "6b1accefd487",
@@ -7613,7 +7715,18 @@
    "landedWith": [
     "Zvfbfmin",
     "Zvfbfwma"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "249e0905d053",
+     "subject": "target/riscv: move ratified/frozen exts to non-experimental",
+     "applied": "2024-03-08",
+     "release": {
+      "version": "9.0",
+      "date": "2024-04-23"
+     }
+    }
+   }
   },
   "Zfh": {
    "series": "13fb8c7b4252",
@@ -7732,7 +7845,18 @@
   },
   "Zicond": {
    "series": "b8e1f32cda78",
-   "landedWith": []
+   "landedWith": [],
+   "experimental": {
+    "until": {
+     "commit": "c3443f832363",
+     "subject": "riscv: zicond: make non-experimental",
+     "applied": "2023-09-11",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zicsr": {
    "series": "591bddea8d87",
@@ -7955,11 +8079,33 @@
   },
   "Zvbb": {
    "series": "0602847289fe",
-   "landedWith": []
+   "landedWith": [],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvbc": {
    "series": "e13c7d3b5bfd",
-   "landedWith": []
+   "landedWith": [],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zve32f": {
    "series": "2fc1b44dd0e7",
@@ -7993,106 +8139,304 @@
    "landedWith": [
     "Zfbfmin",
     "Zvfbfwma"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "249e0905d053",
+     "subject": "target/riscv: move ratified/frozen exts to non-experimental",
+     "applied": "2024-03-08",
+     "release": {
+      "version": "9.0",
+      "date": "2024-04-23"
+     }
+    }
+   }
   },
   "Zvfbfwma": {
    "series": "889caa44011d",
    "landedWith": [
     "Zfbfmin",
     "Zvfbfmin"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "249e0905d053",
+     "subject": "target/riscv: move ratified/frozen exts to non-experimental",
+     "applied": "2024-03-08",
+     "release": {
+      "version": "9.0",
+      "date": "2024-04-23"
+     }
+    }
+   }
   },
   "Zvfh": {
    "series": "058d9d302e0d",
    "landedWith": [
     "Zve64d",
     "Zvfhmin"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "249e0905d053",
+     "subject": "target/riscv: move ratified/frozen exts to non-experimental",
+     "applied": "2024-03-08",
+     "release": {
+      "version": "9.0",
+      "date": "2024-04-23"
+     }
+    }
+   }
   },
   "Zvfhmin": {
    "series": "058d9d302e0d",
    "landedWith": [
     "Zve64d",
     "Zvfh"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "249e0905d053",
+     "subject": "target/riscv: move ratified/frozen exts to non-experimental",
+     "applied": "2024-03-08",
+     "release": {
+      "version": "9.0",
+      "date": "2024-04-23"
+     }
+    }
+   }
   },
   "Zvkb": {
    "series": "f209cb0a83cc",
-   "landedWith": []
+   "landedWith": [],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvkg": {
    "series": "767eb03548f7",
-   "landedWith": []
+   "landedWith": [],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvkn": {
    "series": "23aaefb9c990",
    "landedWith": [
     "Zvknc",
     "Zvkng"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvknc": {
    "series": "23aaefb9c990",
    "landedWith": [
     "Zvkn",
     "Zvkng"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvkned": {
    "series": "e972bf22f6f0",
-   "landedWith": []
+   "landedWith": [],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvkng": {
    "series": "23aaefb9c990",
    "landedWith": [
     "Zvkn",
     "Zvknc"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvknha": {
    "series": "fcf1943376a5",
    "landedWith": [
     "Zvknhb"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvknhb": {
    "series": "fcf1943376a5",
    "landedWith": [
     "Zvknha"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvks": {
    "series": "b43419f2dc5a",
    "landedWith": [
     "Zvksc",
     "Zvksg"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvksc": {
    "series": "b43419f2dc5a",
    "landedWith": [
     "Zvks",
     "Zvksg"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvksed": {
    "series": "8b045ff45420",
-   "landedWith": []
+   "landedWith": [],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvksg": {
    "series": "b43419f2dc5a",
    "landedWith": [
     "Zvks",
     "Zvksc"
-   ]
+   ],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvksh": {
    "series": "2350881c44bd",
-   "landedWith": []
+   "landedWith": [],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   },
   "Zvkt": {
    "series": "1c32b6306648",
-   "landedWith": []
+   "landedWith": [],
+   "experimental": {
+    "until": {
+     "commit": "ea61ef7097d0",
+     "subject": "target/riscv: Move vector crypto extensions to riscv_cpu_extensions",
+     "applied": "2023-11-07",
+     "release": {
+      "version": "8.2",
+      "date": "2023-12-19"
+     }
+    }
+   }
   }
  },
  "listed": {

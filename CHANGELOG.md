@@ -19,7 +19,8 @@ someone silently. Each release below records its catalogue size.
   the 137 extensions QEMU names, the data records the commit that made each one
   selectable, the patch series behind it on qemu-riscv, its versions, review
   and release, and, for one that arrived as an experimental `x-` switch, when
-  it became a plain one (V and H in 7.0, Zba/Zbb/Zbc/Zbs in 7.0, B in 9.1).
+  it became a plain one (43 did: V, H and Zba/Zbb/Zbc/Zbs in 7.0, the vector
+  crypto set in 8.2, Zvfh in 9.0, B in 9.1).
   Seven extensions QEMU has not merged show their series in review. The weekly
   upstream-history workflow refreshes it and writes its summaries; showing it
   in the interface is a follow-up.
