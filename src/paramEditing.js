@@ -60,7 +60,7 @@ export function formatValue(value) {
 /**
  * @returns {{kind: 'boolean'|'enum'|'integer'|'enum-list'|'bitmap'|'list'|'string'|'text',
  *   options?: unknown[], min?: bigint, max?: bigint, length?: number,
- *   fixed?: Record<number, unknown>, maxItems?: number}}
+ *   fixed?: Record<number, unknown>, maxItems?: number, items?: 'boolean'}}
  */
 export function editorFor(schema) {
   if (!schema || typeof schema !== 'object') return { kind: 'text' };
@@ -100,6 +100,7 @@ export function editorFor(schema) {
       }
       return { kind: 'bitmap', length: base.minItems, fixed };
     }
+    if (booleans) return { kind: 'list', items: 'boolean', maxItems: base.maxItems };
     return { kind: 'list', maxItems: base.maxItems };
   }
   return { kind: 'text' };
@@ -127,6 +128,10 @@ export function parseInput(text, editor) {
     const items = raw.split(/[\s,]+/).filter(Boolean);
     const values = [];
     for (const item of items) {
+      if (editor.items === 'boolean' && (item === 'true' || item === 'false')) {
+        values.push(item === 'true');
+        continue;
+      }
       const n = int(item);
       values.push(n === null ? item : n);
     }
