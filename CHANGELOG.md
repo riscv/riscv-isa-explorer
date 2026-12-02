@@ -41,6 +41,9 @@ someone silently. Each release below records its catalogue size.
   stored the words as text, so the value was always invalid, the UDB export
   wrote `["true", "false"]`, and `SDTRIG_ITRIGGER_SUPPORTED_INTERRUPTS` never
   came into scope.
+- **The Standard Equivalent and Compressed Equivalents buttons work after a search**
+  (#715). Searching `c.addi` and clicking ADDI stayed on C.ADDI; following an
+  equivalent now clears the search, as a tile click does.
 
 ## [1.20.0] - 2026-12-02
 
