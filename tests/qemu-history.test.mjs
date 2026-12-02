@@ -10,11 +10,13 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { gitEnv } from '../scripts/kernel-git.mjs';
 import {
+  currentSwitches,
   currentTable,
   firstRelease,
   messageIdOf,
   tableCommits,
   tableNames,
+  tableSwitches,
 } from '../scripts/qemu-git.mjs';
 import { qemuProject, QEMU_DATA, QEMU_INDEX } from '../scripts/sync_qemu_history.mjs';
 import { buildIndex } from '../scripts/sync_upstream_history.mjs';
@@ -50,6 +52,18 @@ test('each form QEMU has listed extensions in is read, with its tier', () => {
   assert.deepEqual(tableNames('    MISA_EXT_INFO(RVV, "v", "Vector operations"),'), [
     'supported:v',
   ]);
+  assert.deepEqual(tableSwitches('    DEFINE_PROP_BOOL("x-aia", RISCVCPU, cfg.aia, false),'), [
+    { name: 'smaia', option: 'x-aia' },
+    { name: 'ssaia', option: 'x-aia' },
+  ]);
+  assert.deepEqual(
+    tableSwitches('    ISA_EXPERIMENTAL_EXT_DATA_ENTRY(svukte, PRIV_VERSION_1_13_0, ext_svukte),'),
+    [{ name: 'svukte', option: 'x-svukte' }],
+  );
+  assert.deepEqual(
+    tableSwitches('    ISA_INTERNAL_EXT_DATA_ENTRY(ziccif, PRIV_VERSION_1_11_0, has_priv_1_11),'),
+    [],
+  );
   // Code that mentions an extension is not the table.
   assert.deepEqual(tableNames('    if (cpu->cfg.ext_zba && !cpu->cfg.ext_zbb) {'), []);
   assert.deepEqual(tableNames('        warn_report("zba is deprecated");'), []);
@@ -169,14 +183,22 @@ test('first appearances, promotions and releases come from the table history', (
       bySha.get(bulk).adds.map((a) => a.id),
       ['i', 'e', 'm', 'a'],
     );
-    assert.deepEqual(bySha.get(zba).adds, [{ id: 'zba', tier: 'experimental' }]);
+    assert.deepEqual(bySha.get(zba).adds, [{ id: 'zba', tier: 'experimental', option: 'x-zba' }]);
     assert.equal(bySha.get(zba).commit.message.includes('Message-ID'), true);
     assert.deepEqual(bySha.get(promoted).adds, []);
     assert.deepEqual(bySha.get(promoted).promotes, ['zba']);
-    assert.deepEqual(bySha.get(zacas).adds, [{ id: 'zacas', tier: 'supported' }]);
-    assert.deepEqual(bySha.get(zvfh).adds, [{ id: 'zvfh', tier: 'experimental' }]);
+    assert.deepEqual(bySha.get(promoted).promotedTo, { zba: 'zba' });
+    assert.deepEqual(bySha.get(zacas).adds, [{ id: 'zacas', tier: 'supported', option: 'zacas' }]);
+    assert.deepEqual(bySha.get(zvfh).adds, [
+      { id: 'zvfh', tier: 'experimental', option: 'x-zvfh' },
+    ]);
     assert.deepEqual(bySha.get(zvfhPlain).promotes, ['zvfh']);
-    assert.deepEqual(bySha.get(zvabd).adds, [{ id: 'zvabd', tier: 'experimental' }]);
+    assert.deepEqual(bySha.get(zvabd).adds, [
+      { id: 'zvabd', tier: 'experimental', option: 'x-zvabd' },
+    ]);
+    const switches = currentSwitches(repo);
+    assert.equal(switches.get('zvfh'), 'zvfh');
+    assert.equal(switches.get('zvabd'), 'x-zvabd');
     // The device-tree array and the reorder added nothing, so neither is listed.
     assert.equal(commits.length, 7);
 

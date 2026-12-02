@@ -72,6 +72,35 @@ export function tableNames(line) {
   return out;
 }
 
+/*
+ * The switch each form gives a user, as typed after -cpu (rv64,zba=on): a
+ * property's own name, an experimental array entry's "x-" name, a letter's
+ * name. Internal entries have none, and before 2026 an ISA_EXT_DATA_ENTRY
+ * sat beside a property of the same name, so its name is that switch too.
+ */
+const SWITCH_FORMS = [
+  [/ISA_EXPERIMENTAL_EXT_DATA_ENTRY\(\s*(\w+)/g, (n) => `x-${n}`],
+  [/ISA_INTERNAL_EXT_DATA_ENTRY\(\s*(\w+)/g, null],
+  [/ISA_EXT_DATA_ENTRY\(\s*(\w+)/g, (n) => n],
+  [/MISA_EXT_INFO\(\s*RV\w+\s*,\s*"([a-z])"/g, (n) => n],
+  [/(?:DEFINE_PROP_BOOL|MULTI_EXT_CFG_BOOL)\(\s*"(x-[A-Za-z]\w*)"/g, (n) => n],
+  [/(?:DEFINE_PROP_BOOL|MULTI_EXT_CFG_BOOL)\(\s*"([A-Za-z]\w*)"/g, (n) => n],
+];
+
+/** The switches one line of cpu.c gives: [{ name (the extension, lower case), option }]. */
+export function tableSwitches(line) {
+  const out = [];
+  let rest = line;
+  for (const [re, option] of SWITCH_FORMS)
+    rest = rest.replace(re, (_, raw) => {
+      const lower = raw.replace(/^x-/, '').toLowerCase();
+      if (option)
+        for (const name of QEMU_RENAMES[lower] ?? [lower]) out.push({ name, option: option(raw) });
+      return '';
+    });
+  return out;
+}
+
 const SEP = '\u001f';
 const START = '\u001e';
 
@@ -79,8 +108,9 @@ const START = '\u001e';
  * Every non-merge commit that changed which extensions cpu.c names, oldest
  * first: { sha, commit: { message, author, committer }, adds, promotes }.
  * `adds` are names (lower case) no earlier version of the file named, with the
- * tier they arrived in; `promotes` are names that were only experimental
- * since they arrived and now appear in another tier.
+ * tier they arrived in and the switch the commit gave them (`option`, null for
+ * an internal one); `promotes` are names that were only experimental since
+ * they arrived and now appear in another tier.
  */
 export function tableCommits(repo) {
   const log = git(repo, [
@@ -104,12 +134,23 @@ export function tableCommits(repo) {
     const diff = rest.pop();
     const message = rest.join(SEP).replace(/\n+$/, '');
     const delta = new Map();
+    const given = new Map(); // name -> switches the commit's added lines give it
     for (const line of diff.split('\n')) {
       const sign = /^\+(?!\+\+)/.test(line) ? 1 : /^-(?!--)/.test(line) ? -1 : 0;
       if (sign) for (const k of tableNames(line)) delta.set(k, (delta.get(k) ?? 0) + sign);
+      if (sign > 0)
+        for (const { name, option } of tableSwitches(line))
+          given.set(name, [...(given.get(name) ?? []), option]);
     }
+    // The switch a user types: an "x-" one while experimental, else a plain one.
+    const optionFor = (name, tier) =>
+      tier === 'internal'
+        ? null
+        : ((given.get(name) ?? []).find((o) => o.startsWith('x-') === (tier === 'experimental')) ??
+          null);
     const adds = [];
     const promotes = [];
+    const promotedTo = new Map();
     const touched = new Set([...delta.keys()].map((k) => k.split(':')[1]));
     const before = new Map([...touched].map((name) => [name, total(name)]));
     for (const [key, d] of delta) present.set(key, (present.get(key) ?? 0) + d);
@@ -118,7 +159,7 @@ export function tableCommits(repo) {
       const tier = tierOf(TIERS.filter((t) => (present.get(`${t}:${name}`) ?? 0) > 0));
       if (!now) continue;
       if (!before.get(name) && !arrived.has(name)) {
-        adds.push({ id: name, tier });
+        adds.push({ id: name, tier, option: optionFor(name, tier) });
         arrived.set(name, tier);
         if (tier !== 'experimental') plain.add(name);
         continue;
@@ -127,6 +168,7 @@ export function tableCommits(repo) {
         plain.add(name);
         if (arrived.get(name) === 'experimental') promotes.push(name);
       }
+      if (promotes.includes(name)) promotedTo.set(name, optionFor(name, tier));
     }
     if (adds.length || promotes.length)
       out.push({
@@ -134,6 +176,7 @@ export function tableCommits(repo) {
         commit: { message, author: { name: author }, committer: { name: committer, date } },
         adds,
         promotes: [...new Set(promotes)],
+        promotedTo: Object.fromEntries(promotedTo),
       });
   }
   return out;
@@ -168,6 +211,23 @@ export function currentTable(repo, ref = 'HEAD') {
       tiers.set(name, [...(tiers.get(name) ?? []), tier]);
     }
   return new Map([...tiers].map(([name, t]) => [name, tierOf(t)]));
+}
+
+/**
+ * The switch each extension has at `ref`: its plain one, else its "x-" one;
+ * none for an internal extension (name lower case -> option).
+ */
+export function currentSwitches(repo, ref = 'HEAD') {
+  const all = new Map();
+  for (const line of git(repo, ['show', `${ref}:${TABLE_FILE}`]).split('\n'))
+    for (const { name, option } of tableSwitches(line))
+      all.set(name, [...(all.get(name) ?? []), option]);
+  return new Map(
+    [...all].map(([name, options]) => [
+      name,
+      options.find((o) => !o.startsWith('x-')) ?? options[0],
+    ]),
+  );
 }
 
 /** The patch a commit was applied from: its Message-ID trailer, without the brackets. */

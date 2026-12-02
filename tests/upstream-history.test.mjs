@@ -60,6 +60,7 @@ import {
   groupFor,
   hasHistory,
   historyQuestion,
+  statCards,
   labelColumn,
   laneLabel,
   LABEL_MAX,
@@ -1364,4 +1365,61 @@ test('the hand-written list names catalogue extensions, and the data uses it', (
     assert.equal(data.series[e.series].commit.sha, c.sha.slice(0, 12), id);
     assert.equal(data.series[e.series].curated, true, id);
   }
+});
+
+test('the history cards lead with the release a reader can rely on (#706)', () => {
+  const h = {
+    firstPatch: '2024-01-09',
+    versions: [
+      { version: 'v1', date: '2024-01-09' },
+      { version: 'v2', date: '2024-01-11' },
+    ],
+    commit: { applied: '2024-02-09' },
+    release: { version: '9.0', date: '2024-04-23' },
+    review: { replies: 15, people: 4 },
+    partial: false,
+  };
+  const today = '2026-12-02';
+  // QEMU's B: experimental in 9.0, a plain switch in 9.1.
+  const b = statCards({
+    h,
+    project: 'QEMU',
+    list: 'qemu-riscv',
+    experimental: { switch: 'x-b', until: { release: { version: '9.1', date: '2024-09-03' } } },
+    switchNow: 'b',
+    today,
+  });
+  assert.deepEqual(
+    b.map((c) => [c.value, c.label, c.code ?? null]),
+    [
+      ['QEMU 9.1', 'released 2024-09-03; enable with', '-cpu rv64,b=on'],
+      ['Experimental in 9.0', 'from 2024-04-23, as', '-cpu rv64,x-b=on'],
+      ['7m', 'first patch to QEMU 9.1', null],
+      ['1m', 'series posted to applied', null],
+      ['2 versions', 'found on qemu-riscv; 15 review replies from 4 people', null],
+    ],
+  );
+  // Still experimental: no release to rely on yet, so the clock runs to today.
+  const svukte = statCards({
+    h,
+    project: 'QEMU',
+    experimental: { switch: 'x-svukte', until: null },
+    switchNow: 'x-svukte',
+    today,
+  });
+  assert.equal(svukte[0].value, 'Experimental');
+  assert.equal(svukte[0].code, '-cpu rv64,x-svukte=on');
+  assert.equal(svukte.at(-3).label, 'first patch to today');
+  // An internal QEMU extension has no switch to type.
+  const internal = statCards({ h, project: 'QEMU', switchNow: null, today });
+  assert.equal(internal[0].label, 'released 2024-04-23; always on, no switch');
+  assert.equal(internal[0].code, null);
+  // Linux has no switches, and the same order.
+  const linux = statCards({ h: { ...h, partial: true }, project: 'Linux', switchNow: null, today });
+  assert.deepEqual(
+    linux.map((c) => c.value),
+    ['Linux 9.0', '3m', '1m', '2 versions'],
+  );
+  assert.equal(linux[0].label, 'first release with it, 2024-04-23');
+  assert.match(linux.at(-1).label, /archive lacks some versions/);
 });

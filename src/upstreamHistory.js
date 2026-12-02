@@ -218,3 +218,67 @@ export function labelColumn(labels) {
   const longest = Math.max(0, ...labels.map((l) => l.length));
   return Math.max(96, Math.ceil(12 + longest * LABEL_CHAR + 16));
 }
+
+/**
+ * The cards at the top of a landed history (#706), most useful first: the
+ * release a reader can rely on, with the QEMU option that turns it on; for
+ * an extension that arrived as an "x-" switch, that period and its option;
+ * how long from first patch to the release that counts; how long the series
+ * took; and its versions and review together.
+ * Each card is { value, label, code? }; `code` is an option to show as code.
+ * `switchNow` is QEMU's switch today (null when it has none: an internal
+ * extension, or Linux, which has no switches); `list` is the archive the
+ * versions were found on; `today` is YYYY-MM-DD.
+ */
+export function statCards({ h, project, list, experimental = null, switchNow, today }) {
+  const qemu = project === 'QEMU';
+  const option = (sw) => (sw ? `-cpu rv64,${sw}=on` : null);
+  const until = experimental?.until ?? null;
+  const stillExperimental = Boolean(experimental) && !until;
+  // The release that counts: where it stopped being experimental, else the first.
+  const counts = experimental ? (until?.release ?? null) : h.release;
+  const cards = [];
+  if (stillExperimental)
+    cards.push({
+      value: 'Experimental',
+      label: `since ${project} ${h.release.version} (${h.release.date}); enable with`,
+      code: option(experimental.switch ?? switchNow),
+    });
+  else if (counts)
+    cards.push({
+      value: `${project} ${counts.version}`,
+      label: !qemu
+        ? `first release with it, ${counts.date}`
+        : switchNow
+          ? `released ${counts.date}; enable with`
+          : `released ${counts.date}; always on, no switch`,
+      code: qemu ? option(switchNow) : null,
+    });
+  else
+    cards.push({
+      value: `${project} ${h.release.version}`,
+      label: `experimental from ${h.release.date}; a plain switch in the next release`,
+      code: null,
+    });
+  if (experimental && until)
+    cards.push({
+      value: `Experimental in ${h.release.version}`,
+      label: `from ${h.release.date}, as`,
+      code: option(experimental.switch),
+    });
+  const end = counts?.date ?? today;
+  cards.push({
+    value: span(h.firstPatch, end),
+    label: counts ? `first patch to ${project} ${counts.version}` : 'first patch to today',
+  });
+  cards.push({
+    value: span(h.versions[0].date, h.commit.applied),
+    label: 'series posted to applied',
+  });
+  cards.push({
+    value: `${h.versions.length} version${h.versions.length === 1 ? '' : 's'}`,
+    // What was found, not a claim of completeness.
+    label: `found on ${list}; ${h.review.replies} review replies from ${h.review.people} ${h.review.people === 1 ? 'person' : 'people'}${h.partial ? '; the archive lacks some versions' : ''}`,
+  });
+  return cards;
+}

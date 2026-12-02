@@ -15,6 +15,7 @@ import {
   placeDates,
   progressionAxis,
   span,
+  statCards,
   timelineItems,
 } from './upstreamHistory.js';
 
@@ -473,6 +474,7 @@ export function HistoryDialog({ id, project: opened = 'linux', onProject, onClos
                 h={data.series[data.extensions[current].series]}
                 landedWith={data.extensions[current].landedWith}
                 experimental={data.extensions[current].experimental ?? null}
+                switchNow={data.extensions[current].switch ?? null}
                 project={P}
                 onPick={setCurrent}
               />
@@ -1222,8 +1224,7 @@ function PendingBody({ p, project }) {
   );
 }
 
-function HistoryBody({ h, landedWith, experimental, project, onPick }) {
-  const landed = h.versions[0].date;
+function HistoryBody({ h, landedWith, experimental, switchNow = null, project, onPick }) {
   return (
     <div className="grid gap-5">
       {landedWith.length > 0 && (
@@ -1239,37 +1240,36 @@ function HistoryBody({ h, landedWith, experimental, project, onPick }) {
       )}
       <div
         className="grid gap-2"
-        style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}
+        style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}
       >
-        <Stat value={`${project.name} ${h.release.version}`} label={`released ${h.release.date}`} />
-        {experimental && (
+        {statCards({
+          h,
+          project: project.name,
+          list: project.list,
+          experimental,
+          switchNow,
+          today: new Date().toISOString().slice(0, 10),
+        }).map((c) => (
           <Stat
-            value={
-              experimental.until
-                ? `${project.name} ${experimental.until.release?.version ?? 'next'}`
-                : 'Experimental'
-            }
+            key={c.label}
+            value={c.value}
             label={
-              experimental.until
-                ? 'a plain switch since; experimental (x-) before'
-                : 'still an experimental x- switch'
+              c.code ? (
+                <>
+                  {c.label}{' '}
+                  <code
+                    className="font-mono text-[11px] px-1 rounded whitespace-nowrap"
+                    style={{ background: 'var(--riscv-surface)', color: 'var(--riscv-text)' }}
+                  >
+                    {c.code}
+                  </code>
+                </>
+              ) : (
+                c.label
+              )
             }
           />
-        )}
-        <Stat value={span(h.firstPatch, h.release.date)} label="first patch to release" />
-        <Stat
-          value={span(landed, h.commit.applied)}
-          label="landed series, first posting to applied"
-        />
-        <Stat
-          value={h.versions.length}
-          label={
-            h.partial
-              ? 'versions found; the archive lacks the rest'
-              : 'versions found of the landed series'
-          }
-        />
-        <Stat value={h.review.replies} label={`review replies, ${h.review.people} people`} />
+        ))}
       </div>
       <div className="grid gap-5 md:grid-cols-2">
         <section className="min-w-0">
