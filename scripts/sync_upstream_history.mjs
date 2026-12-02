@@ -117,7 +117,7 @@ export async function thread(href) {
 }
 
 /** Patches posted before `until` whose subject matches the lore query. */
-async function postings(query, until, list = 'linux-riscv') {
+export async function postings(query, until, list = 'linux-riscv') {
   const out = [];
   for (let offset = 0; ; offset += 200) {
     const url = `https://lore.kernel.org/${list}/?q=${encodeURIComponent(query)}&x=A&o=${offset}`;
@@ -148,12 +148,12 @@ async function linkedCoverTitle(message) {
  * not landed, with its versions, authors and review (#665). Null when none
  * was posted.
  */
-async function pendingHistory(id) {
+export async function pendingHistory(id, list = 'linux-riscv') {
   const now = new Date();
   const aliases = SERIES_ALIASES[id] ?? [];
   const pooled = new Map();
   for (const q of [`s:${id}`, ...aliases.map((a) => `s:"${a}"`)])
-    for (const p of await postings(q, now)) pooled.set(p.href, p);
+    for (const p of await postings(q, now, list)) pooled.set(p.href, p);
   const posts = [...pooled.values()].sort((a, b) => a.date - b.date);
   const groups = groupSeries(posts);
   const [group, ...older] = seriesFor(groups, id, aliases);
@@ -203,7 +203,7 @@ export function keptSummary(before, now) {
 }
 
 /** Catalogue id for each lower-case kernel/-march name. */
-function catalogueIds() {
+export function catalogueIds() {
   const catalogue = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'src', 'riscv_extensions.json'), 'utf8'),
   );
@@ -215,34 +215,49 @@ function catalogueIds() {
   );
 }
 
+/**
+ * What differs between the projects whose history is collected: the list
+ * their patches go to, the prefix their subjects carry, how a commit names
+ * the series it was applied from, and their releases. Linux is the default;
+ * scripts/sync_qemu_history.mjs passes QEMU's (#700).
+ */
+export const linuxProject = (linux) => ({
+  list: 'linux-riscv',
+  prefix: /^\s*(riscv|risc-v)\s*:\s*/i,
+  coverTitle: linkedCoverTitle,
+  firstRelease: (sha) => firstRelease(linux, sha),
+});
+
 /** The history of one commit's series. */
-async function seriesHistory(commit, { curated = null, linux }) {
+export async function seriesHistory(
+  commit,
+  { curated = null, linux, project = linuxProject(linux) },
+) {
+  const { list } = project;
   const message = commit.commit.message;
   const subject = message.split('\n')[0];
   const applied = new Date(commit.commit.committer.date);
   const pooled = new Map();
-  const add = (list) => list.forEach((p) => pooled.set(p.href, p));
+  const add = (found) => found.forEach((p) => pooled.set(p.href, p));
   if (curated) add(await postings(`s:"${curated.title}"`, applied, 'all'));
   else
     for (const id of commit.adds.filter((x) => x.length > 1))
-      add(await postings(`s:${id}`, applied));
-  const ownTitle = title(subject)
-    .replace(/^\s*(riscv|risc-v)\s*:\s*/i, '')
-    .replace(/"/g, '');
-  add(await postings(`s:"${ownTitle}"`, applied, curated ? 'all' : 'linux-riscv'));
+      add(await postings(`s:${id}`, applied, list));
+  const ownTitle = title(subject).replace(project.prefix, '').replace(/"/g, '');
+  add(await postings(`s:"${ownTitle}"`, applied, curated ? 'all' : list));
   // The Link: trailer points into the thread that was applied, so its cover
   // letter names the series better than any search: a patch reposted inside a
   // larger series (scalar crypto, in "riscv: report more ISA extensions
   // through hwprobe") belongs to the series that carried it in (#665).
-  const cover = curated ? null : await linkedCoverTitle(message);
-  if (cover) add(await postings(`s:"${cover.replace(/"/g, '')}"`, applied));
+  const cover = curated ? null : await project.coverTitle(message);
+  if (cover) add(await postings(`s:"${cover.replace(/"/g, '')}"`, applied, list));
   let posts = [...pooled.values()].sort((a, b) => a.date - b.date);
   let groups = groupSeries(posts);
   const byCover = cover ? selectLanded(groups, subject, cover) : null;
   let landed =
     byCover && !byCover.partial ? byCover : selectLanded(groups, subject, curated?.title);
-  // Not found on linux-riscv: the series may have gone to another list (perf
-  // work goes to linux-perf-users and lkml). Search everywhere.
+  // Not found on the project's list: the series may have gone to another one
+  // (Linux perf work goes to linux-perf-users and lkml). Search everywhere.
   if (!landed && !curated) {
     add(await postings(`s:"${ownTitle}"`, applied, 'all'));
     if (cover) add(await postings(`s:"${cover.replace(/"/g, '')}"`, applied, 'all'));
@@ -265,7 +280,7 @@ async function seriesHistory(commit, { curated = null, linux }) {
   for (const p of group.postings) threads.push(await thread(p.href));
   const replies = reviewReplies(threads, authors);
   const repliers = [...new Set(replies.map((m) => personName(m.from)))];
-  const release = firstRelease(linux, commit.sha);
+  const release = project.firstRelease(commit.sha);
   if (!release) return { missing: 'applied, not in a release yet' };
   const earlier = earlierAttempts(groups, group);
   const firstPatch = [group, ...earlier]
@@ -490,6 +505,11 @@ export function buildIndex(data) {
       versions: s.versions.length,
       replies: s.review.replies,
       landedWith: e.landedWith,
+      // QEMU (#700): arrived as an "x-" switch; the release that made it a
+      // plain one, or null while it is still experimental.
+      ...(e.experimental
+        ? { experimentalUntil: e.experimental.until?.release?.version ?? null }
+        : {}),
     };
   }
   for (const [id, l] of Object.entries(data.listed))
@@ -511,7 +531,7 @@ export function buildIndex(data) {
 }
 
 /** Writes the data and the index the bundle carries. */
-export function writeData(data) {
+export function writeData(data, { file = DATA, index = INDEX } = {}) {
   const out = {
     series: sortedKeys(data.series),
     extensions: sortedKeys(data.extensions),
@@ -519,8 +539,8 @@ export function writeData(data) {
     bundles: sortedKeys(data.bundles),
     pending: sortedKeys(data.pending ?? {}),
   };
-  fs.writeFileSync(DATA, `${JSON.stringify(out, null, 1)}\n`);
-  fs.writeFileSync(INDEX, `${JSON.stringify(buildIndex(out), null, 1)}\n`);
+  fs.writeFileSync(file, `${JSON.stringify(out, null, 1)}\n`);
+  fs.writeFileSync(index, `${JSON.stringify(buildIndex(out), null, 1)}\n`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

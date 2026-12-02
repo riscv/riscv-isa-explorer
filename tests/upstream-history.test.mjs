@@ -173,6 +173,12 @@ test('Atom search results become entries, with the message each answers', () => 
   assert.equal(a.inReplyTo, null);
   assert.equal(b.inReplyTo, 'a@x');
   assert.deepEqual(parseAtom(''), []);
+  // Lore marks a subject with an entity as HTML, over two lines (#700).
+  const [typed] = parseAtom(
+    `<feed><entry><author><name>Rob</name></author><title\ntype="html">[PATCH v2 0/2] target/riscv: Add support for &#39;B&#39; extension</title><updated>2024-01-11T10:00:00Z</updated><link\nhref="https://lore.kernel.org/qemu-riscv/c@x/"/></entry></feed>`,
+  );
+  assert.equal(typed.subject, "[PATCH v2 0/2] target/riscv: Add support for 'B' extension");
+  assert.equal(typed.id, 'c@x');
 });
 
 /* ---------- the kernel's extension table ---------- */
