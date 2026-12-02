@@ -14341,7 +14341,44 @@
    },
    "earlier": [],
    "merged": null,
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-02",
+    "inputHash": "877c71c55a50b508",
+    "summary": "The RFC v1 series \"riscv: add support for Ziccid\" by Yunhui Cui proposes, per the cover letter description quoted in reply, that the Ziccid extension removes the need to trigger remote harts to execute fence.i after code modification [1]. Yao Zi argued this is wrong because Ziccid only guarantees that code modifications eventually become visible to remote harts, not immediately, citing the Ziccid documentation and a related issue in the ISA repository, and noted that a remote fence is still triggered when flush_icache_all() is called with force set to true [1]. Guo Ren likewise said that Ziccid only provides I/D cache coherence and that fence.i and IPIs are still needed to flush instructions stalled in the pipeline [4]. Conor Dooley questioned why the submission was labelled an RFC rather than a v1 patch and pointed out that a devicetree binding change, which new extensions require, was missing and would be needed for v2, and he also quoted the ISA string ordering rules in the cpufeature code [2]. Yury Norov suggested replacing the open-coded asm goto with riscv_has_extension() checks for the Ziccid case [3]. Yunhui Cui responded that, based on the linked issue, no additional software support is needed, which he regarded as a positive outcome [5]. No later versions appear in the threads, so the series is still at RFC v1 and the points above remain unresolved in the submitted code [1, 2, 3, 4, 5].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-10-09",
+      "from": "Yao Zi",
+      "url": "https://lore.kernel.org/all/aOfmnjJmQAdR1wD4%40pie/"
+     },
+     {
+      "n": 2,
+      "date": "2025-10-09",
+      "from": "Conor Dooley",
+      "url": "https://lore.kernel.org/all/20251009-secluded-writing-adefb1f71a72%40spud/"
+     },
+     {
+      "n": 3,
+      "date": "2025-10-10",
+      "from": "Yury Norov",
+      "url": "https://lore.kernel.org/all/aOlG3Mb6_vN4uuA7%40yury/"
+     },
+     {
+      "n": 4,
+      "date": "2025-10-12",
+      "from": "Guo Ren",
+      "url": "https://lore.kernel.org/all/CAJF2gTTJD3G1gyh8ucf6OSp2Y0%3DxHKGRLQakrTwqiLbzG%2BG0uw%40mail.gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2025-10-16",
+      "from": "yunhui cui",
+      "url": "https://lore.kernel.org/all/CAEEQ3wkH5FZSOGPhu7i7UDyi5%3DXe6B9q7%3D4_ZZN_R2BHi63J1A%40mail.gmail.com/"
+     }
+    ]
+   }
   }
  }
 }
