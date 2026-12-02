@@ -1010,6 +1010,41 @@ test('the timeline orders attempts, versions, applied and released', () => {
   assert.equal(items[0].sub, 'A, 2 postings');
 });
 
+test('a QEMU timeline names QEMU and marks when an x- switch became a plain one (#700)', () => {
+  const series = {
+    earlier: [],
+    versions: [{ version: 'v1', date: '2021-09-01', author: 'A', resends: 0, href: 'h' }],
+    commit: { applied: '2021-10-07', committer: 'C', sha: 'abc' },
+    release: { version: '6.2', date: '2021-12-14' },
+  };
+  const items = timelineItems(series, {
+    project: 'QEMU',
+    experimental: {
+      until: {
+        commit: 'def',
+        subject: 'Enable bitmanip',
+        applied: '2021-12-20',
+        release: { version: '7.0', date: '2022-04-19' },
+      },
+    },
+  });
+  assert.deepEqual(
+    items.map((i) => [i.kind, i.date]),
+    [
+      ['landed', '2021-09-01'],
+      ['applied', '2021-10-07'],
+      ['release', '2021-12-14'],
+      ['promoted', '2021-12-20'],
+      ['release', '2022-04-19'],
+    ],
+  );
+  assert.match(items[1].sub, /experimental x- switch/);
+  assert.equal(items[2].text, 'Released in QEMU 6.2');
+  assert.equal(items[4].text, 'Released as a plain switch in QEMU 7.0');
+  // Linux's wording is unchanged.
+  assert.equal(timelineItems(series)[2].text, 'Released in Linux 6.2');
+});
+
 test('the Progression axis fits the data and always dates its first label', () => {
   const short = progressionAxis(['2017-06-28'], ['2018-01-28']);
   const labels = short.ticks.filter((k) => k.label).map((k) => k.label);

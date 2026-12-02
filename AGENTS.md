@@ -388,7 +388,11 @@ Then `npm run sync` and `npm run check`.
   a plain one (`experimental.until`). QEMU commits carry a `Message-ID:`
   trailer, which names the applied series directly. The data is its own pair
   of files (`src/upstream-history-qemu*.json`); `summarize_upstream_history.mjs
-  --qemu` writes its summaries.
+  --qemu` writes its summaries. The interface is one dialog for both
+  (`PROJECTS` in `src/UpstreamHistory.jsx`): the panel's Linux and QEMU chips
+  and its per-project lines open it, `?history=linux|qemu` names the project,
+  and a switch in the dialog moves between them. Each project's data is its
+  own lazy chunk; only the indexes are in the bundle.
 - **`dist/` and `node_modules/` are generated** (dist is git-ignored / rebuilt;
   eslint ignores both). Don't hand-edit `dist/`.
 - **`gh-pages` branch is machine-published** by CI on every push to `main`.

@@ -1093,6 +1093,49 @@ test('the Linux chip opens the history, and the address bar follows', async () =
   assert.equal(query(d).get('history'), 'linux');
 });
 
+test('the QEMU chip opens the QEMU history, and the dialog switches between projects (#700)', async () => {
+  const { dom: d, errors } = await mountAt('https://example.test/?ext=Zawrs');
+  await waitFor(() => panelOpen(d));
+  const panel = d.window.document.getElementById('detail-panel');
+  // One path line per project, each with its own button.
+  assert.match(panel.textContent, /First Linux patch/);
+  assert.match(panel.textContent, /First QEMU patch/);
+  assert.ok(panel.querySelector('button[aria-label="View the QEMU history"]'));
+  const chip = [...panel.querySelectorAll('button')].find((b) =>
+    /^QEMU /.test(b.textContent.trim()),
+  );
+  assert.ok(chip, 'the QEMU chip should be a button for an extension with a QEMU history');
+  chip.focus();
+  chip.click();
+  await waitFor(() => historyDialog(d));
+  const title = () => d.window.document.getElementById('history-title').textContent;
+  assert.match(title(), /Upstream history · QEMU/);
+  assert.equal(query(d).get('history'), 'qemu');
+  const radio = (name) =>
+    [...historyDialog(d).querySelectorAll('[role="radio"]')].find((b) => b.textContent === name);
+  assert.equal(radio('QEMU').getAttribute('aria-checked'), 'true');
+  radio('Linux').click();
+  await waitFor(() => /· Linux/.test(title()));
+  assert.match(title(), /Upstream history · Linux/);
+  assert.equal(query(d).get('history'), 'linux', 'the address bar follows the switch');
+  escapeOnWindow(d);
+  await waitFor(() => !historyDialog(d));
+  // A boolean, not the elements: a failing assert would print a whole jsdom tree.
+  assert.ok(d.window.document.activeElement === chip, 'focus should return to the QEMU chip');
+  assert.deepEqual(realErrors(errors), []);
+});
+
+test('?history=qemu opens the QEMU history, and an experimental switch says so', async () => {
+  const { dom: d, errors } = await mountAt('https://example.test/?ext=Svukte&history=qemu');
+  await waitFor(() => historyDialog(d));
+  assert.match(d.window.document.getElementById('history-title').textContent, /QEMU/);
+  assert.match(
+    d.window.document.getElementById('detail-panel').textContent,
+    /still experimental \(x-\)/,
+  );
+  assert.deepEqual(realErrors(errors), []);
+});
+
 test('a bundle steps through its parts with the arrow keys', async () => {
   const { dom: d } = await mountAt('https://example.test/?ext=B&history=linux');
   await waitFor(() => historyDialog(d));

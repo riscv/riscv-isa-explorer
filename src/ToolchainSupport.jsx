@@ -1,7 +1,12 @@
 import React from 'react';
 import toolchainData from './toolchain-support.json';
 import { BUILD_TOOLS, RUN_TOOLS, extensionSupport, marchRequirements } from './toolchainSupport.js';
-import { HistoryDialog, HistorySummary, hasHistory, useHistoryDialog } from './UpstreamHistory.jsx';
+import {
+  HistoryDialog,
+  HistorySummary,
+  historyProjects,
+  useHistoryDialog,
+} from './UpstreamHistory.jsx';
 
 /*
  * What "knows an extension" means for each tool, for the tooltips. Clang and
@@ -143,9 +148,20 @@ function StandingRow({ label, title, support, onOpen = {} }) {
 export function ExtensionToolchains({ id }) {
   const [historyOpen, setHistoryOpen] = useHistoryDialog(id);
   const build = extensionSupport(toolchainData, id, BUILD_TOOLS);
-  const openHistory = hasHistory(id) ? () => setHistoryOpen(true) : null;
+  // The projects with a history for it (Linux #649, QEMU #700): their chips
+  // and their lines open the dialog on that project.
+  const projects = historyProjects(id);
+  const openHistory = projects.length ? (project) => setHistoryOpen(project) : null;
+  const dialog = historyOpen && (
+    <HistoryDialog
+      id={id}
+      project={historyOpen}
+      onProject={setHistoryOpen}
+      onClose={() => setHistoryOpen(null)}
+    />
+  );
   // No -march spelling (Sdtrig, Sm), so no tool rows: the history of the
-  // work towards Linux support still has a place (#665).
+  // work towards Linux and QEMU support still has a place (#665).
   if (!build && openHistory)
     return (
       <div>
@@ -156,7 +172,7 @@ export function ExtensionToolchains({ id }) {
           Upstream
         </h3>
         <HistorySummary id={id} onOpen={openHistory} />
-        {historyOpen && <HistoryDialog id={id} onClose={() => setHistoryOpen(false)} />}
+        {dialog}
       </div>
     );
   if (!build) return null;
@@ -180,11 +196,11 @@ export function ExtensionToolchains({ id }) {
           label="Run"
           title="Emulator and kernel"
           support={run}
-          onOpen={openHistory ? { linux: openHistory } : {}}
+          onOpen={Object.fromEntries(projects.map((k) => [k, () => setHistoryOpen(k)]))}
         />
         <HistorySummary id={id} onOpen={openHistory} />
       </div>
-      {historyOpen && <HistoryDialog id={id} onClose={() => setHistoryOpen(false)} />}
+      {dialog}
     </div>
   );
 }
