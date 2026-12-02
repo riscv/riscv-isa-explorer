@@ -132,6 +132,13 @@ import {
   normalizeMnemonicKey,
   resolveInstructionLink,
 } from './permalinks.js';
+import {
+  buildSearchIndex,
+  hasVisibleMatch,
+  instructionMatchesQuery,
+  pickSearchTarget,
+  searchMatchIds as findSearchMatchIds,
+} from './searchModel.js';
 
 // Three themes, in the order the button cycles through them. Dusk is the
 // dark theme lifted to a slate ground with softer text, for long reading; it
@@ -324,11 +331,6 @@ const BUILDER_CHECKS = {
   paramNames: new Set(parameterNames()),
 };
 const PROFILE_NAMES = Object.keys(PROFILES);
-
-// Shared so an empty query allocates nothing and searchMatchIds keeps a stable
-// reference for anything that depends on it. Note this is NOT what protects the
-// tile memo: tiles receive a boolean, so a fresh Set would compare the same.
-const EMPTY_MATCH_SET = new Set();
 
 // The lookups live in permalinks.js, where a test walks the whole catalogue.
 const findExtensionById = (id, extraExtensions = []) =>
@@ -1645,25 +1647,6 @@ const RISCVExplorer = () => {
     };
   }, []);
 
-  const instructionMatchesQuery = (mnemonic, details, q) => {
-    const needle = String(q || '')
-      .trim()
-      .toLowerCase();
-    if (!needle) return false;
-
-    if (mnemonic && String(mnemonic).toLowerCase().includes(needle)) return true;
-    if (!details || typeof details !== 'object') return false;
-
-    for (const field of [details.encoding, details.match, details.mask]) {
-      if (field && String(field).toLowerCase().includes(needle)) return true;
-    }
-    for (const list of [details.variable_fields, details.extension]) {
-      if (Array.isArray(list) && list.join(' ').toLowerCase().includes(needle)) return true;
-    }
-
-    return false;
-  };
-
   const selectInstructionByMnemonic = React.useCallback((ext, mnemonic) => {
     const details = ext?.instructions?.[mnemonic];
     setSelectedCsrName(null);
@@ -2019,69 +2002,10 @@ const RISCVExplorer = () => {
     [activeVolume, volumeMembership],
   );
 
-  const extensionSearchIndexById = React.useMemo(() => {
-    const index = new Map();
-    const allExts = allExtsList;
-
-    for (const ext of allExts) {
-      const parts = [];
-
-      for (const field of [ext.id, ext.name, ext.short, ext.desc, ext.use]) {
-        if (field) parts.push(String(field));
-      }
-
-      const mnemonicList = Object.keys(ext.instructions || {});
-      if (mnemonicList.length) {
-        parts.push(mnemonicList.join(' '));
-      }
-      // CSRs now come from the catalogue entry, populated from
-      // riscv-unified-db, rather than a hand-written table covering S and U.
-      // Names and descriptions are both indexed, so 'mstatus' and 'machine
-      // status' both find their extension.
-      if (ext.csrs && typeof ext.csrs === 'object') {
-        const names = Object.keys(ext.csrs);
-        if (names.length) {
-          parts.push(names.join(' '));
-          parts.push(
-            names
-              .map((n) => ext.csrs[n]?.desc)
-              .filter(Boolean)
-              .join(' '),
-          );
-        }
-      }
-
-      const instructions = ext.instructions;
-      if (instructions && typeof instructions === 'object') {
-        for (const [mnemonic, details] of Object.entries(instructions)) {
-          parts.push(mnemonic);
-
-          if (!details || typeof details !== 'object') {
-            if (details != null) parts.push(String(details));
-            continue;
-          }
-
-          if (details.encoding) parts.push(String(details.encoding));
-          if (details.match) parts.push(String(details.match));
-          if (details.mask) parts.push(String(details.mask));
-
-          if (Array.isArray(details.variable_fields)) {
-            parts.push(details.variable_fields.join(' '));
-          }
-          if (Array.isArray(details.extension)) {
-            parts.push(details.extension.join(' '));
-          }
-          const prose = instructionMetadata[mnemonic.toLowerCase()];
-          if (prose?.long_name) parts.push(prose.long_name);
-          if (prose?.description) parts.push(prose.description);
-        }
-      }
-
-      index.set(ext.id, parts.join(' ').toLowerCase());
-    }
-
-    return index;
-  }, [allExtsList]);
+  const extensionSearchIndexById = React.useMemo(
+    () => buildSearchIndex(allExtsList, instructionMetadata),
+    [allExtsList],
+  );
 
   const csrOwnersByName = React.useMemo(() => {
     const owners = new Map();
@@ -2445,15 +2369,10 @@ const RISCVExplorer = () => {
   const encodingMapMounted = useOnceMounted(encodingMapOpen);
   const workspacePanelMounted = useOnceMounted(workspacePanelOpen);
 
-  const searchMatchIds = React.useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return EMPTY_MATCH_SET;
-    const hits = new Set();
-    for (const [id, index] of extensionSearchIndexById) {
-      if ((index || '').includes(q)) hits.add(id);
-    }
-    return hits;
-  }, [searchQuery, extensionSearchIndexById]);
+  const searchMatchIds = React.useMemo(
+    () => findSearchMatchIds(searchQuery, extensionSearchIndexById),
+    [searchQuery, extensionSearchIndexById],
+  );
 
   const tileProps = React.useMemo(
     () => ({
@@ -2620,15 +2539,10 @@ const RISCVExplorer = () => {
   const searchScopeLabel = activeProfile || (activeVolume ? `Volume ${activeVolume}` : null);
 
   // Calculate if search has any matching extensions
-  const hasSearchMatches = React.useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return true;
-    return allExtsList.some((ext) => {
-      if (isDimmed(ext.id)) return false;
-      const indexStr = extensionSearchIndexById.get(ext.id) || '';
-      return indexStr.includes(q);
-    });
-  }, [searchQuery, allExtsList, extensionSearchIndexById, isDimmed]);
+  const hasSearchMatches = React.useMemo(
+    () => hasVisibleMatch(searchQuery, allExtsList, extensionSearchIndexById, isDimmed),
+    [searchQuery, allExtsList, extensionSearchIndexById, isDimmed],
+  );
 
   // Scroll to extension tile when search matches an extension ID or instruction mnemonic,
   // and automatically open the Selected Details panel. Use a ref to avoid re-scrolling
@@ -2643,87 +2557,26 @@ const RISCVExplorer = () => {
       return;
     }
 
-    const allExts = allExtsList.filter((ext) => !isDimmed(ext.id));
-    // A selection outside the filter must not be searched first either.
-    const searchFirst = selectedExt && !isDimmed(selectedExt.id) ? selectedExt : null;
-    let matchedMnemonic = null;
-    let matchedDetails = null;
-    let matchedCsrName = null;
-
     // Anything selected from here on is search acting on the reader's behalf,
     // not a deliberate click, so its URL write is the one that gets debounced.
     selectionCameFromSearchRef.current = true;
 
-    // First, try an exact extension ID match
-    let targetExt = allExts.find((ext) => ext.id.toLowerCase() === q);
-
-    // If no exact extension ID match, try to match an instruction mnemonic
-    if (!targetExt) {
-      const instructionSearchOrder = searchFirst
-        ? [searchFirst, ...allExts.filter((ext) => ext.id !== searchFirst.id)]
-        : allExts;
-      for (const ext of instructionSearchOrder) {
-        const mnemonics = Object.keys(ext.instructions || {});
-        const found = mnemonics.find((m) => m.toLowerCase() === q);
-        if (found) {
-          targetExt = ext;
-          matchedMnemonic = found;
-          matchedDetails = ext.instructions[found] || null;
-          break;
-        }
-      }
-    }
-
-    const searchOrder = searchFirst
-      ? [searchFirst, ...allExts.filter((ext) => ext.id !== searchFirst.id)]
-      : allExts;
-
-    // Exact CSR lookup selects the register itself so readers land on its
-    // field map instead of only the extension that owns it.
-    if (!targetExt) {
-      const csrHit = searchOrder.flatMap((ext) =>
-        Object.entries(ext.csrs || {})
-          .filter(([name]) => name.toLowerCase() === q)
-          .map(([name]) => ({ ext, name })),
-      )[0];
-      if (csrHit) {
-        targetExt = csrHit.ext;
-        matchedCsrName = csrHit.name;
-      }
-    }
-
-    if (!targetExt) {
-      targetExt =
-        searchOrder.find((ext) =>
-          [ext.name, ext.short].some((field) => field?.toLowerCase().includes(q)),
-        ) || null;
-    }
-
-    // If still no match, try a deep search against indexed extension+instruction details
-    if (!targetExt) {
-      targetExt =
-        allExts.find((ext) => (extensionSearchIndexById.get(ext.id) || '').includes(q)) || null;
-    }
+    const {
+      ext: targetExt,
+      mnemonic: matchedMnemonic,
+      details: matchedDetails,
+      csrName: matchedCsrName,
+      hits,
+    } = pickSearchTarget({
+      searchQuery,
+      extensions: allExtsList,
+      searchIndex: extensionSearchIndexById,
+      instructionMetadata,
+      selectedExt,
+      isDimmed,
+    });
 
     if (targetExt) {
-      const hits = [];
-      if (targetExt.instructions && typeof targetExt.instructions === 'object') {
-        for (const [mnemonic, details] of Object.entries(targetExt.instructions)) {
-          const prose = instructionMetadata[mnemonic.toLowerCase()];
-          if (
-            instructionMatchesQuery(mnemonic, details, q) ||
-            prose?.long_name?.toLowerCase().includes(q) ||
-            prose?.description?.toLowerCase().includes(q)
-          ) {
-            hits.push(mnemonic);
-          }
-        }
-      }
-
-      if (matchedMnemonic && !hits.includes(matchedMnemonic)) hits.unshift(matchedMnemonic);
-      if (!matchedMnemonic && hits.length) matchedMnemonic = hits[0];
-      matchedDetails = matchedMnemonic ? targetExt?.instructions?.[matchedMnemonic] : null;
-
       // Always open/update the Selected Details panel for the matched extension
       searchDrivenSelectionRef.current = true;
       setDetailPanelModal(false);
