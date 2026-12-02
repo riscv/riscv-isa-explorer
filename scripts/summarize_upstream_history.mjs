@@ -7,6 +7,7 @@
  *   node scripts/summarize_upstream_history.mjs --dry-run  # say what would be sent, send nothing
  *   node scripts/summarize_upstream_history.mjs --force V  # rewrite these extensions' summaries
  *   node scripts/summarize_upstream_history.mjs --qemu     # QEMU's history (#700) instead of Linux's
+ *   node scripts/summarize_upstream_history.mjs --gcc      # GCC's history (#708) instead of Linux's
  *
  * The model is Claude Haiku 5.5 on Amazon Bedrock, through the AWS CLI with
  * whatever credentials it finds (the weekly workflow assumes an OIDC role).
@@ -29,6 +30,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  archiveParts,
   BOT,
   checkCitations,
   isReplySubject,
@@ -37,7 +39,8 @@ import {
   personName,
   versionLabel,
 } from './upstream-history-lib.mjs';
-import { DATA, thread, writeData } from './sync_upstream_history.mjs';
+import { DATA, LORE_ARCHIVE, thread, writeData } from './sync_upstream_history.mjs';
+import { GCC_DATA, GCC_INDEX } from './sync_gcc_history.mjs';
 import { QEMU_DATA, QEMU_INDEX } from './sync_qemu_history.mjs';
 
 export const MODEL_NAME = 'Claude Haiku 5.5';
@@ -70,6 +73,11 @@ export async function messagesFor(series, readThread = thread) {
   const seen = new Set();
   const out = [];
   for (const v of series.versions) {
+    const parts = archiveParts(v.href);
+    const archiveBase =
+      parts && parts.origin !== LORE_ARCHIVE
+        ? `${parts.origin}/${parts.list}`
+        : `${LORE_ARCHIVE}/all`;
     for (const m of await readThread(v.href)) {
       if (!m.messageId || seen.has(m.messageId) || BOT.test(m.from)) continue;
       seen.add(m.messageId);
@@ -79,7 +87,7 @@ export async function messagesFor(series, readThread = thread) {
       if (text.split(/\s+/).length < 4) continue; // a bare ack carries nothing to summarise
       // The message's own subject says which version it answers; the thread
       // it came in with can be an earlier version's (v2 sent in reply to v1).
-      out.push({ ...m, version: versionLabel(m.subject) ?? v.version, text });
+      out.push({ ...m, archiveBase, version: versionLabel(m.subject) ?? v.version, text });
     }
   }
   out.sort((a, b) => a.date - b.date);
@@ -220,7 +228,7 @@ export async function summarize(extensions, series, messages, call = converse) {
           n,
           date: byN.get(n).date.toISOString().slice(0, 10),
           from: personName(byN.get(n).from),
-          url: `https://lore.kernel.org/all/${encodeURIComponent(byN.get(n).messageId)}/`,
+          url: `${byN.get(n).archiveBase ?? `${LORE_ARCHIVE}/all`}/${encodeURIComponent(byN.get(n).messageId)}/`,
         })),
         usage,
       };
@@ -234,8 +242,13 @@ export async function main(argv = process.argv.slice(2)) {
   const force = argv.includes('--force');
   const only = new Set(argv.filter((a) => !a.startsWith('--')));
   const qemu = argv.includes('--qemu');
-  system = qemu ? systemFor('QEMU') : SYSTEM;
-  const files = qemu ? { file: QEMU_DATA, index: QEMU_INDEX } : undefined;
+  const gcc = argv.includes('--gcc');
+  system = qemu ? systemFor('QEMU') : gcc ? systemFor('GCC') : SYSTEM;
+  const files = qemu
+    ? { file: QEMU_DATA, index: QEMU_INDEX }
+    : gcc
+      ? { file: GCC_DATA, index: GCC_INDEX }
+      : undefined;
   const data = JSON.parse(fs.readFileSync(files?.file ?? DATA, 'utf8'));
   const members = new Map();
   for (const [id, e] of Object.entries(data.extensions)) {
