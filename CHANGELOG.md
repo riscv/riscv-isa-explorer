@@ -13,6 +13,18 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+### Changed
+
+- **The upstream history's cards lead with the release a reader can rely on**
+  (#706). For QEMU, the first card is the release where the extension became an
+  ordinary switch, with the option to type (`-cpu rv64,b=on`); one that arrived
+  as an `x-` switch gets a card for that period and its option; one QEMU always
+  enables says it has no switch. "First patch to" now ends at the release that
+  counts: B took 7 months to its plain switch in 9.1, where the card read 3, to
+  the experimental 9.0. Versions and review share a card, for Linux too. QEMU's
+  switch names come from `target/riscv/cpu.c`, including its old ones (`x-aia`
+  for Smaia, `debug` for Sdtrig).
+
 ## [1.20.0] - 2026-12-02
 
 Catalogue: 215 entries, unchanged; nothing is added or removed. No profile

@@ -28,6 +28,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   commitAt,
+  currentSwitches,
   currentTable,
   firstRelease,
   messageIdOf,
@@ -109,6 +110,30 @@ export const QEMU_PROVIDED = {
   Ss1p13: 'priv_spec',
   Zjpm: 'its parts',
 };
+
+/**
+ * The switches an extension's entry records (#706): the one a user types
+ * today (`switch`, null when QEMU has none, as for an internal extension),
+ * and for one that arrived as "x-", the switch it arrived as. From the
+ * table's history; B's arrival is curated.
+ */
+export function qemuSwitches(qemu, commits = tableCommits(qemu)) {
+  const now = currentSwitches(qemu);
+  const arrivedAs = new Map();
+  for (const c of commits) for (const a of c.adds) arrivedAs.set(a.id, a.option ?? null);
+  arrivedAs.set('b', 'x-b');
+  return (token) => ({ now: now.get(token) ?? null, arrivedAs: arrivedAs.get(token) ?? null });
+}
+
+/** Writes the switches into data already collected, leaving everything else as it is. */
+export function addSwitches(data, switches) {
+  for (const [id, e] of Object.entries(data.extensions)) {
+    const s = switches(id.toLowerCase());
+    e.switch = s.now;
+    if (e.experimental) e.experimental.switch = s.arrivedAs;
+  }
+  return data;
+}
 
 const emptyData = () => ({ series: {}, extensions: {}, listed: {}, bundles: {}, pending: {} });
 const applied = (c) => c.commit.committer.date.slice(0, 10);
@@ -256,6 +281,7 @@ export async function main([qemu, ...argv] = process.argv.slice(2)) {
   const used = new Set(Object.values(data.extensions).map((e) => e.series));
   for (const key of Object.keys(data.series)) if (!used.has(key)) delete data.series[key];
 
+  addSwitches(data, qemuSwitches(qemu, commits));
   writeData(data, { file: QEMU_DATA, index: QEMU_INDEX });
   console.log(
     `collected ${report.collected.length}, in review ${report.pending.length}, listed only ${report.listed.length}, not found ${report.missing.length}${report.missing.length ? `: ${report.missing.join(', ')}` : ''}`,

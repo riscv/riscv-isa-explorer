@@ -17136,8 +17136,10 @@
       "version": "9.1",
       "date": "2024-09-03"
      }
-    }
-   }
+    },
+    "switch": "x-b"
+   },
+   "switch": "b"
   },
   "H": {
    "series": "c9eefe05a42d",
@@ -17151,47 +17153,57 @@
       "version": "7.0",
       "date": "2022-04-19"
      }
-    }
-   }
+    },
+    "switch": "x-h"
+   },
+   "switch": "h"
   },
   "Sdtrig": {
    "series": "1acdb3b013f4",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "sdtrig"
   },
   "Sha": {
    "series": "f4df21e07f12",
    "landedWith": [],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Shcounterenw": {
    "series": "3739732e755d",
    "landedWith": [],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Shgatpa": {
    "series": "2fedb6b1835c",
    "landedWith": [],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Shtvala": {
    "series": "e306fff7f832",
    "landedWith": [],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Shvsatpa": {
    "series": "c379e6f627c1",
    "landedWith": [],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Shvstvala": {
    "series": "8d6855ac7ef7",
    "landedWith": [],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Shvstvecd": {
    "series": "73afe5c2f930",
    "landedWith": [],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Smaia": {
    "series": "91870b510ae5",
@@ -17207,34 +17219,41 @@
       "version": "9.0",
       "date": "2024-04-23"
      }
-    }
-   }
+    },
+    "switch": "x-aia"
+   },
+   "switch": "smaia"
   },
   "Smcdeleg": {
    "series": "f2548886b3df",
    "landedWith": [
     "Ssccfg"
-   ]
+   ],
+   "switch": "smcdeleg"
   },
   "Smcntrpmf": {
    "series": "251dccc09af3",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "smcntrpmf"
   },
   "Smcsrind": {
    "series": "51c4f3e982da",
    "landedWith": [
     "Sscsrind"
-   ]
+   ],
+   "switch": "smcsrind"
   },
   "Smctr": {
    "series": "8b6585219665",
    "landedWith": [
     "Ssctr"
-   ]
+   ],
+   "switch": "smctr"
   },
   "Smdbltrp": {
    "series": "2d8e8259287c",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "smdbltrp"
   },
   "Smepmp": {
    "series": "5da9514e965f",
@@ -17248,34 +17267,41 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-epmp"
+   },
+   "switch": "smepmp"
   },
   "Smmpm": {
    "series": "e00e2749ce61",
    "landedWith": [
     "Smnpm",
     "Ssnpm"
-   ]
+   ],
+   "switch": "smmpm"
   },
   "Smnpm": {
    "series": "e00e2749ce61",
    "landedWith": [
     "Smmpm",
     "Ssnpm"
-   ]
+   ],
+   "switch": "smnpm"
   },
   "Smpmpmt": {
    "series": "58cbdc780b11",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "smpmpmt"
   },
   "Smrnmi": {
    "series": "f9653d4eb2cc",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "smrnmi"
   },
   "Smstateen": {
    "series": "3594e3e584d2",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "smstateen"
   },
   "Ssaia": {
    "series": "91870b510ae5",
@@ -17291,14 +17317,17 @@
       "version": "9.0",
       "date": "2024-04-23"
      }
-    }
-   }
+    },
+    "switch": "x-aia"
+   },
+   "switch": "ssaia"
   },
   "Ssccfg": {
    "series": "f2548886b3df",
    "landedWith": [
     "Smcdeleg"
-   ]
+   ],
+   "switch": "ssccfg"
   },
   "Ssccptr": {
    "series": "a0952c15556d",
@@ -17312,11 +17341,13 @@
     "Sstvala",
     "Sstvecd"
    ],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Sscofpmf": {
    "series": "14664483457b",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "sscofpmf"
   },
   "Sscounterenw": {
    "series": "a0952c15556d",
@@ -17330,50 +17361,59 @@
     "Sstvala",
     "Sstvecd"
    ],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Sscsrind": {
    "series": "51c4f3e982da",
    "landedWith": [
     "Smcsrind"
-   ]
+   ],
+   "switch": "sscsrind"
   },
   "Ssctr": {
    "series": "8b6585219665",
    "landedWith": [
     "Smctr"
-   ]
+   ],
+   "switch": "ssctr"
   },
   "Ssdbltrp": {
    "series": "b0edcbe755e8",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "ssdbltrp"
   },
   "Ssnpm": {
    "series": "e00e2749ce61",
    "landedWith": [
     "Smmpm",
     "Smnpm"
-   ]
+   ],
+   "switch": "ssnpm"
   },
   "Sspm": {
    "series": "941f76e2930c",
    "landedWith": [
     "Supm"
-   ]
+   ],
+   "switch": "sspm"
   },
   "Ssstateen": {
    "series": "c3de19c0cc02",
    "landedWith": [],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Ssstrict": {
    "series": "bab2be19239b",
    "landedWith": [],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Sstc": {
    "series": "43888c2f1823",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "sstc"
   },
   "Sstvala": {
    "series": "a0952c15556d",
@@ -17387,7 +17427,8 @@
     "Sscounterenw",
     "Sstvecd"
    ],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Sstvecd": {
    "series": "a0952c15556d",
@@ -17401,53 +17442,65 @@
     "Sscounterenw",
     "Sstvala"
    ],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Ssu64xl": {
    "series": "38d0ce28dfc7",
    "landedWith": [],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Supm": {
    "series": "941f76e2930c",
    "landedWith": [
     "Sspm"
-   ]
+   ],
+   "switch": "supm"
   },
   "Svade": {
    "series": "48531f5adb2a",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "svade"
   },
   "Svadu": {
    "series": "62108f05e74c",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "svadu"
   },
   "Svinval": {
    "series": "c5d77ddd8ebc",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "svinval"
   },
   "Svnapot": {
    "series": "2bacb22446a4",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "svnapot"
   },
   "Svpbmt": {
    "series": "bbce8ba8e6bd",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "svpbmt"
   },
   "Svrsw60t59b": {
    "series": "dc8bffc4eb0a",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "svrsw60t59b"
   },
   "Svukte": {
    "series": "093c613cb69a",
    "landedWith": [],
    "experimental": {
-    "until": null
-   }
+    "until": null,
+    "switch": "x-svukte"
+   },
+   "switch": "x-svukte"
   },
   "Svvptc": {
    "series": "5b8764193be0",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "svvptc"
   },
   "V": {
    "series": "6bf91617f47c",
@@ -17461,8 +17514,10 @@
       "version": "7.0",
       "date": "2022-04-19"
      }
-    }
-   }
+    },
+    "switch": "x-v"
+   },
+   "switch": "v"
   },
   "Za64rs": {
    "series": "a0952c15556d",
@@ -17476,7 +17531,8 @@
     "Sstvala",
     "Sstvecd"
    ],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Zaamo": {
    "series": "79b50e2c80e5",
@@ -17492,20 +17548,25 @@
       "version": "9.0",
       "date": "2024-04-23"
      }
-    }
-   }
+    },
+    "switch": "x-zaamo"
+   },
+   "switch": "zaamo"
   },
   "Zabha": {
    "series": "8aebaa259132",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zabha"
   },
   "Zacas": {
    "series": "b52d49e97fc4",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zacas"
   },
   "Zalasr": {
    "series": "26154585c69c",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zalasr"
   },
   "Zalrsc": {
    "series": "79b50e2c80e5",
@@ -17521,16 +17582,20 @@
       "version": "9.0",
       "date": "2024-04-23"
      }
-    }
-   }
+    },
+    "switch": "x-zalrsc"
+   },
+   "switch": "zalrsc"
   },
   "Zama16b": {
    "series": "a60ce58fd971",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zama16b"
   },
   "Zawrs": {
    "series": "260b594d8a8f",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zawrs"
   },
   "Zba": {
    "series": "878dd0e9ac18",
@@ -17548,8 +17613,10 @@
       "version": "7.0",
       "date": "2022-04-19"
      }
-    }
-   }
+    },
+    "switch": "x-zba"
+   },
+   "switch": "zba"
   },
   "Zbb": {
    "series": "878dd0e9ac18",
@@ -17567,8 +17634,10 @@
       "version": "7.0",
       "date": "2022-04-19"
      }
-    }
-   }
+    },
+    "switch": "x-zbb"
+   },
+   "switch": "zbb"
   },
   "Zbc": {
    "series": "878dd0e9ac18",
@@ -17586,8 +17655,10 @@
       "version": "7.0",
       "date": "2022-04-19"
      }
-    }
-   }
+    },
+    "switch": "x-zbc"
+   },
+   "switch": "zbc"
   },
   "Zbkb": {
    "series": "cf7ed971ae6f",
@@ -17604,7 +17675,8 @@
     "Zksed",
     "Zksh",
     "Zkt"
-   ]
+   ],
+   "switch": "zbkb"
   },
   "Zbkc": {
    "series": "cf7ed971ae6f",
@@ -17621,7 +17693,8 @@
     "Zksed",
     "Zksh",
     "Zkt"
-   ]
+   ],
+   "switch": "zbkc"
   },
   "Zbkx": {
    "series": "cf7ed971ae6f",
@@ -17638,7 +17711,8 @@
     "Zksed",
     "Zksh",
     "Zkt"
-   ]
+   ],
+   "switch": "zbkx"
   },
   "Zbs": {
    "series": "878dd0e9ac18",
@@ -17656,8 +17730,10 @@
       "version": "7.0",
       "date": "2022-04-19"
      }
-    }
-   }
+    },
+    "switch": "x-zbs"
+   },
+   "switch": "zbs"
   },
   "Zca": {
    "series": "d364c0ab6879",
@@ -17677,8 +17753,10 @@
       "version": "8.1",
       "date": "2023-08-22"
      }
-    }
-   }
+    },
+    "switch": "x-zca"
+   },
+   "switch": "zca"
   },
   "Zcb": {
    "series": "d364c0ab6879",
@@ -17698,8 +17776,10 @@
       "version": "8.1",
       "date": "2023-08-22"
      }
-    }
-   }
+    },
+    "switch": "x-zcb"
+   },
+   "switch": "zcb"
   },
   "Zcd": {
    "series": "d364c0ab6879",
@@ -17719,8 +17799,10 @@
       "version": "8.1",
       "date": "2023-08-22"
      }
-    }
-   }
+    },
+    "switch": "x-zcd"
+   },
+   "switch": "zcd"
   },
   "Zce": {
    "series": "00d312bd78c9",
@@ -17734,8 +17816,10 @@
       "version": "8.1",
       "date": "2023-08-22"
      }
-    }
-   }
+    },
+    "switch": "x-zce"
+   },
+   "switch": "zce"
   },
   "Zcf": {
    "series": "d364c0ab6879",
@@ -17755,18 +17839,22 @@
       "version": "8.1",
       "date": "2023-08-22"
      }
-    }
-   }
+    },
+    "switch": "x-zcf"
+   },
+   "switch": "zcf"
   },
   "Zclsd": {
    "series": "4975960510c3",
    "landedWith": [
     "Zilsd"
-   ]
+   ],
+   "switch": "zclsd"
   },
   "Zcmop": {
    "series": "197e4d298894",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zcmop"
   },
   "Zcmp": {
    "series": "d364c0ab6879",
@@ -17786,8 +17874,10 @@
       "version": "8.1",
       "date": "2023-08-22"
      }
-    }
-   }
+    },
+    "switch": "x-zcmp"
+   },
+   "switch": "zcmp"
   },
   "Zcmt": {
    "series": "d364c0ab6879",
@@ -17807,8 +17897,10 @@
       "version": "8.1",
       "date": "2023-08-22"
      }
-    }
-   }
+    },
+    "switch": "x-zcmt"
+   },
+   "switch": "zcmt"
   },
   "Zdinx": {
    "series": "6b1accefd487",
@@ -17816,11 +17908,13 @@
     "Zfinx",
     "Zhinx",
     "Zhinxmin"
-   ]
+   ],
+   "switch": "zdinx"
   },
   "Zfa": {
    "series": "a47842d16653",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zfa"
   },
   "Zfbfmin": {
    "series": "889caa44011d",
@@ -17837,16 +17931,20 @@
       "version": "9.0",
       "date": "2024-04-23"
      }
-    }
-   }
+    },
+    "switch": "x-zfbfmin"
+   },
+   "switch": "zfbfmin"
   },
   "Zfh": {
    "series": "13fb8c7b4252",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zfh"
   },
   "Zfhmin": {
    "series": "e523773040ed",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zfhmin"
   },
   "Zfinx": {
    "series": "6b1accefd487",
@@ -17854,7 +17952,8 @@
     "Zdinx",
     "Zhinx",
     "Zhinxmin"
-   ]
+   ],
+   "switch": "zfinx"
   },
   "Zhinx": {
    "series": "6b1accefd487",
@@ -17862,7 +17961,8 @@
     "Zdinx",
     "Zfinx",
     "Zhinxmin"
-   ]
+   ],
+   "switch": "zhinx"
   },
   "Zhinxmin": {
    "series": "6b1accefd487",
@@ -17870,24 +17970,29 @@
     "Zdinx",
     "Zfinx",
     "Zhinx"
-   ]
+   ],
+   "switch": "zhinxmin"
   },
   "Zic64b": {
    "series": "5fe2800b85fc",
    "landedWith": [],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Zicbom": {
    "series": "e05da09b7cfd",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zicbom"
   },
   "Zicbop": {
    "series": "cc2bf69a36e0",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zicbop"
   },
   "Zicboz": {
    "series": "a939c500793a",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zicboz"
   },
   "Ziccamoa": {
    "series": "a0952c15556d",
@@ -17901,7 +18006,8 @@
     "Sstvala",
     "Sstvecd"
    ],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Ziccif": {
    "series": "a0952c15556d",
@@ -17915,7 +18021,8 @@
     "Sstvala",
     "Sstvecd"
    ],
-   "internal": true
+   "internal": true,
+   "switch": null
   },
   "Zicclsm": {
    "series": "a0952c15556d",
@@ -17928,7 +18035,8 @@
     "Sscounterenw",
     "Sstvala",
     "Sstvecd"
-   ]
+   ],
+   "switch": "zicclsm"
   },
   "Ziccrse": {
    "series": "a0952c15556d",
@@ -17941,19 +18049,23 @@
     "Sscounterenw",
     "Sstvala",
     "Sstvecd"
-   ]
+   ],
+   "switch": "ziccrse"
   },
   "Zicfilp": {
    "series": "bd08b22e5648",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zicfilp"
   },
   "Zicfiss": {
    "series": "cf064a671a67",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zicfiss"
   },
   "Zicntr": {
    "series": "c004099330c2",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zicntr"
   },
   "Zicond": {
    "series": "b8e1f32cda78",
@@ -17967,38 +18079,47 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zicond"
+   },
+   "switch": "zicond"
   },
   "Zicsr": {
    "series": "591bddea8d87",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zicsr"
   },
   "Zifencei": {
    "series": "50fba816cd22",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zifencei"
   },
   "Zihintntl": {
    "series": "0228aca23a96",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zihintntl"
   },
   "Zihintpause": {
    "series": "4696f0ab5c43",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zihintpause"
   },
   "Zihpm": {
    "series": "082412166044",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zihpm"
   },
   "Zilsd": {
    "series": "4975960510c3",
    "landedWith": [
     "Zclsd"
-   ]
+   ],
+   "switch": "zilsd"
   },
   "Zimop": {
    "series": "6eab278d389b",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zimop"
   },
   "Zk": {
    "series": "cf7ed971ae6f",
@@ -18015,7 +18136,8 @@
     "Zksed",
     "Zksh",
     "Zkt"
-   ]
+   ],
+   "switch": "zk"
   },
   "Zkn": {
    "series": "cf7ed971ae6f",
@@ -18032,7 +18154,8 @@
     "Zksed",
     "Zksh",
     "Zkt"
-   ]
+   ],
+   "switch": "zkn"
   },
   "Zknd": {
    "series": "cf7ed971ae6f",
@@ -18049,7 +18172,8 @@
     "Zksed",
     "Zksh",
     "Zkt"
-   ]
+   ],
+   "switch": "zknd"
   },
   "Zkne": {
    "series": "cf7ed971ae6f",
@@ -18066,7 +18190,8 @@
     "Zksed",
     "Zksh",
     "Zkt"
-   ]
+   ],
+   "switch": "zkne"
   },
   "Zknh": {
    "series": "cf7ed971ae6f",
@@ -18083,7 +18208,8 @@
     "Zksed",
     "Zksh",
     "Zkt"
-   ]
+   ],
+   "switch": "zknh"
   },
   "Zkr": {
    "series": "cf7ed971ae6f",
@@ -18100,7 +18226,8 @@
     "Zksed",
     "Zksh",
     "Zkt"
-   ]
+   ],
+   "switch": "zkr"
   },
   "Zks": {
    "series": "cf7ed971ae6f",
@@ -18117,7 +18244,8 @@
     "Zksed",
     "Zksh",
     "Zkt"
-   ]
+   ],
+   "switch": "zks"
   },
   "Zksed": {
    "series": "cf7ed971ae6f",
@@ -18134,7 +18262,8 @@
     "Zks",
     "Zksh",
     "Zkt"
-   ]
+   ],
+   "switch": "zksed"
   },
   "Zksh": {
    "series": "cf7ed971ae6f",
@@ -18151,7 +18280,8 @@
     "Zks",
     "Zksed",
     "Zkt"
-   ]
+   ],
+   "switch": "zksh"
   },
   "Zkt": {
    "series": "cf7ed971ae6f",
@@ -18168,7 +18298,8 @@
     "Zks",
     "Zksed",
     "Zksh"
-   ]
+   ],
+   "switch": "zkt"
   },
   "Zmmul": {
    "series": "de799beba7f9",
@@ -18182,12 +18313,15 @@
       "version": "7.2",
       "date": "2022-12-13"
      }
-    }
-   }
+    },
+    "switch": "x-zmmul"
+   },
+   "switch": "zmmul"
   },
   "Ztso": {
    "series": "09c4e887595a",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "ztso"
   },
   "Zvbb": {
    "series": "0602847289fe",
@@ -18201,8 +18335,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvbb"
+   },
+   "switch": "zvbb"
   },
   "Zvbc": {
    "series": "e13c7d3b5bfd",
@@ -18216,35 +18352,43 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvbc"
+   },
+   "switch": "zvbc"
   },
   "Zve32f": {
    "series": "2fc1b44dd0e7",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zve32f"
   },
   "Zve32x": {
    "series": "9fb41a4418ef",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zve32x"
   },
   "Zve64d": {
    "series": "058d9d302e0d",
    "landedWith": [
     "Zvfh",
     "Zvfhmin"
-   ]
+   ],
+   "switch": "zve64d"
   },
   "Zve64f": {
    "series": "bfefe406b766",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zve64f"
   },
   "Zve64x": {
    "series": "e7dc5e160f69",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zve64x"
   },
   "Zvfbfa": {
    "series": "aa55c15bfa3e",
-   "landedWith": []
+   "landedWith": [],
+   "switch": "zvfbfa"
   },
   "Zvfbfmin": {
    "series": "889caa44011d",
@@ -18261,8 +18405,10 @@
       "version": "9.0",
       "date": "2024-04-23"
      }
-    }
-   }
+    },
+    "switch": "x-zvfbfmin"
+   },
+   "switch": "zvfbfmin"
   },
   "Zvfbfwma": {
    "series": "889caa44011d",
@@ -18279,8 +18425,10 @@
       "version": "9.0",
       "date": "2024-04-23"
      }
-    }
-   }
+    },
+    "switch": "x-zvfbfwma"
+   },
+   "switch": "zvfbfwma"
   },
   "Zvfh": {
    "series": "058d9d302e0d",
@@ -18297,8 +18445,10 @@
       "version": "9.0",
       "date": "2024-04-23"
      }
-    }
-   }
+    },
+    "switch": "x-zvfh"
+   },
+   "switch": "zvfh"
   },
   "Zvfhmin": {
    "series": "058d9d302e0d",
@@ -18315,8 +18465,10 @@
       "version": "9.0",
       "date": "2024-04-23"
      }
-    }
-   }
+    },
+    "switch": "x-zvfhmin"
+   },
+   "switch": "zvfhmin"
   },
   "Zvkb": {
    "series": "f209cb0a83cc",
@@ -18330,8 +18482,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvkb"
+   },
+   "switch": "zvkb"
   },
   "Zvkg": {
    "series": "767eb03548f7",
@@ -18345,8 +18499,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvkg"
+   },
+   "switch": "zvkg"
   },
   "Zvkn": {
    "series": "23aaefb9c990",
@@ -18363,8 +18519,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvkn"
+   },
+   "switch": "zvkn"
   },
   "Zvknc": {
    "series": "23aaefb9c990",
@@ -18381,8 +18539,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvknc"
+   },
+   "switch": "zvknc"
   },
   "Zvkned": {
    "series": "e972bf22f6f0",
@@ -18396,8 +18556,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvkned"
+   },
+   "switch": "zvkned"
   },
   "Zvkng": {
    "series": "23aaefb9c990",
@@ -18414,8 +18576,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvkng"
+   },
+   "switch": "zvkng"
   },
   "Zvknha": {
    "series": "fcf1943376a5",
@@ -18431,8 +18595,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvknha"
+   },
+   "switch": "zvknha"
   },
   "Zvknhb": {
    "series": "fcf1943376a5",
@@ -18448,8 +18614,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvknhb"
+   },
+   "switch": "zvknhb"
   },
   "Zvks": {
    "series": "b43419f2dc5a",
@@ -18466,8 +18634,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvks"
+   },
+   "switch": "zvks"
   },
   "Zvksc": {
    "series": "b43419f2dc5a",
@@ -18484,8 +18654,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvksc"
+   },
+   "switch": "zvksc"
   },
   "Zvksed": {
    "series": "8b045ff45420",
@@ -18499,8 +18671,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvksed"
+   },
+   "switch": "zvksed"
   },
   "Zvksg": {
    "series": "b43419f2dc5a",
@@ -18517,8 +18691,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvksg"
+   },
+   "switch": "zvksg"
   },
   "Zvksh": {
    "series": "2350881c44bd",
@@ -18532,8 +18708,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvksh"
+   },
+   "switch": "zvksh"
   },
   "Zvkt": {
    "series": "1c32b6306648",
@@ -18547,8 +18725,10 @@
       "version": "8.2",
       "date": "2023-12-19"
      }
-    }
-   }
+    },
+    "switch": "x-zvkt"
+   },
+   "switch": "zvkt"
   }
  },
  "listed": {
