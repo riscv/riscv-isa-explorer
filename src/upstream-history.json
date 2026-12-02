@@ -6684,7 +6684,7 @@
     "version": "6.16",
     "date": "2025-07-27"
    },
-   "title": "riscv: Introduce Zicbop instructions",
+   "title": "riscv: Add Zicbop & prefetchw support",
    "partial": false,
    "curated": false,
    "people": {
@@ -6698,41 +6698,175 @@
      "Andrea Parri"
     ],
     "seriesAuthors": [
+     "guoren",
      "Alexandre Ghiti"
     ]
    },
    "versions": [
     {
+     "version": "v2",
+     "date": "2023-12-31",
+     "author": "guoren",
+     "resends": 0,
+     "href": "https://lore.kernel.org/linux-riscv/20231231082955.16516-1-guoren@kernel.org/"
+    },
+    {
      "version": "v3",
      "date": "2025-04-21",
      "author": "Alexandre Ghiti",
      "resends": 0,
-     "href": "https://lore.kernel.org/linux-riscv/20250421142441.395849-2-alexghiti@rivosinc.com/"
+     "href": "https://lore.kernel.org/linux-riscv/20250421142441.395849-1-alexghiti@rivosinc.com/"
     }
    ],
    "review": {
-    "replies": 1,
-    "people": 1
+    "replies": 32,
+    "people": 5
    },
    "earlier": [],
-   "firstPatch": "2025-04-21",
+   "firstPatch": "2023-12-31",
    "adds": [
     "Zicbop"
    ],
    "ai": {
     "model": "Claude Haiku 5.5",
-    "generated": "2026-11-27",
-    "inputHash": "2373413f06ca4458",
-    "summary": "The Zicbop series, posted by Alexandre Ghiti as a v3 respin of Guo Ren's lost work, adds Zicbop prefetch instruction support to the RISC-V kernel and then enables the Linux prefetch features on top of it [1]. Reviewers asked for a typo fix, a split of the first patch, zeroing of bits [0:4] in the prefetch instructions, moving PREFETCHW_ASM out of an ifdef, dropping the CBO_ prefix from the prefetch instruction names, and adding a prefetch patch [1]. The changelog records that these comments from v2 were applied, and v2 had itself separated the work from the qspinlock series, adopted reviewer coding-convention advice, added a DEFINE_INSN_S type, and introduced CBO_PREFETCH_I/R/W [1]. Compared with v2, v3 therefore reworks the instruction definitions and the patch layout while keeping the same overall goal [1]. Andrea Parri gave the v3 series a Tested-by tag [2].",
+    "generated": "2026-12-02",
+    "inputHash": "83a3e5de231e276d",
+    "summary": "The Zicbop series adds the Zicbop cache-block prefetch instructions (PREFETCH.I/R/W) to the RISC-V kernel and wires up the Linux prefetchw feature, with the xchg path prefetching the destination word for sc.w [1, 39]. Reviewers asked that imm[4:0] be kept at zero, since the spec requires it, and that the Zicbop encoding be separated from the S-type encoding into its own patch [3, 6, 9, 14]. A recurring disagreement was whether to mask the offset in the macro or leave it to callers, with some arguing masking avoids a footgun while others considered compile-time validation overkill [9, 14, 15, 31, 33]. Reviewers also asked for block-size and hwprobe exposure, and this was deferred to separate work, since QEMU's riscv,cbop-block-size handling and a decoupling of the Zicbop and Zicbom block sizes were discussed [10, 11, 35, 36]. The v2 review also questioned the xchg patch's base (it was rebased onto Leonardo Bras's patches rather than v6.7-rc7) and whether prefetch is needed in cmpxchg, which Guo Ren answered by saying cmpxchg has a comparison so a store may not follow [5, 7, 16, 21, 23]. For v3, Alexandre Ghiti respun the series from the lost v2 work with the review comments applied: the encoding is split out, bits [0:4] are zeroed, PREFETCHW_ASM is moved out of the ifdef, the CBO_ prefix is removed from the prefetch instructions, and prefetch() is added [2, 4, 17, 18, 39]. Andrea Parri gave the v3 series a Tested-by tag [40].",
     "sources": [
      {
       "n": 1,
+      "date": "2023-12-31",
+      "from": "guoren@kernel.org",
+      "url": "https://lore.kernel.org/all/20231231082955.16516-1-guoren%40kernel.org/"
+     },
+     {
+      "n": 2,
+      "date": "2024-01-01",
+      "from": "Guo Ren",
+      "url": "https://lore.kernel.org/all/CAJF2gTTZeN%2BrfG6szdB%2BJ1QySQ2tAadwpG_zt2cRir7Bn%2BYh4g%40mail.gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2024-01-02",
+      "from": "Andrew Jones",
+      "url": "https://lore.kernel.org/all/20240102-4f12393de3c6313650a24c17%40orel/"
+     },
+     {
+      "n": 4,
+      "date": "2024-01-02",
+      "from": "Andrew Jones",
+      "url": "https://lore.kernel.org/all/20240102-7e62facbd8322db4dee4b0dd%40orel/"
+     },
+     {
+      "n": 5,
+      "date": "2024-01-02",
+      "from": "Andrew Jones",
+      "url": "https://lore.kernel.org/all/20240102-81391283df04c430d76c0eb0%40orel/"
+     },
+     {
+      "n": 6,
+      "date": "2024-01-03",
+      "from": "Guo Ren",
+      "url": "https://lore.kernel.org/all/CAJF2gTRRqbC5RTGtwhQD1pR%2BJoP_D64%2BAUMdO2r5ff-cR5AaUg%40mail.gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2024-01-03",
+      "from": "Guo Ren",
+      "url": "https://lore.kernel.org/all/CAJF2gTQ7Oo8UKdPRs0GAAUsh9mDCgGucS8g8kuPzByaWVOtigw%40mail.gmail.com/"
+     },
+     {
+      "n": 9,
+      "date": "2024-01-03",
+      "from": "Andrew Jones",
+      "url": "https://lore.kernel.org/all/20240103-8a6aba29ada25eb1ab004687%40orel/"
+     },
+     {
+      "n": 10,
+      "date": "2024-01-03",
+      "from": "Clément Léger",
+      "url": "https://lore.kernel.org/all/6bce1adb-6808-40df-8dd7-b0b2c6031547%40rivosinc.com/"
+     },
+     {
+      "n": 11,
+      "date": "2024-01-03",
+      "from": "Andrew Jones",
+      "url": "https://lore.kernel.org/all/20240103-77f6b0856efb7a9f4591c53b%40orel/"
+     },
+     {
+      "n": 14,
+      "date": "2024-01-03",
+      "from": "Andrew Jones",
+      "url": "https://lore.kernel.org/all/20240103-0c96ceea88523b7b946e4ba8%40orel/"
+     },
+     {
+      "n": 15,
+      "date": "2024-01-03",
+      "from": "Andrew Jones",
+      "url": "https://lore.kernel.org/all/20240103-e4221a773e12206048879101%40orel/"
+     },
+     {
+      "n": 16,
+      "date": "2024-01-03",
+      "from": "Leonardo Bras",
+      "url": "https://lore.kernel.org/all/ZZW5Y85OdibCu58h%40LeoBras/"
+     },
+     {
+      "n": 17,
+      "date": "2024-01-03",
+      "from": "Andrew Jones",
+      "url": "https://lore.kernel.org/all/20240103-4f92e1f7290975300ecc64ce%40orel/"
+     },
+     {
+      "n": 18,
+      "date": "2024-01-03",
+      "from": "Andrew Jones",
+      "url": "https://lore.kernel.org/all/20240103-d6e1246e0f45f602a32c5469%40orel/"
+     },
+     {
+      "n": 21,
+      "date": "2024-01-04",
+      "from": "Guo Ren",
+      "url": "https://lore.kernel.org/all/CAJF2gTTpi5A%2B9KP5EyH9qhD_fwuZrWpx6zdCJyG%2Biv0Ez5q-gw%40mail.gmail.com/"
+     },
+     {
+      "n": 23,
+      "date": "2024-01-04",
+      "from": "Guo Ren",
+      "url": "https://lore.kernel.org/all/CAJF2gTTT8QBEKtKOpriF%3Dc8Y3g5MmM23MZxN7JCa65MbKeKNOQ%40mail.gmail.com/"
+     },
+     {
+      "n": 31,
+      "date": "2024-01-05",
+      "from": "Andrew Jones",
+      "url": "https://lore.kernel.org/all/20240105-6dba80fb50413c0869b0beb3%40orel/"
+     },
+     {
+      "n": 33,
+      "date": "2024-01-08",
+      "from": "Andrew Jones",
+      "url": "https://lore.kernel.org/all/20240108-c47754d958917d5d5e1efc75%40orel/"
+     },
+     {
+      "n": 35,
+      "date": "2024-01-11",
+      "from": "Clément Léger",
+      "url": "https://lore.kernel.org/all/331610f6-9987-4d1b-8d57-f21311a43f5d%40rivosinc.com/"
+     },
+     {
+      "n": 36,
+      "date": "2024-01-11",
+      "from": "Andrew Jones",
+      "url": "https://lore.kernel.org/all/20240111-416377ebfcaff924b71fb419%40orel/"
+     },
+     {
+      "n": 39,
       "date": "2025-04-21",
       "from": "Alexandre Ghiti",
       "url": "https://lore.kernel.org/all/20250421142441.395849-1-alexghiti%40rivosinc.com/"
      },
      {
-      "n": 2,
+      "n": 40,
       "date": "2025-04-23",
       "from": "Andrea Parri",
       "url": "https://lore.kernel.org/all/aAkWT3AN8xDeASFf%40andrea/"
