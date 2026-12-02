@@ -37,12 +37,12 @@ import { commitAt, currentTable, firstRelease, tableCommits } from './kernel-git
 import { CURATED, LISTED_NOTES, SERIES_ALIASES } from './upstream-curated.mjs';
 import {
   BOT,
+  archiveParts,
   coverOf,
   groupSeries,
   isBulk,
   joinRenamed,
   iso,
-  loreId,
   parseAtom,
   parseMbox,
   personName,
@@ -58,6 +58,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA = path.join(ROOT, 'src', 'upstream-history.json');
 export const INDEX = path.join(ROOT, 'src', 'upstream-history-index.json');
 export const CACHE = path.join(ROOT, '.cache', 'upstream-history');
+export const LORE_ARCHIVE = 'https://lore.kernel.org';
 const USER_AGENT = 'riscv-isa-explorer upstream-history sync';
 const LORE_PAUSE_MS = 600; // lore is a shared, volunteer-run service
 
@@ -84,7 +85,7 @@ async function retrying(attempt, request) {
 export async function lore(url, { gz = false, fetchImpl = fetch } = {}) {
   const file = path.join(
     CACHE,
-    `lore-${safeName(url.replace(/^https:\/\/lore\.kernel\.org\//, ''))}`,
+    `lore-${safeName(url.replace(/^https:\/\/lore\.kernel\.org\//, '').replace(/^https:\/\//, ''))}`,
   );
   if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
   for (let attempt = 0; ; attempt += 1) {
@@ -106,21 +107,22 @@ export async function lore(url, { gz = false, fetchImpl = fetch } = {}) {
   }
 }
 
-/** The messages of the thread a lore link is in. */
+/** The messages of the thread a public-inbox link is in. */
 export async function thread(href) {
-  const id = loreId(href);
-  if (!id) return [];
-  const text = await lore(`https://lore.kernel.org/all/${encodeURIComponent(id)}/t.mbox.gz`, {
+  const parts = archiveParts(href);
+  if (!parts) return [];
+  const box = parts.origin === LORE_ARCHIVE ? 'all' : parts.list;
+  const text = await lore(`${parts.origin}/${box}/${encodeURIComponent(parts.id)}/t.mbox.gz`, {
     gz: true,
   });
   return text ? parseMbox(text) : [];
 }
 
-/** Patches posted before `until` whose subject matches the lore query. */
-export async function postings(query, until, list = 'linux-riscv') {
+/** Patches posted before `until` whose subject matches the public-inbox query. */
+export async function postings(query, until, list = 'linux-riscv', archive = LORE_ARCHIVE) {
   const out = [];
   for (let offset = 0; ; offset += 200) {
-    const url = `https://lore.kernel.org/${list}/?q=${encodeURIComponent(query)}&x=A&o=${offset}`;
+    const url = `${archive}/${list}/?q=${encodeURIComponent(query)}&x=A&o=${offset}`;
     const entries = parseAtom(await lore(url));
     out.push(...entries.filter((e) => e.date <= until && !BOT.test(e.author)));
     if (entries.length < 200) break;
@@ -148,15 +150,19 @@ async function linkedCoverTitle(message) {
  * not landed, with its versions, authors and review (#665). Null when none
  * was posted.
  */
-export async function pendingHistory(id, list = 'linux-riscv') {
+export async function pendingHistory(
+  id,
+  list = 'linux-riscv',
+  archive = LORE_ARCHIVE,
+  extraAliases = SERIES_ALIASES[id] ?? [],
+) {
   const now = new Date();
-  const aliases = SERIES_ALIASES[id] ?? [];
   const pooled = new Map();
-  for (const q of [`s:${id}`, ...aliases.map((a) => `s:"${a}"`)])
-    for (const p of await postings(q, now, list)) pooled.set(p.href, p);
+  for (const q of [`s:${id}`, ...extraAliases.map((a) => `s:"${a}"`)])
+    for (const p of await postings(q, now, list, archive)) pooled.set(p.href, p);
   const posts = [...pooled.values()].sort((a, b) => a.date - b.date);
   const groups = groupSeries(posts);
-  const [group, ...older] = seriesFor(groups, id, aliases);
+  const [group, ...older] = seriesFor(groups, id, extraAliases);
   if (!group) return null;
   const authors = new Set(group.postings.map((p) => p.author));
   const threads = [];
@@ -216,13 +222,16 @@ export function catalogueIds() {
 }
 
 /**
- * What differs between the projects whose history is collected: the list
- * their patches go to, the prefix their subjects carry, how a commit names
- * the series it was applied from, and their releases. Linux is the default;
- * scripts/sync_qemu_history.mjs passes QEMU's (#700).
+ * What differs between the projects whose history is collected: the archive
+ * base URL, the list their patches go to, the prefix their subjects carry, how
+ * a commit names the series it was applied from, and their releases. Linux is
+ * the default; scripts/sync_qemu_history.mjs passes QEMU's (#700) and
+ * scripts/sync_gcc_history.mjs passes GCC's (#708).
  */
 export const linuxProject = (linux) => ({
+  archive: LORE_ARCHIVE,
   list: 'linux-riscv',
+  fallbackList: 'all',
   prefix: /^\s*(riscv|risc-v)\s*:\s*/i,
   coverTitle: linkedCoverTitle,
   firstRelease: (sha) => firstRelease(linux, sha),
@@ -233,24 +242,33 @@ export async function seriesHistory(
   commit,
   { curated = null, linux, project = linuxProject(linux) },
 ) {
-  const { list } = project;
+  const { list, archive = LORE_ARCHIVE, fallbackList = null } = project;
   const message = commit.commit.message;
   const subject = message.split('\n')[0];
   const applied = new Date(commit.commit.committer.date);
+  const searchUntil = new Date(applied.getTime() + (project.searchSlackMs ?? 0));
   const pooled = new Map();
   const add = (found) => found.forEach((p) => pooled.set(p.href, p));
-  if (curated) add(await postings(`s:"${curated.title}"`, applied, 'all'));
+  if (curated)
+    add(await postings(`s:"${curated.title}"`, searchUntil, fallbackList ?? list, archive));
   else
     for (const id of commit.adds.filter((x) => x.length > 1))
-      add(await postings(`s:${id}`, applied, list));
+      add(await postings(`s:${id}`, searchUntil, list, archive));
   const ownTitle = title(subject).replace(project.prefix, '').replace(/"/g, '');
-  add(await postings(`s:"${ownTitle}"`, applied, curated ? 'all' : list));
+  add(
+    await postings(
+      `s:"${ownTitle}"`,
+      searchUntil,
+      curated ? (fallbackList ?? list) : list,
+      archive,
+    ),
+  );
   // The Link: trailer points into the thread that was applied, so its cover
   // letter names the series better than any search: a patch reposted inside a
   // larger series (scalar crypto, in "riscv: report more ISA extensions
   // through hwprobe") belongs to the series that carried it in (#665).
   const cover = curated ? null : await project.coverTitle(message);
-  if (cover) add(await postings(`s:"${cover.replace(/"/g, '')}"`, applied, list));
+  if (cover) add(await postings(`s:"${cover.replace(/"/g, '')}"`, searchUntil, list, archive));
   let posts = [...pooled.values()].sort((a, b) => a.date - b.date);
   let groups = groupSeries(posts);
   const byCover = cover ? selectLanded(groups, subject, cover) : null;
@@ -258,9 +276,10 @@ export async function seriesHistory(
     byCover && !byCover.partial ? byCover : selectLanded(groups, subject, curated?.title);
   // Not found on the project's list: the series may have gone to another one
   // (Linux perf work goes to linux-perf-users and lkml). Search everywhere.
-  if (!landed && !curated) {
-    add(await postings(`s:"${ownTitle}"`, applied, 'all'));
-    if (cover) add(await postings(`s:"${cover.replace(/"/g, '')}"`, applied, 'all'));
+  if (!landed && !curated && fallbackList) {
+    add(await postings(`s:"${ownTitle}"`, searchUntil, fallbackList, archive));
+    if (cover)
+      add(await postings(`s:"${cover.replace(/"/g, '')}"`, searchUntil, fallbackList, archive));
     posts = [...pooled.values()].sort((a, b) => a.date - b.date);
     groups = groupSeries(posts);
     const again = cover ? selectLanded(groups, subject, cover) : null;

@@ -1,0 +1,5214 @@
+{
+ "series": {
+  "006e90e13441": {
+   "commit": {
+    "sha": "006e90e13441",
+    "subject": "RISC-V: Initial RV64E and LP64E support",
+    "applied": "2023-11-27",
+    "committer": "Tsukasa OI"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: Initial RV64E and LP64E support",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Tsukasa OI",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Tsukasa OI"
+    ]
+   },
+   "versions": [
+    {
+     "version": "RFC v1",
+     "date": "2023-10-22",
+     "author": "Tsukasa OI",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/e302a7008b07633f19c308d495968dba5f00f147.1697946445.git.research_trasio@irq.a4lg.com/"
+    },
+    {
+     "version": "v1",
+     "date": "2023-11-24",
+     "author": "Tsukasa OI",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/cover.1700821042.git.research_trasio@irq.a4lg.com/"
+    }
+   ],
+   "review": {
+    "replies": 3,
+    "people": 3
+   },
+   "earlier": [
+    {
+     "date": "2022-07-13",
+     "title": "RISC-V: Add support for RV64E/lp64e",
+     "authors": [
+      "Palmer Dabbelt"
+     ],
+     "postings": 1
+    }
+   ],
+   "firstPatch": "2022-07-13",
+   "adds": [
+    "RV64E"
+   ],
+   "ai": null
+  },
+  "077cdc9dc0ff": {
+   "commit": {
+    "sha": "077cdc9dc0ff",
+    "subject": "RISC-V: Add minimal support of double trap extension 1.0",
+    "applied": "2025-05-29",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Add minimal support of double trap extension 1.0",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jerry Zhang Jian",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jerry Zhang Jian"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-05-22",
+     "author": "Jerry Zhang Jian",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250522062134.92715-1-jerry.zhangjian@sifive.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2025-05-25",
+     "author": "Jerry Zhang Jian",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250525150523.60935-1-jerry.zhangjian@sifive.com/"
+    },
+    {
+     "version": "v3",
+     "date": "2025-05-28",
+     "author": "Jerry Zhang Jian",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250528021736.46588-1-jerry.zhangjian@sifive.com/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [
+    {
+     "date": "2024-11-28",
+     "title": "RISC-V: Minimal support for ssdbltrp and smdbltrp extension.",
+     "authors": [
+      "Dongyan Chen"
+     ],
+     "postings": 2
+    }
+   ],
+   "firstPatch": "2024-11-28",
+   "adds": [
+    "Smdbltrp",
+    "Ssdbltrp"
+   ],
+   "ai": null
+  },
+  "07e3ed74a2b6": {
+   "commit": {
+    "sha": "07e3ed74a2b6",
+    "subject": "[PATCH v2] RISC-V: Add svbare extension.",
+    "applied": "2025-06-04",
+    "committer": "Jeff Law"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Add svbare extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Dongyan Chen",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Dongyan Chen"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-05-29",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250529132752.245251-1-chendongyan@isrc.iscas.ac.cn/"
+    },
+    {
+     "version": "v2",
+     "date": "2025-06-03",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250603012002.12274-1-chendongyan@isrc.iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 4,
+    "people": 2
+   },
+   "earlier": [],
+   "firstPatch": "2025-05-29",
+   "adds": [
+    "Svbare"
+   ],
+   "ai": null
+  },
+  "0962bff477a3": {
+   "commit": {
+    "sha": "0962bff477a3",
+    "subject": "RISC-V: Add implied defines of Zk, Zkn and Zks",
+    "applied": "2021-12-03",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "12",
+    "date": "2022-05-06"
+   },
+   "title": ": add implied defines of Zk, Zkn and Zks",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "SiYu Wu",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "siyu"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2021-10-31",
+     "author": "siyu",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20211031093445.1414518-18-siyu@isrc.iscas.ac.cn/"
+    },
+    {
+     "version": "v2",
+     "date": "2021-11-22",
+     "author": "siyu",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20211122081910.1545117-3-siyu@isrc.iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 8,
+    "people": 3
+   },
+   "earlier": [],
+   "firstPatch": "2021-10-31",
+   "adds": [
+    "Zk",
+    "Zkn",
+    "Zks"
+   ],
+   "ai": null
+  },
+  "09baee1ab152": {
+   "commit": {
+    "sha": "09baee1ab152",
+    "subject": "RISC-V: Add RV32E support.",
+    "applied": "2018-05-18",
+    "committer": "Jim Wilson"
+   },
+   "release": {
+    "version": "9",
+    "date": "2019-05-03"
+   },
+   "title": "RISC-V: Add RV32E support.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Kito Cheng",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jim Wilson"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2018-05-18",
+     "author": "Jim Wilson",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20180518225441.31684-1-jimw@sifive.com/"
+    }
+   ],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "earlier": [],
+   "firstPatch": "2018-05-18",
+   "adds": [
+    "RV32E"
+   ],
+   "ai": null
+  },
+  "09cae7507d9e": {
+   "commit": {
+    "sha": "09cae7507d9e",
+    "subject": "RISC-V Port: gcc",
+    "applied": "2017-02-06",
+    "committer": "Palmer Dabbelt"
+   },
+   "release": {
+    "version": "7",
+    "date": "2017-05-02"
+   },
+   "title": "RISC-V Port: gcc",
+   "partial": false,
+   "curated": true,
+   "people": {
+    "author": "Palmer Dabbelt",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Palmer Dabbelt"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2017-01-12",
+     "author": "Palmer Dabbelt",
+     "resends": 2,
+     "href": "https://inbox.sourceware.org/gcc-patches/20170112023038.13449-7-palmer@dabbelt.com/"
+    }
+   ],
+   "review": {
+    "replies": 45,
+    "people": 12
+   },
+   "earlier": [],
+   "firstPatch": "2017-01-12",
+   "adds": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "M",
+    "RV32I",
+    "RV64I"
+   ],
+   "ai": null
+  },
+  "0ac323238e91": {
+   "commit": {
+    "sha": "0ac323238e91",
+    "subject": "RISC-V: Add Ztso atomic mappings",
+    "applied": "2023-08-10",
+    "committer": "Patrick O'Neill"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: Add proposed Ztso atomic mappings",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Patrick O'Neill",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Patrick O'Neill"
+    ]
+   },
+   "versions": [
+    {
+     "version": "RFC v1",
+     "date": "2023-05-05",
+     "author": "Patrick O'Neill",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230505171256.1380528-1-patrick@rivosinc.com/"
+    },
+    {
+     "version": "RFC v2",
+     "date": "2023-07-17",
+     "author": "Patrick O'Neill",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230717212836.23056-1-patrick@rivosinc.com/"
+    },
+    {
+     "version": "v3",
+     "date": "2023-08-08",
+     "author": "Patrick O'Neill",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230808215214.19929-1-patrick@rivosinc.com/"
+    }
+   ],
+   "review": {
+    "replies": 8,
+    "people": 5
+   },
+   "earlier": [
+    {
+     "date": "2022-03-15",
+     "title": "RISC-V: Implement ZTSO extension.",
+     "authors": [
+      "shihua"
+     ],
+     "postings": 1
+    }
+   ],
+   "firstPatch": "2022-03-15",
+   "adds": [
+    "Ztso"
+   ],
+   "ai": null
+  },
+  "0cbace3b142c": {
+   "commit": {
+    "sha": "0cbace3b142c",
+    "subject": "RISC-V: Add augmented hypervisor series extensions.",
+    "applied": "2025-05-14",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Add augmented hypervisor series extensions.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jiawei",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jiawei"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-05-13",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250513035521.654554-1-jiawei@iscas.ac.cn/"
+    },
+    {
+     "version": "v2",
+     "date": "2025-05-13",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250513062729.1162620-1-jiawei@iscas.ac.cn/"
+    },
+    {
+     "version": "v3",
+     "date": "2025-05-13",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250513072342.1172989-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 2,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2025-05-13",
+   "adds": [
+    "Sha",
+    "Shcounterenw",
+    "Shgatpa",
+    "Shtvala",
+    "Shvsatpa",
+    "Shvstvala",
+    "Shvstvecd"
+   ],
+   "ai": null
+  },
+  "0cd11d301013": {
+   "commit": {
+    "sha": "0cd11d301013",
+    "subject": "RISC-V: Add h extension support",
+    "applied": "2022-10-26",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "13",
+    "date": "2023-04-26"
+   },
+   "title": "RISC-V: Add h extension support",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Kito Cheng",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Kito Cheng"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2022-10-24",
+     "author": "Kito Cheng",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20221024095530.16284-1-kito.cheng@sifive.com/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2022-10-24",
+   "adds": [
+    "H"
+   ],
+   "ai": null
+  },
+  "11c2453a16b7": {
+   "commit": {
+    "sha": "11c2453a16b7",
+    "subject": "RISC-V: Add basic support for the Zacas extension",
+    "applied": "2024-07-30",
+    "committer": "Patrick O'Neill"
+   },
+   "release": {
+    "version": "15",
+    "date": "2025-04-25"
+   },
+   "title": "RISC-V: Add basic support for the Zacas extension",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Gianluca Guida",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [
+     "Andrea Parri"
+    ],
+    "seriesAuthors": [
+     "Patrick O'Neill"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2024-07-03",
+     "author": "Patrick O'Neill",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240703181600.268160-1-patrick@rivosinc.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2024-07-24",
+     "author": "Patrick O'Neill",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240724001544.1359640-1-patrick@rivosinc.com/"
+    },
+    {
+     "version": "v3",
+     "date": "2024-07-29",
+     "author": "Patrick O'Neill",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240729221346.3306469-1-patrick@rivosinc.com/"
+    }
+   ],
+   "review": {
+    "replies": 7,
+    "people": 3
+   },
+   "earlier": [
+    {
+     "date": "2024-01-02",
+     "title": "RISC-V: Implement ZACAS extensions",
+     "authors": [
+      "trdthg47"
+     ],
+     "postings": 1
+    }
+   ],
+   "firstPatch": "2024-01-02",
+   "adds": [
+    "Zacas"
+   ],
+   "ai": null
+  },
+  "149e217033f0": {
+   "commit": {
+    "sha": "149e217033f0",
+    "subject": "RISC-V: Minimal support of bitmanip extension",
+    "applied": "2021-10-25",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "12",
+    "date": "2022-05-06"
+   },
+   "title": "RISC-V: Minimal support of bitmanip extension",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Kito Cheng",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Kito Cheng"
+    ]
+   },
+   "versions": [
+    {
+     "version": "RFC v1",
+     "date": "2021-09-23",
+     "author": "Kito Cheng",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20210923075731.50125-2-kito.cheng@sifive.com/"
+    }
+   ],
+   "review": {
+    "replies": 8,
+    "people": 3
+   },
+   "earlier": [],
+   "firstPatch": "2021-09-23",
+   "adds": [
+    "Zba",
+    "Zbb",
+    "Zbc",
+    "Zbs"
+   ],
+   "ai": null
+  },
+  "17c22f466162": {
+   "commit": {
+    "sha": "17c22f466162",
+    "subject": "RISC-V: Minimal support for ZC* extensions.",
+    "applied": "2023-08-14",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: Minimal support for ZC extensions.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jiawei",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jiawei",
+     "Fei Gao"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2023-04-06",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230406062118.47431-2-jiawei@iscas.ac.cn/"
+    },
+    {
+     "version": "v1",
+     "date": "2023-04-25",
+     "author": "Fei Gao",
+     "resends": 1,
+     "href": "https://inbox.sourceware.org/gcc-patches/2023042517521544840938@eswincomputing.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2023-06-07",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230607125641.727633-2-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 7,
+    "people": 2
+   },
+   "earlier": [],
+   "firstPatch": "2023-04-06",
+   "adds": [
+    "Zca",
+    "Zcb",
+    "Zcd",
+    "Zce",
+    "Zcf",
+    "Zcmp",
+    "Zcmt"
+   ],
+   "ai": null
+  },
+  "1ddf65c5fc6b": {
+   "commit": {
+    "sha": "1ddf65c5fc6b",
+    "subject": "[PATCH] RISC-V: Add Zvfbfmin extension to the -march= option",
+    "applied": "2023-12-15",
+    "committer": "Jeff Law"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: Add Zvfbfmin extension to the -march= option",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Xiao Zeng",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Xiao Zeng"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2023-12-13",
+     "author": "Xiao Zeng",
+     "resends": 1,
+     "href": "https://inbox.sourceware.org/gcc-patches/20231213032451.8054-1-zengxiao@eswincomputing.com/"
+    }
+   ],
+   "review": {
+    "replies": 2,
+    "people": 2
+   },
+   "earlier": [],
+   "firstPatch": "2023-12-13",
+   "adds": [
+    "Zvfbfmin"
+   ],
+   "ai": null
+  },
+  "23c738bcba78": {
+   "commit": {
+    "sha": "23c738bcba78",
+    "subject": "RISC-V: Add mininal support for Zicbo[mzp]",
+    "applied": "2022-05-24",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "13",
+    "date": "2023-04-26"
+   },
+   "title": "RISC-V: Add mininal support for Zicbo[mzp]",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "ShiYulong",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "yulong",
+     "shiyulong"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2022-03-04",
+     "author": "yulong",
+     "resends": 1,
+     "href": "https://inbox.sourceware.org/gcc-patches/20220304024955.25201-2-yulong@nj.iscas.ac.cn/"
+    },
+    {
+     "version": "v3",
+     "date": "2022-05-09",
+     "author": "shiyulong",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20220509022939.21636-1-shiyulong@iscas.ac.cn/"
+    },
+    {
+     "version": "v4",
+     "date": "2022-05-10",
+     "author": "shiyulong",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20220510032526.11560-1-shiyulong@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 7,
+    "people": 3
+   },
+   "earlier": [],
+   "firstPatch": "2022-03-04",
+   "adds": [
+    "Zicbom",
+    "Zicbop",
+    "Zicboz"
+   ],
+   "ai": null
+  },
+  "272f920b78f5": {
+   "commit": {
+    "sha": "272f920b78f5",
+    "subject": "RISC-V: Add ZVFHMIN extension to the -march= option",
+    "applied": "2023-05-29",
+    "committer": "Pan Li"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: Add ZVFHMIN extension to the -march= option",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Pan Li",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "pan2.li"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2023-05-25",
+     "author": "pan2.li",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230525124607.787654-1-pan2.li@intel.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2023-05-29",
+     "author": "pan2.li",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230529022403.99048-1-pan2.li@intel.com/"
+    }
+   ],
+   "review": {
+    "replies": 2,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2023-05-25",
+   "adds": [
+    "Zvfhmin"
+   ],
+   "ai": null
+  },
+  "2a90c41a1310": {
+   "commit": {
+    "sha": "2a90c41a1310",
+    "subject": "RISC-V: Add support for B standard extension",
+    "applied": "2024-07-10",
+    "committer": "Edwin Lu"
+   },
+   "release": {
+    "version": "15",
+    "date": "2025-04-25"
+   },
+   "title": "RISC-V: Add support for B standard extension",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Edwin Lu",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Edwin Lu"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2024-02-06",
+     "author": "Edwin Lu",
+     "resends": 1,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240206173843.4007731-1-ewlu@rivosinc.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2024-07-09",
+     "author": "Edwin Lu",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240709174445.575936-2-ewlu@rivosinc.com/"
+    }
+   ],
+   "review": {
+    "replies": 4,
+    "people": 3
+   },
+   "earlier": [],
+   "firstPatch": "2024-02-06",
+   "adds": [
+    "B"
+   ],
+   "ai": null
+  },
+  "30699b999e94": {
+   "commit": {
+    "sha": "30699b999e94",
+    "subject": "[PATCH v10] RISC-V: Add support for the Zfa extension",
+    "applied": "2023-08-25",
+    "committer": "Jeff Law"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: Add support for experimental zfa extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jin Ma",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jin Ma",
+     "Tsukasa OI"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v6",
+     "date": "2023-03-10",
+     "author": "Jin Ma",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230310124053.164-1-jinma@linux.alibaba.com/"
+    },
+    {
+     "version": "v1",
+     "date": "2023-08-14",
+     "author": "Tsukasa OI",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/644737e9d806d1c9f9e5770153780efe8fc363ae.1691991126.git.research_trasio@irq.a4lg.com/"
+    },
+    {
+     "version": "v10",
+     "date": "2023-08-14",
+     "author": "Jin Ma",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230814055033.1995-1-jinma@linux.alibaba.com/"
+    }
+   ],
+   "review": {
+    "replies": 8,
+    "people": 4
+   },
+   "earlier": [
+    {
+     "date": "2023-01-11",
+     "title": "Add 'Zfa' extension according to riscv-isa-manual",
+     "authors": [
+      "jinma",
+      "Jin Ma"
+     ],
+     "postings": 5
+    }
+   ],
+   "firstPatch": "2023-01-11",
+   "adds": [
+    "Zfa"
+   ],
+   "ai": null
+  },
+  "35224ead6373": {
+   "commit": {
+    "sha": "35224ead6373",
+    "subject": "[PATCH 1/1] RISC-V: Add Zfbfmin extension to the -march= option",
+    "applied": "2024-05-06",
+    "committer": "Jeff Law"
+   },
+   "release": {
+    "version": "15",
+    "date": "2025-04-25"
+   },
+   "title": "RISC-V: Add 'Zfbfmin' extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Xiao Zeng",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jin Ma",
+     "Xiao Zeng"
+    ]
+   },
+   "versions": [
+    {
+     "version": "RFC v1",
+     "date": "2023-09-19",
+     "author": "Jin Ma",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230919084625.2183-1-jinma@linux.alibaba.com/"
+    },
+    {
+     "version": "v1",
+     "date": "2024-04-12",
+     "author": "Xiao Zeng",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240412033239.77071-1-zengxiao@eswincomputing.com/"
+    }
+   ],
+   "review": {
+    "replies": 6,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2023-09-19",
+   "adds": [
+    "Zfbfmin"
+   ],
+   "ai": null
+  },
+  "37f0e8395c27": {
+   "commit": {
+    "sha": "37f0e8395c27",
+    "subject": "RISC-V: Support Sstvala extension.",
+    "applied": "2025-06-05",
+    "committer": "Jiawei"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Support Sstvala extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jiawei",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jiawei"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-06-05",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250605061951.628775-6-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2025-06-05",
+   "adds": [
+    "Sstvala"
+   ],
+   "ai": null
+  },
+  "38dd4e26e07c": {
+   "commit": {
+    "sha": "38dd4e26e07c",
+    "subject": "RISC-V: Add Zvfbfwma extension to the -march= option",
+    "applied": "2024-05-16",
+    "committer": "Xiao Zeng"
+   },
+   "release": {
+    "version": "15",
+    "date": "2025-04-25"
+   },
+   "title": "RISC-V: Add Zvfbfwma extension to the -march= option",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Xiao Zeng",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Xiao Zeng"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2024-05-15",
+     "author": "Xiao Zeng",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240515054029.52476-1-zengxiao@eswincomputing.com/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2024-05-15",
+   "adds": [
+    "Zvfbfwma"
+   ],
+   "ai": null
+  },
+  "4053d295fdd8": {
+   "commit": {
+    "sha": "4053d295fdd8",
+    "subject": "RISC-V: Add stub support for existing extensions (privileged)",
+    "applied": "2023-08-29",
+    "committer": "Tsukasa OI"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: Add stub support for existing extensions (privileged)",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Tsukasa OI",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Tsukasa OI"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2023-08-12",
+     "author": "Tsukasa OI",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/07367d2034ca205f0476a4988f488586c0c62bb7.1691809036.git.research_trasio@irq.a4lg.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2023-08-14",
+     "author": "Tsukasa OI",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/c79e0c5a7c28518b41ac5d33c7817d921c91fadd.1691993380.git.research_trasio@irq.a4lg.com/"
+    },
+    {
+     "version": "v3",
+     "date": "2023-08-29",
+     "author": "Tsukasa OI",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/19d23833ccf469122fa93a35b7f1c369012034b2.1693280368.git.research_trasio@irq.a4lg.com/"
+    }
+   ],
+   "review": {
+    "replies": 4,
+    "people": 1
+   },
+   "earlier": [
+    {
+     "date": "2022-11-18",
+     "title": "RISC-V: Add support for AIA ISA extensions (Ssaia and Smaia)",
+     "authors": [
+      "Christoph Muellner"
+     ],
+     "postings": 2
+    }
+   ],
+   "firstPatch": "2022-11-18",
+   "adds": [
+    "Smaia",
+    "Smepmp",
+    "Smstateen",
+    "Ssaia",
+    "Sscofpmf",
+    "Ssstateen",
+    "Sstc",
+    "Svpbmt"
+   ],
+   "ai": null
+  },
+  "5a98afec536c": {
+   "commit": {
+    "sha": "5a98afec536c",
+    "subject": "RISC-V: Add ZVFH extension to the -march= option",
+    "applied": "2023-05-31",
+    "committer": "Pan Li"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: Add ZVFH extension to the -march= option",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Pan Li",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "pan2.li"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2023-05-31",
+     "author": "pan2.li",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230531065806.1822850-1-pan2.li@intel.com/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2023-05-31",
+   "adds": [
+    "Zvfh"
+   ],
+   "ai": null
+  },
+  "5c18df44fd13": {
+   "commit": {
+    "sha": "5c18df44fd13",
+    "subject": "RISC-V: Add minimal support for 7 new unprivileged extensions",
+    "applied": "2024-02-01",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: Add minimal support for 7 new unprivileged extensions",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Monk Chiang",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Monk Chiang"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2024-02-01",
+     "author": "Monk Chiang",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240201082826.68576-1-monk.chiang@sifive.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2024-02-01",
+     "author": "Monk Chiang",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240201091418.81874-1-monk.chiang@sifive.com/"
+    }
+   ],
+   "review": {
+    "replies": 3,
+    "people": 2
+   },
+   "earlier": [],
+   "firstPatch": "2024-02-01",
+   "adds": [
+    "Za128rs",
+    "Za64rs",
+    "Zic64b",
+    "Ziccamoa",
+    "Ziccif",
+    "Zicclsm",
+    "Ziccrse"
+   ],
+   "ai": null
+  },
+  "6a2a0ab8b71e": {
+   "commit": {
+    "sha": "6a2a0ab8b71e",
+    "subject": "RISC-V: Support Sscounterenw extension.",
+    "applied": "2025-06-05",
+    "committer": "Jiawei"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Support Sscounterenw extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jiawei",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jiawei"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-06-05",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250605061951.628775-5-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2025-06-05",
+   "adds": [
+    "Sscounterenw"
+   ],
+   "ai": null
+  },
+  "730a801f950e": {
+   "commit": {
+    "sha": "730a801f950e",
+    "subject": "RISC-V: Add the Zihpm and Zicntr extensions",
+    "applied": "2024-01-19",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: Add the Zihpm and Zicntr extensions",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Palmer Dabbelt",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Palmer Dabbelt"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2022-11-09",
+     "author": "Palmer Dabbelt",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20221109030036.19175-1-palmer@rivosinc.com/"
+    }
+   ],
+   "review": {
+    "replies": 6,
+    "people": 3
+   },
+   "earlier": [],
+   "firstPatch": "2022-11-09",
+   "adds": [
+    "Zicntr",
+    "Zihpm"
+   ],
+   "ai": null
+  },
+  "77e8e405a770": {
+   "commit": {
+    "sha": "77e8e405a770",
+    "subject": "RISC-V: Support Zmmul extension",
+    "applied": "2022-09-05",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "13",
+    "date": "2023-04-26"
+   },
+   "title": "RISC-V:Add support for ZMMUL extension",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "LiaoShihua",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "shihua"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2022-02-14",
+     "author": "shihua",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20220214022554.1590-1-shihua@iscas.ac.cn/"
+    },
+    {
+     "version": "v3",
+     "date": "2022-07-11",
+     "author": "shihua",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20220711071435.1851-1-shihua@iscas.ac.cn/"
+    },
+    {
+     "version": "v4",
+     "date": "2022-07-12",
+     "author": "shihua",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20220712091304.435-1-shihua@iscas.ac.cn/"
+    },
+    {
+     "version": "v5",
+     "date": "2022-07-13",
+     "author": "shihua",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20220713021326.1235-1-shihua@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 7,
+    "people": 2
+   },
+   "earlier": [],
+   "firstPatch": "2022-02-14",
+   "adds": [
+    "Zmmul"
+   ],
+   "ai": null
+  },
+  "7b2b2e3d660e": {
+   "commit": {
+    "sha": "7b2b2e3d660e",
+    "subject": "RISC-V: Add support for Zabha extension",
+    "applied": "2024-07-03",
+    "committer": "Patrick O'Neill"
+   },
+   "release": {
+    "version": "15",
+    "date": "2025-04-25"
+   },
+   "title": "RISC-V: Add mininal support for zabha extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Gianluca Guida",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [
+     "Andrea Parri"
+    ],
+    "seriesAuthors": [
+     "shiyulong",
+     "Patrick O'Neill"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2024-02-06",
+     "author": "shiyulong",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240206091747.3310811-1-shiyulong@iscas.ac.cn/"
+    },
+    {
+     "version": "v1",
+     "date": "2024-06-25",
+     "author": "Patrick O'Neill",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240625220655.2363638-1-patrick@rivosinc.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2024-07-03",
+     "author": "Patrick O'Neill",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240703010514.3264266-1-patrick@rivosinc.com/"
+    }
+   ],
+   "review": {
+    "replies": 6,
+    "people": 4
+   },
+   "earlier": [],
+   "firstPatch": "2024-02-06",
+   "adds": [
+    "Zabha"
+   ],
+   "ai": null
+  },
+  "7c521f6751e4": {
+   "commit": {
+    "sha": "7c521f6751e4",
+    "subject": "RISC-V: Add support for vector crypto extensions",
+    "applied": "2023-07-03",
+    "committer": "Philipp Tomsich"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: Add support for vector crypto extensions",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Christoph Müllner",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Christoph Muellner"
+    ]
+   },
+   "versions": [
+    {
+     "version": "RFC v1",
+     "date": "2022-12-21",
+     "author": "Christoph Muellner",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20221221183103.3800844-1-christoph.muellner@vrull.eu/"
+    },
+    {
+     "version": "v2",
+     "date": "2023-07-03",
+     "author": "Christoph Muellner",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230703110742.3134160-1-christoph.muellner@vrull.eu/"
+    }
+   ],
+   "review": {
+    "replies": 5,
+    "people": 4
+   },
+   "earlier": [],
+   "firstPatch": "2022-12-21",
+   "adds": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkg",
+    "Zvkn",
+    "Zvknc",
+    "Zvkned",
+    "Zvkng",
+    "Zvknha",
+    "Zvknhb",
+    "Zvks",
+    "Zvksc",
+    "Zvksed",
+    "Zvksg",
+    "Zvksh",
+    "Zvkt"
+   ],
+   "ai": null
+  },
+  "7e5f5fd101f8": {
+   "commit": {
+    "sha": "7e5f5fd101f8",
+    "subject": "RISC-V: Minimal support for ssnpm, smnpm and smmpm extensions.",
+    "applied": "2025-05-12",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Minimal support for ssnpm, smnpm and smmpm extensions.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Dongyan Chen",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Dongyan Chen"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-03-17",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250317113024.891778-1-chendongyan@isrc.iscas.ac.cn/"
+    },
+    {
+     "version": "v4",
+     "date": "2025-05-12",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250512084921.21217-1-chendongyan@isrc.iscas.ac.cn/"
+    },
+    {
+     "version": "v5",
+     "date": "2025-05-12",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250512091924.28368-1-chendongyan@isrc.iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 5,
+    "people": 3
+   },
+   "earlier": [],
+   "firstPatch": "2025-03-17",
+   "adds": [
+    "Smmpm",
+    "Smnpm",
+    "Ssnpm",
+    "Sspm",
+    "Supm"
+   ],
+   "ai": null
+  },
+  "7f1ee8547078": {
+   "commit": {
+    "sha": "7f1ee8547078",
+    "subject": "[PATCH] RISC-V: Add smcntrpmf extension.",
+    "applied": "2025-06-02",
+    "committer": "Jeff Law"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Add smcntrpmf extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Dongyan Chen",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Dongyan Chen"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-05-29",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250529114418.8877-1-chendongyan@isrc.iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2025-05-29",
+   "adds": [
+    "Smcntrpmf"
+   ],
+   "ai": null
+  },
+  "805a052d0083": {
+   "commit": {
+    "sha": "805a052d0083",
+    "subject": "RISC-V: Add Zicfilp ISA extension.",
+    "applied": "2025-01-17",
+    "committer": "Monk Chiang"
+   },
+   "release": {
+    "version": "15",
+    "date": "2025-04-25"
+   },
+   "title": "RISC-V: Add Zicfilp ISA extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Monk Chiang",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Monk Chiang"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2024-11-15",
+     "author": "Monk Chiang",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20241115105310.37285-2-monk.chiang@sifive.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2025-01-13",
+     "author": "Monk Chiang",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250113075645.117224-2-monk.chiang@sifive.com/"
+    },
+    {
+     "version": "v3",
+     "date": "2025-01-15",
+     "author": "Monk Chiang",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250115075347.61344-2-monk.chiang@sifive.com/"
+    },
+    {
+     "version": "v4",
+     "date": "2025-01-16",
+     "author": "Monk Chiang",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250116003524.84399-2-monk.chiang@sifive.com/"
+    },
+    {
+     "version": "v5",
+     "date": "2025-01-16",
+     "author": "Monk Chiang",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250116081334.95540-2-monk.chiang@sifive.com/"
+    }
+   ],
+   "review": {
+    "replies": 15,
+    "people": 6
+   },
+   "earlier": [],
+   "firstPatch": "2024-11-15",
+   "adds": [
+    "Zicfilp"
+   ],
+   "ai": null
+  },
+  "82126b26d17e": {
+   "commit": {
+    "sha": "82126b26d17e",
+    "subject": "[PATCH] RISC-V: Minimal support for sdtrig and ssstrict extensions.",
+    "applied": "2025-05-06",
+    "committer": "Jeff Law"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Minimal support for sdtrig and ssstrict extensions.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Dongyan Chen",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Dongyan Chen"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-04-18",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250418084737.653028-1-chendongyan@isrc.iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2025-04-18",
+   "adds": [
+    "Sdtrig",
+    "Ssstrict"
+   ],
+   "ai": null
+  },
+  "86654b2cc167": {
+   "commit": {
+    "sha": "86654b2cc167",
+    "subject": "RISC-V: Recognized Svinval and Svnapot extensions",
+    "applied": "2022-10-26",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "13",
+    "date": "2023-04-26"
+   },
+   "title": "RISC-V: Recognized Svinval and Svnapot extensions",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Monk Chiang",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Monk Chiang"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2022-10-25",
+     "author": "Monk Chiang",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20221025061733.41146-1-monk.chiang@sifive.com/"
+    }
+   ],
+   "review": {
+    "replies": 3,
+    "people": 2
+   },
+   "earlier": [],
+   "firstPatch": "2022-10-25",
+   "adds": [
+    "Svinval",
+    "Svnapot"
+   ],
+   "ai": null
+  },
+  "8e1f06d1d1c8": {
+   "commit": {
+    "sha": "8e1f06d1d1c8",
+    "subject": "RISC-V: Support Ssu64xl extension.",
+    "applied": "2025-06-05",
+    "committer": "Jiawei"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Support Ssu64xl extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jiawei",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jiawei"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-06-05",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250605061951.628775-8-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2025-06-05",
+   "adds": [
+    "Ssu64xl"
+   ],
+   "ai": null
+  },
+  "9448428b6871": {
+   "commit": {
+    "sha": "9448428b6871",
+    "subject": "RISC-V: Update crypto vector ISA info with latest spec",
+    "applied": "2023-12-04",
+    "committer": "Fei Gao"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: Update crypto vector ISA info with latest spec",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Feng Wang",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Feng Wang"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2023-11-30",
+     "author": "Feng Wang",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20231130061652.1382-1-wangfeng@eswincomputing.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2023-12-04",
+     "author": "Feng Wang",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20231204064319.30859-1-wangfeng@eswincomputing.com/"
+    }
+   ],
+   "review": {
+    "replies": 3,
+    "people": 2
+   },
+   "earlier": [],
+   "firstPatch": "2023-11-30",
+   "adds": [
+    "Zvkb"
+   ],
+   "ai": null
+  },
+  "974b079741f9": {
+   "commit": {
+    "sha": "974b079741f9",
+    "subject": "[PATCH] RISC-V: Minimal support for zama16b extension.",
+    "applied": "2025-05-07",
+    "committer": "Jeff Law"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Minimal support for zama16b extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Dongyan Chen",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Dongyan Chen"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-04-18",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250418084627.652743-1-chendongyan@isrc.iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2025-04-18",
+   "adds": [
+    "Zama16b"
+   ],
+   "ai": null
+  },
+  "a1a6b912b5f9": {
+   "commit": {
+    "sha": "a1a6b912b5f9",
+    "subject": "RISC-V: Add Zawrs ISA extension support",
+    "applied": "2022-11-02",
+    "committer": "Philipp Tomsich"
+   },
+   "release": {
+    "version": "13",
+    "date": "2023-04-26"
+   },
+   "title": "RISC-V: Add Zawrs ISA extension support",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Christoph Müllner",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Christoph Muellner"
+    ]
+   },
+   "versions": [
+    {
+     "version": "RFC v1",
+     "date": "2022-06-01",
+     "author": "Christoph Muellner",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20220601153510.3683472-1-cmuellner@gcc.gnu.org/"
+    },
+    {
+     "version": "v1",
+     "date": "2022-10-27",
+     "author": "Christoph Muellner",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20221027181125.1658982-1-christoph.muellner@vrull.eu/"
+    }
+   ],
+   "review": {
+    "replies": 6,
+    "people": 3
+   },
+   "earlier": [],
+   "firstPatch": "2022-06-01",
+   "adds": [
+    "Zawrs"
+   ],
+   "ai": null
+  },
+  "a3c4f30ecfc4": {
+   "commit": {
+    "sha": "a3c4f30ecfc4",
+    "subject": "RISC-V: Support Sstvecd extension.",
+    "applied": "2025-06-05",
+    "committer": "Jiawei"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Support Sstvecd extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jiawei",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jiawei"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-06-05",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250605061951.628775-7-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2025-06-05",
+   "adds": [
+    "Sstvecd"
+   ],
+   "ai": null
+  },
+  "a84b388c84aa": {
+   "commit": {
+    "sha": "a84b388c84aa",
+    "subject": "RISC-V: Support Ssccptr extension.",
+    "applied": "2025-06-05",
+    "committer": "Jiawei"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Support Ssccptr extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jiawei",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jiawei"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-06-05",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250605061951.628775-4-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2025-06-05",
+   "adds": [
+    "Ssccptr"
+   ],
+   "ai": null
+  },
+  "ad0518d97cfc": {
+   "commit": {
+    "sha": "ad0518d97cfc",
+    "subject": "RISC-V: Recognized zihintntl extensions",
+    "applied": "2023-07-14",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: Recognized zihintntl extensions",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Monk Chiang",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Monk Chiang"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2023-07-13",
+     "author": "Monk Chiang",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230713053856.101950-1-monk.chiang@sifive.com/"
+    }
+   ],
+   "review": {
+    "replies": 2,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2023-07-13",
+   "adds": [
+    "Zihintntl"
+   ],
+   "ai": null
+  },
+  "add31efdc7b0": {
+   "commit": {
+    "sha": "add31efdc7b0",
+    "subject": "RISC-V: Add option defines for Scalar Cryptography",
+    "applied": "2021-12-03",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "12",
+    "date": "2022-05-06"
+   },
+   "title": "RISC-V: Add option defines for Scalar Cryptography",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "SiYu Wu",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "siyu"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v2",
+     "date": "2021-11-22",
+     "author": "siyu",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20211122081910.1545117-2-siyu@isrc.iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 4,
+    "people": 2
+   },
+   "earlier": [
+    {
+     "date": "2021-10-31",
+     "title": ": add testcases for Zknd and Zkne",
+     "authors": [
+      "siyu"
+     ],
+     "postings": 1
+    },
+    {
+     "date": "2021-10-31",
+     "title": ": add testcases for Zbkx",
+     "authors": [
+      "siyu"
+     ],
+     "postings": 1
+    }
+   ],
+   "firstPatch": "2021-10-31",
+   "adds": [
+    "Zbkb",
+    "Zbkc",
+    "Zbkx",
+    "Zknd",
+    "Zkne",
+    "Zknh",
+    "Zkr",
+    "Zksed",
+    "Zksh",
+    "Zkt"
+   ],
+   "ai": null
+  },
+  "aed2a447c7ff": {
+   "commit": {
+    "sha": "aed2a447c7ff",
+    "subject": "[PATCH] RISC-V: Recognized svadu and svade extension",
+    "applied": "2025-05-06",
+    "committer": "Jeff Law"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Recognized svadu and svade extension",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Mingzhu Yan",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Mingzhu Yan"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-03-24",
+     "author": "Mingzhu Yan",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250324121805.2811467-1-yanmingzhu@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2025-03-24",
+   "adds": [
+    "Svade",
+    "Svadu"
+   ],
+   "ai": null
+  },
+  "aee2817ecd26": {
+   "commit": {
+    "sha": "aee2817ecd26",
+    "subject": "[PATCH 1/5] [RISC-V] Recognize Zicond extension",
+    "applied": "2023-07-26",
+    "committer": "Jeff Law"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "Recognize Zicond extension",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Xiao Zeng",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Xiao Zeng"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2023-07-19",
+     "author": "Xiao Zeng",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20230719101156.21771-1-zengxiao@eswincomputing.com/"
+    }
+   ],
+   "review": {
+    "replies": 20,
+    "people": 3
+   },
+   "earlier": [
+    {
+     "date": "2023-02-09",
+     "title": "UNRATIFIED RISC-V:Add 'ZiCond' extension",
+     "authors": [
+      "shiyulong"
+     ],
+     "postings": 1
+    },
+    {
+     "date": "2023-02-10",
+     "title": "RISC-V: Support the Zicond (conditional-operations) extension",
+     "authors": [
+      "Philipp Tomsich"
+     ],
+     "postings": 1
+    }
+   ],
+   "firstPatch": "2023-02-09",
+   "adds": [
+    "Zicond"
+   ],
+   "ai": null
+  },
+  "af139b3fc19f": {
+   "commit": {
+    "sha": "af139b3fc19f",
+    "subject": "RISC-V: Add basic Zaamo and Zalrsc support",
+    "applied": "2024-06-11",
+    "committer": "Patrick O'Neill"
+   },
+   "release": {
+    "version": "15",
+    "date": "2025-04-25"
+   },
+   "title": "RISC-V: Add basic Zaamo and Zalrsc support",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Edwin Lu",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Patrick O'Neill"
+    ]
+   },
+   "versions": [
+    {
+     "version": "RFC v1",
+     "date": "2024-02-08",
+     "author": "Patrick O'Neill",
+     "resends": 1,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240208003030.143593-1-patrick@rivosinc.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2024-06-03",
+     "author": "Patrick O'Neill",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240603215329.2664893-1-patrick@rivosinc.com/"
+    },
+    {
+     "version": "v3",
+     "date": "2024-06-10",
+     "author": "Patrick O'Neill",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240610214657.1483844-1-patrick@rivosinc.com/"
+    }
+   ],
+   "review": {
+    "replies": 13,
+    "people": 7
+   },
+   "earlier": [],
+   "firstPatch": "2024-02-08",
+   "adds": [
+    "Zaamo",
+    "Zalrsc"
+   ],
+   "ai": null
+  },
+  "b03be74bad08": {
+   "commit": {
+    "sha": "b03be74bad08",
+    "subject": "RISC-V: Support zicsr and zifencei extension for -march.",
+    "applied": "2020-11-18",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "11",
+    "date": "2021-04-27"
+   },
+   "title": "RISC-V: Support zicsr and zifencei extension for -march.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Kito Cheng",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Kito Cheng"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2020-11-13",
+     "author": "Kito Cheng",
+     "resends": 1,
+     "href": "https://inbox.sourceware.org/gcc-patches/20201113072742.41983-3-kito.cheng@sifive.com/"
+    }
+   ],
+   "review": {
+    "replies": 3,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2020-11-13",
+   "adds": [
+    "Zicsr",
+    "Zifencei"
+   ],
+   "ai": null
+  },
+  "bd159a7660bf": {
+   "commit": {
+    "sha": "bd159a7660bf",
+    "subject": "RISC-V: Support zfh and zfhmin extension",
+    "applied": "2022-08-16",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "13",
+    "date": "2023-04-26"
+   },
+   "title": "RISC-V: Support zfh and zfhmin extension",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Kito Cheng",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Kito Cheng"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2022-07-07",
+     "author": "Kito Cheng",
+     "resends": 1,
+     "href": "https://inbox.sourceware.org/gcc-patches/20220707085231.68930-3-kito.cheng@sifive.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2022-08-10",
+     "author": "Kito Cheng",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20220810154456.101086-2-kito.cheng@sifive.com/"
+    }
+   ],
+   "review": {
+    "replies": 3,
+    "people": 3
+   },
+   "earlier": [],
+   "firstPatch": "2022-07-07",
+   "adds": [
+    "Zfh",
+    "Zfhmin"
+   ],
+   "ai": null
+  },
+  "c2d04dd659c4": {
+   "commit": {
+    "sha": "c2d04dd659c4",
+    "subject": "RISC-V: __builtin_riscv_pause for all environment",
+    "applied": "2023-08-28",
+    "committer": "Jeff Law"
+   },
+   "release": {
+    "version": "14",
+    "date": "2024-05-07"
+   },
+   "title": "RISC-V: __builtin_riscv_pause for all environment",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Tsukasa OI",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Tsukasa OI"
+    ]
+   },
+   "versions": [
+    {
+     "version": "RFC v1",
+     "date": "2023-08-09",
+     "author": "Tsukasa OI",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/cover.1691561509.git.research_trasio@irq.a4lg.com/"
+    },
+    {
+     "version": "RFC v2",
+     "date": "2023-08-10",
+     "author": "Tsukasa OI",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/cover.1691634305.git.research_trasio@irq.a4lg.com/"
+    }
+   ],
+   "review": {
+    "replies": 15,
+    "people": 5
+   },
+   "earlier": [
+    {
+     "date": "2021-01-06",
+     "title": "RISC-V: Zihintpause: add __builtin_riscv_pause",
+     "authors": [
+      "Philipp Tomsich",
+      "Tsukasa OI"
+     ],
+     "postings": 2
+    }
+   ],
+   "firstPatch": "2021-01-06",
+   "adds": [
+    "Zihintpause"
+   ],
+   "ai": null
+  },
+  "c8f3fdd53871": {
+   "commit": {
+    "sha": "c8f3fdd53871",
+    "subject": "RISC-V: Minimal support for Zimop extension.",
+    "applied": "2024-08-08",
+    "committer": "Jiawei"
+   },
+   "release": {
+    "version": "15",
+    "date": "2025-04-25"
+   },
+   "title": "RISC-V: Minimal support for Zimop extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jiawei",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jiawei"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2024-08-02",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20240802153220.3861120-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 12,
+    "people": 4
+   },
+   "earlier": [],
+   "firstPatch": "2024-08-02",
+   "adds": [
+    "Zcmop",
+    "Zimop"
+   ],
+   "ai": null
+  },
+  "d4129d831355": {
+   "commit": {
+    "sha": "d4129d831355",
+    "subject": "RISC-V: Support Sm/scsrind extensions.",
+    "applied": "2025-06-05",
+    "committer": "Jiawei"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Support Sm/scsrind extensions.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jiawei",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jiawei"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-06-05",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250605061951.628775-2-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2025-06-05",
+   "adds": [
+    "Smcsrind",
+    "Sscsrind"
+   ],
+   "ai": null
+  },
+  "d42f7244289a": {
+   "commit": {
+    "sha": "d42f7244289a",
+    "subject": "RISC-V: Support for zilsd and zclsd extensions.",
+    "applied": "2025-05-12",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Support for zilsd and zclsd extensions.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Dongyan Chen",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Dongyan Chen"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2024-12-16",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20241216145639.3334807-1-chendongyan@isrc.iscas.ac.cn/"
+    },
+    {
+     "version": "v2",
+     "date": "2025-03-17",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250317142318.1359229-1-chendongyan@isrc.iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 2,
+    "people": 2
+   },
+   "earlier": [],
+   "firstPatch": "2024-12-16",
+   "adds": [
+    "Zclsd",
+    "Zilsd"
+   ],
+   "ai": null
+  },
+  "dc76aa0e4d53": {
+   "commit": {
+    "sha": "dc76aa0e4d53",
+    "subject": "RISC-V: Add Zicfiss ISA extension.",
+    "applied": "2025-01-17",
+    "committer": "Monk Chiang"
+   },
+   "release": {
+    "version": "15",
+    "date": "2025-04-25"
+   },
+   "title": "RISC-V: Add Zicfiss ISA extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Monk Chiang",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Monk Chiang"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2024-11-15",
+     "author": "Monk Chiang",
+     "resends": 1,
+     "href": "https://inbox.sourceware.org/gcc-patches/20241115105310.37285-1-monk.chiang@sifive.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2025-01-13",
+     "author": "Monk Chiang",
+     "resends": 1,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250113075645.117224-1-monk.chiang@sifive.com/"
+    },
+    {
+     "version": "v3",
+     "date": "2025-01-15",
+     "author": "Monk Chiang",
+     "resends": 1,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250115075347.61344-1-monk.chiang@sifive.com/"
+    },
+    {
+     "version": "v4",
+     "date": "2025-01-16",
+     "author": "Monk Chiang",
+     "resends": 1,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250116003524.84399-1-monk.chiang@sifive.com/"
+    },
+    {
+     "version": "v5",
+     "date": "2025-01-16",
+     "author": "Monk Chiang",
+     "resends": 1,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250116081334.95540-1-monk.chiang@sifive.com/"
+    }
+   ],
+   "review": {
+    "replies": 15,
+    "people": 6
+   },
+   "earlier": [],
+   "firstPatch": "2024-11-15",
+   "adds": [
+    "Zicfiss"
+   ],
+   "ai": null
+  },
+  "e09335728d3f": {
+   "commit": {
+    "sha": "e09335728d3f",
+    "subject": "RISC-V: Minimal support of z*inx extension.",
+    "applied": "2022-10-27",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "13",
+    "date": "2023-04-26"
+   },
+   "title": "RISC-V: Minimal support of z*inx extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jiawei",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "jiawei"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v4",
+     "date": "2022-10-20",
+     "author": "jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20221020093235.5071-2-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 3,
+    "people": 2
+   },
+   "earlier": [
+    {
+     "date": "2020-07-27",
+     "title": "RISC-V: Add ZFINX support",
+     "authors": [
+      "wangtao (CH)"
+     ],
+     "postings": 1
+    },
+    {
+     "date": "2021-10-28",
+     "title": "RISC-V: Zfinx extension support",
+     "authors": [
+      "jiawei"
+     ],
+     "postings": 2
+    }
+   ],
+   "firstPatch": "2020-07-27",
+   "adds": [
+    "Zdinx",
+    "Zfinx",
+    "Zhinx",
+    "Zhinxmin"
+   ],
+   "ai": null
+  },
+  "e4f4b2dc08b6": {
+   "commit": {
+    "sha": "e4f4b2dc08b6",
+    "subject": "RISC-V: Minimal support for svvptc extension.",
+    "applied": "2024-11-25",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "15",
+    "date": "2025-04-25"
+   },
+   "title": "RISC-V: Minimal support for svvptc extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Dongyan Chen",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Dongyan Chen"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2024-11-21",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20241121104057.238191-1-chendongyan@isrc.iscas.ac.cn/"
+    },
+    {
+     "version": "v2",
+     "date": "2024-11-21",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20241121121052.244842-1-chendongyan@isrc.iscas.ac.cn/"
+    },
+    {
+     "version": "v3",
+     "date": "2024-11-22",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20241122051346.11171-1-chendongyan@isrc.iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 2,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2024-11-21",
+   "adds": [
+    "Svvptc"
+   ],
+   "ai": null
+  },
+  "e7da31ba2030": {
+   "commit": {
+    "sha": "e7da31ba2030",
+    "subject": "RISC-V: Minimal support of vector extensions",
+    "applied": "2022-01-06",
+    "committer": "Kito Cheng"
+   },
+   "release": {
+    "version": "12",
+    "date": "2022-05-06"
+   },
+   "title": "RISC-V: Minimal support of vector extensions",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Kito Cheng",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Kito Cheng"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2021-12-03",
+     "author": "Kito Cheng",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20211203155054.52834-3-kito.cheng@sifive.com/"
+    }
+   ],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "earlier": [],
+   "firstPatch": "2021-12-03",
+   "adds": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ],
+   "ai": null
+  },
+  "f8251b4fce20": {
+   "commit": {
+    "sha": "f8251b4fce20",
+    "subject": "RISC-V: Add Shlcofideleg extension.",
+    "applied": "2025-06-04",
+    "committer": "Jiawei"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Add Shlcofideleg extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jiawei",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jiawei"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-05-27",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250527073234.843408-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 2,
+    "people": 2
+   },
+   "earlier": [],
+   "firstPatch": "2025-05-27",
+   "adds": [
+    "Shlcofideleg"
+   ],
+   "ai": null
+  },
+  "f955831312bb": {
+   "commit": {
+    "sha": "f955831312bb",
+    "subject": "RISC-V: Support Smrnmi extension.",
+    "applied": "2025-06-05",
+    "committer": "Jiawei"
+   },
+   "release": {
+    "version": "16",
+    "date": "2026-04-30"
+   },
+   "title": "RISC-V: Support Smrnmi extension.",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Jiawei",
+    "coDevelopedBy": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Jiawei"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-06-05",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250605061951.628775-3-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "firstPatch": "2025-06-05",
+   "adds": [
+    "Smrnmi"
+   ],
+   "ai": null
+  }
+ },
+ "extensions": {
+  "A": {
+   "series": "09cae7507d9e",
+   "landedWith": [
+    "C",
+    "D",
+    "F",
+    "M",
+    "RV32I",
+    "RV64I"
+   ]
+  },
+  "B": {
+   "series": "2a90c41a1310",
+   "landedWith": []
+  },
+  "C": {
+   "series": "09cae7507d9e",
+   "landedWith": [
+    "A",
+    "D",
+    "F",
+    "M",
+    "RV32I",
+    "RV64I"
+   ]
+  },
+  "D": {
+   "series": "09cae7507d9e",
+   "landedWith": [
+    "A",
+    "C",
+    "F",
+    "M",
+    "RV32I",
+    "RV64I"
+   ]
+  },
+  "F": {
+   "series": "09cae7507d9e",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "M",
+    "RV32I",
+    "RV64I"
+   ]
+  },
+  "H": {
+   "series": "0cd11d301013",
+   "landedWith": []
+  },
+  "M": {
+   "series": "09cae7507d9e",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "RV32I",
+    "RV64I"
+   ]
+  },
+  "RV32E": {
+   "series": "09baee1ab152",
+   "landedWith": []
+  },
+  "RV32I": {
+   "series": "09cae7507d9e",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "M",
+    "RV64I"
+   ]
+  },
+  "RV64E": {
+   "series": "006e90e13441",
+   "landedWith": []
+  },
+  "RV64I": {
+   "series": "09cae7507d9e",
+   "landedWith": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "M",
+    "RV32I"
+   ]
+  },
+  "Sdtrig": {
+   "series": "82126b26d17e",
+   "landedWith": [
+    "Ssstrict"
+   ]
+  },
+  "Sha": {
+   "series": "0cbace3b142c",
+   "landedWith": [
+    "Shcounterenw",
+    "Shgatpa",
+    "Shtvala",
+    "Shvsatpa",
+    "Shvstvala",
+    "Shvstvecd"
+   ]
+  },
+  "Shcounterenw": {
+   "series": "0cbace3b142c",
+   "landedWith": [
+    "Sha",
+    "Shgatpa",
+    "Shtvala",
+    "Shvsatpa",
+    "Shvstvala",
+    "Shvstvecd"
+   ]
+  },
+  "Shgatpa": {
+   "series": "0cbace3b142c",
+   "landedWith": [
+    "Sha",
+    "Shcounterenw",
+    "Shtvala",
+    "Shvsatpa",
+    "Shvstvala",
+    "Shvstvecd"
+   ]
+  },
+  "Shlcofideleg": {
+   "series": "f8251b4fce20",
+   "landedWith": []
+  },
+  "Shtvala": {
+   "series": "0cbace3b142c",
+   "landedWith": [
+    "Sha",
+    "Shcounterenw",
+    "Shgatpa",
+    "Shvsatpa",
+    "Shvstvala",
+    "Shvstvecd"
+   ]
+  },
+  "Shvsatpa": {
+   "series": "0cbace3b142c",
+   "landedWith": [
+    "Sha",
+    "Shcounterenw",
+    "Shgatpa",
+    "Shtvala",
+    "Shvstvala",
+    "Shvstvecd"
+   ]
+  },
+  "Shvstvala": {
+   "series": "0cbace3b142c",
+   "landedWith": [
+    "Sha",
+    "Shcounterenw",
+    "Shgatpa",
+    "Shtvala",
+    "Shvsatpa",
+    "Shvstvecd"
+   ]
+  },
+  "Shvstvecd": {
+   "series": "0cbace3b142c",
+   "landedWith": [
+    "Sha",
+    "Shcounterenw",
+    "Shgatpa",
+    "Shtvala",
+    "Shvsatpa",
+    "Shvstvala"
+   ]
+  },
+  "Smaia": {
+   "series": "4053d295fdd8",
+   "landedWith": [
+    "Smepmp",
+    "Smstateen",
+    "Ssaia",
+    "Sscofpmf",
+    "Ssstateen",
+    "Sstc",
+    "Svpbmt"
+   ]
+  },
+  "Smcntrpmf": {
+   "series": "7f1ee8547078",
+   "landedWith": []
+  },
+  "Smcsrind": {
+   "series": "d4129d831355",
+   "landedWith": [
+    "Sscsrind"
+   ]
+  },
+  "Smdbltrp": {
+   "series": "077cdc9dc0ff",
+   "landedWith": [
+    "Ssdbltrp"
+   ]
+  },
+  "Smepmp": {
+   "series": "4053d295fdd8",
+   "landedWith": [
+    "Smaia",
+    "Smstateen",
+    "Ssaia",
+    "Sscofpmf",
+    "Ssstateen",
+    "Sstc",
+    "Svpbmt"
+   ]
+  },
+  "Smmpm": {
+   "series": "7e5f5fd101f8",
+   "landedWith": [
+    "Smnpm",
+    "Ssnpm",
+    "Sspm",
+    "Supm"
+   ]
+  },
+  "Smnpm": {
+   "series": "7e5f5fd101f8",
+   "landedWith": [
+    "Smmpm",
+    "Ssnpm",
+    "Sspm",
+    "Supm"
+   ]
+  },
+  "Smrnmi": {
+   "series": "f955831312bb",
+   "landedWith": []
+  },
+  "Smstateen": {
+   "series": "4053d295fdd8",
+   "landedWith": [
+    "Smaia",
+    "Smepmp",
+    "Ssaia",
+    "Sscofpmf",
+    "Ssstateen",
+    "Sstc",
+    "Svpbmt"
+   ]
+  },
+  "Ssaia": {
+   "series": "4053d295fdd8",
+   "landedWith": [
+    "Smaia",
+    "Smepmp",
+    "Smstateen",
+    "Sscofpmf",
+    "Ssstateen",
+    "Sstc",
+    "Svpbmt"
+   ]
+  },
+  "Ssccptr": {
+   "series": "a84b388c84aa",
+   "landedWith": []
+  },
+  "Sscofpmf": {
+   "series": "4053d295fdd8",
+   "landedWith": [
+    "Smaia",
+    "Smepmp",
+    "Smstateen",
+    "Ssaia",
+    "Ssstateen",
+    "Sstc",
+    "Svpbmt"
+   ]
+  },
+  "Sscounterenw": {
+   "series": "6a2a0ab8b71e",
+   "landedWith": []
+  },
+  "Sscsrind": {
+   "series": "d4129d831355",
+   "landedWith": [
+    "Smcsrind"
+   ]
+  },
+  "Ssdbltrp": {
+   "series": "077cdc9dc0ff",
+   "landedWith": [
+    "Smdbltrp"
+   ]
+  },
+  "Ssnpm": {
+   "series": "7e5f5fd101f8",
+   "landedWith": [
+    "Smmpm",
+    "Smnpm",
+    "Sspm",
+    "Supm"
+   ]
+  },
+  "Sspm": {
+   "series": "7e5f5fd101f8",
+   "landedWith": [
+    "Smmpm",
+    "Smnpm",
+    "Ssnpm",
+    "Supm"
+   ]
+  },
+  "Ssstateen": {
+   "series": "4053d295fdd8",
+   "landedWith": [
+    "Smaia",
+    "Smepmp",
+    "Smstateen",
+    "Ssaia",
+    "Sscofpmf",
+    "Sstc",
+    "Svpbmt"
+   ]
+  },
+  "Ssstrict": {
+   "series": "82126b26d17e",
+   "landedWith": [
+    "Sdtrig"
+   ]
+  },
+  "Sstc": {
+   "series": "4053d295fdd8",
+   "landedWith": [
+    "Smaia",
+    "Smepmp",
+    "Smstateen",
+    "Ssaia",
+    "Sscofpmf",
+    "Ssstateen",
+    "Svpbmt"
+   ]
+  },
+  "Sstvala": {
+   "series": "37f0e8395c27",
+   "landedWith": []
+  },
+  "Sstvecd": {
+   "series": "a3c4f30ecfc4",
+   "landedWith": []
+  },
+  "Ssu64xl": {
+   "series": "8e1f06d1d1c8",
+   "landedWith": []
+  },
+  "Supm": {
+   "series": "7e5f5fd101f8",
+   "landedWith": [
+    "Smmpm",
+    "Smnpm",
+    "Ssnpm",
+    "Sspm"
+   ]
+  },
+  "Svade": {
+   "series": "aed2a447c7ff",
+   "landedWith": [
+    "Svadu"
+   ]
+  },
+  "Svadu": {
+   "series": "aed2a447c7ff",
+   "landedWith": [
+    "Svade"
+   ]
+  },
+  "Svbare": {
+   "series": "07e3ed74a2b6",
+   "landedWith": []
+  },
+  "Svinval": {
+   "series": "86654b2cc167",
+   "landedWith": [
+    "Svnapot"
+   ]
+  },
+  "Svnapot": {
+   "series": "86654b2cc167",
+   "landedWith": [
+    "Svinval"
+   ]
+  },
+  "Svpbmt": {
+   "series": "4053d295fdd8",
+   "landedWith": [
+    "Smaia",
+    "Smepmp",
+    "Smstateen",
+    "Ssaia",
+    "Sscofpmf",
+    "Ssstateen",
+    "Sstc"
+   ]
+  },
+  "Svvptc": {
+   "series": "e4f4b2dc08b6",
+   "landedWith": []
+  },
+  "V": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Za128rs": {
+   "series": "5c18df44fd13",
+   "landedWith": [
+    "Za64rs",
+    "Zic64b",
+    "Ziccamoa",
+    "Ziccif",
+    "Zicclsm",
+    "Ziccrse"
+   ]
+  },
+  "Za64rs": {
+   "series": "5c18df44fd13",
+   "landedWith": [
+    "Za128rs",
+    "Zic64b",
+    "Ziccamoa",
+    "Ziccif",
+    "Zicclsm",
+    "Ziccrse"
+   ]
+  },
+  "Zaamo": {
+   "series": "af139b3fc19f",
+   "landedWith": [
+    "Zalrsc"
+   ]
+  },
+  "Zabha": {
+   "series": "7b2b2e3d660e",
+   "landedWith": []
+  },
+  "Zacas": {
+   "series": "11c2453a16b7",
+   "landedWith": []
+  },
+  "Zalrsc": {
+   "series": "af139b3fc19f",
+   "landedWith": [
+    "Zaamo"
+   ]
+  },
+  "Zama16b": {
+   "series": "974b079741f9",
+   "landedWith": []
+  },
+  "Zawrs": {
+   "series": "a1a6b912b5f9",
+   "landedWith": []
+  },
+  "Zba": {
+   "series": "149e217033f0",
+   "landedWith": [
+    "Zbb",
+    "Zbc",
+    "Zbs"
+   ]
+  },
+  "Zbb": {
+   "series": "149e217033f0",
+   "landedWith": [
+    "Zba",
+    "Zbc",
+    "Zbs"
+   ]
+  },
+  "Zbc": {
+   "series": "149e217033f0",
+   "landedWith": [
+    "Zba",
+    "Zbb",
+    "Zbs"
+   ]
+  },
+  "Zbkb": {
+   "series": "add31efdc7b0",
+   "landedWith": [
+    "Zbkc",
+    "Zbkx",
+    "Zknd",
+    "Zkne",
+    "Zknh",
+    "Zkr",
+    "Zksed",
+    "Zksh",
+    "Zkt"
+   ]
+  },
+  "Zbkc": {
+   "series": "add31efdc7b0",
+   "landedWith": [
+    "Zbkb",
+    "Zbkx",
+    "Zknd",
+    "Zkne",
+    "Zknh",
+    "Zkr",
+    "Zksed",
+    "Zksh",
+    "Zkt"
+   ]
+  },
+  "Zbkx": {
+   "series": "add31efdc7b0",
+   "landedWith": [
+    "Zbkb",
+    "Zbkc",
+    "Zknd",
+    "Zkne",
+    "Zknh",
+    "Zkr",
+    "Zksed",
+    "Zksh",
+    "Zkt"
+   ]
+  },
+  "Zbs": {
+   "series": "149e217033f0",
+   "landedWith": [
+    "Zba",
+    "Zbb",
+    "Zbc"
+   ]
+  },
+  "Zca": {
+   "series": "17c22f466162",
+   "landedWith": [
+    "Zcb",
+    "Zcd",
+    "Zce",
+    "Zcf",
+    "Zcmp",
+    "Zcmt"
+   ]
+  },
+  "Zcb": {
+   "series": "17c22f466162",
+   "landedWith": [
+    "Zca",
+    "Zcd",
+    "Zce",
+    "Zcf",
+    "Zcmp",
+    "Zcmt"
+   ]
+  },
+  "Zcd": {
+   "series": "17c22f466162",
+   "landedWith": [
+    "Zca",
+    "Zcb",
+    "Zce",
+    "Zcf",
+    "Zcmp",
+    "Zcmt"
+   ]
+  },
+  "Zce": {
+   "series": "17c22f466162",
+   "landedWith": [
+    "Zca",
+    "Zcb",
+    "Zcd",
+    "Zcf",
+    "Zcmp",
+    "Zcmt"
+   ]
+  },
+  "Zcf": {
+   "series": "17c22f466162",
+   "landedWith": [
+    "Zca",
+    "Zcb",
+    "Zcd",
+    "Zce",
+    "Zcmp",
+    "Zcmt"
+   ]
+  },
+  "Zclsd": {
+   "series": "d42f7244289a",
+   "landedWith": [
+    "Zilsd"
+   ]
+  },
+  "Zcmop": {
+   "series": "c8f3fdd53871",
+   "landedWith": [
+    "Zimop"
+   ]
+  },
+  "Zcmp": {
+   "series": "17c22f466162",
+   "landedWith": [
+    "Zca",
+    "Zcb",
+    "Zcd",
+    "Zce",
+    "Zcf",
+    "Zcmt"
+   ]
+  },
+  "Zcmt": {
+   "series": "17c22f466162",
+   "landedWith": [
+    "Zca",
+    "Zcb",
+    "Zcd",
+    "Zce",
+    "Zcf",
+    "Zcmp"
+   ]
+  },
+  "Zdinx": {
+   "series": "e09335728d3f",
+   "landedWith": [
+    "Zfinx",
+    "Zhinx",
+    "Zhinxmin"
+   ]
+  },
+  "Zfa": {
+   "series": "30699b999e94",
+   "landedWith": []
+  },
+  "Zfbfmin": {
+   "series": "35224ead6373",
+   "landedWith": []
+  },
+  "Zfh": {
+   "series": "bd159a7660bf",
+   "landedWith": [
+    "Zfhmin"
+   ]
+  },
+  "Zfhmin": {
+   "series": "bd159a7660bf",
+   "landedWith": [
+    "Zfh"
+   ]
+  },
+  "Zfinx": {
+   "series": "e09335728d3f",
+   "landedWith": [
+    "Zdinx",
+    "Zhinx",
+    "Zhinxmin"
+   ]
+  },
+  "Zhinx": {
+   "series": "e09335728d3f",
+   "landedWith": [
+    "Zdinx",
+    "Zfinx",
+    "Zhinxmin"
+   ]
+  },
+  "Zhinxmin": {
+   "series": "e09335728d3f",
+   "landedWith": [
+    "Zdinx",
+    "Zfinx",
+    "Zhinx"
+   ]
+  },
+  "Zic64b": {
+   "series": "5c18df44fd13",
+   "landedWith": [
+    "Za128rs",
+    "Za64rs",
+    "Ziccamoa",
+    "Ziccif",
+    "Zicclsm",
+    "Ziccrse"
+   ]
+  },
+  "Zicbom": {
+   "series": "23c738bcba78",
+   "landedWith": [
+    "Zicbop",
+    "Zicboz"
+   ]
+  },
+  "Zicbop": {
+   "series": "23c738bcba78",
+   "landedWith": [
+    "Zicbom",
+    "Zicboz"
+   ]
+  },
+  "Zicboz": {
+   "series": "23c738bcba78",
+   "landedWith": [
+    "Zicbom",
+    "Zicbop"
+   ]
+  },
+  "Ziccamoa": {
+   "series": "5c18df44fd13",
+   "landedWith": [
+    "Za128rs",
+    "Za64rs",
+    "Zic64b",
+    "Ziccif",
+    "Zicclsm",
+    "Ziccrse"
+   ]
+  },
+  "Ziccif": {
+   "series": "5c18df44fd13",
+   "landedWith": [
+    "Za128rs",
+    "Za64rs",
+    "Zic64b",
+    "Ziccamoa",
+    "Zicclsm",
+    "Ziccrse"
+   ]
+  },
+  "Zicclsm": {
+   "series": "5c18df44fd13",
+   "landedWith": [
+    "Za128rs",
+    "Za64rs",
+    "Zic64b",
+    "Ziccamoa",
+    "Ziccif",
+    "Ziccrse"
+   ]
+  },
+  "Ziccrse": {
+   "series": "5c18df44fd13",
+   "landedWith": [
+    "Za128rs",
+    "Za64rs",
+    "Zic64b",
+    "Ziccamoa",
+    "Ziccif",
+    "Zicclsm"
+   ]
+  },
+  "Zicfilp": {
+   "series": "805a052d0083",
+   "landedWith": []
+  },
+  "Zicfiss": {
+   "series": "dc76aa0e4d53",
+   "landedWith": []
+  },
+  "Zicntr": {
+   "series": "730a801f950e",
+   "landedWith": [
+    "Zihpm"
+   ]
+  },
+  "Zicond": {
+   "series": "aee2817ecd26",
+   "landedWith": []
+  },
+  "Zicsr": {
+   "series": "b03be74bad08",
+   "landedWith": [
+    "Zifencei"
+   ]
+  },
+  "Zifencei": {
+   "series": "b03be74bad08",
+   "landedWith": [
+    "Zicsr"
+   ]
+  },
+  "Zihintntl": {
+   "series": "ad0518d97cfc",
+   "landedWith": []
+  },
+  "Zihintpause": {
+   "series": "c2d04dd659c4",
+   "landedWith": []
+  },
+  "Zihpm": {
+   "series": "730a801f950e",
+   "landedWith": [
+    "Zicntr"
+   ]
+  },
+  "Zilsd": {
+   "series": "d42f7244289a",
+   "landedWith": [
+    "Zclsd"
+   ]
+  },
+  "Zimop": {
+   "series": "c8f3fdd53871",
+   "landedWith": [
+    "Zcmop"
+   ]
+  },
+  "Zk": {
+   "series": "0962bff477a3",
+   "landedWith": [
+    "Zkn",
+    "Zks"
+   ]
+  },
+  "Zkn": {
+   "series": "0962bff477a3",
+   "landedWith": [
+    "Zk",
+    "Zks"
+   ]
+  },
+  "Zknd": {
+   "series": "add31efdc7b0",
+   "landedWith": [
+    "Zbkb",
+    "Zbkc",
+    "Zbkx",
+    "Zkne",
+    "Zknh",
+    "Zkr",
+    "Zksed",
+    "Zksh",
+    "Zkt"
+   ]
+  },
+  "Zkne": {
+   "series": "add31efdc7b0",
+   "landedWith": [
+    "Zbkb",
+    "Zbkc",
+    "Zbkx",
+    "Zknd",
+    "Zknh",
+    "Zkr",
+    "Zksed",
+    "Zksh",
+    "Zkt"
+   ]
+  },
+  "Zknh": {
+   "series": "add31efdc7b0",
+   "landedWith": [
+    "Zbkb",
+    "Zbkc",
+    "Zbkx",
+    "Zknd",
+    "Zkne",
+    "Zkr",
+    "Zksed",
+    "Zksh",
+    "Zkt"
+   ]
+  },
+  "Zkr": {
+   "series": "add31efdc7b0",
+   "landedWith": [
+    "Zbkb",
+    "Zbkc",
+    "Zbkx",
+    "Zknd",
+    "Zkne",
+    "Zknh",
+    "Zksed",
+    "Zksh",
+    "Zkt"
+   ]
+  },
+  "Zks": {
+   "series": "0962bff477a3",
+   "landedWith": [
+    "Zk",
+    "Zkn"
+   ]
+  },
+  "Zksed": {
+   "series": "add31efdc7b0",
+   "landedWith": [
+    "Zbkb",
+    "Zbkc",
+    "Zbkx",
+    "Zknd",
+    "Zkne",
+    "Zknh",
+    "Zkr",
+    "Zksh",
+    "Zkt"
+   ]
+  },
+  "Zksh": {
+   "series": "add31efdc7b0",
+   "landedWith": [
+    "Zbkb",
+    "Zbkc",
+    "Zbkx",
+    "Zknd",
+    "Zkne",
+    "Zknh",
+    "Zkr",
+    "Zksed",
+    "Zkt"
+   ]
+  },
+  "Zkt": {
+   "series": "add31efdc7b0",
+   "landedWith": [
+    "Zbkb",
+    "Zbkc",
+    "Zbkx",
+    "Zknd",
+    "Zkne",
+    "Zknh",
+    "Zkr",
+    "Zksed",
+    "Zksh"
+   ]
+  },
+  "Zmmul": {
+   "series": "77e8e405a770",
+   "landedWith": []
+  },
+  "Ztso": {
+   "series": "0ac323238e91",
+   "landedWith": []
+  },
+  "Zvbb": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbc",
+    "Zvkg",
+    "Zvkn",
+    "Zvknc",
+    "Zvkned",
+    "Zvkng",
+    "Zvknha",
+    "Zvknhb",
+    "Zvks",
+    "Zvksc",
+    "Zvksed",
+    "Zvksg",
+    "Zvksh",
+    "Zvkt"
+   ]
+  },
+  "Zvbc": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvkg",
+    "Zvkn",
+    "Zvknc",
+    "Zvkned",
+    "Zvkng",
+    "Zvknha",
+    "Zvknhb",
+    "Zvks",
+    "Zvksc",
+    "Zvksed",
+    "Zvksg",
+    "Zvksh",
+    "Zvkt"
+   ]
+  },
+  "Zve32f": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zve32x": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zve64d": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zve64f": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zve64x": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zvfbfmin": {
+   "series": "1ddf65c5fc6b",
+   "landedWith": []
+  },
+  "Zvfbfwma": {
+   "series": "38dd4e26e07c",
+   "landedWith": []
+  },
+  "Zvfh": {
+   "series": "5a98afec536c",
+   "landedWith": []
+  },
+  "Zvfhmin": {
+   "series": "272f920b78f5",
+   "landedWith": []
+  },
+  "Zvkb": {
+   "series": "9448428b6871",
+   "landedWith": []
+  },
+  "Zvkg": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkn",
+    "Zvknc",
+    "Zvkned",
+    "Zvkng",
+    "Zvknha",
+    "Zvknhb",
+    "Zvks",
+    "Zvksc",
+    "Zvksed",
+    "Zvksg",
+    "Zvksh",
+    "Zvkt"
+   ]
+  },
+  "Zvkn": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkg",
+    "Zvknc",
+    "Zvkned",
+    "Zvkng",
+    "Zvknha",
+    "Zvknhb",
+    "Zvks",
+    "Zvksc",
+    "Zvksed",
+    "Zvksg",
+    "Zvksh",
+    "Zvkt"
+   ]
+  },
+  "Zvknc": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkg",
+    "Zvkn",
+    "Zvkned",
+    "Zvkng",
+    "Zvknha",
+    "Zvknhb",
+    "Zvks",
+    "Zvksc",
+    "Zvksed",
+    "Zvksg",
+    "Zvksh",
+    "Zvkt"
+   ]
+  },
+  "Zvkned": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkg",
+    "Zvkn",
+    "Zvknc",
+    "Zvkng",
+    "Zvknha",
+    "Zvknhb",
+    "Zvks",
+    "Zvksc",
+    "Zvksed",
+    "Zvksg",
+    "Zvksh",
+    "Zvkt"
+   ]
+  },
+  "Zvkng": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkg",
+    "Zvkn",
+    "Zvknc",
+    "Zvkned",
+    "Zvknha",
+    "Zvknhb",
+    "Zvks",
+    "Zvksc",
+    "Zvksed",
+    "Zvksg",
+    "Zvksh",
+    "Zvkt"
+   ]
+  },
+  "Zvknha": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkg",
+    "Zvkn",
+    "Zvknc",
+    "Zvkned",
+    "Zvkng",
+    "Zvknhb",
+    "Zvks",
+    "Zvksc",
+    "Zvksed",
+    "Zvksg",
+    "Zvksh",
+    "Zvkt"
+   ]
+  },
+  "Zvknhb": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkg",
+    "Zvkn",
+    "Zvknc",
+    "Zvkned",
+    "Zvkng",
+    "Zvknha",
+    "Zvks",
+    "Zvksc",
+    "Zvksed",
+    "Zvksg",
+    "Zvksh",
+    "Zvkt"
+   ]
+  },
+  "Zvks": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkg",
+    "Zvkn",
+    "Zvknc",
+    "Zvkned",
+    "Zvkng",
+    "Zvknha",
+    "Zvknhb",
+    "Zvksc",
+    "Zvksed",
+    "Zvksg",
+    "Zvksh",
+    "Zvkt"
+   ]
+  },
+  "Zvksc": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkg",
+    "Zvkn",
+    "Zvknc",
+    "Zvkned",
+    "Zvkng",
+    "Zvknha",
+    "Zvknhb",
+    "Zvks",
+    "Zvksed",
+    "Zvksg",
+    "Zvksh",
+    "Zvkt"
+   ]
+  },
+  "Zvksed": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkg",
+    "Zvkn",
+    "Zvknc",
+    "Zvkned",
+    "Zvkng",
+    "Zvknha",
+    "Zvknhb",
+    "Zvks",
+    "Zvksc",
+    "Zvksg",
+    "Zvksh",
+    "Zvkt"
+   ]
+  },
+  "Zvksg": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkg",
+    "Zvkn",
+    "Zvknc",
+    "Zvkned",
+    "Zvkng",
+    "Zvknha",
+    "Zvknhb",
+    "Zvks",
+    "Zvksc",
+    "Zvksed",
+    "Zvksh",
+    "Zvkt"
+   ]
+  },
+  "Zvksh": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkg",
+    "Zvkn",
+    "Zvknc",
+    "Zvkned",
+    "Zvkng",
+    "Zvknha",
+    "Zvknhb",
+    "Zvks",
+    "Zvksc",
+    "Zvksed",
+    "Zvksg",
+    "Zvkt"
+   ]
+  },
+  "Zvkt": {
+   "series": "7c521f6751e4",
+   "landedWith": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkg",
+    "Zvkn",
+    "Zvknc",
+    "Zvkned",
+    "Zvkng",
+    "Zvknha",
+    "Zvknhb",
+    "Zvks",
+    "Zvksc",
+    "Zvksed",
+    "Zvksg",
+    "Zvksh"
+   ]
+  },
+  "Zvl1024b": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zvl128b": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zvl16384b": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zvl2048b": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zvl256b": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zvl32768b": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zvl32b": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zvl4096b": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zvl512b": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl64b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zvl64b": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl65536b",
+    "Zvl8192b"
+   ]
+  },
+  "Zvl65536b": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl8192b"
+   ]
+  },
+  "Zvl8192b": {
+   "series": "e7da31ba2030",
+   "landedWith": [
+    "V",
+    "Zve32f",
+    "Zve32x",
+    "Zve64d",
+    "Zve64f",
+    "Zve64x",
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl65536b"
+   ]
+  }
+ },
+ "listed": {},
+ "bundles": {},
+ "pending": {
+  "Sdext": {
+   "title": "RISC-V: Add Sdext extension support",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-11-22",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261122033557.153193-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-11-22",
+   "lastPosted": "2026-11-22",
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "earlier": [],
+   "merged": null,
+   "ai": null
+  },
+  "Smcdeleg": {
+   "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-07-17",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-07-17",
+   "lastPosted": "2026-07-17",
+   "review": {
+    "replies": 9,
+    "people": 1
+   },
+   "earlier": [],
+   "merged": {
+    "commit": "320b40cca27e",
+    "applied": "2026-07-19"
+   },
+   "ai": null
+  },
+  "Smctr": {
+   "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-07-17",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-07-17",
+   "lastPosted": "2026-07-17",
+   "review": {
+    "replies": 9,
+    "people": 1
+   },
+   "earlier": [],
+   "merged": {
+    "commit": "22fe3a35d341",
+    "applied": "2026-07-19"
+   },
+   "ai": null
+  },
+  "Smpmpmt": {
+   "title": "RISC-V: Add Smpmpmt extension support",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-11-22",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261122033711.172998-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-11-22",
+   "lastPosted": "2026-11-22",
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "earlier": [],
+   "merged": null,
+   "ai": null
+  },
+  "Ssccfg": {
+   "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-07-17",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-07-17",
+   "lastPosted": "2026-07-17",
+   "review": {
+    "replies": 9,
+    "people": 1
+   },
+   "earlier": [],
+   "merged": {
+    "commit": "d69c9828a50c",
+    "applied": "2026-07-19"
+   },
+   "ai": null
+  },
+  "Ssctr": {
+   "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-07-17",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-07-17",
+   "lastPosted": "2026-07-17",
+   "review": {
+    "replies": 9,
+    "people": 1
+   },
+   "earlier": [],
+   "merged": {
+    "commit": "ebe3818ac8e4",
+    "applied": "2026-07-19"
+   },
+   "ai": null
+  },
+  "Ssqosid": {
+   "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-07-17",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-07-17",
+   "lastPosted": "2026-07-17",
+   "review": {
+    "replies": 9,
+    "people": 1
+   },
+   "earlier": [],
+   "merged": {
+    "commit": "be7a231d52b9",
+    "applied": "2026-07-19"
+   },
+   "ai": null
+  },
+  "Svrsw60t59b": {
+   "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-07-17",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2025-03-20",
+   "lastPosted": "2026-07-17",
+   "review": {
+    "replies": 9,
+    "people": 1
+   },
+   "earlier": [
+    {
+     "date": "2025-03-20",
+     "title": "RISC-V: Recognized Svrsw60t59b extension",
+     "authors": [
+      "Mingzhu Yan"
+     ],
+     "postings": 2
+    }
+   ],
+   "merged": {
+    "commit": "741dd3fa641a",
+    "applied": "2026-07-19"
+   },
+   "ai": null
+  },
+  "Zalasr": {
+   "title": "RISC-V: Add support for Zalasr extension",
+   "authors": [
+    "Edwin Lu",
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-04-04",
+     "author": "Edwin Lu",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250404183611.1656361-1-ewlu@rivosinc.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2025-04-10",
+     "author": "Edwin Lu",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250410214940.2712673-1-ewlu@rivosinc.com/"
+    },
+    {
+     "version": "v1",
+     "date": "2026-01-28",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260128075607.343141-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2025-04-04",
+   "lastPosted": "2026-01-28",
+   "review": {
+    "replies": 7,
+    "people": 4
+   },
+   "earlier": [],
+   "merged": {
+    "commit": "d58044c97ef8",
+    "applied": "2026-04-28"
+   },
+   "ai": null
+  },
+  "Zibi": {
+   "title": "RISC-V: Add Zibi extension support",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "RFC v1",
+     "date": "2026-06-04",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260604111649.7406-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-06-04",
+   "lastPosted": "2026-06-04",
+   "review": {
+    "replies": 2,
+    "people": 1
+   },
+   "earlier": [],
+   "merged": null,
+   "ai": null
+  },
+  "Ziccamoc": {
+   "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-07-17",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-07-17",
+   "lastPosted": "2026-07-17",
+   "review": {
+    "replies": 9,
+    "people": 1
+   },
+   "earlier": [],
+   "merged": {
+    "commit": "bab1ed6f96a9",
+    "applied": "2026-07-19"
+   },
+   "ai": null
+  },
+  "Ziccid": {
+   "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-07-17",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-07-17",
+   "lastPosted": "2026-07-17",
+   "review": {
+    "replies": 9,
+    "people": 1
+   },
+   "earlier": [],
+   "merged": {
+    "commit": "a3ee6072ca6d",
+    "applied": "2026-07-19"
+   },
+   "ai": null
+  },
+  "Zvabd": {
+   "title": "RISC-V: Update Zvabd support to version 0.9",
+   "authors": [
+    "Bohan Lei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-11-03",
+     "author": "Bohan Lei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261103135656.42531-2-garthlei@linux.alibaba.com/"
+    }
+   ],
+   "firstPatch": "2025-09-06",
+   "lastPosted": "2026-11-03",
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [
+    {
+     "date": "2025-09-06",
+     "title": "RISC-V: Add experimental support for Zvabd extension",
+     "authors": [
+      "Zhongyao Chen",
+      "Bohan Lei"
+     ],
+     "postings": 7
+    }
+   ],
+   "merged": {
+    "commit": "26bb981f58ef",
+    "applied": "2026-06-23"
+   },
+   "ai": null
+  },
+  "Zvbdota": {
+   "title": "RISC-V: Add Zvdota and Zvbdota dot-product extension support",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "RFC v1",
+     "date": "2026-06-11",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260611075432.745062-1-jiawei@iscas.ac.cn/"
+    },
+    {
+     "version": "RFC v2",
+     "date": "2026-10-14",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261014093604.829234-1-jiawei@iscas.ac.cn/"
+    },
+    {
+     "version": "RFC v3",
+     "date": "2026-10-28",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261028101739.2481675-1-jiawei@iscas.ac.cn/"
+    },
+    {
+     "version": "RFC v4",
+     "date": "2026-10-29",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261029050959.64170-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-06-11",
+   "lastPosted": "2026-10-29",
+   "review": {
+    "replies": 15,
+    "people": 3
+   },
+   "earlier": [],
+   "merged": null,
+   "ai": null
+  },
+  "Zvdota": {
+   "title": "RISC-V: Add Zvdota and Zvbdota dot-product extension support",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "RFC v1",
+     "date": "2026-06-11",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260611075432.745062-1-jiawei@iscas.ac.cn/"
+    },
+    {
+     "version": "RFC v2",
+     "date": "2026-10-14",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261014093604.829234-1-jiawei@iscas.ac.cn/"
+    },
+    {
+     "version": "RFC v3",
+     "date": "2026-10-28",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261028101739.2481675-1-jiawei@iscas.ac.cn/"
+    },
+    {
+     "version": "RFC v4",
+     "date": "2026-10-29",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261029050959.64170-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-06-11",
+   "lastPosted": "2026-10-29",
+   "review": {
+    "replies": 15,
+    "people": 3
+   },
+   "earlier": [],
+   "merged": null,
+   "ai": null
+  },
+  "Zvfbfa": {
+   "title": "RISC-V: Add zvfbfa and zvfofp8min intrinsic.",
+   "authors": [
+    "Dongyan Chen"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-04-14",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250414082424.1921471-1-chendongyan@isrc.iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2025-04-14",
+   "lastPosted": "2025-04-14",
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "merged": null,
+   "ai": null
+  },
+  "Zvfofp8min": {
+   "title": "RISC-V: Add zvfbfa and zvfofp8min intrinsic.",
+   "authors": [
+    "Dongyan Chen",
+    "Lino Hsing-Yu Peng",
+    "钟居哲"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2025-04-14",
+     "author": "Dongyan Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20250414082424.1921471-1-chendongyan@isrc.iscas.ac.cn/"
+    },
+    {
+     "version": "v1",
+     "date": "2026-02-12",
+     "author": "Lino Hsing-Yu Peng",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260212091326.2240990-1-linopeng@andestech.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2026-05-11",
+     "author": "Lino Hsing-Yu Peng",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260511055000.1725118-1-linopeng@andestech.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2026-05-11",
+     "author": "钟居哲",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/a8e079a0f27021e4ef15481b7a79f49e3cf18c75.e362bbf8.6e33.4e77.83ad.0ef6e5635aba@feishu.cn/"
+    },
+    {
+     "version": "v3",
+     "date": "2026-05-24",
+     "author": "Lino Hsing-Yu Peng",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/cover.1779639878.git.linopeng@andestech.com/"
+    }
+   ],
+   "firstPatch": "2025-04-14",
+   "lastPosted": "2026-05-24",
+   "review": {
+    "replies": 18,
+    "people": 4
+   },
+   "earlier": [],
+   "merged": {
+    "commit": "8bef821de3b3",
+    "applied": "2026-06-02"
+   },
+   "ai": null
+  }
+ }
+}
