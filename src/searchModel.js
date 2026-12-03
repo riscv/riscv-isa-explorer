@@ -1,3 +1,12 @@
+/**
+ * searchModel.js — the search index, which tiles match a query, and what a
+ * search opens. State, the debounce, scrolling and the URL stay in
+ * risc_v_visualizer.jsx.
+ */
+
+// Shared so an empty query allocates nothing and searchMatchIds keeps a stable
+// reference for anything that depends on it. Note this is NOT what protects the
+// tile memo: tiles receive a boolean, so a fresh Set would compare the same.
 export const EMPTY_MATCH_SET = new Set();
 
 export function buildSearchIndex(extensions, instructionMetadata) {
@@ -14,6 +23,10 @@ export function buildSearchIndex(extensions, instructionMetadata) {
     if (mnemonicList.length) {
       parts.push(mnemonicList.join(' '));
     }
+    // CSRs now come from the catalogue entry, populated from
+    // riscv-unified-db, rather than a hand-written table covering S and U.
+    // Names and descriptions are both indexed, so 'mstatus' and 'machine
+    // status' both find their extension.
     if (ext.csrs && typeof ext.csrs === 'object') {
       const names = Object.keys(ext.csrs);
       if (names.length) {
@@ -110,6 +123,7 @@ export function pickSearchTarget({
   if (!q) return null;
 
   const allExts = extensions.filter((ext) => !isDimmed(ext.id));
+  // A selection outside the filter must not be searched first either.
   const searchFirst = selectedExt && !isDimmed(selectedExt.id) ? selectedExt : null;
   let matchedMnemonic = null;
   let matchedDetails = null;
@@ -137,6 +151,8 @@ export function pickSearchTarget({
     ? [searchFirst, ...allExts.filter((ext) => ext.id !== searchFirst.id)]
     : allExts;
 
+  // Exact CSR lookup selects the register itself so readers land on its
+  // field map instead of only the extension that owns it.
   if (!targetExt) {
     const csrHit = searchOrder.flatMap((ext) =>
       Object.entries(ext.csrs || {})
