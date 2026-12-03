@@ -42,6 +42,17 @@ someone silently. Each release below records its catalogue size.
   switch names come from `target/riscv/cpu.c`, including its old ones (`x-aia`
   for Smaia, `debug` for Sdtrig).
 
+### Fixed
+
+- **The Parameters tab takes true and false in Sdtrig's trigger lists** (#719).
+  Typing `true, false` in one of the four `SDTRIG_*_SUPPORTED_TRIGGERS` fields
+  stored the words as text, so the value was always invalid, the UDB export
+  wrote `["true", "false"]`, and `SDTRIG_ITRIGGER_SUPPORTED_INTERRUPTS` never
+  came into scope.
+- **The Standard Equivalent and Compressed Equivalents buttons work after a search**
+  (#715). Searching `c.addi` and clicking ADDI stayed on C.ADDI; following an
+  equivalent now clears the search, as a tile click does.
+
 ## [1.20.0] - 2026-12-02
 
 Catalogue: 215 entries, unchanged; nothing is added or removed. No profile

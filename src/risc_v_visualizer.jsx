@@ -1707,6 +1707,13 @@ const RISCVExplorer = () => {
       if (!chosen) [chosen] = candidates;
 
       if (!chosen) return false;
+      // Following an equivalent is a deliberate pick, like a tile click: it
+      // leaves the search, or the search effect re-selects its own match and
+      // the click does nothing.
+      searchDrivenSelectionRef.current = false;
+      selectionCameFromSearchRef.current = false;
+      lastScrolledKeyRef.current = null;
+      setSearchQuery('');
       setSelectedExt(chosen.ext);
       setSelectedInstruction({ mnemonic: chosen.mnemonic, ...chosen.details });
       setSearchMatches(null);

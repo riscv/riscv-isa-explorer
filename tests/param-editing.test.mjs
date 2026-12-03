@@ -73,6 +73,35 @@ test('typed input: decimal, hex, 64-bit, lists, and refusals', () => {
   assert.deepEqual(parseInput('little', { kind: 'string' }), { value: 'little' });
 });
 
+test('a list of booleans takes true and false as booleans', () => {
+  const names = Object.keys(P).filter((name) => /^SDTRIG_.*_SUPPORTED_TRIGGERS$/.test(name));
+  assert.equal(names.length, 4);
+  for (const name of names) {
+    const editor = editorFor(P[name].schema);
+    assert.equal(editor.kind, 'list', name);
+    assert.equal(editor.items, 'boolean', name);
+    assert.deepEqual(parseInput('true, false', editor), { value: [true, false] }, name);
+  }
+  // Anything else stays as typed, so the model reports it.
+  const editor = editorFor(P.SDTRIG_ITRIGGER_SUPPORTED_TRIGGERS.schema);
+  assert.deepEqual(parseInput('true, 1', editor), { value: [true, 1] });
+  // Lists of numbers are unchanged.
+  assert.equal(editorFor(P.HPM_EVENTS.schema).items, undefined);
+
+  const ids = resolve(['RV64I', 'Sdtrig']);
+  const value = parseInput('true, false', editor).value;
+  const states = builderParamStates(ids, { SDTRIG_ITRIGGER_SUPPORTED_TRIGGERS: value });
+  const param = states.params.find((p) => p.name === 'SDTRIG_ITRIGGER_SUPPORTED_TRIGGERS');
+  assert.deepEqual(param.errors, []);
+  const gated = states.params.find((p) => p.name === 'SDTRIG_ITRIGGER_SUPPORTED_INTERRUPTS');
+  assert.equal(gated.scope, true, 'the parameter it gates comes into scope');
+  const yaml = buildIsaConfigYaml(ids, ALL, {
+    format: 'udb',
+    paramChoices: { SDTRIG_ITRIGGER_SUPPORTED_TRIGGERS: value },
+  }).yaml;
+  assert.match(yaml, /^ {2}SDTRIG_ITRIGGER_SUPPORTED_TRIGGERS: \[true, false\] {3}# your value/m);
+});
+
 test("the tab's required parameters are exactly the UDB export's", () => {
   // Same selection, same parameter model, same answer: the tab cannot ask for
   // a parameter the export leaves out, or the other way round.

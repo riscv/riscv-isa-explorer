@@ -329,7 +329,7 @@ function ParamEditor({ p, stored, onSet }) {
           editor={editor}
           onSet={onSet}
           label={label}
-          placeholder="comma-separated"
+          placeholder={editor.items === 'boolean' ? 'true, false, …' : 'comma-separated'}
         />
       );
     default:
