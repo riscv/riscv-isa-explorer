@@ -85,10 +85,18 @@ export function parseMbox(text) {
     });
 }
 
-/** The message id in a lore link, e.g. https://lore.kernel.org/all/<id>/. */
+const ARCHIVE_URL =
+  /^(https:\/\/(?:lore\.kernel\.org|inbox\.sourceware\.org))\/([\w-]+)\/([^/?#]+)/;
+
+/** The origin, list and message id in an archive link, e.g. https://lore.kernel.org/all/<id>/. */
+export function archiveParts(url) {
+  const m = String(url ?? '').match(ARCHIVE_URL);
+  return m ? { origin: m[1], list: m[2], id: decodeURIComponent(m[3]) } : null;
+}
+
+/** The message id in a lore or public-inbox archive link. */
 export function loreId(url) {
-  const m = String(url ?? '').match(/lore\.kernel\.org\/[\w-]+\/([^/?#]+)/);
-  return m ? decodeURIComponent(m[1]) : null;
+  return archiveParts(url)?.id ?? null;
 }
 
 /** Entries of a lore Atom search result. */
@@ -356,10 +364,12 @@ const CONSUMER = new RegExp(
     '^\\s*((risc-?v|riscv)\\s*:\\s*)?(kvm|crypto|selftests?|perf|bpf|libbpf|tools|ftrace)\\b',
     '\\b(selftests?|kvm|dt-bindings|errata)\\b',
     // using an extension rather than adding it: "Implement GCM ghash using
-    // Zbc", "riscv: Use Zicbop in arch_xchg", crypto and checksum code
+    // Zbc", "riscv: Use Zicbop in arch_xchg", crypto and checksum code,
+    // intrinsic support added separately from the extension itself
     '\\busing\\b',
     '^\\s*((risc-?v|riscv)\\s*:\\s*)?use\\b',
     '\\b(ghash|gcm|aes|sha-?\\d*|sm[34]|crc-?\\d*|chacha|poly1305)\\b',
+    '\\bintrinsics?\\b',
   ].join('|'),
   'i',
 );

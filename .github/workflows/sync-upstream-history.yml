@@ -3,8 +3,8 @@ name: Sync upstream history
 on:
   # Weekly, Monday 11:00 UTC, after the other Monday syncs and checks.
   #
-  # Collects how each extension got into Linux (scripts/sync_upstream_history.mjs)
-  # and into QEMU (scripts/sync_qemu_history.mjs, #700), then writes AI summaries only for series whose review discussion changed
+  # Collects how each extension got into Linux (scripts/sync_upstream_history.mjs),
+  # QEMU (scripts/sync_qemu_history.mjs, #700), and GCC (scripts/sync_gcc_history.mjs, #708), then writes AI summaries only for series whose review discussion changed
   # (scripts/summarize_upstream_history.mjs), and opens one pull request when
   # the data changed. A person reads any new summary there before it merges.
   schedule:
@@ -61,6 +61,14 @@ jobs:
             https://gitlab.com/qemu-project/qemu.git "$RUNNER_TEMP/qemu"
           git -C "$RUNNER_TEMP/qemu" log -1 --format='QEMU at %h (%cs)'
 
+      # GCC's history the same way: blobless, reading only riscv-common.c{,c}
+      # and riscv-ext.def.
+      - name: Clone GCC
+        run: |
+          git clone --filter=blob:none --no-checkout \
+            https://github.com/gcc-mirror/gcc.git "$RUNNER_TEMP/gcc"
+          git -C "$RUNNER_TEMP/gcc" log -1 --format='GCC at %h (%cs)'
+
       # The kernel clone for commits and releases, lore.kernel.org for the
       # patch series. Lore's answers are cached in .cache/ for the summaries.
       - name: Collect the history
@@ -73,6 +81,11 @@ jobs:
         run: |
           set -o pipefail
           node scripts/sync_qemu_history.mjs "$RUNNER_TEMP/qemu" | sed 's/^/QEMU: /' | tee -a "$RUNNER_TEMP/report.txt"
+
+      - name: Collect the GCC history
+        run: |
+          set -o pipefail
+          node scripts/sync_gcc_history.mjs "$RUNNER_TEMP/gcc" | sed 's/^/GCC: /' | tee -a "$RUNNER_TEMP/report.txt"
 
       - name: Sign in to AWS
         uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
@@ -89,6 +102,7 @@ jobs:
           set -o pipefail
           node scripts/summarize_upstream_history.mjs | tee -a "$RUNNER_TEMP/report.txt"
           node scripts/summarize_upstream_history.mjs --qemu | sed 's/^/QEMU: /' | tee -a "$RUNNER_TEMP/report.txt"
+          node scripts/summarize_upstream_history.mjs --gcc | sed 's/^/GCC: /' | tee -a "$RUNNER_TEMP/report.txt"
 
       - name: Summarise the run
         run: |
@@ -112,7 +126,8 @@ jobs:
         id: changes
         run: |
           if git diff --quiet src/upstream-history.json src/upstream-history-index.json \
-            src/upstream-history-qemu.json src/upstream-history-qemu-index.json; then
+            src/upstream-history-qemu.json src/upstream-history-qemu-index.json \
+            src/upstream-history-gcc.json src/upstream-history-gcc-index.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Nothing changed."
           else
@@ -138,16 +153,16 @@ jobs:
           signoff: true
           title: 'data: sync the upstream history'
           body: |
-            Automated refresh of how each extension got into Linux and
-            QEMU: the landing commit, its patch series and review, and the
+            Automated refresh of how each extension got into Linux, QEMU, and
+            GCC: the landing commit, its patch series and review, and the
             release.
 
             ```
             ${{ steps.changes.outputs.report }}
             ```
 
-            New or changed AI summaries are in `src/upstream-history.json`
-            and `src/upstream-history-qemu.json` under each series' `ai`. Each sentence cites the review messages
+            New or changed AI summaries are in `src/upstream-history.json`,
+            `src/upstream-history-qemu.json`, and `src/upstream-history-gcc.json` under each series' `ai`. Each sentence cites the review messages
             it rests on, and `npm test` checked every citation before this
             pull request opened; still read the new ones before merging.
 
@@ -159,3 +174,5 @@ jobs:
             src/upstream-history-index.json
             src/upstream-history-qemu.json
             src/upstream-history-qemu-index.json
+            src/upstream-history-gcc.json
+            src/upstream-history-gcc-index.json

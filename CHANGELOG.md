@@ -15,6 +15,14 @@ someone silently. Each release below records its catalogue size.
 
 ### Added
 
+- **How each extension got into GCC is collected, as for Linux and QEMU** (#708).
+  For the 152 extensions GCC has released from GCC 7 onward, the data records
+  the commit that added each one to `gcc/common/config/riscv/riscv-common.c{,c}`
+  or `gcc/config/riscv/riscv-ext.def`, the patch series behind it on
+  `gcc-patches` (`inbox.sourceware.org`), its versions, review, and first
+  `releases/gcc-N.1.0` release. Extensions merged on trunk for GCC 17 or under
+  review appear under `pending`, and the weekly `sync-upstream-history` workflow
+  refreshes and summarizes them alongside Linux and QEMU (UI to follow).
 - **QEMU's history starts at its RISC-V port** (#710). A, C, D, F, M, S, U,
   RV32I, RV64I and the Sv32, Sv39, Sv48 and Sv57 paging modes now open the
   history of Michael Clark's port series (v1 to v8 on qemu-devel, 142 review

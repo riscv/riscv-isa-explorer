@@ -22,6 +22,7 @@
     "sync:toolchains": "node scripts/sync_toolchain_support.mjs",
     "sync:upstream": "node scripts/sync_upstream_history.mjs",
     "sync:upstream:qemu": "node scripts/sync_qemu_history.mjs",
+    "sync:upstream:gcc": "node scripts/sync_gcc_history.mjs",
     "summarize:upstream": "node scripts/summarize_upstream_history.mjs",
     "sync:manual-status": "node scripts/sync_manual_status.mjs",
     "prepare": "git config core.hooksPath .githooks || true",
