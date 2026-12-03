@@ -38,3 +38,22 @@ export function stripInlineFormatting(text) {
     .replace(/\*([^*]+)\*/g, '$1')
     .replace(/_([^_]+)_/g, '$1');
 }
+
+/** Returns 32 or 64 when `defined_by` restricts an instruction to one XLEN, else null. */
+export const definedByXlen = (node) => {
+  if (!node || typeof node !== 'object') return null;
+  if (node.xlen === 32 || node.xlen === 64) return node.xlen;
+  for (const child of node.allOf ?? []) {
+    const found = definedByXlen(child);
+    if (found) return found;
+  }
+  return null;
+};
+
+/** Returns 32 or 64 when every opcode extension tag carries the same XLEN prefix, else null. */
+export const tagXlen = (extensionTags) => {
+  const tags = Array.isArray(extensionTags) ? extensionTags : [];
+  if (tags.length && tags.every((tag) => tag.startsWith('rv32_'))) return 32;
+  if (tags.length && tags.every((tag) => tag.startsWith('rv64_'))) return 64;
+  return null;
+};
