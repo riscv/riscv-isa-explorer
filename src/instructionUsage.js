@@ -17,6 +17,7 @@
 
 import { impliedVlen, resolveSelection, vlenExtension } from './isaGraph.js';
 import { BASE_ISA_IDS, buildMarchString } from './marchUtils.js';
+import { definedByXlen, tagXlen } from './instructionMetadata.js';
 
 /* ── Upstream template fixes ────────────────────────────────────────────── */
 
@@ -188,23 +189,6 @@ export function exampleAssembly(mnemonic, udbAssembly, extensionId = null) {
 }
 
 /* ── What the instruction needs ─────────────────────────────────────────── */
-
-const definedByXlen = (node) => {
-  if (!node || typeof node !== 'object') return null;
-  if (node.xlen === 32 || node.xlen === 64) return node.xlen;
-  for (const child of node.allOf ?? []) {
-    const found = definedByXlen(child);
-    if (found) return found;
-  }
-  return null;
-};
-
-const tagXlen = (extensionTags) => {
-  const tags = Array.isArray(extensionTags) ? extensionTags : [];
-  if (tags.length && tags.every((tag) => tag.startsWith('rv32_'))) return 32;
-  if (tags.length && tags.every((tag) => tag.startsWith('rv64_'))) return 64;
-  return null;
-};
 
 /**
  * 'RV32' or 'RV64' when the instruction exists at one width only, else null.

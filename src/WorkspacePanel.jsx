@@ -53,6 +53,7 @@ import {
 } from './isaGraph.js';
 import { PROFILES, PROFILE_METADATA } from './profiles.js';
 import PROFILE_OPTIONAL from './profile-optional.json';
+import instructionMetadata from './instruction-metadata.json';
 import { profileGap } from './profileGap.js';
 import EncodingDiagram from './EncodingDiagram.jsx';
 import { focusableWithin, nextFocus } from './focusTrap.js';
@@ -508,9 +509,21 @@ export default function WorkspacePanel({
   }, [allExts, workspaceIds, extSearchQuery]);
 
   const combinedCatalog = useMemo(
-    () => buildCombinedCatalog(Array.from(workspaceIds), allExts),
+    () => buildCombinedCatalog(Array.from(workspaceIds), allExts, instructionMetadata),
     [workspaceIds, allExts],
   );
+
+  const inspectedRowInstruction = useMemo(() => {
+    if (!selectedRowInstruction) return null;
+    const row = combinedCatalog.find((entry) => entry.key === selectedRowInstruction.key);
+    return row ? { ...row, extId: row.sources[0].extId } : null;
+  }, [combinedCatalog, selectedRowInstruction]);
+
+  useEffect(() => {
+    if (selectedRowInstruction && !inspectedRowInstruction) {
+      setSelectedRowInstruction(null);
+    }
+  }, [selectedRowInstruction, inspectedRowInstruction]);
 
   const totalInstructions = combinedCatalog.length;
   // One array per selection, so the Parameters tab's memo sees a stable input.
@@ -2256,7 +2269,7 @@ export default function WorkspacePanel({
                           row={row}
                           isEven={i % 2 === 0}
                           isHovered={hoveredRow === row.key}
-                          isSelected={selectedRowInstruction?.key === row.key}
+                          isSelected={inspectedRowInstruction?.key === row.key}
                           onHover={setHoveredRow}
                           onSelect={(instr) => {
                             setSelectedRowInstruction(instr);
@@ -2294,14 +2307,14 @@ export default function WorkspacePanel({
               </StudioCard>
 
               {/* Card 3.2: Selected Instruction Bitfield Inspector */}
-              {selectedRowInstruction && (
+              {inspectedRowInstruction && (
                 <StudioCard
-                  title={`Instruction: ${selectedRowInstruction.mnemonic}`}
-                  badge={selectedRowInstruction.extId}
+                  title={`Instruction: ${inspectedRowInstruction.mnemonic}`}
+                  badge={inspectedRowInstruction.extId}
                   icon={<Binary size={14} style={{ color: 'var(--riscv-gold)' }} />}
                 >
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                    {selectedRowInstruction.encoding && (
+                    {inspectedRowInstruction.encoding && (
                       <div>
                         <div
                           style={{
@@ -2315,7 +2328,7 @@ export default function WorkspacePanel({
                         >
                           32-Bit Encoding Breakdown
                         </div>
-                        <EncodingDiagram encoding={selectedRowInstruction.encoding} />
+                        <EncodingDiagram encoding={inspectedRowInstruction.encoding} />
                       </div>
                     )}
 
@@ -2341,7 +2354,7 @@ export default function WorkspacePanel({
                           Match
                         </span>
                         <code style={{ fontSize: 11.5, color: 'var(--riscv-gold)' }}>
-                          {selectedRowInstruction.match || '—'}
+                          {inspectedRowInstruction.match || '—'}
                         </code>
                       </div>
                       <div
@@ -2358,7 +2371,7 @@ export default function WorkspacePanel({
                           Mask
                         </span>
                         <code style={{ fontSize: 11.5, color: 'var(--riscv-text-2)' }}>
-                          {selectedRowInstruction.mask || '—'}
+                          {inspectedRowInstruction.mask || '—'}
                         </code>
                       </div>
                     </div>

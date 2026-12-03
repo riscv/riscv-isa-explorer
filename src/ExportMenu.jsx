@@ -9,6 +9,7 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Package, X } from 'lucide-react';
+import instructionMetadata from './instruction-metadata.json';
 import { EXPORT_FORMATS, exportDetail, exportFilename, exportOptions } from './exportFormats.js';
 
 // Below this width the toolbar clips an absolutely placed menu (it is a
@@ -41,11 +42,10 @@ export default function ExportMenu({
     // when someone exports, so they load here rather than with the page.
     const { buildIsaConfigYaml } = await import('./exportUtils.js');
     const list = Array.from(ids);
-    const { yaml } = buildIsaConfigYaml(
-      list,
-      allExts,
-      exportOptions(format, { includeInstructions, paramChoices }),
-    );
+    const { yaml } = buildIsaConfigYaml(list, allExts, {
+      ...exportOptions(format, { includeInstructions, paramChoices }),
+      instructionMetadata,
+    });
     const url = URL.createObjectURL(new Blob([yaml], { type: 'text/yaml' }));
     const a = document.createElement('a');
     a.href = url;

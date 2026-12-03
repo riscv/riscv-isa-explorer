@@ -262,6 +262,49 @@ test('the builder opens from a configuration link and shows what accepts the -ma
   noErrors(errors);
 });
 
+test('the builder catalog updates instructions and clears stale row selection across RV32 and RV64', async () => {
+  const { window, document, errors } = await mount('https://example.test/?cfg=1;a:RV32I,C,Zbb');
+  byLabel(document, 'Open the builder panel')?.click();
+  const studio = await waitFor(() => byLabel(document, 'ISA Configuration Builder Studio'));
+  assert.ok(studio, 'builder dialog did not open');
+
+  const mnemonics = () =>
+    [...studio.querySelectorAll('button span:first-child')]
+      .map((s) => s.textContent.trim())
+      .filter((t) => /^[A-Z][A-Z0-9.]+$/.test(t));
+  const rowButton = (name) =>
+    [...studio.querySelectorAll('button')].find(
+      (b) => b.querySelector('span:first-child')?.textContent.trim() === name,
+    );
+
+  await waitFor(() => rowButton('C.JAL'));
+  assert.ok(mnemonics().includes('ZEXT.H.RV32'), 'RV32 ZEXT.H.RV32 missing');
+  assert.ok(!mnemonics().includes('ZEXT.H'), 'RV64 ZEXT.H leaked into RV32');
+  assert.ok(!mnemonics().includes('C.ADDIW'), 'RV64 C.ADDIW leaked into RV32');
+
+  rowButton('C.JAL').click();
+  await waitFor(() => studio.textContent.includes('Instruction: C.JAL'));
+
+  button(studio, 'Decode / Import').click();
+  const marchInput = await waitFor(() =>
+    studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr"]'),
+  );
+  const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+  setValue.call(marchInput, 'rv64ic_zbb');
+  marchInput.dispatchEvent(new window.Event('input', { bubbles: true }));
+  button(studio, 'Parse').click();
+
+  await waitFor(() => rowButton('C.ADDIW'));
+  assert.ok(!mnemonics().includes('C.JAL'), 'RV32 C.JAL leaked into RV64');
+  assert.ok(!mnemonics().includes('ZEXT.H.RV32'), 'RV32 ZEXT.H.RV32 leaked into RV64');
+  assert.ok(mnemonics().includes('ZEXT.H'), 'RV64 ZEXT.H missing');
+  assert.ok(
+    !studio.textContent.includes('Instruction: C.JAL'),
+    'stale C.JAL inspector remained visible after switching to RV64',
+  );
+  noErrors(errors);
+});
+
 test('the builder ring shows only while builder mode is on', async () => {
   // With builder mode off the tile's +/- button is hidden, so a ring left on
   // the tiles read as a selection nobody could undo from the grid.

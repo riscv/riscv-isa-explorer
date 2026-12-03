@@ -274,6 +274,7 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
   // file people review, commit and mail should not be 177 KB of derived data.
   const {
     includeInstructions = false,
+    instructionMetadata,
     format = 'landscape',
     // Values the user picked for oneOf parameters. A constraint list without
     // the pick is not a configuration — the point of choosing is that the
@@ -996,7 +997,7 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
 
   // — Part 2: Instruction catalog —
   if (includeInstructions) {
-    const catalog = buildCombinedCatalog(selectedIds, allExts);
+    const catalog = buildCombinedCatalog(selectedIds, allExts, instructionMetadata);
 
     lines.push(``);
     lines.push(`# ##########################################################################`);

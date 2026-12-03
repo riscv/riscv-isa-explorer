@@ -119,6 +119,7 @@ export const BASE_ISA_IDS = new Set(Object.keys(BASE_ISA_PREFIX_MAP));
 // Imported, not `export ... from`: a re-export creates no local binding, and
 // isIncompatible()/dependsOnIncompatible() below reference these directly.
 import { SMART_DEPENDENCIES, INCOMPATIBLE_WITH } from './isaGraph.js';
+import { definedByXlen, tagXlen } from './instructionMetadata.js';
 
 export { SMART_DEPENDENCIES, INCOMPATIBLE_WITH };
 
@@ -710,6 +711,7 @@ export function buildMarchString(selectedIds, _allExts) {
  *
  * @param {string[]} selectedIds
  * @param {Array}    allExts
+ * @param {Object}   [instructionMetadata] UDB records keyed by lowercase mnemonic
  * @returns {Array<{
  *   key: string,
  *   mnemonic: string,
@@ -721,11 +723,12 @@ export function buildMarchString(selectedIds, _allExts) {
  *   primaryExtId: string,
  * }>}
  */
-export function buildCombinedCatalog(selectedIds, allExts) {
+export function buildCombinedCatalog(selectedIds, allExts, instructionMetadata) {
   if (!selectedIds || selectedIds.length === 0) return [];
 
   const lookup = buildLookup(allExts);
   const selectedBaseId = selectedIds.find((id) => BASE_ISA_IDS.has(id));
+  const selectedXlen = BASE_ISA_PREFIX_MAP[selectedBaseId]?.xlen;
 
   // 1. Determine the True Owner for each tag in the catalog
   const tagToTrueOwner = new Map();
@@ -760,6 +763,23 @@ export function buildCombinedCatalog(selectedIds, allExts) {
 
     for (const [mnemonic, details] of Object.entries(ext.instructions)) {
       const instrTags = Array.isArray(details?.extension) ? details.extension : [];
+
+      if (instructionMetadata && !ext.isSandbox && (selectedXlen === 32 || selectedXlen === 64)) {
+        const metadata = instructionMetadata[mnemonic.toLowerCase()];
+        const definedBy = metadata?.defined_by;
+        const alternatives = definedBy?.anyOf ?? definedBy?.oneOf;
+        // UDB gives the mnemonic's width. For separate catalogue rows such as
+        // C.LD and C.LD.RV32, or ZEXT.H and ZEXT.H.RV32, the opcode tags
+        // identify the specific form.
+        const rowTagXlen = tagXlen(instrTags);
+        const hasWidthTwin = Boolean(ext.instructions[`${mnemonic}.RV${selectedXlen}`]);
+        const formXlen =
+          !metadata || rowTagXlen === 32 || hasWidthTwin || alternatives?.some(definedByXlen)
+            ? rowTagXlen
+            : null;
+        const instructionXlen = definedByXlen(definedBy) ?? formXlen;
+        if (instructionXlen && instructionXlen !== selectedXlen) continue;
+      }
 
       // Resolve the True Owner of this specific instruction
       let trueOwner = null;
