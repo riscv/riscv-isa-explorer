@@ -1487,7 +1487,7 @@ const RISCVExplorer = () => {
 
   const workspaceTotalInstr = React.useMemo(() => {
     if (workspaceIds.size === 0) return 0;
-    return buildCombinedCatalog(Array.from(workspaceIds), allExtsList).length;
+    return buildCombinedCatalog(Array.from(workspaceIds), allExtsList, instructionMetadata).length;
   }, [workspaceIds, allExtsList]);
 
   // --------------------------------------------------------------------------

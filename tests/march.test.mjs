@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import {
   buildMarchString,
+  buildCombinedCatalog,
   parseMarchString,
   SMART_DEPENDENCIES,
   INCOMPATIBLE_WITH,
@@ -25,6 +26,9 @@ import { buildIsaConfigYaml } from '../src/exportUtils.js';
 const here = dirname(fileURLToPath(import.meta.url));
 const catalog = JSON.parse(readFileSync(join(here, '..', 'src', 'riscv_extensions.json'), 'utf8'));
 const ALL = Object.values(catalog).flat();
+const metadata = JSON.parse(
+  readFileSync(join(here, '..', 'src', 'instruction-metadata.json'), 'utf8'),
+);
 
 const march = (ids) => buildMarchString(ids, ALL);
 
@@ -346,5 +350,43 @@ test('every marchUtils export a component maps over is actually an array', async
   assert.ok(
     checked.length > 0,
     'this guard found nothing to check — has the import shape changed?',
+  );
+});
+
+test('the combined catalog filters RV32 and RV64 instructions without losing shared mnemonics', () => {
+  for (const base of ['RV32I', 'RV32E', 'RV64I', 'RV64E']) {
+    const mnemonics = new Set(
+      buildCombinedCatalog([base, 'C', 'Zbb'], ALL, metadata).map(({ mnemonic }) => mnemonic),
+    );
+    const rv32 = base.startsWith('RV32');
+    assert.equal(mnemonics.has('C.JAL'), rv32, base);
+    assert.equal(mnemonics.has('ZEXT.H.RV32'), rv32, `${base}: ZEXT.H.RV32`);
+    assert.equal(mnemonics.has('ZEXT.H'), !rv32, `${base}: ZEXT.H`);
+    for (const mnemonic of ['C.ADDIW', 'C.LD', 'C.SDSP', 'RORW']) {
+      assert.equal(mnemonics.has(mnemonic), !rv32, `${base}: ${mnemonic}`);
+    }
+    for (const mnemonic of ['C.ADDI', 'C.SLLI', 'RORI', 'REV8']) {
+      assert.ok(mnemonics.has(mnemonic), `${base}: ${mnemonic}`);
+    }
+  }
+});
+
+test('the combined catalog keeps the RV32 register-pair forms under Zilsd and Zclsd', () => {
+  const instructions = buildCombinedCatalog(['RV32I', 'C', 'Zilsd', 'Zclsd'], ALL, metadata);
+  assert.equal(instructions.find(({ mnemonic }) => mnemonic === 'LD.RV32')?.primaryExtId, 'Zilsd');
+  assert.equal(
+    instructions.find(({ mnemonic }) => mnemonic === 'C.LD.RV32')?.primaryExtId,
+    'Zclsd',
+  );
+  assert.ok(!instructions.some(({ mnemonic }) => mnemonic === 'C.LD'));
+
+  // Tag-only RV32 extensions like Zcf do not leak onto RV64 when passed directly.
+  assert.equal(
+    buildCombinedCatalog(['RV64I', 'Zcf'], ALL, metadata).some((r) => r.mnemonic === 'C.FLW'),
+    false,
+  );
+  assert.equal(
+    buildCombinedCatalog(['RV32I', 'Zcf'], ALL, metadata).some((r) => r.mnemonic === 'C.FLW'),
+    true,
   );
 });
