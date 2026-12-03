@@ -364,10 +364,12 @@ const CONSUMER = new RegExp(
     '^\\s*((risc-?v|riscv)\\s*:\\s*)?(kvm|crypto|selftests?|perf|bpf|libbpf|tools|ftrace)\\b',
     '\\b(selftests?|kvm|dt-bindings|errata)\\b',
     // using an extension rather than adding it: "Implement GCM ghash using
-    // Zbc", "riscv: Use Zicbop in arch_xchg", crypto and checksum code
+    // Zbc", "riscv: Use Zicbop in arch_xchg", crypto and checksum code,
+    // intrinsic support added separately from the extension itself
     '\\busing\\b',
     '^\\s*((risc-?v|riscv)\\s*:\\s*)?use\\b',
     '\\b(ghash|gcm|aes|sha-?\\d*|sm[34]|crc-?\\d*|chacha|poly1305)\\b',
+    '\\bintrinsics?\\b',
   ].join('|'),
   'i',
 );

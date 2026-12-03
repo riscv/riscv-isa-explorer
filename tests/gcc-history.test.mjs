@@ -23,7 +23,7 @@ import {
   gccProject,
 } from '../scripts/sync_gcc_history.mjs';
 import { buildIndex } from '../scripts/sync_upstream_history.mjs';
-import { archiveParts, checkCitations } from '../scripts/upstream-history-lib.mjs';
+import { archiveParts, checkCitations, seriesFor } from '../scripts/upstream-history-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = JSON.parse(fs.readFileSync(GCC_DATA, 'utf8'));
@@ -242,4 +242,30 @@ test('committed GCC data names catalogue extensions, keeps dates in order, and m
   for (const id of Object.keys(GCC_PROVIDED)) {
     assert.ok(!DATA.pending[id], `provided ${id} should not appear in pending`);
   }
+
+  // Zk/Zkn/Zks curates its real Scalar Cryptography series and cover letters.
+  const zkSeries = DATA.series[DATA.extensions.Zk.series];
+  assert.equal(zkSeries.title, 'RISC-V: add gcc support for Scalar Cryptography');
+  assert.equal(zkSeries.curated, true);
+  assert.equal(zkSeries.versions.length, 2);
+
+  // Intrinsic-only series are filtered by seriesFor (e.g. Zvfbfa).
+  assert.equal(DATA.pending.Zvfbfa, undefined);
+  assert.deepEqual(
+    seriesFor(
+      [
+        {
+          title: 'RISC-V: Add zvfbfa and zvfofp8min intrinsic.',
+          postings: [
+            {
+              date: new Date('2025-04-14'),
+              titles: new Set(['add zvfbfa and zvfofp8min intrinsic']),
+            },
+          ],
+        },
+      ],
+      'Zvfbfa',
+    ),
+    [],
+  );
 });
