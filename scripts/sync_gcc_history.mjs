@@ -86,9 +86,10 @@ const ZICSR_ZIFENCEI = {
 };
 
 const ZK = {
+  title: 'RISC-V: add gcc support for Scalar Cryptography',
   sha: '0962bff477a3d5134cb1ac23852da694529725e0',
   adds: ['Zk', 'Zkn', 'Zks'],
-  why: 'Added to riscv_implied_info in Dec 2021 for GCC 12; riscv_ext_version_table[] added them three months later',
+  why: 'Added to riscv_implied_info in Dec 2021 in the Scalar Cryptography series (v1.0.0-rc5/rc6); riscv_ext_version_table[] added them three months later',
 };
 
 /**
@@ -189,7 +190,7 @@ export async function main([gcc, ...argv] = process.argv.slice(2)) {
         { project, curated: curated?.title ? curated : null },
       );
       if (h.missing === 'applied, not in a release yet') {
-        const p = await pendingHistory(id, LIST, GCC_ARCHIVE, []);
+        const p = h.pending ?? (await pendingHistory(id, LIST, GCC_ARCHIVE, []));
         if (p) {
           only(id, 'pending');
           data.pending[id] = {

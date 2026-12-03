@@ -9,9 +9,10 @@
  *   - gcc/config/riscv/riscv-ext.def (GCC 16+, commit 48180266da1, May 2025):
  *     `DEFINE_RISCV_EXT(name, ...)`.
  *
- * Walking commits across all three files with a single `present` set makes
+ * tableCommits() reads the whole history with one `git log -p` across all
+ * three files (just like qemu-git.mjs) and tracks live line counts per name so
  * the 2022 `.c -> .cc` rename and the 2025 `riscv-common.cc -> riscv-ext.def`
- * move no-ops that never date an extension.
+ * move are net-zero bookkeeping commits that never date an extension.
  */
 import { execFileSync } from 'node:child_process';
 import { git } from './kernel-git.mjs';
@@ -24,6 +25,7 @@ export const TABLE_FILES = [
 
 const VERSION_TABLE = /riscv_ext_version_table\s*\[\s*\]\s*=\s*\{([\s\S]*?)\};/;
 const TABLE_ENTRY = /\{\s*"([a-z0-9_]+)"/gi;
+const VERSION_TABLE_LINE = /\{\s*"([a-z0-9_]+)"\s*,\s*ISA_SPEC_CLASS_/gi;
 const DEF_MACRO = /\bDEFINE_RISCV_EXT\s*\(\s*(?:\/\*[\s\S]*?\*\/\s*)?([a-z0-9_]+)\s*,/gi;
 
 /** Extension names (lower case) listed in one version of a GCC table file. */
@@ -50,6 +52,7 @@ const blob = (repo, rev, file) => {
 };
 
 const SEP = '\u001f';
+const START = '\u001e';
 
 /** One commit's metadata in the shape seriesHistory() reads. */
 export function commitAt(repo, sha) {
@@ -65,25 +68,90 @@ export function commitAt(repo, sha) {
   };
 }
 
+function diffDelta(diff) {
+  const delta = new Map();
+  let curFile = '';
+  const plusBuf = [];
+  const minusBuf = [];
+  const flush = () => {
+    const apply = (buf, sign) => {
+      if (!buf.length) return;
+      const text = buf.join('\n');
+      const re = curFile.endsWith('riscv-ext.def') ? DEF_MACRO : VERSION_TABLE_LINE;
+      for (const [, name] of text.matchAll(re)) {
+        const lower = name.toLowerCase();
+        delta.set(lower, (delta.get(lower) ?? 0) + sign);
+      }
+      buf.length = 0;
+    };
+    apply(plusBuf, 1);
+    apply(minusBuf, -1);
+  };
+  for (const line of diff.split('\n')) {
+    if (line.startsWith('diff --git ')) {
+      flush();
+      curFile = (line.match(/ b\/(\S+)$/) ?? [])[1] ?? '';
+    } else if (/^\+(?!\+\+)/.test(line)) {
+      plusBuf.push(line.slice(1));
+    } else if (/^-(?!--)/.test(line)) {
+      minusBuf.push(line.slice(1));
+    } else if (line.startsWith('@@')) {
+      flush();
+    }
+  }
+  flush();
+  return delta;
+}
+
 /**
- * Every commit that added a new extension name to GCC's RISC-V table, oldest
- * first: `{ ...commitAt, adds }` where `adds` are lower-case extension names
- * not seen in any earlier revision of the table files.
+ * Every non-merge commit that added a new extension name to GCC's RISC-V table,
+ * oldest first: `{ sha, commit: { message, author, committer }, adds }` where
+ * `adds` are lower-case extension names not seen in any earlier revision of
+ * the table files. Read in a single `git log -p` pass.
  */
 export function tableCommits(repo) {
-  const shas = git(repo, ['log', '--no-merges', '--reverse', '--format=%H', '--', ...TABLE_FILES])
-    .split('\n')
-    .filter(Boolean);
-  const present = new Set();
+  const log = git(repo, [
+    'log',
+    '--reverse',
+    '--no-merges',
+    '--no-renames',
+    '--unified=0',
+    `--format=${START}%H${SEP}%an${SEP}%cn${SEP}%cI${SEP}%B${SEP}`,
+    '-p',
+    '--',
+    ...TABLE_FILES,
+  ]);
+  const present = new Map();
+  const arrived = new Set();
   const out = [];
-  for (const sha of shas) {
-    const names = new Set();
-    for (const file of TABLE_FILES) {
-      for (const name of tableNames(blob(repo, sha, file))) names.add(name);
+  for (const chunk of log.split(START).slice(1)) {
+    const [sha, author, committer, date, ...rest] = chunk.split(SEP);
+    const diff = rest.pop();
+    const message = rest.join(SEP).replace(/\n+$/, '');
+    const delta = diffDelta(diff);
+    const touched = [...delta.keys()];
+    const before = new Map(touched.map((name) => [name, present.get(name) ?? 0]));
+    for (const [name, d] of delta) present.set(name, (present.get(name) ?? 0) + d);
+    const adds = [];
+    for (const name of touched) {
+      const now = present.get(name) ?? 0;
+      if (now > 0 && !before.get(name) && !arrived.has(name)) {
+        adds.push(name);
+        arrived.add(name);
+      }
     }
-    const adds = [...names].filter((n) => !present.has(n)).sort();
-    for (const n of names) present.add(n);
-    if (adds.length) out.push({ ...commitAt(repo, sha), adds });
+    if (adds.length) {
+      adds.sort();
+      out.push({
+        sha,
+        commit: {
+          message,
+          author: { name: author },
+          committer: { name: committer, date },
+        },
+        adds,
+      });
+    }
   }
   return out;
 }

@@ -190,9 +190,9 @@
     "version": "12",
     "date": "2022-05-06"
    },
-   "title": ": add implied defines of Zk, Zkn and Zks",
+   "title": "RISC-V: add gcc support for Scalar Cryptography",
    "partial": false,
-   "curated": false,
+   "curated": true,
    "people": {
     "author": "SiYu Wu",
     "coDevelopedBy": [],
@@ -209,14 +209,14 @@
      "date": "2021-10-31",
      "author": "siyu",
      "resends": 0,
-     "href": "https://inbox.sourceware.org/gcc-patches/20211031093445.1414518-18-siyu@isrc.iscas.ac.cn/"
+     "href": "https://inbox.sourceware.org/gcc-patches/20211031093445.1414518-1-siyu@isrc.iscas.ac.cn/"
     },
     {
      "version": "v2",
      "date": "2021-11-22",
      "author": "siyu",
      "resends": 0,
-     "href": "https://inbox.sourceware.org/gcc-patches/20211122081910.1545117-3-siyu@isrc.iscas.ac.cn/"
+     "href": "https://inbox.sourceware.org/gcc-patches/20211122081910.1545117-1-siyu@isrc.iscas.ac.cn/"
     }
    ],
    "review": {
@@ -5003,36 +5003,47 @@
    "ai": null
   },
   "Zvabd": {
-   "title": "RISC-V: Update Zvabd support to version 0.9",
+   "title": "RISC-V: Add experimental support for Zvabd extension",
    "authors": [
-    "Bohan Lei"
+    "Zhongyao Chen"
    ],
    "versions": [
     {
      "version": "v1",
-     "date": "2026-11-03",
-     "author": "Bohan Lei",
+     "date": "2025-09-06",
+     "author": "Zhongyao Chen",
      "resends": 0,
-     "href": "https://inbox.sourceware.org/gcc-patches/20261103135656.42531-2-garthlei@linux.alibaba.com/"
+     "href": "https://inbox.sourceware.org/gcc-patches/20250906150349.3622-1-chenzhongyao.hit@gmail.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2026-05-20",
+     "author": "Zhongyao Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260520060627.3231-1-chen.zhongyao@zte.com.cn/"
+    },
+    {
+     "version": "v3",
+     "date": "2026-05-22",
+     "author": "Zhongyao Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260522034016.3201-1-chen.zhongyao@zte.com.cn/"
+    },
+    {
+     "version": "v4",
+     "date": "2026-06-23",
+     "author": "Zhongyao Chen",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20260623105621.3232-1-chen.zhongyao@zte.com.cn/"
     }
    ],
    "firstPatch": "2025-09-06",
-   "lastPosted": "2026-11-03",
+   "lastPosted": "2026-06-23",
    "review": {
-    "replies": 1,
-    "people": 1
+    "replies": 10,
+    "people": 5
    },
-   "earlier": [
-    {
-     "date": "2025-09-06",
-     "title": "RISC-V: Add experimental support for Zvabd extension",
-     "authors": [
-      "Zhongyao Chen",
-      "Bohan Lei"
-     ],
-     "postings": 7
-    }
-   ],
+   "earlier": [],
    "merged": {
     "commit": "26bb981f58ef",
     "applied": "2026-06-23"
@@ -5124,30 +5135,6 @@
    "review": {
     "replies": 15,
     "people": 3
-   },
-   "earlier": [],
-   "merged": null,
-   "ai": null
-  },
-  "Zvfbfa": {
-   "title": "RISC-V: Add zvfbfa and zvfofp8min intrinsic.",
-   "authors": [
-    "Dongyan Chen"
-   ],
-   "versions": [
-    {
-     "version": "v1",
-     "date": "2025-04-14",
-     "author": "Dongyan Chen",
-     "resends": 0,
-     "href": "https://inbox.sourceware.org/gcc-patches/20250414082424.1921471-1-chendongyan@isrc.iscas.ac.cn/"
-    }
-   ],
-   "firstPatch": "2025-04-14",
-   "lastPosted": "2025-04-14",
-   "review": {
-    "replies": 1,
-    "people": 1
    },
    "earlier": [],
    "merged": null,

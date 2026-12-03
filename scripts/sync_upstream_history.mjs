@@ -300,11 +300,40 @@ export async function seriesHistory(
   const replies = reviewReplies(threads, authors);
   const repliers = [...new Set(replies.map((m) => personName(m.from)))];
   const release = project.firstRelease(commit.sha);
-  if (!release) return { missing: 'applied, not in a release yet' };
   const earlier = earlierAttempts(groups, group);
   const firstPatch = [group, ...earlier]
     .flatMap((g) => g.postings.map((p) => p.date))
     .reduce((a, b) => (a < b ? a : b));
+  const versions = group.postings.map((p) => ({
+    version: `${p.rfc ? 'RFC ' : ''}v${p.version}`,
+    date: iso(p.date),
+    author: p.author,
+    resends: p.resends,
+    href: p.href,
+  }));
+  const seriesTitle = curated ? curated.title : group.title;
+  const review = { replies: replies.length, people: repliers.length };
+  const earlierList = earlier.map((g) => ({
+    date: iso(g.postings[0].date),
+    title: g.title,
+    authors: [...new Set(g.postings.map((p) => p.author))],
+    postings: g.postings.length,
+  }));
+  if (!release) {
+    return {
+      missing: 'applied, not in a release yet',
+      pending: {
+        title: seriesTitle,
+        authors: [...authors],
+        versions,
+        firstPatch: iso(firstPatch),
+        lastPosted: versions.at(-1).date,
+        review,
+        earlier: earlierList,
+        merged: { commit: commit.sha.slice(0, 12), applied: iso(applied) },
+      },
+    };
+  }
   return {
     commit: {
       sha: commit.sha.slice(0, 12),
@@ -315,7 +344,7 @@ export async function seriesHistory(
     release,
     // A curated series goes by its curated name: QEMU's port posted v1 as
     // "RISC-V QEMU Port Submission v1" (#710).
-    title: curated ? curated.title : group.title,
+    title: seriesTitle,
     partial,
     curated: Boolean(curated),
     // The list a curated series went to, where its search covered all of lore.
@@ -328,20 +357,9 @@ export async function seriesHistory(
       testedBy: trailers(message, 'Tested-by'),
       seriesAuthors: [...authors],
     },
-    versions: group.postings.map((p) => ({
-      version: `${p.rfc ? 'RFC ' : ''}v${p.version}`,
-      date: iso(p.date),
-      author: p.author,
-      resends: p.resends,
-      href: p.href,
-    })),
-    review: { replies: replies.length, people: repliers.length },
-    earlier: earlier.map((g) => ({
-      date: iso(g.postings[0].date),
-      title: g.title,
-      authors: [...new Set(g.postings.map((p) => p.author))],
-      postings: g.postings.length,
-    })),
+    versions,
+    review,
+    earlier: earlierList,
     firstPatch: iso(firstPatch),
   };
 }

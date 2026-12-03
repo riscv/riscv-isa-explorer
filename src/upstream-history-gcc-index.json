@@ -1399,9 +1399,9 @@
  },
  "Zvabd": {
   "pending": {
-   "title": "RISC-V: Update Zvabd support to version 0.9",
-   "versions": 1,
-   "lastPosted": "2026-11-03",
+   "title": "RISC-V: Add experimental support for Zvabd extension",
+   "versions": 4,
+   "lastPosted": "2026-06-23",
    "merged": true
   }
  },
@@ -1589,14 +1589,6 @@
    "Zvl65536b",
    "Zvl8192b"
   ]
- },
- "Zvfbfa": {
-  "pending": {
-   "title": "RISC-V: Add zvfbfa and zvfofp8min intrinsic.",
-   "versions": 1,
-   "lastPosted": "2025-04-14",
-   "merged": false
-  }
  },
  "Zvfbfmin": {
   "release": "14",

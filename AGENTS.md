@@ -402,6 +402,24 @@ Then `npm run sync` and `npm run check`.
   and its per-project lines open it, `?history=linux|qemu` names the project,
   and a switch in the dialog moves between them. Each project's data is its
   own lazy chunk; only the indexes are in the bundle.
+  GCC's history (#708) is collected the same way by
+  `scripts/sync_gcc_history.mjs`, which passes its own project settings
+  (`https://inbox.sourceware.org` archive, `gcc-patches` list, subject prefix,
+  `releases/gcc-N.1.0` tags, `searchSlackMs`) to the same `seriesHistory()`.
+  `scripts/gcc-git.mjs` reads `gcc/common/config/riscv/riscv-common.c`,
+  `gcc/common/config/riscv/riscv-common.cc` (`riscv_ext_version_table[]`), and
+  `gcc/config/riscv/riscv-ext.def` (`DEFINE_RISCV_EXT`) in a single
+  `git log -p` pass so the `.c` -> `.cc` rename (`5c69acb3232`), the May 2025
+  move into `riscv-ext.def` (`48180266da1`), and dropping
+  `riscv_ext_version_table[]` (`897bb6d4347`) add nothing and never date an
+  extension. Pre-version-table and split histories are curated
+  (`GCC_CURATED`): the 2017 RISC-V port (`RV32I`/`RV64I`/`M`/`A`/`F`/`D`/`C`
+  in GCC 7), `RV32E` (GCC 9), `Zicsr`/`Zifencei` (GCC 11), `Zk`/`Zkn`/`Zks`
+  (in the Scalar Cryptography series, GCC 12), and `RV64E` (GCC 14). Releases
+  resolve to the first `releases/gcc-N.1.0` tag containing the commit
+  (sorted numerically). The data lives in its own pair of files
+  (`src/upstream-history-gcc*.json`); `summarize_upstream_history.mjs --gcc`
+  writes its summaries (citing each series' sourceware/lore archive URL).
 - **`dist/` and `node_modules/` are generated** (dist is git-ignored / rebuilt;
   eslint ignores both). Don't hand-edit `dist/`.
 - **`gh-pages` branch is machine-published** by CI on every push to `main`.
