@@ -61,6 +61,18 @@ test('requires a base ISA', () => {
   assert.match(r.warnings.join(' '), /base ISA/i);
 });
 
+test('decoder rejects a string that does not start with the base ISA', () => {
+  // GCC and LLVM reject these: the first letter after rv32/rv64 must be i, e or g.
+  for (const s of ['rv64mafdc', 'rv64h', 'rv32_zba', 'rv64']) {
+    const p = parseMarchString(s, ALL);
+    assert.deepEqual(p.resolvedIds, [], `${s} resolved ${p.resolvedIds.join(', ')}`);
+    assert.match(p.warnings.join(' '), /base ISA/i, `${s} gave no base ISA warning`);
+  }
+  for (const s of ['rv64imafdc', 'rv32e', 'rv64gc', 'rv64i2p1_m2p0']) {
+    assert.ok(parseMarchString(s, ALL).resolvedIds.length > 0, `${s} should still parse`);
+  }
+});
+
 test('UI-only grouping tags are excluded, not emitted', () => {
   for (const tag of NON_MARCH_IDS) {
     const r = march(['RV64I', tag]);
