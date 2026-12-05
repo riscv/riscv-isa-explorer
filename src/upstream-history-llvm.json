@@ -1,0 +1,5108 @@
+{
+ "series": {
+  "005fd8aa702e": {
+   "title": "[RISCV] Add support for Zihintpause extention",
+   "url": "https://reviews.llvm.org/D117789",
+   "pr": null,
+   "differential": "D117789",
+   "firstPatch": "2022-02-03",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Shao-Ce SUN",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "005fd8aa702e",
+    "applied": "2022-02-03",
+    "committer": "Shao-Ce SUN"
+   },
+   "author": "Shao-Ce SUN",
+   "release": {
+    "version": "15.0.0",
+    "date": "2022-09-06"
+   },
+   "adds": [
+    "Zihintpause"
+   ],
+   "ai": null
+  },
+  "0aecddcee980": {
+   "title": "[RISCV] Add Zce extension.",
+   "url": "https://reviews.llvm.org/D153742",
+   "pr": null,
+   "differential": "D153742",
+   "firstPatch": "2023-07-13",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Craig Topper",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "0aecddcee980",
+    "applied": "2023-07-13",
+    "committer": "Craig Topper"
+   },
+   "author": "Craig Topper",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zce"
+   ],
+   "ai": null
+  },
+  "0bf165e383ac": {
+   "title": "[RISCV] Add support for RISC-V Pointer Masking (#79929)",
+   "url": "https://github.com/llvm/llvm-project/pull/79929",
+   "pr": 79929,
+   "differential": null,
+   "firstPatch": "2024-02-05",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Michael Maitland",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "0bf165e383ac",
+    "applied": "2024-02-05",
+    "committer": "GitHub"
+   },
+   "author": "Michael Maitland",
+   "release": {
+    "version": "19.1.0",
+    "date": "2024-09-17"
+   },
+   "adds": [
+    "Smmpm",
+    "Smnpm",
+    "Ssnpm",
+    "Sspm",
+    "Supm"
+   ],
+   "ai": null
+  },
+  "0ca77f6656a7": {
+   "title": "[RISCV] Add CSRs and an instruction for Smctr and Ssctr extensions. (#105148)",
+   "url": "https://github.com/llvm/llvm-project/pull/105148",
+   "pr": 105148,
+   "differential": null,
+   "firstPatch": "2024-08-21",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Craig Topper",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "0ca77f6656a7",
+    "applied": "2024-08-21",
+    "committer": "GitHub"
+   },
+   "author": "Craig Topper",
+   "release": {
+    "version": "20.1.0",
+    "date": "2025-03-04"
+   },
+   "adds": [
+    "Smctr",
+    "Ssctr"
+   ],
+   "ai": null
+  },
+  "0d6cf90663e6": {
+   "title": "[RISCV] MC layer support for the standard RV32F instruction set extension",
+   "url": "https://reviews.llvm.org/D39893",
+   "pr": null,
+   "differential": "D39893",
+   "firstPatch": "2017-12-07",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Bradbury",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "0d6cf90663e6",
+    "applied": "2017-12-07",
+    "committer": "Alex Bradbury"
+   },
+   "author": "Alex Bradbury",
+   "release": {
+    "version": "6.0.0",
+    "date": "2018-03-02"
+   },
+   "adds": [
+    "F"
+   ],
+   "ai": null
+  },
+  "0dbc52a0ab3c": {
+   "title": "Add MC support of RISCV Zcd Extension",
+   "url": "https://reviews.llvm.org/D134177",
+   "pr": null,
+   "differential": "D134177",
+   "firstPatch": "2022-11-24",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "WuXinlong",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "0dbc52a0ab3c",
+    "applied": "2022-11-24",
+    "committer": "WuXinlong"
+   },
+   "author": "WuXinlong",
+   "release": {
+    "version": "16.0.0",
+    "date": "2023-03-17"
+   },
+   "adds": [
+    "Zcd"
+   ],
+   "ai": null
+  },
+  "0fbe45bdb909": {
+   "title": "[RISCV] Add support of Sscofpmf (#83831)",
+   "url": "https://github.com/llvm/llvm-project/pull/83831",
+   "pr": 83831,
+   "differential": null,
+   "firstPatch": "2024-03-05",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Wang Pengcheng",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "0fbe45bdb909",
+    "applied": "2024-03-05",
+    "committer": "GitHub"
+   },
+   "author": "Wang Pengcheng",
+   "release": {
+    "version": "19.1.0",
+    "date": "2024-09-17"
+   },
+   "adds": [
+    "Sscofpmf"
+   ],
+   "ai": null
+  },
+  "13cdee9047d2": {
+   "title": "[RISCV][MC] Add support for experimental Zcmop extension (#76395)",
+   "url": "https://github.com/llvm/llvm-project/pull/76395",
+   "pr": 76395,
+   "differential": null,
+   "firstPatch": "2023-12-28",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Wang Pengcheng",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "13cdee9047d2",
+    "applied": "2023-12-28",
+    "committer": "GitHub"
+   },
+   "author": "Wang Pengcheng",
+   "release": {
+    "version": "18.1.0",
+    "date": "2024-03-05"
+   },
+   "adds": [
+    "Zcmop"
+   ],
+   "ai": null
+  },
+  "151fadecd15b": {
+   "title": "[RISCV][MC] Support experimental Zvabd instructions",
+   "url": "https://github.com/llvm/llvm-project/pull/180139",
+   "pr": 180139,
+   "differential": null,
+   "firstPatch": "2026-02-09",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Pengcheng Wang",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "151fadecd15b",
+    "applied": "2026-02-09",
+    "committer": "GitHub"
+   },
+   "author": "Pengcheng Wang",
+   "release": {
+    "version": "23.1.0",
+    "date": "2026-08-25"
+   },
+   "adds": [
+    "Zvabd"
+   ],
+   "ai": null
+  },
+  "16bf359a3faa": {
+   "title": "Add MC support of RISCV Zcf Extension",
+   "url": "https://reviews.llvm.org/D134176",
+   "pr": null,
+   "differential": "D134176",
+   "firstPatch": "2022-11-23",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "WuXinlong",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "16bf359a3faa",
+    "applied": "2022-11-23",
+    "committer": "WuXinlong"
+   },
+   "author": "WuXinlong",
+   "release": {
+    "version": "16.0.0",
+    "date": "2023-03-17"
+   },
+   "adds": [
+    "Zcf"
+   ],
+   "ai": null
+  },
+  "1a14c446dd80": {
+   "title": "[RISCV][MC] Add experimental support of Zaamo and Zalrsc",
+   "url": "https://github.com/llvm/llvm-project/pull/78970",
+   "pr": 78970,
+   "differential": null,
+   "firstPatch": "2024-01-25",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Wang Pengcheng",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "1a14c446dd80",
+    "applied": "2024-01-25",
+    "committer": "GitHub"
+   },
+   "author": "Wang Pengcheng",
+   "release": {
+    "version": "19.1.0",
+    "date": "2024-09-17"
+   },
+   "adds": [
+    "Zaamo",
+    "Zalrsc"
+   ],
+   "ai": null
+  },
+  "1bebb99324a1": {
+   "title": "[RISCV] Add B extension (#76893)",
+   "url": "https://github.com/llvm/llvm-project/pull/76893",
+   "pr": 76893,
+   "differential": null,
+   "firstPatch": "2024-06-11",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Pengcheng Wang",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "1bebb99324a1",
+    "applied": "2024-06-11",
+    "committer": "GitHub"
+   },
+   "author": "Pengcheng Wang",
+   "release": {
+    "version": "19.1.0",
+    "date": "2024-09-17"
+   },
+   "adds": [
+    "B"
+   ],
+   "ai": null
+  },
+  "1d76692cf831": {
+   "title": "[RISCV][MC] Add support for experimental Zimop extension (#75182)",
+   "url": "https://github.com/llvm/llvm-project/pull/75182",
+   "pr": 75182,
+   "differential": null,
+   "firstPatch": "2023-12-26",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Jivan Hakobyan",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "1d76692cf831",
+    "applied": "2023-12-26",
+    "committer": "GitHub"
+   },
+   "author": "Jivan Hakobyan",
+   "release": {
+    "version": "18.1.0",
+    "date": "2024-03-05"
+   },
+   "adds": [
+    "Zimop"
+   ],
+   "ai": null
+  },
+  "1e503d08e1b6": {
+   "title": "[RISCV][MC] Add support for Q extension (#139369)",
+   "url": "https://github.com/llvm/llvm-project/pull/139369",
+   "pr": 139369,
+   "differential": null,
+   "firstPatch": "2025-05-15",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Iris Shi",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "1e503d08e1b6",
+    "applied": "2025-05-15",
+    "committer": "GitHub"
+   },
+   "author": "Iris Shi",
+   "release": {
+    "version": "21.1.0",
+    "date": "2025-08-26"
+   },
+   "adds": [
+    "Q"
+   ],
+   "ai": null
+  },
+  "22e199e6afb1": {
+   "title": "[RISCV] Accept zicsr and zifencei command line options",
+   "url": "https://reviews.llvm.org/D143953",
+   "pr": null,
+   "differential": "D143953",
+   "firstPatch": "2023-02-16",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Philip Reames",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "22e199e6afb1",
+    "applied": "2023-02-16",
+    "committer": "Philip Reames"
+   },
+   "author": "Philip Reames",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zicsr",
+    "Zifencei"
+   ],
+   "ai": null
+  },
+  "236898f6191a": {
+   "title": "[RISCV] Accept zicntr and zihpm command line options",
+   "url": "https://reviews.llvm.org/D144215",
+   "pr": null,
+   "differential": "D144215",
+   "firstPatch": "2023-04-26",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Craig Topper",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "236898f6191a",
+    "applied": "2023-04-26",
+    "committer": "Craig Topper"
+   },
+   "author": "Craig Topper",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zicntr",
+    "Zihpm"
+   ],
+   "ai": null
+  },
+  "26bb1b1dab8b": {
+   "title": "[RISCV] Add the zvl extension according to the v1.0 spec",
+   "url": "https://reviews.llvm.org/D108694",
+   "pr": null,
+   "differential": "D108694",
+   "firstPatch": "2022-01-14",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "eopXD",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "26bb1b1dab8b",
+    "applied": "2022-01-14",
+    "committer": "eopXD"
+   },
+   "author": "eopXD",
+   "release": {
+    "version": "14.0.0",
+    "date": "2022-03-22"
+   },
+   "adds": [
+    "Zvl32b",
+    "Zvl64b",
+    "Zvl128b",
+    "Zvl256b",
+    "Zvl512b",
+    "Zvl1024b",
+    "Zvl2048b",
+    "Zvl4096b",
+    "Zvl8192b",
+    "Zvl16384b",
+    "Zvl32768b",
+    "Zvl65536b"
+   ],
+   "ai": null
+  },
+  "29f630a1ddcb": {
+   "title": "[RISCV][MC] MC layer support for the experimental zacas extension",
+   "url": "https://reviews.llvm.org/D149248",
+   "pr": null,
+   "differential": "D149248",
+   "firstPatch": "2023-07-10",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Bradbury",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "29f630a1ddcb",
+    "applied": "2023-07-10",
+    "committer": "Alex Bradbury"
+   },
+   "author": "Alex Bradbury",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zacas"
+   ],
+   "ai": null
+  },
+  "2fae5bdea7c2": {
+   "title": "[RISCV] Add support of Sdext,Sdtrig extentions (#120936)",
+   "url": "https://github.com/llvm/llvm-project/pull/120936",
+   "pr": 120936,
+   "differential": null,
+   "firstPatch": "2025-01-03",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Shao-Ce SUN",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "2fae5bdea7c2",
+    "applied": "2025-01-03",
+    "committer": "GitHub"
+   },
+   "author": "Shao-Ce SUN",
+   "release": {
+    "version": "20.1.0",
+    "date": "2025-03-04"
+   },
+   "adds": [
+    "Sdext",
+    "Sdtrig"
+   ],
+   "ai": null
+  },
+  "2faeea313fef": {
+   "title": "[RISCV] Add Ssqosid support to -march. (#80747)",
+   "url": "https://github.com/llvm/llvm-project/pull/80747",
+   "pr": 80747,
+   "differential": null,
+   "firstPatch": "2024-02-06",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Craig Topper",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "2faeea313fef",
+    "applied": "2024-02-06",
+    "committer": "GitHub"
+   },
+   "author": "Craig Topper",
+   "release": {
+    "version": "19.1.0",
+    "date": "2024-09-17"
+   },
+   "adds": [
+    "Ssqosid"
+   ],
+   "ai": null
+  },
+  "2fe72385a496": {
+   "title": "[RISCV] Add Smcsrind and Sscsrind extension (#93952)",
+   "url": "https://github.com/llvm/llvm-project/pull/93952",
+   "pr": 93952,
+   "differential": null,
+   "firstPatch": "2024-06-12",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Monad",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "2fe72385a496",
+    "applied": "2024-06-12",
+    "committer": "GitHub"
+   },
+   "author": "Monad",
+   "release": {
+    "version": "19.1.0",
+    "date": "2024-09-17"
+   },
+   "adds": [
+    "Smcsrind",
+    "Sscsrind"
+   ],
+   "ai": null
+  },
+  "307d91ee62f2": {
+   "title": "[RISCV] Add smcdeleg and ssccfg extensions (#95163)",
+   "url": "https://github.com/llvm/llvm-project/pull/95163",
+   "pr": 95163,
+   "differential": null,
+   "firstPatch": "2024-06-12",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Monad",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "307d91ee62f2",
+    "applied": "2024-06-12",
+    "committer": "GitHub"
+   },
+   "author": "Monad",
+   "release": {
+    "version": "19.1.0",
+    "date": "2024-09-17"
+   },
+   "adds": [
+    "Smcdeleg",
+    "Ssccfg"
+   ],
+   "ai": null
+  },
+  "3198364e6e49": {
+   "title": "[RISCV][Clang] Add support for Zmmul extension",
+   "url": "https://reviews.llvm.org/D103313",
+   "pr": null,
+   "differential": "D103313",
+   "firstPatch": "2022-07-18",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "ksyx",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "3198364e6e49",
+    "applied": "2022-07-18",
+    "committer": "ksyx"
+   },
+   "author": "ksyx",
+   "release": {
+    "version": "15.0.0",
+    "date": "2022-09-06"
+   },
+   "adds": [
+    "Zmmul"
+   ],
+   "ai": null
+  },
+  "35a0079238ce": {
+   "title": "[RISCV] Add Zvfhmin extension for clang.",
+   "url": "https://reviews.llvm.org/D150253",
+   "pr": null,
+   "differential": "D150253",
+   "firstPatch": "2023-05-31",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Jianjian GUAN",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "35a0079238ce",
+    "applied": "2023-05-31",
+    "committer": "Jianjian GUAN"
+   },
+   "author": "Jianjian GUAN",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zvfhmin"
+   ],
+   "ai": null
+  },
+  "35f6cc6af09f": {
+   "title": "[RISCV] Add the Sha extension (#113820)",
+   "url": "https://github.com/llvm/llvm-project/pull/113820",
+   "pr": 113820,
+   "differential": null,
+   "firstPatch": "2024-10-28",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Bradbury",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "35f6cc6af09f",
+    "applied": "2024-10-28",
+    "committer": "GitHub"
+   },
+   "author": "Alex Bradbury",
+   "release": {
+    "version": "20.1.0",
+    "date": "2025-03-04"
+   },
+   "adds": [
+    "Sha"
+   ],
+   "ai": null
+  },
+  "35ff5eba1646": {
+   "title": "[RISCV][MC] Add support for experimental Zfbfmin extension",
+   "url": "https://reviews.llvm.org/D147610",
+   "pr": null,
+   "differential": "D147610",
+   "firstPatch": "2023-05-19",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Bradbury",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "35ff5eba1646",
+    "applied": "2023-05-19",
+    "committer": "Alex Bradbury"
+   },
+   "author": "Alex Bradbury",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zfbfmin"
+   ],
+   "ai": null
+  },
+  "3dc0638cfc19": {
+   "title": "[RISCV] Add MC layer support for Zicfiss. (#66043)",
+   "url": "https://github.com/llvm/llvm-project/pull/66043",
+   "pr": 66043,
+   "differential": null,
+   "firstPatch": "2023-12-30",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Yeting Kuo",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "3dc0638cfc19",
+    "applied": "2023-12-30",
+    "committer": "GitHub"
+   },
+   "author": "Yeting Kuo",
+   "release": {
+    "version": "18.1.0",
+    "date": "2024-03-05"
+   },
+   "adds": [
+    "Zicfiss"
+   ],
+   "ai": null
+  },
+  "42c36da9c99b": {
+   "title": "[RISCV] Add MC support of RISCV Zcb Extension",
+   "url": "https://reviews.llvm.org/D131141",
+   "pr": null,
+   "differential": "D131141",
+   "firstPatch": "2023-01-26",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "WuXinlong",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "42c36da9c99b",
+    "applied": "2023-01-26",
+    "committer": "Craig Topper"
+   },
+   "author": "WuXinlong",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zcb"
+   ],
+   "ai": null
+  },
+  "44645996b0ab": {
+   "title": "[RISCV] Add smstateen extension (#90818)",
+   "url": "https://github.com/llvm/llvm-project/pull/90818",
+   "pr": 90818,
+   "differential": null,
+   "firstPatch": "2024-05-02",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Craig Topper",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "44645996b0ab",
+    "applied": "2024-05-02",
+    "committer": "GitHub"
+   },
+   "author": "Craig Topper",
+   "release": {
+    "version": "19.1.0",
+    "date": "2024-09-17"
+   },
+   "adds": [
+    "Smstateen"
+   ],
+   "ai": null
+  },
+  "480202f0d16f": {
+   "title": "[RISCV] Add Zilsd and Zclsd Extensions (#131094)",
+   "url": "https://github.com/llvm/llvm-project/pull/131094",
+   "pr": 131094,
+   "differential": null,
+   "firstPatch": "2025-03-19",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "dong-miao",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "480202f0d16f",
+    "applied": "2025-03-19",
+    "committer": "GitHub"
+   },
+   "author": "dong-miao",
+   "release": {
+    "version": "21.1.0",
+    "date": "2025-08-26"
+   },
+   "adds": [
+    "Zilsd",
+    "Zclsd"
+   ],
+   "ai": null
+  },
+  "4847f47122ca": {
+   "title": "[RISCV] Add Svrsw60t59b extension (#132321)",
+   "url": "https://github.com/llvm/llvm-project/pull/132321",
+   "pr": 132321,
+   "differential": null,
+   "firstPatch": "2026-01-20",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Mingzhu Yan",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "4847f47122ca",
+    "applied": "2026-01-20",
+    "committer": "GitHub"
+   },
+   "author": "Mingzhu Yan",
+   "release": {
+    "version": "23.1.0",
+    "date": "2026-08-25"
+   },
+   "adds": [
+    "Svrsw60t59b"
+   ],
+   "ai": null
+  },
+  "495b65348023": {
+   "title": "[RISCV] Add missing plumbing and tests for zfa",
+   "url": "https://reviews.llvm.org/D144288",
+   "pr": null,
+   "differential": "D144288",
+   "firstPatch": "2023-02-17",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Philip Reames",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "495b65348023",
+    "applied": "2023-02-17",
+    "committer": "Philip Reames"
+   },
+   "author": "Philip Reames",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zfa"
+   ],
+   "ai": null
+  },
+  "4a7dbede6bad": {
+   "title": "[RISCV] Support `svukte` extension (#115657)",
+   "url": "https://github.com/llvm/llvm-project/pull/115657",
+   "pr": 115657,
+   "differential": null,
+   "firstPatch": "2024-11-27",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Brandon Wu",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "4a7dbede6bad",
+    "applied": "2024-11-27",
+    "committer": "GitHub"
+   },
+   "author": "Brandon Wu",
+   "release": {
+    "version": "20.1.0",
+    "date": "2025-03-04"
+   },
+   "adds": [
+    "Svukte"
+   ],
+   "ai": null
+  },
+  "4f40ca53cefb": {
+   "title": "[RISCV] Implement support for the Zicbom and Zicboz extensions",
+   "url": "https://reviews.llvm.org/D117432",
+   "pr": null,
+   "differential": "D117432",
+   "firstPatch": "2022-06-28",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Bradbury",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "4f40ca53cefb",
+    "applied": "2022-06-28",
+    "committer": "Alex Bradbury"
+   },
+   "author": "Alex Bradbury",
+   "release": {
+    "version": "15.0.0",
+    "date": "2022-09-06"
+   },
+   "adds": [
+    "Zicbom",
+    "Zicboz"
+   ],
+   "ai": null
+  },
+  "515ece1a9005": {
+   "title": "[RISCV] Add MC support of RISCV Zca Extension",
+   "url": "https://reviews.llvm.org/D130141",
+   "pr": null,
+   "differential": "D130141",
+   "firstPatch": "2022-08-18",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "WuXinlong",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "515ece1a9005",
+    "applied": "2022-08-18",
+    "committer": "WuXinlong"
+   },
+   "author": "WuXinlong",
+   "release": {
+    "version": "16.0.0",
+    "date": "2023-03-17"
+   },
+   "adds": [
+    "Zca"
+   ],
+   "ai": null
+  },
+  "5330daad41d7": {
+   "title": "[RISCV] Add support for Smepmp 1.0 (#78489)",
+   "url": "https://github.com/llvm/llvm-project/pull/78489",
+   "pr": 78489,
+   "differential": null,
+   "firstPatch": "2024-01-19",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Min-Yih Hsu",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "5330daad41d7",
+    "applied": "2024-01-19",
+    "committer": "GitHub"
+   },
+   "author": "Min-Yih Hsu",
+   "release": {
+    "version": "18.1.0",
+    "date": "2024-03-05"
+   },
+   "adds": [
+    "Smepmp"
+   ],
+   "ai": null
+  },
+  "5483190216cb": {
+   "title": "[RISCV] Add shlcofideleg extension (#141572)",
+   "url": "https://github.com/llvm/llvm-project/pull/141572",
+   "pr": 141572,
+   "differential": null,
+   "firstPatch": "2025-05-30",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Ying Chen",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "5483190216cb",
+    "applied": "2025-05-30",
+    "committer": "GitHub"
+   },
+   "author": "Ying Chen",
+   "release": {
+    "version": "21.1.0",
+    "date": "2025-08-26"
+   },
+   "adds": [
+    "Shlcofideleg"
+   ],
+   "ai": null
+  },
+  "58c494f47cf5": {
+   "title": "[RISCV] Add -march support for many of the S extensions mentioned in the profile specification. (#79399)",
+   "url": "https://github.com/llvm/llvm-project/pull/79399",
+   "pr": 79399,
+   "differential": null,
+   "firstPatch": "2024-02-01",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Craig Topper",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "58c494f47cf5",
+    "applied": "2024-02-01",
+    "committer": "GitHub"
+   },
+   "author": "Craig Topper",
+   "release": {
+    "version": "19.1.0",
+    "date": "2024-09-17"
+   },
+   "adds": [
+    "Shcounterenw",
+    "Shgatpa",
+    "Shtvala",
+    "Shvsatpa",
+    "Shvstvala",
+    "Shvstvecd",
+    "Ssccptr",
+    "Sscounterenw",
+    "Ssstateen",
+    "Ssstrict",
+    "Sstc",
+    "Sstvala",
+    "Sstvecd",
+    "Ssu64xl",
+    "Svade",
+    "Svadu",
+    "Svbare"
+   ],
+   "ai": null
+  },
+  "5c3d7184b435": {
+   "title": "[RISCV] Support Zfhmin extension",
+   "url": "https://reviews.llvm.org/D111866",
+   "pr": null,
+   "differential": "D111866",
+   "firstPatch": "2021-11-06",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Shao-Ce SUN",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "5c3d7184b435",
+    "applied": "2021-11-06",
+    "committer": "Shao-Ce SUN"
+   },
+   "author": "Shao-Ce SUN",
+   "release": {
+    "version": "14.0.0",
+    "date": "2022-03-22"
+   },
+   "adds": [
+    "Zfhmin"
+   ],
+   "ai": null
+  },
+  "6b55e9117ebb": {
+   "title": "[RISCV] Add MC support of RISCV zcmp Extension",
+   "url": "https://reviews.llvm.org/D132819",
+   "pr": null,
+   "differential": "D132819",
+   "firstPatch": "2023-05-08",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "WuXinlong",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "6b55e9117ebb",
+    "applied": "2023-05-08",
+    "committer": "WuXinlong"
+   },
+   "author": "WuXinlong",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zcmp"
+   ],
+   "ai": null
+  },
+  "70f83f308449": {
+   "title": "[RISCV] add support for zbkx subextension in MC layer.",
+   "url": "https://reviews.llvm.org/D117889",
+   "pr": null,
+   "differential": "D117889",
+   "firstPatch": "2022-01-24",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "SForeKeeper",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "70f83f308449",
+    "applied": "2022-01-24",
+    "committer": "SForeKeeper"
+   },
+   "author": "SForeKeeper",
+   "release": {
+    "version": "14.0.0",
+    "date": "2022-03-22"
+   },
+   "adds": [
+    "Zbkx"
+   ],
+   "ai": null
+  },
+  "7167a4207ee2": {
+   "title": "[RISCV] Add zihintntl instructions",
+   "url": "https://reviews.llvm.org/D121670",
+   "pr": null,
+   "differential": "D121670",
+   "firstPatch": "2022-08-22",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Shao-Ce SUN",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "7167a4207ee2",
+    "applied": "2022-08-22",
+    "committer": "Shao-Ce SUN"
+   },
+   "author": "Shao-Ce SUN",
+   "release": {
+    "version": "16.0.0",
+    "date": "2023-03-17"
+   },
+   "adds": [
+    "Zihintntl"
+   ],
+   "ai": null
+  },
+  "717771e13da9": {
+   "title": "[RISCV] Implement MC support for Zvfbfa extension (#151106)",
+   "url": "https://github.com/llvm/llvm-project/pull/151106",
+   "pr": 151106,
+   "differential": null,
+   "firstPatch": "2025-08-28",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Jim Lin",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "717771e13da9",
+    "applied": "2025-08-28",
+    "committer": "GitHub"
+   },
+   "author": "Jim Lin",
+   "release": {
+    "version": "22.1.0",
+    "date": "2026-02-24"
+   },
+   "adds": [
+    "Zvfbfa"
+   ],
+   "ai": null
+  },
+  "74c1fa60b5f5": {
+   "title": "[RISCV] Add Smaia and Ssaia extensions support",
+   "url": "https://reviews.llvm.org/D148066",
+   "pr": null,
+   "differential": "D148066",
+   "firstPatch": "2023-05-01",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "4vtomat",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "74c1fa60b5f5",
+    "applied": "2023-05-01",
+    "committer": "4vtomat"
+   },
+   "author": "4vtomat",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Smaia",
+    "Ssaia"
+   ],
+   "ai": null
+  },
+  "75c75fc16e8a": {
+   "title": "[RISCV]Add svvptc extension (#113882)",
+   "url": "https://github.com/llvm/llvm-project/pull/113882",
+   "pr": 113882,
+   "differential": null,
+   "firstPatch": "2024-10-28",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "dong-miao",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "75c75fc16e8a",
+    "applied": "2024-10-28",
+    "committer": "GitHub"
+   },
+   "author": "dong-miao",
+   "release": {
+    "version": "20.1.0",
+    "date": "2025-03-04"
+   },
+   "adds": [
+    "Svvptc"
+   ],
+   "ai": null
+  },
+  "7798ecca9c3d": {
+   "title": "[RISCV] add the MC layer support of Zfinx extension",
+   "url": "https://reviews.llvm.org/D93298",
+   "pr": null,
+   "differential": "D93298",
+   "firstPatch": "2022-02-17",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Shao-Ce SUN",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "7798ecca9c3d",
+    "applied": "2022-02-17",
+    "committer": "Shao-Ce SUN"
+   },
+   "author": "Shao-Ce SUN",
+   "release": {
+    "version": "15.0.0",
+    "date": "2022-09-06"
+   },
+   "adds": [
+    "Zfinx",
+    "Zdinx",
+    "Zhinxmin",
+    "Zhinx"
+   ],
+   "ai": null
+  },
+  "7bc2a95bb98a": {
+   "title": "[RISCV] MC layer support for the standard RV32D instruction set extension",
+   "url": "https://reviews.llvm.org/D39895",
+   "pr": null,
+   "differential": "D39895",
+   "firstPatch": "2017-12-07",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Bradbury",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "7bc2a95bb98a",
+    "applied": "2017-12-07",
+    "committer": "Alex Bradbury"
+   },
+   "author": "Alex Bradbury",
+   "release": {
+    "version": "6.0.0",
+    "date": "2018-03-02"
+   },
+   "adds": [
+    "D"
+   ],
+   "ai": null
+  },
+  "7bcfcabbd14e": {
+   "title": "[RISCV] Implement support for the Zicbop extension",
+   "url": "https://reviews.llvm.org/D117433",
+   "pr": null,
+   "differential": "D117433",
+   "firstPatch": "2022-06-28",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Bradbury",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "7bcfcabbd14e",
+    "applied": "2022-06-28",
+    "committer": "Alex Bradbury"
+   },
+   "author": "Alex Bradbury",
+   "release": {
+    "version": "15.0.0",
+    "date": "2022-09-06"
+   },
+   "adds": [
+    "Zicbop"
+   ],
+   "ai": null
+  },
+  "7d7940fd7761": {
+   "title": "[RISCV] add svinval extension",
+   "url": "https://reviews.llvm.org/D136571",
+   "pr": null,
+   "differential": "D136571",
+   "firstPatch": "2022-10-26",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Piyou Chen",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "7d7940fd7761",
+    "applied": "2022-10-26",
+    "committer": "Piyou Chen"
+   },
+   "author": "Piyou Chen",
+   "release": {
+    "version": "16.0.0",
+    "date": "2023-03-17"
+   },
+   "adds": [
+    "Svinval"
+   ],
+   "ai": null
+  },
+  "7ee1c162cc53": {
+   "title": "[RISCV][RFC] add inst support of zbkb",
+   "url": "https://reviews.llvm.org/D117640",
+   "pr": null,
+   "differential": "D117640",
+   "firstPatch": "2022-01-21",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Wu Xinlong",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "7ee1c162cc53",
+    "applied": "2022-01-21",
+    "committer": "Wu Xinlong"
+   },
+   "author": "Wu Xinlong",
+   "release": {
+    "version": "14.0.0",
+    "date": "2022-03-22"
+   },
+   "adds": [
+    "Zbkb"
+   ],
+   "ai": null
+  },
+  "818e76d6f2dd": {
+   "title": "[RISCV] Add MC layer support for Zicfilp.",
+   "url": "https://reviews.llvm.org/D157362",
+   "pr": null,
+   "differential": "D157362",
+   "firstPatch": "2023-08-16",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Yeting Kuo",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "818e76d6f2dd",
+    "applied": "2023-08-16",
+    "committer": "Yeting Kuo"
+   },
+   "author": "Yeting Kuo",
+   "release": {
+    "version": "18.1.0",
+    "date": "2024-03-05"
+   },
+   "adds": [
+    "Zicfilp"
+   ],
+   "ai": null
+  },
+  "8649328060b4": {
+   "title": "[RISCV] Add support for new unprivileged extensions defined in profiles spec (#77458)",
+   "url": "https://github.com/llvm/llvm-project/pull/77458",
+   "pr": 77458,
+   "differential": null,
+   "firstPatch": "2024-01-19",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Luke Lau",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "8649328060b4",
+    "applied": "2024-01-19",
+    "committer": "GitHub"
+   },
+   "author": "Luke Lau",
+   "release": {
+    "version": "18.1.0",
+    "date": "2024-03-05"
+   },
+   "adds": [
+    "Za128rs",
+    "Za64rs",
+    "Zic64b",
+    "Ziccamoa",
+    "Ziccif",
+    "Zicclsm",
+    "Ziccrse"
+   ],
+   "ai": null
+  },
+  "88284e4efce0": {
+   "title": "[RISCV] Support Zb*/P Shared Instructions (#127160)",
+   "url": "https://github.com/llvm/llvm-project/pull/127160",
+   "pr": 127160,
+   "differential": null,
+   "firstPatch": "2025-02-15",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "realqhc",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "88284e4efce0",
+    "applied": "2025-02-15",
+    "committer": "GitHub"
+   },
+   "author": "realqhc",
+   "release": {
+    "version": "21.1.0",
+    "date": "2025-08-26"
+   },
+   "adds": [
+    "P"
+   ],
+   "ai": null
+  },
+  "89f87c387627": {
+   "title": "[RISCV][MC] Add MC layer support for the experimental zabha extension (#80005)",
+   "url": "https://github.com/llvm/llvm-project/pull/80005",
+   "pr": 80005,
+   "differential": null,
+   "firstPatch": "2024-01-31",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Yingwei Zheng",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "89f87c387627",
+    "applied": "2024-01-31",
+    "committer": "GitHub"
+   },
+   "author": "Yingwei Zheng",
+   "release": {
+    "version": "19.1.0",
+    "date": "2024-09-17"
+   },
+   "adds": [
+    "Zabha"
+   ],
+   "ai": null
+  },
+  "8b9cfeac98b9": {
+   "title": "[RISCV] Add support for Ziccid 1.0 (#196459)",
+   "url": "https://github.com/llvm/llvm-project/pull/196459",
+   "pr": 196459,
+   "differential": null,
+   "firstPatch": "2026-05-08",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Liao Chunyu",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "8b9cfeac98b9",
+    "applied": "2026-05-08",
+    "committer": "GitHub"
+   },
+   "author": "Liao Chunyu",
+   "release": {
+    "version": "23.1.0",
+    "date": "2026-08-25"
+   },
+   "adds": [
+    "Ziccid"
+   ],
+   "ai": null
+  },
+  "8c345c5aa903": {
+   "title": "[RISCV] MC layer support for the standard RV32A instruction set extension",
+   "url": "https://github.com/llvm/llvm-project/commit/8c345c5aa903b67bdf43394f05205a09c50f6dce",
+   "pr": null,
+   "differential": null,
+   "firstPatch": "2017-11-09",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Bradbury",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "8c345c5aa903",
+    "applied": "2017-11-09",
+    "committer": "Alex Bradbury"
+   },
+   "author": "Alex Bradbury",
+   "release": {
+    "version": "6.0.0",
+    "date": "2018-03-02"
+   },
+   "adds": [
+    "A"
+   ],
+   "ai": null
+  },
+  "8eae99dfe541": {
+   "title": "[RISCV] Add the zve extension according to the v1.0 spec",
+   "url": "https://reviews.llvm.org/D112408",
+   "pr": null,
+   "differential": "D112408",
+   "firstPatch": "2022-01-19",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "eopXD",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "8eae99dfe541",
+    "applied": "2022-01-19",
+    "committer": "eopXD"
+   },
+   "author": "eopXD",
+   "release": {
+    "version": "14.0.0",
+    "date": "2022-03-22"
+   },
+   "adds": [
+    "Zve32x",
+    "Zve32f",
+    "Zve64x",
+    "Zve64f",
+    "Zve64d"
+   ],
+   "ai": null
+  },
+  "9795aa042a84": {
+   "title": "[RISCV] Support vector crypto extension ISA string and assembly",
+   "url": "https://reviews.llvm.org/D141672",
+   "pr": null,
+   "differential": "D141672",
+   "firstPatch": "2023-03-25",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "4vtomat",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "9795aa042a84",
+    "applied": "2023-03-25",
+    "committer": "4vtomat"
+   },
+   "author": "4vtomat",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zvkb",
+    "Zvkg",
+    "Zvkn",
+    "Zvknha",
+    "Zvknhb",
+    "Zvkned",
+    "Zvks",
+    "Zvksed",
+    "Zvksh"
+   ],
+   "ai": null
+  },
+  "9c2190eb5dac": {
+   "title": "[RISCV] Add support for Ziccamoc (#136694)",
+   "url": "https://github.com/llvm/llvm-project/pull/136694",
+   "pr": 136694,
+   "differential": null,
+   "firstPatch": "2025-04-25",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "T-Tie",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "9c2190eb5dac",
+    "applied": "2025-04-25",
+    "committer": "GitHub"
+   },
+   "author": "T-Tie",
+   "release": {
+    "version": "21.1.0",
+    "date": "2025-08-26"
+   },
+   "adds": [
+    "Ziccamoc"
+   ],
+   "ai": null
+  },
+  "9e26c797ae96": {
+   "title": "[RISCV] Add smcntrpmf extension (#136556)",
+   "url": "https://github.com/llvm/llvm-project/pull/136556",
+   "pr": 136556,
+   "differential": null,
+   "firstPatch": "2025-04-22",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Liao Chunyu",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "9e26c797ae96",
+    "applied": "2025-04-22",
+    "committer": "GitHub"
+   },
+   "author": "Liao Chunyu",
+   "release": {
+    "version": "21.1.0",
+    "date": "2025-08-26"
+   },
+   "adds": [
+    "Smcntrpmf"
+   ],
+   "ai": null
+  },
+  "9f0d725744aa": {
+   "title": "[RISCV] Add MC support of RISCV zcmt Extension",
+   "url": "https://reviews.llvm.org/D133863",
+   "pr": null,
+   "differential": "D133863",
+   "firstPatch": "2023-05-03",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "WuXinlong",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "9f0d725744aa",
+    "applied": "2023-05-03",
+    "committer": "WuXinlong"
+   },
+   "author": "WuXinlong",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zcmt"
+   ],
+   "ai": null
+  },
+  "9f6aec4b7aab": {
+   "title": "[RISCV] MC layer support for load/store instructions of the C (compressed) extension",
+   "url": "https://reviews.llvm.org/D40001",
+   "pr": null,
+   "differential": "D40001",
+   "firstPatch": "2017-12-07",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Bradbury",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "9f6aec4b7aab",
+    "applied": "2017-12-07",
+    "committer": "Alex Bradbury"
+   },
+   "author": "Alex Bradbury",
+   "release": {
+    "version": "6.0.0",
+    "date": "2018-03-02"
+   },
+   "adds": [
+    "C"
+   ],
+   "ai": null
+  },
+  "a1455de74d95": {
+   "title": "[RISCV][MC] Add support for experimental Zvfbfwma extension",
+   "url": "https://reviews.llvm.org/D147612",
+   "pr": null,
+   "differential": "D147612",
+   "firstPatch": "2023-05-19",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Bradbury",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "a1455de74d95",
+    "applied": "2023-05-19",
+    "committer": "Alex Bradbury"
+   },
+   "author": "Alex Bradbury",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zvfbfwma"
+   ],
+   "ai": null
+  },
+  "a47514ce3faa": {
+   "title": "[RISCV] MC layer support for the standard RV32M instruction set extension",
+   "url": "https://github.com/llvm/llvm-project/commit/a47514ce3faac5c682bf1edea37a3fcce59aa703",
+   "pr": null,
+   "differential": null,
+   "firstPatch": "2017-11-09",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Bradbury",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "a47514ce3faa",
+    "applied": "2017-11-09",
+    "committer": "Alex Bradbury"
+   },
+   "author": "Alex Bradbury",
+   "release": {
+    "version": "6.0.0",
+    "date": "2018-03-02"
+   },
+   "adds": [
+    "M"
+   ],
+   "ai": null
+  },
+  "a4a29438f451": {
+   "title": "[RISCV][MC] Add minimal support for Ztso extension",
+   "url": "https://reviews.llvm.org/D133239",
+   "pr": null,
+   "differential": "D133239",
+   "firstPatch": "2022-09-07",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Philip Reames",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "a4a29438f451",
+    "applied": "2022-09-07",
+    "committer": "Philip Reames"
+   },
+   "author": "Philip Reames",
+   "release": {
+    "version": "16.0.0",
+    "date": "2023-03-17"
+   },
+   "adds": [
+    "Ztso"
+   ],
+   "ai": null
+  },
+  "a7521a81c4b7": {
+   "title": "[RISCV][MC] Add MC support of Zibi experimental extension (#127463)",
+   "url": "https://github.com/llvm/llvm-project/pull/127463",
+   "pr": 127463,
+   "differential": null,
+   "firstPatch": "2025-09-12",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Boyao Wang",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "a7521a81c4b7",
+    "applied": "2025-09-12",
+    "committer": "GitHub"
+   },
+   "author": "Boyao Wang",
+   "release": {
+    "version": "22.1.0",
+    "date": "2026-02-24"
+   },
+   "adds": [
+    "Zibi"
+   ],
+   "ai": null
+  },
+  "a80a90e34b1f": {
+   "title": "[RISCV][MC] Support experimental extensions Zvbc32e and Zvkgs (#103709)",
+   "url": "https://github.com/llvm/llvm-project/pull/103709",
+   "pr": 103709,
+   "differential": null,
+   "firstPatch": "2024-08-19",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Pengcheng Wang",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "a80a90e34b1f",
+    "applied": "2024-08-19",
+    "committer": "GitHub"
+   },
+   "author": "Pengcheng Wang",
+   "release": {
+    "version": "20.1.0",
+    "date": "2025-03-04"
+   },
+   "adds": [
+    "Zvbc32e",
+    "Zvkgs"
+   ],
+   "ai": null
+  },
+  "b09056968569": {
+   "title": "[RISCV] Support Zama16b1p0 (#88474)",
+   "url": "https://github.com/llvm/llvm-project/pull/88474",
+   "pr": 88474,
+   "differential": null,
+   "firstPatch": "2024-04-17",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Jesse Huang",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "b09056968569",
+    "applied": "2024-04-17",
+    "committer": "GitHub"
+   },
+   "author": "Jesse Huang",
+   "release": {
+    "version": "19.1.0",
+    "date": "2024-09-17"
+   },
+   "adds": [
+    "Zama16b"
+   ],
+   "ai": null
+  },
+  "b18a81966499": {
+   "title": "[RISCV][MC] Add support for experimental Zvfbfmin extension",
+   "url": "https://reviews.llvm.org/D147611",
+   "pr": null,
+   "differential": "D147611",
+   "firstPatch": "2023-05-19",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Bradbury",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "b18a81966499",
+    "applied": "2023-05-19",
+    "committer": "Alex Bradbury"
+   },
+   "author": "Alex Bradbury",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zvfbfmin"
+   ],
+   "ai": null
+  },
+  "bbd2ecf9f095": {
+   "title": "[RISCV] Add +experimental-zvfh extension to cover half types in vectors.",
+   "url": "https://reviews.llvm.org/D121345",
+   "pr": null,
+   "differential": "D121345",
+   "firstPatch": "2022-03-17",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Craig Topper",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "bbd2ecf9f095",
+    "applied": "2022-03-17",
+    "committer": "Craig Topper"
+   },
+   "author": "Craig Topper",
+   "release": {
+    "version": "15.0.0",
+    "date": "2022-09-06"
+   },
+   "adds": [
+    "Zvfh"
+   ],
+   "ai": null
+  },
+  "bd9c0f082b20": {
+   "title": "[RISCV] Add Svpbmt extension support.",
+   "url": "https://reviews.llvm.org/D140692",
+   "pr": null,
+   "differential": "D140692",
+   "firstPatch": "2022-12-28",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Yeting Kuo",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "bd9c0f082b20",
+    "applied": "2022-12-28",
+    "committer": "Yeting Kuo"
+   },
+   "author": "Yeting Kuo",
+   "release": {
+    "version": "16.0.0",
+    "date": "2023-03-17"
+   },
+   "adds": [
+    "Svpbmt"
+   ],
+   "ai": null
+  },
+  "c17a914675f8": {
+   "title": "[RISCV] Add Smdbltrp and Ssdbltrp extension (#111837)",
+   "url": "https://github.com/llvm/llvm-project/pull/111837",
+   "pr": 111837,
+   "differential": null,
+   "firstPatch": "2024-11-08",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "T-Tie",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "c17a914675f8",
+    "applied": "2024-11-08",
+    "committer": "GitHub"
+   },
+   "author": "T-Tie",
+   "release": {
+    "version": "20.1.0",
+    "date": "2025-03-04"
+   },
+   "adds": [
+    "Smdbltrp",
+    "Ssdbltrp"
+   ],
+   "ai": null
+  },
+  "c5a88fe3d071": {
+   "title": "[RISC-V] Zvk update to 0.9.7, Zvknc/Zvksc",
+   "url": "https://reviews.llvm.org/D152117",
+   "pr": null,
+   "differential": "D152117",
+   "firstPatch": "2023-06-12",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Eric Gouriou",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "c5a88fe3d071",
+    "applied": "2023-06-12",
+    "committer": "Craig Topper"
+   },
+   "author": "Eric Gouriou",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zvknc",
+    "Zvksc"
+   ],
+   "ai": null
+  },
+  "cb7dffdc9a83": {
+   "title": "[RISCV] Zvk (vector crypto) specification update to 0.5.1 (Zvbb/Zvbc/Zvkt/Zvkng/Zvksg)",
+   "url": "https://reviews.llvm.org/D148483",
+   "pr": null,
+   "differential": "D148483",
+   "firstPatch": "2023-04-20",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Eric Gouriou",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "cb7dffdc9a83",
+    "applied": "2023-04-20",
+    "committer": "Alex Bradbury"
+   },
+   "author": "Eric Gouriou",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zvbb",
+    "Zvbc",
+    "Zvkng",
+    "Zvksg",
+    "Zvkt"
+   ],
+   "ai": null
+  },
+  "d3291c692c0a": {
+   "title": "[RISCV][MC] Add support for the experimental zicond extension",
+   "url": "https://reviews.llvm.org/D146946",
+   "pr": null,
+   "differential": "D146946",
+   "firstPatch": "2023-03-29",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Bradbury",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "d3291c692c0a",
+    "applied": "2023-03-29",
+    "committer": "Alex Bradbury"
+   },
+   "author": "Alex Bradbury",
+   "release": {
+    "version": "17.0.0",
+    "date": "2023-09-19"
+   },
+   "adds": [
+    "Zicond"
+   ],
+   "ai": null
+  },
+  "e296cedcd686": {
+   "title": "[RISCV][MC] MC layer support for the experimental zalasr extension (#79911)",
+   "url": "https://github.com/llvm/llvm-project/pull/79911",
+   "pr": 79911,
+   "differential": null,
+   "firstPatch": "2024-02-01",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Brendan Sweeney",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "e296cedcd686",
+    "applied": "2024-02-01",
+    "committer": "GitHub"
+   },
+   "author": "Brendan Sweeney",
+   "release": {
+    "version": "19.1.0",
+    "date": "2024-09-17"
+   },
+   "adds": [
+    "Zalasr"
+   ],
+   "ai": null
+  },
+  "e29d8fb16978": {
+   "title": "[RISCV] Initially support the K-extension instructions on the LLVM MC layer",
+   "url": "https://reviews.llvm.org/D98136",
+   "pr": null,
+   "differential": "D98136",
+   "firstPatch": "2022-01-24",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Wu Xinlong",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "e29d8fb16978",
+    "applied": "2022-01-24",
+    "committer": "Wu Xinlong"
+   },
+   "author": "Wu Xinlong",
+   "release": {
+    "version": "14.0.0",
+    "date": "2022-03-22"
+   },
+   "adds": [
+    "Zknd",
+    "Zkne",
+    "Zknh",
+    "Zksed",
+    "Zksh",
+    "Zkr",
+    "Zkn",
+    "Zks",
+    "Zkt",
+    "Zk"
+   ],
+   "ai": null
+  },
+  "e747223c03e1": {
+   "title": "[RISCV] Implement MC support for Zvfofp8min extension (#157014)",
+   "url": "https://github.com/llvm/llvm-project/pull/157014",
+   "pr": 157014,
+   "differential": null,
+   "firstPatch": "2025-09-19",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Jim Lin",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "e747223c03e1",
+    "applied": "2025-09-19",
+    "committer": "GitHub"
+   },
+   "author": "Jim Lin",
+   "release": {
+    "version": "22.1.0",
+    "date": "2026-02-24"
+   },
+   "adds": [
+    "Zvfofp8min"
+   ],
+   "ai": null
+  },
+  "e796eaf2af65": {
+   "title": "[RISCV][RFC] add MC support for zbkc subextension",
+   "url": "https://reviews.llvm.org/D117874",
+   "pr": null,
+   "differential": "D117874",
+   "firstPatch": "2022-01-22",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Alex Fan",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "e796eaf2af65",
+    "applied": "2022-01-22",
+    "committer": "Alex Fan"
+   },
+   "author": "Alex Fan",
+   "release": {
+    "version": "14.0.0",
+    "date": "2022-03-22"
+   },
+   "adds": [
+    "Zbkc"
+   ],
+   "ai": null
+  },
+  "ed6ddffb583b": {
+   "title": "[RISCV] Add Smrnmi extension (#111668)",
+   "url": "https://github.com/llvm/llvm-project/pull/111668",
+   "pr": 111668,
+   "differential": null,
+   "firstPatch": "2024-10-25",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "dong-miao",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "ed6ddffb583b",
+    "applied": "2024-10-25",
+    "committer": "GitHub"
+   },
+   "author": "dong-miao",
+   "release": {
+    "version": "20.1.0",
+    "date": "2025-03-04"
+   },
+   "adds": [
+    "Smrnmi"
+   ],
+   "ai": null
+  },
+  "eda2af575fdf": {
+   "title": "[RISCV][MC] Add support for experimental Zawrs extension",
+   "url": "https://reviews.llvm.org/D133443",
+   "pr": null,
+   "differential": "D133443",
+   "firstPatch": "2022-09-20",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Philip Reames",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "eda2af575fdf",
+    "applied": "2022-09-20",
+    "committer": "Philip Reames"
+   },
+   "author": "Philip Reames",
+   "release": {
+    "version": "16.0.0",
+    "date": "2023-03-17"
+   },
+   "adds": [
+    "Zawrs"
+   ],
+   "ai": null
+  },
+  "f4c887c3a840": {
+   "title": "[RISCV] Add H extension",
+   "url": "https://reviews.llvm.org/D136817",
+   "pr": null,
+   "differential": "D136817",
+   "firstPatch": "2023-01-10",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Kito Cheng",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "f4c887c3a840",
+    "applied": "2023-01-10",
+    "committer": "Kito Cheng"
+   },
+   "author": "Kito Cheng",
+   "release": {
+    "version": "16.0.0",
+    "date": "2023-03-17"
+   },
+   "adds": [
+    "H"
+   ],
+   "ai": null
+  },
+  "f6138015ef17": {
+   "title": "[RISCV][llvm] Support Smpmpmt version 0.6 (#166322)",
+   "url": "https://github.com/llvm/llvm-project/pull/166322",
+   "pr": 166322,
+   "differential": null,
+   "firstPatch": "2025-11-10",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Brandon Wu",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "f6138015ef17",
+    "applied": "2025-11-10",
+    "committer": "GitHub"
+   },
+   "author": "Brandon Wu",
+   "release": {
+    "version": "22.1.0",
+    "date": "2026-02-24"
+   },
+   "adds": [
+    "Smpmpmt"
+   ],
+   "ai": null
+  },
+  "f8b8426861a7": {
+   "title": "[RISCV] Add Svnapot extension",
+   "url": "https://reviews.llvm.org/D136570",
+   "pr": null,
+   "differential": "D136570",
+   "firstPatch": "2022-10-24",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Piyou Chen",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "f8b8426861a7",
+    "applied": "2022-10-24",
+    "committer": "Piyou Chen"
+   },
+   "author": "Piyou Chen",
+   "release": {
+    "version": "16.0.0",
+    "date": "2023-03-17"
+   },
+   "adds": [
+    "Svnapot"
+   ],
+   "ai": null
+  },
+  "ff13189c5d0d": {
+   "title": "[RISCV] Unify the arch string parsing logic to to RISCVISAInfo.",
+   "url": "https://reviews.llvm.org/D105168",
+   "pr": null,
+   "differential": "D105168",
+   "firstPatch": "2021-10-17",
+   "earlier": [],
+   "versions": [],
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "people": {
+    "author": "Kito Cheng",
+    "coDevelopedBy": [],
+    "seriesAuthors": [],
+    "reviewedBy": [],
+    "ackedBy": [],
+    "testedBy": []
+   },
+   "commit": {
+    "sha": "ff13189c5d0d",
+    "applied": "2021-10-17",
+    "committer": "Kito Cheng"
+   },
+   "author": "Kito Cheng",
+   "release": {
+    "version": "14.0.0",
+    "date": "2022-03-22"
+   },
+   "adds": [
+    "V",
+    "Zba",
+    "Zbb",
+    "Zbc",
+    "Zbs",
+    "Zfh"
+   ],
+   "ai": null
+  }
+ },
+ "extensions": {
+  "A": {
+   "series": "8c345c5aa903",
+   "status": "supported"
+  },
+  "B": {
+   "series": "1bebb99324a1",
+   "status": "supported"
+  },
+  "C": {
+   "series": "9f6aec4b7aab",
+   "status": "supported"
+  },
+  "D": {
+   "series": "7bc2a95bb98a",
+   "status": "supported"
+  },
+  "F": {
+   "series": "0d6cf90663e6",
+   "status": "supported"
+  },
+  "H": {
+   "series": "f4c887c3a840",
+   "status": "supported"
+  },
+  "M": {
+   "series": "a47514ce3faa",
+   "status": "supported"
+  },
+  "P": {
+   "series": "88284e4efce0",
+   "status": "experimental",
+   "experimental": {
+    "commit": "88284e4efce0",
+    "applied": "2025-02-15",
+    "release": {
+     "version": "21.1.0",
+     "date": "2025-08-26"
+    }
+   }
+  },
+  "Q": {
+   "series": "1e503d08e1b6",
+   "status": "supported"
+  },
+  "Sdext": {
+   "series": "2fae5bdea7c2",
+   "status": "supported",
+   "experimental": {
+    "commit": "2fae5bdea7c2",
+    "applied": "2025-01-03",
+    "release": {
+     "version": "20.1.0",
+     "date": "2025-03-04"
+    },
+    "until": {
+     "commit": "2b82555ef44c",
+     "applied": "2025-03-24",
+     "subject": "[RISCV] Remove experimental from Sdext and Sdtrig which are ratified. (#132529)",
+     "release": {
+      "version": "21.1.0",
+      "date": "2025-08-26"
+     }
+    }
+   }
+  },
+  "Sdtrig": {
+   "series": "2fae5bdea7c2",
+   "status": "supported",
+   "experimental": {
+    "commit": "2fae5bdea7c2",
+    "applied": "2025-01-03",
+    "release": {
+     "version": "20.1.0",
+     "date": "2025-03-04"
+    },
+    "until": {
+     "commit": "2b82555ef44c",
+     "applied": "2025-03-24",
+     "subject": "[RISCV] Remove experimental from Sdext and Sdtrig which are ratified. (#132529)",
+     "release": {
+      "version": "21.1.0",
+      "date": "2025-08-26"
+     }
+    }
+   }
+  },
+  "Sha": {
+   "series": "35f6cc6af09f",
+   "status": "supported"
+  },
+  "Shcounterenw": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Shgatpa": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Shlcofideleg": {
+   "series": "5483190216cb",
+   "status": "supported"
+  },
+  "Shtvala": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Shvsatpa": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Shvstvala": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Shvstvecd": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Smaia": {
+   "series": "74c1fa60b5f5",
+   "status": "supported",
+   "experimental": {
+    "commit": "74c1fa60b5f5",
+    "applied": "2023-05-01",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "af4abc4fa777",
+     "applied": "2023-11-04",
+     "subject": "[RISCV] Remove experimental- prefix for smaia and ssaia. (#71172)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Smcdeleg": {
+   "series": "307d91ee62f2",
+   "status": "supported"
+  },
+  "Smcntrpmf": {
+   "series": "9e26c797ae96",
+   "status": "supported"
+  },
+  "Smcsrind": {
+   "series": "2fe72385a496",
+   "status": "supported"
+  },
+  "Smctr": {
+   "series": "0ca77f6656a7",
+   "status": "supported",
+   "experimental": {
+    "commit": "0ca77f6656a7",
+    "applied": "2024-08-21",
+    "release": {
+     "version": "20.1.0",
+     "date": "2025-03-04"
+    },
+    "until": {
+     "commit": "e67ec12640e7",
+     "applied": "2025-08-15",
+     "subject": "[RISCV] Remove experimental from Smctr and Ssctr. (#153903)",
+     "release": {
+      "version": "22.1.0",
+      "date": "2026-02-24"
+     }
+    }
+   }
+  },
+  "Smdbltrp": {
+   "series": "c17a914675f8",
+   "status": "supported"
+  },
+  "Smepmp": {
+   "series": "5330daad41d7",
+   "status": "supported"
+  },
+  "Smmpm": {
+   "series": "0bf165e383ac",
+   "status": "supported",
+   "experimental": {
+    "commit": "0bf165e383ac",
+    "applied": "2024-02-05",
+    "release": {
+     "version": "19.1.0",
+     "date": "2024-09-17"
+    },
+    "until": {
+     "commit": "2c0b34852af4",
+     "applied": "2024-10-25",
+     "subject": "[RISCV] Mark pointer masking extensions as non-experimental (#113618)",
+     "release": {
+      "version": "20.1.0",
+      "date": "2025-03-04"
+     }
+    }
+   }
+  },
+  "Smnpm": {
+   "series": "0bf165e383ac",
+   "status": "supported",
+   "experimental": {
+    "commit": "0bf165e383ac",
+    "applied": "2024-02-05",
+    "release": {
+     "version": "19.1.0",
+     "date": "2024-09-17"
+    },
+    "until": {
+     "commit": "2c0b34852af4",
+     "applied": "2024-10-25",
+     "subject": "[RISCV] Mark pointer masking extensions as non-experimental (#113618)",
+     "release": {
+      "version": "20.1.0",
+      "date": "2025-03-04"
+     }
+    }
+   }
+  },
+  "Smpmpmt": {
+   "series": "f6138015ef17",
+   "status": "experimental",
+   "experimental": {
+    "commit": "f6138015ef17",
+    "applied": "2025-11-10",
+    "release": {
+     "version": "22.1.0",
+     "date": "2026-02-24"
+    }
+   }
+  },
+  "Smrnmi": {
+   "series": "ed6ddffb583b",
+   "status": "supported"
+  },
+  "Smstateen": {
+   "series": "44645996b0ab",
+   "status": "supported"
+  },
+  "Ssaia": {
+   "series": "74c1fa60b5f5",
+   "status": "supported",
+   "experimental": {
+    "commit": "74c1fa60b5f5",
+    "applied": "2023-05-01",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "af4abc4fa777",
+     "applied": "2023-11-04",
+     "subject": "[RISCV] Remove experimental- prefix for smaia and ssaia. (#71172)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Ssccfg": {
+   "series": "307d91ee62f2",
+   "status": "supported"
+  },
+  "Ssccptr": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Sscofpmf": {
+   "series": "0fbe45bdb909",
+   "status": "supported"
+  },
+  "Sscounterenw": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Sscsrind": {
+   "series": "2fe72385a496",
+   "status": "supported"
+  },
+  "Ssctr": {
+   "series": "0ca77f6656a7",
+   "status": "supported",
+   "experimental": {
+    "commit": "0ca77f6656a7",
+    "applied": "2024-08-21",
+    "release": {
+     "version": "20.1.0",
+     "date": "2025-03-04"
+    },
+    "until": {
+     "commit": "e67ec12640e7",
+     "applied": "2025-08-15",
+     "subject": "[RISCV] Remove experimental from Smctr and Ssctr. (#153903)",
+     "release": {
+      "version": "22.1.0",
+      "date": "2026-02-24"
+     }
+    }
+   }
+  },
+  "Ssdbltrp": {
+   "series": "c17a914675f8",
+   "status": "supported"
+  },
+  "Ssnpm": {
+   "series": "0bf165e383ac",
+   "status": "supported",
+   "experimental": {
+    "commit": "0bf165e383ac",
+    "applied": "2024-02-05",
+    "release": {
+     "version": "19.1.0",
+     "date": "2024-09-17"
+    },
+    "until": {
+     "commit": "2c0b34852af4",
+     "applied": "2024-10-25",
+     "subject": "[RISCV] Mark pointer masking extensions as non-experimental (#113618)",
+     "release": {
+      "version": "20.1.0",
+      "date": "2025-03-04"
+     }
+    }
+   }
+  },
+  "Sspm": {
+   "series": "0bf165e383ac",
+   "status": "supported",
+   "experimental": {
+    "commit": "0bf165e383ac",
+    "applied": "2024-02-05",
+    "release": {
+     "version": "19.1.0",
+     "date": "2024-09-17"
+    },
+    "until": {
+     "commit": "2c0b34852af4",
+     "applied": "2024-10-25",
+     "subject": "[RISCV] Mark pointer masking extensions as non-experimental (#113618)",
+     "release": {
+      "version": "20.1.0",
+      "date": "2025-03-04"
+     }
+    }
+   }
+  },
+  "Ssqosid": {
+   "series": "2faeea313fef",
+   "status": "supported",
+   "experimental": {
+    "commit": "2faeea313fef",
+    "applied": "2024-02-06",
+    "release": {
+     "version": "19.1.0",
+     "date": "2024-09-17"
+    },
+    "until": {
+     "commit": "bacedb5684c7",
+     "applied": "2024-08-21",
+     "subject": "[RISCV] Remove experimental for Ssqosid ext (#105476)",
+     "release": {
+      "version": "20.1.0",
+      "date": "2025-03-04"
+     }
+    }
+   }
+  },
+  "Ssstateen": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Ssstrict": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Sstc": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Sstvala": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Sstvecd": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Ssu64xl": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Supm": {
+   "series": "0bf165e383ac",
+   "status": "supported",
+   "experimental": {
+    "commit": "0bf165e383ac",
+    "applied": "2024-02-05",
+    "release": {
+     "version": "19.1.0",
+     "date": "2024-09-17"
+    },
+    "until": {
+     "commit": "2c0b34852af4",
+     "applied": "2024-10-25",
+     "subject": "[RISCV] Mark pointer masking extensions as non-experimental (#113618)",
+     "release": {
+      "version": "20.1.0",
+      "date": "2025-03-04"
+     }
+    }
+   }
+  },
+  "Svade": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Svadu": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Svbare": {
+   "series": "58c494f47cf5",
+   "status": "supported"
+  },
+  "Svinval": {
+   "series": "7d7940fd7761",
+   "status": "supported"
+  },
+  "Svnapot": {
+   "series": "f8b8426861a7",
+   "status": "supported"
+  },
+  "Svpbmt": {
+   "series": "bd9c0f082b20",
+   "status": "supported"
+  },
+  "Svrsw60t59b": {
+   "series": "4847f47122ca",
+   "status": "supported"
+  },
+  "Svukte": {
+   "series": "4a7dbede6bad",
+   "status": "experimental",
+   "experimental": {
+    "commit": "4a7dbede6bad",
+    "applied": "2024-11-27",
+    "release": {
+     "version": "20.1.0",
+     "date": "2025-03-04"
+    }
+   }
+  },
+  "Svvptc": {
+   "series": "75c75fc16e8a",
+   "status": "supported"
+  },
+  "V": {
+   "series": "ff13189c5d0d",
+   "status": "supported",
+   "experimental": {
+    "commit": "ff13189c5d0d",
+    "applied": "2021-10-17",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "3cf15af2daa9",
+     "applied": "2022-01-22",
+     "subject": "[RISCV] Remove experimental prefix from rvv-related extensions.",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Za128rs": {
+   "series": "8649328060b4",
+   "status": "supported"
+  },
+  "Za64rs": {
+   "series": "8649328060b4",
+   "status": "supported"
+  },
+  "Zaamo": {
+   "series": "1a14c446dd80",
+   "status": "supported",
+   "experimental": {
+    "commit": "1a14c446dd80",
+    "applied": "2024-01-25",
+    "release": {
+     "version": "19.1.0",
+     "date": "2024-09-17"
+    },
+    "until": {
+     "commit": "8be079cdddfd",
+     "applied": "2024-05-21",
+     "subject": "[RISCV] Bump Zaamo and Zalrsc to version 1.0 (#91556)",
+     "release": {
+      "version": "19.1.0",
+      "date": "2024-09-17"
+     }
+    }
+   }
+  },
+  "Zabha": {
+   "series": "89f87c387627",
+   "status": "supported",
+   "experimental": {
+    "commit": "89f87c387627",
+    "applied": "2024-01-31",
+    "release": {
+     "version": "19.1.0",
+     "date": "2024-09-17"
+    },
+    "until": {
+     "commit": "6b7444964a8d",
+     "applied": "2024-06-03",
+     "subject": "[RISCV] Remove experimental from Zabha (#93831)",
+     "release": {
+      "version": "19.1.0",
+      "date": "2024-09-17"
+     }
+    }
+   }
+  },
+  "Zacas": {
+   "series": "29f630a1ddcb",
+   "status": "supported",
+   "experimental": {
+    "commit": "29f630a1ddcb",
+    "applied": "2023-07-10",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "95aab69c109a",
+     "applied": "2024-02-28",
+     "subject": "[RISCV] Remove experimental from Zacas. (#83195)",
+     "release": {
+      "version": "19.1.0",
+      "date": "2024-09-17"
+     }
+    }
+   }
+  },
+  "Zalasr": {
+   "series": "e296cedcd686",
+   "status": "supported",
+   "experimental": {
+    "commit": "e296cedcd686",
+    "applied": "2024-02-01",
+    "release": {
+     "version": "19.1.0",
+     "date": "2024-09-17"
+    },
+    "until": {
+     "commit": "a43b55edf42b",
+     "applied": "2026-01-22",
+     "subject": "[RISCV]Remove experimental from Zalasr (#177120)",
+     "release": {
+      "version": "23.1.0",
+      "date": "2026-08-25"
+     }
+    }
+   }
+  },
+  "Zalrsc": {
+   "series": "1a14c446dd80",
+   "status": "supported",
+   "experimental": {
+    "commit": "1a14c446dd80",
+    "applied": "2024-01-25",
+    "release": {
+     "version": "19.1.0",
+     "date": "2024-09-17"
+    },
+    "until": {
+     "commit": "8be079cdddfd",
+     "applied": "2024-05-21",
+     "subject": "[RISCV] Bump Zaamo and Zalrsc to version 1.0 (#91556)",
+     "release": {
+      "version": "19.1.0",
+      "date": "2024-09-17"
+     }
+    }
+   }
+  },
+  "Zama16b": {
+   "series": "b09056968569",
+   "status": "supported"
+  },
+  "Zawrs": {
+   "series": "eda2af575fdf",
+   "status": "supported",
+   "experimental": {
+    "commit": "eda2af575fdf",
+    "applied": "2022-09-20",
+    "release": {
+     "version": "16.0.0",
+     "date": "2023-03-17"
+    },
+    "until": {
+     "commit": "d41a73aa94cb",
+     "applied": "2023-02-19",
+     "subject": "[RISCV][MC] Mark Zawrs extension as non-experimental",
+     "release": {
+      "version": "17.0.0",
+      "date": "2023-09-19"
+     }
+    }
+   }
+  },
+  "Zba": {
+   "series": "ff13189c5d0d",
+   "status": "supported",
+   "experimental": {
+    "commit": "ff13189c5d0d",
+    "applied": "2021-10-17",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "33d008b169f3",
+     "applied": "2022-01-12",
+     "subject": "[RISCV] Update recently ratified Zb{a,b,c,s} extensions to no longer be experimental",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zbb": {
+   "series": "ff13189c5d0d",
+   "status": "supported",
+   "experimental": {
+    "commit": "ff13189c5d0d",
+    "applied": "2021-10-17",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "33d008b169f3",
+     "applied": "2022-01-12",
+     "subject": "[RISCV] Update recently ratified Zb{a,b,c,s} extensions to no longer be experimental",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zbc": {
+   "series": "ff13189c5d0d",
+   "status": "supported",
+   "experimental": {
+    "commit": "ff13189c5d0d",
+    "applied": "2021-10-17",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "33d008b169f3",
+     "applied": "2022-01-12",
+     "subject": "[RISCV] Update recently ratified Zb{a,b,c,s} extensions to no longer be experimental",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zbkb": {
+   "series": "7ee1c162cc53",
+   "status": "supported"
+  },
+  "Zbkc": {
+   "series": "e796eaf2af65",
+   "status": "supported"
+  },
+  "Zbkx": {
+   "series": "70f83f308449",
+   "status": "supported"
+  },
+  "Zbs": {
+   "series": "ff13189c5d0d",
+   "status": "supported",
+   "experimental": {
+    "commit": "ff13189c5d0d",
+    "applied": "2021-10-17",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "33d008b169f3",
+     "applied": "2022-01-12",
+     "subject": "[RISCV] Update recently ratified Zb{a,b,c,s} extensions to no longer be experimental",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zca": {
+   "series": "515ece1a9005",
+   "status": "supported",
+   "experimental": {
+    "commit": "515ece1a9005",
+    "applied": "2022-08-18",
+    "release": {
+     "version": "16.0.0",
+     "date": "2023-03-17"
+    },
+    "until": {
+     "commit": "08f1aa87281f",
+     "applied": "2023-06-22",
+     "subject": "[RISCV] Move Zca/Zcb/Zcd/Zcf/Zcmp/Zcmt out of experimental status.",
+     "release": {
+      "version": "17.0.0",
+      "date": "2023-09-19"
+     }
+    }
+   }
+  },
+  "Zcb": {
+   "series": "42c36da9c99b",
+   "status": "supported",
+   "experimental": {
+    "commit": "42c36da9c99b",
+    "applied": "2023-01-26",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "08f1aa87281f",
+     "applied": "2023-06-22",
+     "subject": "[RISCV] Move Zca/Zcb/Zcd/Zcf/Zcmp/Zcmt out of experimental status.",
+     "release": {
+      "version": "17.0.0",
+      "date": "2023-09-19"
+     }
+    }
+   }
+  },
+  "Zcd": {
+   "series": "0dbc52a0ab3c",
+   "status": "supported",
+   "experimental": {
+    "commit": "0dbc52a0ab3c",
+    "applied": "2022-11-24",
+    "release": {
+     "version": "16.0.0",
+     "date": "2023-03-17"
+    },
+    "until": {
+     "commit": "08f1aa87281f",
+     "applied": "2023-06-22",
+     "subject": "[RISCV] Move Zca/Zcb/Zcd/Zcf/Zcmp/Zcmt out of experimental status.",
+     "release": {
+      "version": "17.0.0",
+      "date": "2023-09-19"
+     }
+    }
+   }
+  },
+  "Zce": {
+   "series": "0aecddcee980",
+   "status": "supported"
+  },
+  "Zcf": {
+   "series": "16bf359a3faa",
+   "status": "supported",
+   "experimental": {
+    "commit": "16bf359a3faa",
+    "applied": "2022-11-23",
+    "release": {
+     "version": "16.0.0",
+     "date": "2023-03-17"
+    },
+    "until": {
+     "commit": "08f1aa87281f",
+     "applied": "2023-06-22",
+     "subject": "[RISCV] Move Zca/Zcb/Zcd/Zcf/Zcmp/Zcmt out of experimental status.",
+     "release": {
+      "version": "17.0.0",
+      "date": "2023-09-19"
+     }
+    }
+   }
+  },
+  "Zclsd": {
+   "series": "480202f0d16f",
+   "status": "supported"
+  },
+  "Zcmop": {
+   "series": "13cdee9047d2",
+   "status": "supported",
+   "experimental": {
+    "commit": "13cdee9047d2",
+    "applied": "2023-12-28",
+    "release": {
+     "version": "18.1.0",
+     "date": "2024-03-05"
+    },
+    "until": {
+     "commit": "364028a1a516",
+     "applied": "2024-04-08",
+     "subject": "[RISCV] Zimop/Zcmop are ratified",
+     "release": {
+      "version": "19.1.0",
+      "date": "2024-09-17"
+     }
+    }
+   }
+  },
+  "Zcmp": {
+   "series": "6b55e9117ebb",
+   "status": "supported",
+   "experimental": {
+    "commit": "6b55e9117ebb",
+    "applied": "2023-05-08",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "08f1aa87281f",
+     "applied": "2023-06-22",
+     "subject": "[RISCV] Move Zca/Zcb/Zcd/Zcf/Zcmp/Zcmt out of experimental status.",
+     "release": {
+      "version": "17.0.0",
+      "date": "2023-09-19"
+     }
+    }
+   }
+  },
+  "Zcmt": {
+   "series": "9f0d725744aa",
+   "status": "supported",
+   "experimental": {
+    "commit": "9f0d725744aa",
+    "applied": "2023-05-03",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "08f1aa87281f",
+     "applied": "2023-06-22",
+     "subject": "[RISCV] Move Zca/Zcb/Zcd/Zcf/Zcmp/Zcmt out of experimental status.",
+     "release": {
+      "version": "17.0.0",
+      "date": "2023-09-19"
+     }
+    }
+   }
+  },
+  "Zdinx": {
+   "series": "7798ecca9c3d",
+   "status": "supported"
+  },
+  "Zfa": {
+   "series": "495b65348023",
+   "status": "supported",
+   "experimental": {
+    "commit": "495b65348023",
+    "applied": "2023-02-17",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "eae1e28cc267",
+     "applied": "2023-10-03",
+     "subject": "[RISCV] Mark the Zfa extension as non-experimental (#68113)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zfbfmin": {
+   "series": "35ff5eba1646",
+   "status": "supported",
+   "experimental": {
+    "commit": "35ff5eba1646",
+    "applied": "2023-05-19",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "32597685574e",
+     "applied": "2024-07-09",
+     "subject": "[RISCV] Remove experimental for bf16 extensions (#97996)",
+     "release": {
+      "version": "19.1.0",
+      "date": "2024-09-17"
+     }
+    }
+   }
+  },
+  "Zfh": {
+   "series": "ff13189c5d0d",
+   "status": "supported",
+   "experimental": {
+    "commit": "ff13189c5d0d",
+    "applied": "2021-10-17",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "a0a76fee0cf8",
+     "applied": "2022-01-15",
+     "subject": "[RISCV] update zfh and zfhmin extention to v1.0",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zfhmin": {
+   "series": "5c3d7184b435",
+   "status": "supported",
+   "experimental": {
+    "commit": "5c3d7184b435",
+    "applied": "2021-11-06",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "a0a76fee0cf8",
+     "applied": "2022-01-15",
+     "subject": "[RISCV] update zfh and zfhmin extention to v1.0",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zfinx": {
+   "series": "7798ecca9c3d",
+   "status": "supported"
+  },
+  "Zhinx": {
+   "series": "7798ecca9c3d",
+   "status": "supported"
+  },
+  "Zhinxmin": {
+   "series": "7798ecca9c3d",
+   "status": "supported"
+  },
+  "Zibi": {
+   "series": "a7521a81c4b7",
+   "status": "experimental",
+   "experimental": {
+    "commit": "a7521a81c4b7",
+    "applied": "2025-09-12",
+    "release": {
+     "version": "22.1.0",
+     "date": "2026-02-24"
+    }
+   }
+  },
+  "Zic64b": {
+   "series": "8649328060b4",
+   "status": "supported"
+  },
+  "Zicbom": {
+   "series": "4f40ca53cefb",
+   "status": "supported"
+  },
+  "Zicbop": {
+   "series": "7bcfcabbd14e",
+   "status": "supported"
+  },
+  "Zicboz": {
+   "series": "4f40ca53cefb",
+   "status": "supported"
+  },
+  "Ziccamoa": {
+   "series": "8649328060b4",
+   "status": "supported"
+  },
+  "Ziccamoc": {
+   "series": "9c2190eb5dac",
+   "status": "supported"
+  },
+  "Ziccid": {
+   "series": "8b9cfeac98b9",
+   "status": "supported"
+  },
+  "Ziccif": {
+   "series": "8649328060b4",
+   "status": "supported"
+  },
+  "Zicclsm": {
+   "series": "8649328060b4",
+   "status": "supported"
+  },
+  "Ziccrse": {
+   "series": "8649328060b4",
+   "status": "supported"
+  },
+  "Zicfilp": {
+   "series": "818e76d6f2dd",
+   "status": "experimental",
+   "experimental": {
+    "commit": "818e76d6f2dd",
+    "applied": "2023-08-16",
+    "release": {
+     "version": "18.1.0",
+     "date": "2024-03-05"
+    }
+   }
+  },
+  "Zicfiss": {
+   "series": "3dc0638cfc19",
+   "status": "supported",
+   "experimental": {
+    "commit": "3dc0638cfc19",
+    "applied": "2023-12-30",
+    "release": {
+     "version": "18.1.0",
+     "date": "2024-03-05"
+    },
+    "until": {
+     "commit": "3f226265c840",
+     "applied": "2026-08-21",
+     "subject": "[RISCV] Remove experimental from Zicfiss. (#217794)",
+     "release": null
+    }
+   }
+  },
+  "Zicntr": {
+   "series": "236898f6191a",
+   "status": "supported"
+  },
+  "Zicond": {
+   "series": "d3291c692c0a",
+   "status": "supported",
+   "experimental": {
+    "commit": "d3291c692c0a",
+    "applied": "2023-03-29",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "d833b9d677c9",
+     "applied": "2024-01-29",
+     "subject": "[RISCV] Graduate Zicond to non-experimental (#79811)",
+     "release": {
+      "version": "19.1.0",
+      "date": "2024-09-17"
+     }
+    }
+   }
+  },
+  "Zicsr": {
+   "series": "22e199e6afb1",
+   "status": "supported"
+  },
+  "Zifencei": {
+   "series": "22e199e6afb1",
+   "status": "supported"
+  },
+  "Zihintntl": {
+   "series": "7167a4207ee2",
+   "status": "supported",
+   "experimental": {
+    "commit": "7167a4207ee2",
+    "applied": "2022-08-22",
+    "release": {
+     "version": "16.0.0",
+     "date": "2023-03-17"
+    },
+    "until": {
+     "commit": "f808788487ab",
+     "applied": "2023-08-10",
+     "subject": "[RISCV] Remove experimental for zihintntl",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zihintpause": {
+   "series": "005fd8aa702e",
+   "status": "supported"
+  },
+  "Zihpm": {
+   "series": "236898f6191a",
+   "status": "supported"
+  },
+  "Zilsd": {
+   "series": "480202f0d16f",
+   "status": "supported"
+  },
+  "Zimop": {
+   "series": "1d76692cf831",
+   "status": "supported",
+   "experimental": {
+    "commit": "1d76692cf831",
+    "applied": "2023-12-26",
+    "release": {
+     "version": "18.1.0",
+     "date": "2024-03-05"
+    },
+    "until": {
+     "commit": "364028a1a516",
+     "applied": "2024-04-08",
+     "subject": "[RISCV] Zimop/Zcmop are ratified",
+     "release": {
+      "version": "19.1.0",
+      "date": "2024-09-17"
+     }
+    }
+   }
+  },
+  "Zk": {
+   "series": "e29d8fb16978",
+   "status": "supported"
+  },
+  "Zkn": {
+   "series": "e29d8fb16978",
+   "status": "supported"
+  },
+  "Zknd": {
+   "series": "e29d8fb16978",
+   "status": "supported"
+  },
+  "Zkne": {
+   "series": "e29d8fb16978",
+   "status": "supported"
+  },
+  "Zknh": {
+   "series": "e29d8fb16978",
+   "status": "supported"
+  },
+  "Zkr": {
+   "series": "e29d8fb16978",
+   "status": "supported"
+  },
+  "Zks": {
+   "series": "e29d8fb16978",
+   "status": "supported"
+  },
+  "Zksed": {
+   "series": "e29d8fb16978",
+   "status": "supported"
+  },
+  "Zksh": {
+   "series": "e29d8fb16978",
+   "status": "supported"
+  },
+  "Zkt": {
+   "series": "e29d8fb16978",
+   "status": "supported"
+  },
+  "Zmmul": {
+   "series": "3198364e6e49",
+   "status": "supported"
+  },
+  "Ztso": {
+   "series": "a4a29438f451",
+   "status": "supported",
+   "experimental": {
+    "commit": "a4a29438f451",
+    "applied": "2022-09-07",
+    "release": {
+     "version": "16.0.0",
+     "date": "2023-03-17"
+    },
+    "until": {
+     "commit": "9cd6ef4b8a5c",
+     "applied": "2024-06-24",
+     "subject": "[RISCV] Remove experimental from Ztso. (#96465)",
+     "release": {
+      "version": "19.1.0",
+      "date": "2024-09-17"
+     }
+    }
+   }
+  },
+  "Zvabd": {
+   "series": "151fadecd15b",
+   "status": "experimental",
+   "experimental": {
+    "commit": "151fadecd15b",
+    "applied": "2026-02-09",
+    "release": {
+     "version": "23.1.0",
+     "date": "2026-08-25"
+    }
+   }
+  },
+  "Zvbb": {
+   "series": "cb7dffdc9a83",
+   "status": "supported",
+   "experimental": {
+    "commit": "cb7dffdc9a83",
+    "applied": "2023-04-20",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvbc": {
+   "series": "cb7dffdc9a83",
+   "status": "supported",
+   "experimental": {
+    "commit": "cb7dffdc9a83",
+    "applied": "2023-04-20",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvbc32e": {
+   "series": "a80a90e34b1f",
+   "status": "experimental",
+   "experimental": {
+    "commit": "a80a90e34b1f",
+    "applied": "2024-08-19",
+    "release": {
+     "version": "20.1.0",
+     "date": "2025-03-04"
+    }
+   }
+  },
+  "Zve32f": {
+   "series": "8eae99dfe541",
+   "status": "supported",
+   "experimental": {
+    "commit": "8eae99dfe541",
+    "applied": "2022-01-19",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "3cf15af2daa9",
+     "applied": "2022-01-22",
+     "subject": "[RISCV] Remove experimental prefix from rvv-related extensions.",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zve32x": {
+   "series": "8eae99dfe541",
+   "status": "supported",
+   "experimental": {
+    "commit": "8eae99dfe541",
+    "applied": "2022-01-19",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "3cf15af2daa9",
+     "applied": "2022-01-22",
+     "subject": "[RISCV] Remove experimental prefix from rvv-related extensions.",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zve64d": {
+   "series": "8eae99dfe541",
+   "status": "supported",
+   "experimental": {
+    "commit": "8eae99dfe541",
+    "applied": "2022-01-19",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "3cf15af2daa9",
+     "applied": "2022-01-22",
+     "subject": "[RISCV] Remove experimental prefix from rvv-related extensions.",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zve64f": {
+   "series": "8eae99dfe541",
+   "status": "supported",
+   "experimental": {
+    "commit": "8eae99dfe541",
+    "applied": "2022-01-19",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "3cf15af2daa9",
+     "applied": "2022-01-22",
+     "subject": "[RISCV] Remove experimental prefix from rvv-related extensions.",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zve64x": {
+   "series": "8eae99dfe541",
+   "status": "supported",
+   "experimental": {
+    "commit": "8eae99dfe541",
+    "applied": "2022-01-19",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "3cf15af2daa9",
+     "applied": "2022-01-22",
+     "subject": "[RISCV] Remove experimental prefix from rvv-related extensions.",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zvfbfa": {
+   "series": "717771e13da9",
+   "status": "experimental",
+   "experimental": {
+    "commit": "717771e13da9",
+    "applied": "2025-08-28",
+    "release": {
+     "version": "22.1.0",
+     "date": "2026-02-24"
+    }
+   }
+  },
+  "Zvfbfmin": {
+   "series": "b18a81966499",
+   "status": "supported",
+   "experimental": {
+    "commit": "b18a81966499",
+    "applied": "2023-05-19",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "32597685574e",
+     "applied": "2024-07-09",
+     "subject": "[RISCV] Remove experimental for bf16 extensions (#97996)",
+     "release": {
+      "version": "19.1.0",
+      "date": "2024-09-17"
+     }
+    }
+   }
+  },
+  "Zvfbfwma": {
+   "series": "a1455de74d95",
+   "status": "supported",
+   "experimental": {
+    "commit": "a1455de74d95",
+    "applied": "2023-05-19",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "32597685574e",
+     "applied": "2024-07-09",
+     "subject": "[RISCV] Remove experimental for bf16 extensions (#97996)",
+     "release": {
+      "version": "19.1.0",
+      "date": "2024-09-17"
+     }
+    }
+   }
+  },
+  "Zvfh": {
+   "series": "bbd2ecf9f095",
+   "status": "supported",
+   "experimental": {
+    "commit": "bbd2ecf9f095",
+    "applied": "2022-03-17",
+    "release": {
+     "version": "15.0.0",
+     "date": "2022-09-06"
+    },
+    "until": {
+     "commit": "3055c5815ac0",
+     "applied": "2023-07-19",
+     "subject": "[RISCV] Upgrade Zvfh version to 1.0 and move out of experimental state.",
+     "release": {
+      "version": "17.0.0",
+      "date": "2023-09-19"
+     }
+    }
+   }
+  },
+  "Zvfhmin": {
+   "series": "35a0079238ce",
+   "status": "supported",
+   "experimental": {
+    "commit": "35a0079238ce",
+    "applied": "2023-05-31",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "759903568ff5",
+     "applied": "2023-08-23",
+     "subject": "[RISCV] Add Zvfhmin extension support for llvm RISCV backend",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvfofp8min": {
+   "series": "e747223c03e1",
+   "status": "experimental",
+   "experimental": {
+    "commit": "e747223c03e1",
+    "applied": "2025-09-19",
+    "release": {
+     "version": "22.1.0",
+     "date": "2026-02-24"
+    }
+   }
+  },
+  "Zvkb": {
+   "series": "9795aa042a84",
+   "status": "supported",
+   "experimental": {
+    "commit": "9795aa042a84",
+    "applied": "2023-03-25",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvkg": {
+   "series": "9795aa042a84",
+   "status": "supported",
+   "experimental": {
+    "commit": "9795aa042a84",
+    "applied": "2023-03-25",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvkgs": {
+   "series": "a80a90e34b1f",
+   "status": "experimental",
+   "experimental": {
+    "commit": "a80a90e34b1f",
+    "applied": "2024-08-19",
+    "release": {
+     "version": "20.1.0",
+     "date": "2025-03-04"
+    }
+   }
+  },
+  "Zvkn": {
+   "series": "9795aa042a84",
+   "status": "supported",
+   "experimental": {
+    "commit": "9795aa042a84",
+    "applied": "2023-03-25",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvknc": {
+   "series": "c5a88fe3d071",
+   "status": "supported",
+   "experimental": {
+    "commit": "c5a88fe3d071",
+    "applied": "2023-06-12",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvkned": {
+   "series": "9795aa042a84",
+   "status": "supported",
+   "experimental": {
+    "commit": "9795aa042a84",
+    "applied": "2023-03-25",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvkng": {
+   "series": "cb7dffdc9a83",
+   "status": "supported",
+   "experimental": {
+    "commit": "cb7dffdc9a83",
+    "applied": "2023-04-20",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvknha": {
+   "series": "9795aa042a84",
+   "status": "supported",
+   "experimental": {
+    "commit": "9795aa042a84",
+    "applied": "2023-03-25",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvknhb": {
+   "series": "9795aa042a84",
+   "status": "supported",
+   "experimental": {
+    "commit": "9795aa042a84",
+    "applied": "2023-03-25",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvks": {
+   "series": "9795aa042a84",
+   "status": "supported",
+   "experimental": {
+    "commit": "9795aa042a84",
+    "applied": "2023-03-25",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvksc": {
+   "series": "c5a88fe3d071",
+   "status": "supported",
+   "experimental": {
+    "commit": "c5a88fe3d071",
+    "applied": "2023-06-12",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvksed": {
+   "series": "9795aa042a84",
+   "status": "supported",
+   "experimental": {
+    "commit": "9795aa042a84",
+    "applied": "2023-03-25",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvksg": {
+   "series": "cb7dffdc9a83",
+   "status": "supported",
+   "experimental": {
+    "commit": "cb7dffdc9a83",
+    "applied": "2023-04-20",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvksh": {
+   "series": "9795aa042a84",
+   "status": "supported",
+   "experimental": {
+    "commit": "9795aa042a84",
+    "applied": "2023-03-25",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvkt": {
+   "series": "cb7dffdc9a83",
+   "status": "supported",
+   "experimental": {
+    "commit": "cb7dffdc9a83",
+    "applied": "2023-04-20",
+    "release": {
+     "version": "17.0.0",
+     "date": "2023-09-19"
+    },
+    "until": {
+     "commit": "09058654f68d",
+     "applied": "2023-12-18",
+     "subject": "[RISCV] Remove experimental from Vector Crypto extensions (#74213)",
+     "release": {
+      "version": "18.1.0",
+      "date": "2024-03-05"
+     }
+    }
+   }
+  },
+  "Zvl1024b": {
+   "series": "26bb1b1dab8b",
+   "status": "supported",
+   "experimental": {
+    "commit": "26bb1b1dab8b",
+    "applied": "2022-01-14",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "26bb1b1dab8b",
+     "applied": "2022-01-14",
+     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zvl128b": {
+   "series": "26bb1b1dab8b",
+   "status": "supported",
+   "experimental": {
+    "commit": "26bb1b1dab8b",
+    "applied": "2022-01-14",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "26bb1b1dab8b",
+     "applied": "2022-01-14",
+     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zvl16384b": {
+   "series": "26bb1b1dab8b",
+   "status": "supported",
+   "experimental": {
+    "commit": "26bb1b1dab8b",
+    "applied": "2022-01-14",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "26bb1b1dab8b",
+     "applied": "2022-01-14",
+     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zvl2048b": {
+   "series": "26bb1b1dab8b",
+   "status": "supported",
+   "experimental": {
+    "commit": "26bb1b1dab8b",
+    "applied": "2022-01-14",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "26bb1b1dab8b",
+     "applied": "2022-01-14",
+     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zvl256b": {
+   "series": "26bb1b1dab8b",
+   "status": "supported",
+   "experimental": {
+    "commit": "26bb1b1dab8b",
+    "applied": "2022-01-14",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "26bb1b1dab8b",
+     "applied": "2022-01-14",
+     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zvl32768b": {
+   "series": "26bb1b1dab8b",
+   "status": "supported",
+   "experimental": {
+    "commit": "26bb1b1dab8b",
+    "applied": "2022-01-14",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "26bb1b1dab8b",
+     "applied": "2022-01-14",
+     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zvl32b": {
+   "series": "26bb1b1dab8b",
+   "status": "supported",
+   "experimental": {
+    "commit": "26bb1b1dab8b",
+    "applied": "2022-01-14",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "3cf15af2daa9",
+     "applied": "2022-01-22",
+     "subject": "[RISCV] Remove experimental prefix from rvv-related extensions.",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zvl4096b": {
+   "series": "26bb1b1dab8b",
+   "status": "supported",
+   "experimental": {
+    "commit": "26bb1b1dab8b",
+    "applied": "2022-01-14",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "26bb1b1dab8b",
+     "applied": "2022-01-14",
+     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zvl512b": {
+   "series": "26bb1b1dab8b",
+   "status": "supported",
+   "experimental": {
+    "commit": "26bb1b1dab8b",
+    "applied": "2022-01-14",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "26bb1b1dab8b",
+     "applied": "2022-01-14",
+     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zvl64b": {
+   "series": "26bb1b1dab8b",
+   "status": "supported",
+   "experimental": {
+    "commit": "26bb1b1dab8b",
+    "applied": "2022-01-14",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "26bb1b1dab8b",
+     "applied": "2022-01-14",
+     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zvl65536b": {
+   "series": "26bb1b1dab8b",
+   "status": "supported",
+   "experimental": {
+    "commit": "26bb1b1dab8b",
+    "applied": "2022-01-14",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "3cf15af2daa9",
+     "applied": "2022-01-22",
+     "subject": "[RISCV] Remove experimental prefix from rvv-related extensions.",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  },
+  "Zvl8192b": {
+   "series": "26bb1b1dab8b",
+   "status": "supported",
+   "experimental": {
+    "commit": "26bb1b1dab8b",
+    "applied": "2022-01-14",
+    "release": {
+     "version": "14.0.0",
+     "date": "2022-03-22"
+    },
+    "until": {
+     "commit": "26bb1b1dab8b",
+     "applied": "2022-01-14",
+     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
+     "release": {
+      "version": "14.0.0",
+      "date": "2022-03-22"
+     }
+    }
+   }
+  }
+ },
+ "listed": {},
+ "bundles": {},
+ "pending": {}
+}
