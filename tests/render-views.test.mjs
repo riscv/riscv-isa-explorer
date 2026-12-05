@@ -279,6 +279,24 @@ test('the builder ring shows only while builder mode is on', async () => {
   noErrors(errors);
 });
 
+test('each builder tab controls a tabpanel that it labels', async () => {
+  // Only the Parameters view was a tabpanel, so on the default Configuration
+  // tab both tabs' aria-controls named an element that did not exist (#725).
+  const { document, errors } = await mount('https://example.test/?cfg=1;p:RVA23');
+  byLabel(document, 'Open the builder panel')?.click();
+  await waitFor(() => document.getElementById('builder-tab-configuration'));
+  for (const key of ['configuration', 'parameters', 'configuration']) {
+    const tab = document.getElementById(`builder-tab-${key}`);
+    tab.click();
+    await waitFor(() => tab.getAttribute('aria-selected') === 'true');
+    const panel = await waitFor(() => document.getElementById(tab.getAttribute('aria-controls')));
+    assert.ok(panel, `${key}: aria-controls="${tab.getAttribute('aria-controls')}" is missing`);
+    assert.equal(panel.getAttribute('role'), 'tabpanel', key);
+    assert.equal(panel.getAttribute('aria-labelledby'), tab.id, key);
+  }
+  noErrors(errors);
+});
+
 test('the Ask AI launcher follows its feature flag', async () => {
   const { window, document } = await mount('https://example.test/');
   const flags = await import('../feature-flags.cjs');
