@@ -1,0 +1,1086 @@
+{
+ "A": {
+  "release": "6.0.0",
+  "firstPatch": "2017-11-09",
+  "versions": 0,
+  "replies": 0
+ },
+ "B": {
+  "release": "19.1.0",
+  "firstPatch": "2024-06-11",
+  "versions": 0,
+  "replies": 0
+ },
+ "C": {
+  "release": "6.0.0",
+  "firstPatch": "2017-12-07",
+  "versions": 0,
+  "replies": 0
+ },
+ "D": {
+  "release": "6.0.0",
+  "firstPatch": "2017-12-07",
+  "versions": 0,
+  "replies": 0
+ },
+ "F": {
+  "release": "6.0.0",
+  "firstPatch": "2017-12-07",
+  "versions": 0,
+  "replies": 0
+ },
+ "H": {
+  "release": "16.0.0",
+  "firstPatch": "2023-01-10",
+  "versions": 0,
+  "replies": 0
+ },
+ "M": {
+  "release": "6.0.0",
+  "firstPatch": "2017-11-09",
+  "versions": 0,
+  "replies": 0
+ },
+ "P": {
+  "release": "21.1.0",
+  "firstPatch": "2025-02-15",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": null
+ },
+ "Q": {
+  "release": "21.1.0",
+  "firstPatch": "2025-05-15",
+  "versions": 0,
+  "replies": 0
+ },
+ "Sdext": {
+  "release": "20.1.0",
+  "firstPatch": "2025-01-03",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "21.1.0"
+ },
+ "Sdtrig": {
+  "release": "20.1.0",
+  "firstPatch": "2025-01-03",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "21.1.0"
+ },
+ "Sha": {
+  "release": "20.1.0",
+  "firstPatch": "2024-10-28",
+  "versions": 0,
+  "replies": 0
+ },
+ "Shcounterenw": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Shgatpa": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Shlcofideleg": {
+  "release": "21.1.0",
+  "firstPatch": "2025-05-30",
+  "versions": 0,
+  "replies": 0
+ },
+ "Shtvala": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Shvsatpa": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Shvstvala": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Shvstvecd": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Smaia": {
+  "release": "17.0.0",
+  "firstPatch": "2023-05-01",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Smcdeleg": {
+  "release": "19.1.0",
+  "firstPatch": "2024-06-12",
+  "versions": 0,
+  "replies": 0
+ },
+ "Smcntrpmf": {
+  "release": "21.1.0",
+  "firstPatch": "2025-04-22",
+  "versions": 0,
+  "replies": 0
+ },
+ "Smcsrind": {
+  "release": "19.1.0",
+  "firstPatch": "2024-06-12",
+  "versions": 0,
+  "replies": 0
+ },
+ "Smctr": {
+  "release": "20.1.0",
+  "firstPatch": "2024-08-21",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "22.1.0"
+ },
+ "Smdbltrp": {
+  "release": "20.1.0",
+  "firstPatch": "2024-11-08",
+  "versions": 0,
+  "replies": 0
+ },
+ "Smepmp": {
+  "release": "18.1.0",
+  "firstPatch": "2024-01-19",
+  "versions": 0,
+  "replies": 0
+ },
+ "Smmpm": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-05",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "20.1.0"
+ },
+ "Smnpm": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-05",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "20.1.0"
+ },
+ "Smpmpmt": {
+  "release": "22.1.0",
+  "firstPatch": "2025-11-10",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": null
+ },
+ "Smrnmi": {
+  "release": "20.1.0",
+  "firstPatch": "2024-10-25",
+  "versions": 0,
+  "replies": 0
+ },
+ "Smstateen": {
+  "release": "19.1.0",
+  "firstPatch": "2024-05-02",
+  "versions": 0,
+  "replies": 0
+ },
+ "Ssaia": {
+  "release": "17.0.0",
+  "firstPatch": "2023-05-01",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Ssccfg": {
+  "release": "19.1.0",
+  "firstPatch": "2024-06-12",
+  "versions": 0,
+  "replies": 0
+ },
+ "Ssccptr": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Sscofpmf": {
+  "release": "19.1.0",
+  "firstPatch": "2024-03-05",
+  "versions": 0,
+  "replies": 0
+ },
+ "Sscounterenw": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Sscsrind": {
+  "release": "19.1.0",
+  "firstPatch": "2024-06-12",
+  "versions": 0,
+  "replies": 0
+ },
+ "Ssctr": {
+  "release": "20.1.0",
+  "firstPatch": "2024-08-21",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "22.1.0"
+ },
+ "Ssdbltrp": {
+  "release": "20.1.0",
+  "firstPatch": "2024-11-08",
+  "versions": 0,
+  "replies": 0
+ },
+ "Ssnpm": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-05",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "20.1.0"
+ },
+ "Sspm": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-05",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "20.1.0"
+ },
+ "Ssqosid": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-06",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "20.1.0"
+ },
+ "Ssstateen": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Ssstrict": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Sstc": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Sstvala": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Sstvecd": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Ssu64xl": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Supm": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-05",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "20.1.0"
+ },
+ "Svade": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Svadu": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Svbare": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0
+ },
+ "Svinval": {
+  "release": "16.0.0",
+  "firstPatch": "2022-10-26",
+  "versions": 0,
+  "replies": 0
+ },
+ "Svnapot": {
+  "release": "16.0.0",
+  "firstPatch": "2022-10-24",
+  "versions": 0,
+  "replies": 0
+ },
+ "Svpbmt": {
+  "release": "16.0.0",
+  "firstPatch": "2022-12-28",
+  "versions": 0,
+  "replies": 0
+ },
+ "Svrsw60t59b": {
+  "release": "23.1.0",
+  "firstPatch": "2026-01-20",
+  "versions": 0,
+  "replies": 0
+ },
+ "Svukte": {
+  "release": "20.1.0",
+  "firstPatch": "2024-11-27",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": null
+ },
+ "Svvptc": {
+  "release": "20.1.0",
+  "firstPatch": "2024-10-28",
+  "versions": 0,
+  "replies": 0
+ },
+ "V": {
+  "release": "14.0.0",
+  "firstPatch": "2021-10-17",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Za128rs": {
+  "release": "18.1.0",
+  "firstPatch": "2024-01-19",
+  "versions": 0,
+  "replies": 0
+ },
+ "Za64rs": {
+  "release": "18.1.0",
+  "firstPatch": "2024-01-19",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zaamo": {
+  "release": "19.1.0",
+  "firstPatch": "2024-01-25",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "19.1.0"
+ },
+ "Zabha": {
+  "release": "19.1.0",
+  "firstPatch": "2024-01-31",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "19.1.0"
+ },
+ "Zacas": {
+  "release": "17.0.0",
+  "firstPatch": "2023-07-10",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "19.1.0"
+ },
+ "Zalasr": {
+  "release": "19.1.0",
+  "firstPatch": "2024-02-01",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "23.1.0"
+ },
+ "Zalrsc": {
+  "release": "19.1.0",
+  "firstPatch": "2024-01-25",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "19.1.0"
+ },
+ "Zama16b": {
+  "release": "19.1.0",
+  "firstPatch": "2024-04-17",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zawrs": {
+  "release": "16.0.0",
+  "firstPatch": "2022-09-20",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "17.0.0"
+ },
+ "Zba": {
+  "release": "14.0.0",
+  "firstPatch": "2021-10-17",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Zbb": {
+  "release": "14.0.0",
+  "firstPatch": "2021-10-17",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Zbc": {
+  "release": "14.0.0",
+  "firstPatch": "2021-10-17",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Zbkb": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-21",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zbkc": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-22",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zbkx": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-24",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zbs": {
+  "release": "14.0.0",
+  "firstPatch": "2021-10-17",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Zca": {
+  "release": "16.0.0",
+  "firstPatch": "2022-08-18",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "17.0.0"
+ },
+ "Zcb": {
+  "release": "17.0.0",
+  "firstPatch": "2023-01-26",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "17.0.0"
+ },
+ "Zcd": {
+  "release": "16.0.0",
+  "firstPatch": "2022-11-24",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "17.0.0"
+ },
+ "Zce": {
+  "release": "17.0.0",
+  "firstPatch": "2023-07-13",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zcf": {
+  "release": "16.0.0",
+  "firstPatch": "2022-11-23",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "17.0.0"
+ },
+ "Zclsd": {
+  "release": "21.1.0",
+  "firstPatch": "2025-03-19",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zcmop": {
+  "release": "18.1.0",
+  "firstPatch": "2023-12-28",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "19.1.0"
+ },
+ "Zcmp": {
+  "release": "17.0.0",
+  "firstPatch": "2023-05-08",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "17.0.0"
+ },
+ "Zcmt": {
+  "release": "17.0.0",
+  "firstPatch": "2023-05-03",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "17.0.0"
+ },
+ "Zdinx": {
+  "release": "15.0.0",
+  "firstPatch": "2022-02-17",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zfa": {
+  "release": "17.0.0",
+  "firstPatch": "2023-02-17",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zfbfmin": {
+  "release": "17.0.0",
+  "firstPatch": "2023-05-19",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "19.1.0"
+ },
+ "Zfh": {
+  "release": "14.0.0",
+  "firstPatch": "2021-10-17",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Zfhmin": {
+  "release": "14.0.0",
+  "firstPatch": "2021-11-06",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Zfinx": {
+  "release": "15.0.0",
+  "firstPatch": "2022-02-17",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zhinx": {
+  "release": "15.0.0",
+  "firstPatch": "2022-02-17",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zhinxmin": {
+  "release": "15.0.0",
+  "firstPatch": "2022-02-17",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zibi": {
+  "release": "22.1.0",
+  "firstPatch": "2025-09-12",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": null
+ },
+ "Zic64b": {
+  "release": "18.1.0",
+  "firstPatch": "2024-01-19",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zicbom": {
+  "release": "15.0.0",
+  "firstPatch": "2022-06-28",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zicbop": {
+  "release": "15.0.0",
+  "firstPatch": "2022-06-28",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zicboz": {
+  "release": "15.0.0",
+  "firstPatch": "2022-06-28",
+  "versions": 0,
+  "replies": 0
+ },
+ "Ziccamoa": {
+  "release": "18.1.0",
+  "firstPatch": "2024-01-19",
+  "versions": 0,
+  "replies": 0
+ },
+ "Ziccamoc": {
+  "release": "21.1.0",
+  "firstPatch": "2025-04-25",
+  "versions": 0,
+  "replies": 0
+ },
+ "Ziccid": {
+  "release": "23.1.0",
+  "firstPatch": "2026-05-08",
+  "versions": 0,
+  "replies": 0
+ },
+ "Ziccif": {
+  "release": "18.1.0",
+  "firstPatch": "2024-01-19",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zicclsm": {
+  "release": "18.1.0",
+  "firstPatch": "2024-01-19",
+  "versions": 0,
+  "replies": 0
+ },
+ "Ziccrse": {
+  "release": "18.1.0",
+  "firstPatch": "2024-01-19",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zicfilp": {
+  "release": "18.1.0",
+  "firstPatch": "2023-08-16",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": null
+ },
+ "Zicfiss": {
+  "release": "18.1.0",
+  "firstPatch": "2023-12-30",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": null
+ },
+ "Zicntr": {
+  "release": "17.0.0",
+  "firstPatch": "2023-04-26",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zicond": {
+  "release": "17.0.0",
+  "firstPatch": "2023-03-29",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "19.1.0"
+ },
+ "Zicsr": {
+  "release": "17.0.0",
+  "firstPatch": "2023-02-16",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zifencei": {
+  "release": "17.0.0",
+  "firstPatch": "2023-02-16",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zihintntl": {
+  "release": "16.0.0",
+  "firstPatch": "2022-08-22",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zihintpause": {
+  "release": "15.0.0",
+  "firstPatch": "2022-02-03",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zihpm": {
+  "release": "17.0.0",
+  "firstPatch": "2023-04-26",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zilsd": {
+  "release": "21.1.0",
+  "firstPatch": "2025-03-19",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zimop": {
+  "release": "18.1.0",
+  "firstPatch": "2023-12-26",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "19.1.0"
+ },
+ "Zk": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-24",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zkn": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-24",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zknd": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-24",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zkne": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-24",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zknh": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-24",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zkr": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-24",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zks": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-24",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zksed": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-24",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zksh": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-24",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zkt": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-24",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zmmul": {
+  "release": "15.0.0",
+  "firstPatch": "2022-07-18",
+  "versions": 0,
+  "replies": 0
+ },
+ "Ztso": {
+  "release": "16.0.0",
+  "firstPatch": "2022-09-07",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "19.1.0"
+ },
+ "Zvabd": {
+  "release": "23.1.0",
+  "firstPatch": "2026-02-09",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": null
+ },
+ "Zvbb": {
+  "release": "17.0.0",
+  "firstPatch": "2023-04-20",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvbc": {
+  "release": "17.0.0",
+  "firstPatch": "2023-04-20",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvbc32e": {
+  "release": "20.1.0",
+  "firstPatch": "2024-08-19",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": null
+ },
+ "Zve32f": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-19",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Zve32x": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-19",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Zve64d": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-19",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Zve64f": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-19",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Zve64x": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-19",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Zvfbfa": {
+  "release": "22.1.0",
+  "firstPatch": "2025-08-28",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": null
+ },
+ "Zvfbfmin": {
+  "release": "17.0.0",
+  "firstPatch": "2023-05-19",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "19.1.0"
+ },
+ "Zvfbfwma": {
+  "release": "17.0.0",
+  "firstPatch": "2023-05-19",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "19.1.0"
+ },
+ "Zvfh": {
+  "release": "15.0.0",
+  "firstPatch": "2022-03-17",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "17.0.0"
+ },
+ "Zvfhmin": {
+  "release": "17.0.0",
+  "firstPatch": "2023-05-31",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvfofp8min": {
+  "release": "22.1.0",
+  "firstPatch": "2025-09-19",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": null
+ },
+ "Zvkb": {
+  "release": "17.0.0",
+  "firstPatch": "2023-03-25",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvkg": {
+  "release": "17.0.0",
+  "firstPatch": "2023-03-25",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvkgs": {
+  "release": "20.1.0",
+  "firstPatch": "2024-08-19",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": null
+ },
+ "Zvkn": {
+  "release": "17.0.0",
+  "firstPatch": "2023-03-25",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvknc": {
+  "release": "17.0.0",
+  "firstPatch": "2023-06-12",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvkned": {
+  "release": "17.0.0",
+  "firstPatch": "2023-03-25",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvkng": {
+  "release": "17.0.0",
+  "firstPatch": "2023-04-20",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvknha": {
+  "release": "17.0.0",
+  "firstPatch": "2023-03-25",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvknhb": {
+  "release": "17.0.0",
+  "firstPatch": "2023-03-25",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvks": {
+  "release": "17.0.0",
+  "firstPatch": "2023-03-25",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvksc": {
+  "release": "17.0.0",
+  "firstPatch": "2023-06-12",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvksed": {
+  "release": "17.0.0",
+  "firstPatch": "2023-03-25",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvksg": {
+  "release": "17.0.0",
+  "firstPatch": "2023-04-20",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvksh": {
+  "release": "17.0.0",
+  "firstPatch": "2023-03-25",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvkt": {
+  "release": "17.0.0",
+  "firstPatch": "2023-04-20",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "18.1.0"
+ },
+ "Zvl1024b": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-14",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zvl128b": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-14",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zvl16384b": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-14",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zvl2048b": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-14",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zvl256b": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-14",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zvl32768b": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-14",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zvl32b": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-14",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Zvl4096b": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-14",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zvl512b": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-14",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zvl64b": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-14",
+  "versions": 0,
+  "replies": 0
+ },
+ "Zvl65536b": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-14",
+  "versions": 0,
+  "replies": 0,
+  "experimentalUntil": "14.0.0"
+ },
+ "Zvl8192b": {
+  "release": "14.0.0",
+  "firstPatch": "2022-01-14",
+  "versions": 0,
+  "replies": 0
+ }
+}
