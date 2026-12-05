@@ -389,6 +389,13 @@ export default function WorkspacePanel({
   // Configuration (the existing view) or Parameters (#600). Starts on the
   // existing view, so nothing changes for anyone who never opens the tab.
   const [view, setView] = useState('configuration');
+  // Both tabs' aria-controls name this panel, so whichever view is showing
+  // carries it (#725).
+  const viewPanel = {
+    id: 'builder-view',
+    role: 'tabpanel',
+    'aria-labelledby': `builder-tab-${view}`,
+  };
 
   function dismissNotice() {
     rememberNoticeDismissed();
@@ -1109,7 +1116,7 @@ export default function WorkspacePanel({
         {showNotice && <BuilderNotice onDismiss={dismissNotice} />}
 
         {view === 'parameters' ? (
-          <div id="builder-view" role="tabpanel" aria-labelledby="builder-tab-parameters">
+          <div {...viewPanel}>
             <ParametersView
               ids={workspaceIdList}
               values={paramChoices}
@@ -1123,6 +1130,7 @@ export default function WorkspacePanel({
         ) : /* --- EMPTY STATE WORKBENCH --- */
         isEmpty ? (
           <div
+            {...viewPanel}
             style={{
               maxWidth: 960,
               margin: '30px auto',
@@ -1340,6 +1348,7 @@ export default function WorkspacePanel({
         ) : (
           /* --- POPULATED 3-COLUMN MULTI-PANE WORKBENCH --- */
           <div
+            {...viewPanel}
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
