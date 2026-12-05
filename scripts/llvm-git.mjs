@@ -104,9 +104,7 @@ export function tableCommits(repo) {
       .split('\n')
       .map((f) => f.trim())
       .filter((f) => TABLE_FILES.includes(f));
-    const adds = [];
-    const promotes = [];
-
+    const commitFeatures = new Map();
     for (const file of changed) {
       let text = '';
       try {
@@ -114,16 +112,23 @@ export function tableCommits(repo) {
       } catch {
         continue;
       }
-      const features = tableFeatures(text, file);
-      for (const [id, tier] of features) {
-        if (!seen.has(id)) {
-          seen.add(id);
-          if (tier === 'experimental') experimental.add(id);
-          adds.push({ id, tier });
-        } else if (tier === 'supported' && experimental.has(id)) {
-          experimental.delete(id);
-          promotes.push(id);
+      for (const [id, tier] of tableFeatures(text, file)) {
+        if (tier === 'supported' || !commitFeatures.has(id)) {
+          commitFeatures.set(id, tier);
         }
+      }
+    }
+
+    const adds = [];
+    const promotes = [];
+    for (const [id, tier] of commitFeatures) {
+      if (!seen.has(id)) {
+        seen.add(id);
+        if (tier === 'experimental') experimental.add(id);
+        adds.push({ id, tier });
+      } else if (tier === 'supported' && experimental.has(id)) {
+        experimental.delete(id);
+        promotes.push(id);
       }
     }
 

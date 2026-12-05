@@ -4851,129 +4851,27 @@
   },
   "Zvl1024b": {
    "series": "26bb1b1dab8b",
-   "status": "supported",
-   "experimental": {
-    "commit": "26bb1b1dab8b",
-    "applied": "2022-01-14",
-    "release": {
-     "version": "14.0.0",
-     "date": "2022-03-22"
-    },
-    "until": {
-     "commit": "26bb1b1dab8b",
-     "applied": "2022-01-14",
-     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
-     "release": {
-      "version": "14.0.0",
-      "date": "2022-03-22"
-     }
-    }
-   }
+   "status": "supported"
   },
   "Zvl128b": {
    "series": "26bb1b1dab8b",
-   "status": "supported",
-   "experimental": {
-    "commit": "26bb1b1dab8b",
-    "applied": "2022-01-14",
-    "release": {
-     "version": "14.0.0",
-     "date": "2022-03-22"
-    },
-    "until": {
-     "commit": "26bb1b1dab8b",
-     "applied": "2022-01-14",
-     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
-     "release": {
-      "version": "14.0.0",
-      "date": "2022-03-22"
-     }
-    }
-   }
+   "status": "supported"
   },
   "Zvl16384b": {
    "series": "26bb1b1dab8b",
-   "status": "supported",
-   "experimental": {
-    "commit": "26bb1b1dab8b",
-    "applied": "2022-01-14",
-    "release": {
-     "version": "14.0.0",
-     "date": "2022-03-22"
-    },
-    "until": {
-     "commit": "26bb1b1dab8b",
-     "applied": "2022-01-14",
-     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
-     "release": {
-      "version": "14.0.0",
-      "date": "2022-03-22"
-     }
-    }
-   }
+   "status": "supported"
   },
   "Zvl2048b": {
    "series": "26bb1b1dab8b",
-   "status": "supported",
-   "experimental": {
-    "commit": "26bb1b1dab8b",
-    "applied": "2022-01-14",
-    "release": {
-     "version": "14.0.0",
-     "date": "2022-03-22"
-    },
-    "until": {
-     "commit": "26bb1b1dab8b",
-     "applied": "2022-01-14",
-     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
-     "release": {
-      "version": "14.0.0",
-      "date": "2022-03-22"
-     }
-    }
-   }
+   "status": "supported"
   },
   "Zvl256b": {
    "series": "26bb1b1dab8b",
-   "status": "supported",
-   "experimental": {
-    "commit": "26bb1b1dab8b",
-    "applied": "2022-01-14",
-    "release": {
-     "version": "14.0.0",
-     "date": "2022-03-22"
-    },
-    "until": {
-     "commit": "26bb1b1dab8b",
-     "applied": "2022-01-14",
-     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
-     "release": {
-      "version": "14.0.0",
-      "date": "2022-03-22"
-     }
-    }
-   }
+   "status": "supported"
   },
   "Zvl32768b": {
    "series": "26bb1b1dab8b",
-   "status": "supported",
-   "experimental": {
-    "commit": "26bb1b1dab8b",
-    "applied": "2022-01-14",
-    "release": {
-     "version": "14.0.0",
-     "date": "2022-03-22"
-    },
-    "until": {
-     "commit": "26bb1b1dab8b",
-     "applied": "2022-01-14",
-     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
-     "release": {
-      "version": "14.0.0",
-      "date": "2022-03-22"
-     }
-    }
-   }
+   "status": "supported"
   },
   "Zvl32b": {
    "series": "26bb1b1dab8b",
@@ -4998,66 +4896,15 @@
   },
   "Zvl4096b": {
    "series": "26bb1b1dab8b",
-   "status": "supported",
-   "experimental": {
-    "commit": "26bb1b1dab8b",
-    "applied": "2022-01-14",
-    "release": {
-     "version": "14.0.0",
-     "date": "2022-03-22"
-    },
-    "until": {
-     "commit": "26bb1b1dab8b",
-     "applied": "2022-01-14",
-     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
-     "release": {
-      "version": "14.0.0",
-      "date": "2022-03-22"
-     }
-    }
-   }
+   "status": "supported"
   },
   "Zvl512b": {
    "series": "26bb1b1dab8b",
-   "status": "supported",
-   "experimental": {
-    "commit": "26bb1b1dab8b",
-    "applied": "2022-01-14",
-    "release": {
-     "version": "14.0.0",
-     "date": "2022-03-22"
-    },
-    "until": {
-     "commit": "26bb1b1dab8b",
-     "applied": "2022-01-14",
-     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
-     "release": {
-      "version": "14.0.0",
-      "date": "2022-03-22"
-     }
-    }
-   }
+   "status": "supported"
   },
   "Zvl64b": {
    "series": "26bb1b1dab8b",
-   "status": "supported",
-   "experimental": {
-    "commit": "26bb1b1dab8b",
-    "applied": "2022-01-14",
-    "release": {
-     "version": "14.0.0",
-     "date": "2022-03-22"
-    },
-    "until": {
-     "commit": "26bb1b1dab8b",
-     "applied": "2022-01-14",
-     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
-     "release": {
-      "version": "14.0.0",
-      "date": "2022-03-22"
-     }
-    }
-   }
+   "status": "supported"
   },
   "Zvl65536b": {
    "series": "26bb1b1dab8b",
@@ -5082,24 +4929,7 @@
   },
   "Zvl8192b": {
    "series": "26bb1b1dab8b",
-   "status": "supported",
-   "experimental": {
-    "commit": "26bb1b1dab8b",
-    "applied": "2022-01-14",
-    "release": {
-     "version": "14.0.0",
-     "date": "2022-03-22"
-    },
-    "until": {
-     "commit": "26bb1b1dab8b",
-     "applied": "2022-01-14",
-     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
-     "release": {
-      "version": "14.0.0",
-      "date": "2022-03-22"
-     }
-    }
-   }
+   "status": "supported"
   }
  },
  "listed": {},

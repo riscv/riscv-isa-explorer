@@ -131,4 +131,24 @@ test('tableCommits and firstRelease track arrival, promotion, and release tags',
   assert.equal(series.url, 'https://github.com/llvm/llvm-project/pull/101');
   assert.equal(series.firstPatch, '2024-01-10');
   assert.equal(series.commit.applied, '2024-01-10');
+
+  // Same-commit edit across multiple TABLE_FILES must not emit a self-promotion
+  const isaPath = path.join(repo, 'llvm/lib/TargetParser/RISCVISAInfo.cpp');
+  fs.mkdirSync(path.dirname(isaPath), { recursive: true });
+  fs.writeFileSync(
+    isaPath,
+    'static const RISCVSupportedExtension SupportedExperimentalExtensions[] = {\n  {"zvl64b", {1, 0}},\n};\n',
+  );
+  fs.writeFileSync(
+    tdPath,
+    'def FeatureStdExtZacas : RISCVExtension<"zacas", 1, 0, "CAS">;\n' +
+      'def FeatureStdExtZvl64b : RISCVExtension<"zvl64b", 1, 0, "V64">;\n',
+  );
+  run(['add', TABLE_FILE, 'llvm/lib/TargetParser/RISCVISAInfo.cpp']);
+  run(['commit', '-m', '[RISCV] Add Zvl64b (#303)'], '2024-06-01T12:00:00Z');
+
+  const updated = tableCommits(repo);
+  assert.equal(updated.length, 3);
+  assert.deepEqual(updated[2].adds, [{ id: 'zvl64b', tier: 'supported' }]);
+  assert.deepEqual(updated[2].promotes, []);
 });

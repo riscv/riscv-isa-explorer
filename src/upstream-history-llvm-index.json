@@ -1013,43 +1013,37 @@
   "release": "14.0.0",
   "firstPatch": "2022-01-14",
   "versions": 0,
-  "replies": 0,
-  "experimentalUntil": "14.0.0"
+  "replies": 0
  },
  "Zvl128b": {
   "release": "14.0.0",
   "firstPatch": "2022-01-14",
   "versions": 0,
-  "replies": 0,
-  "experimentalUntil": "14.0.0"
+  "replies": 0
  },
  "Zvl16384b": {
   "release": "14.0.0",
   "firstPatch": "2022-01-14",
   "versions": 0,
-  "replies": 0,
-  "experimentalUntil": "14.0.0"
+  "replies": 0
  },
  "Zvl2048b": {
   "release": "14.0.0",
   "firstPatch": "2022-01-14",
   "versions": 0,
-  "replies": 0,
-  "experimentalUntil": "14.0.0"
+  "replies": 0
  },
  "Zvl256b": {
   "release": "14.0.0",
   "firstPatch": "2022-01-14",
   "versions": 0,
-  "replies": 0,
-  "experimentalUntil": "14.0.0"
+  "replies": 0
  },
  "Zvl32768b": {
   "release": "14.0.0",
   "firstPatch": "2022-01-14",
   "versions": 0,
-  "replies": 0,
-  "experimentalUntil": "14.0.0"
+  "replies": 0
  },
  "Zvl32b": {
   "release": "14.0.0",
@@ -1062,22 +1056,19 @@
   "release": "14.0.0",
   "firstPatch": "2022-01-14",
   "versions": 0,
-  "replies": 0,
-  "experimentalUntil": "14.0.0"
+  "replies": 0
  },
  "Zvl512b": {
   "release": "14.0.0",
   "firstPatch": "2022-01-14",
   "versions": 0,
-  "replies": 0,
-  "experimentalUntil": "14.0.0"
+  "replies": 0
  },
  "Zvl64b": {
   "release": "14.0.0",
   "firstPatch": "2022-01-14",
   "versions": 0,
-  "replies": 0,
-  "experimentalUntil": "14.0.0"
+  "replies": 0
  },
  "Zvl65536b": {
   "release": "14.0.0",
@@ -1090,7 +1081,6 @@
   "release": "14.0.0",
   "firstPatch": "2022-01-14",
   "versions": 0,
-  "replies": 0,
-  "experimentalUntil": "14.0.0"
+  "replies": 0
  }
 }
