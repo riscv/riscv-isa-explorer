@@ -10,12 +10,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { fillUdbConfig } from '../scripts/udb-validate/fill.mjs';
 import { classifyReason, compareWithBaseline } from '../scripts/udb-validate/classify.mjs';
 import { buildIsaConfigYaml } from '../src/exportUtils.js';
 
-const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ALL = Object.values(
   JSON.parse(fs.readFileSync(path.join(root, 'src/riscv_extensions.json'), 'utf8')),
 )
