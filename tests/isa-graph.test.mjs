@@ -116,6 +116,16 @@ test('known dependencies survived the move off the hand-written table', () => {
   assert.ok(INCOMPATIBLE_WITH.RV32E.includes('F'), 'RV32E/F conflict lost');
 });
 
+test('Zvkgs depends on Zvkg, so it brings a vector unit with it', () => {
+  // The manual: "Zvkgs depends on Zvkg." UDB has no Zvkgs.yaml, so the edge is
+  // ours. Without it, Zvkgs alone resolved to rv64i_zvkgs with no vector ISA.
+  assert.deepEqual(SMART_DEPENDENCIES.Zvkgs, ['Zvkg']);
+  const { resolved } = resolveSelection({ selected: ['RV64I', 'Zvkgs'], base: 'RV64I' });
+  for (const id of ['Zvkg', 'Zve32x', 'Zicsr']) {
+    assert.ok(resolved.includes(id), `Zvkgs should pull in ${id}`);
+  }
+});
+
 test('requirements nested under allOf are read, not skipped', () => {
   // UDB writes `requirements: {allOf: [{extension: {name: Zvl32b}}, {param: ...}]}`
   // as well as the flatter `requirements: {extension: {name: F}}`. Reading only
