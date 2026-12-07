@@ -291,18 +291,17 @@ test('the privileged spec 1.13 is ratified, for Sm and for the profile names', (
   // Sm.yaml still lists 1.13.0 as frozen (2023-12); the ISA manual's privileged
   // preface lists "Machine ISA 1.13 Ratified", and UDB's S.yaml dates the same
   // specification's Supervisor 1.13.0 ratification 2024-10. Set here by hand;
-  // the weekly sync only fills a missing state or version, so it keeps these.
-  // Drop this note, not the values, once UDB's Sm.yaml says ratified.
+  // the weekly sync defers to the manual's ratified list, so it keeps these
+  // while UDB lags (#734). The date is checked for shape only: once UDB
+  // ratifies Sm 1.13 the sync takes UDB's date. Drop this note then.
   const byId = Object.fromEntries(
     Object.values(catalog)
       .flat()
       .filter(Boolean)
       .map((e) => [e.id, e]),
   );
-  assert.deepEqual(
-    [byId.Sm.version, byId.Sm.state, byId.Sm.ratification_date],
-    ['1.13.0', 'ratified', '2024-10'],
-  );
+  assert.deepEqual([byId.Sm.version, byId.Sm.state], ['1.13.0', 'ratified']);
+  assert.match(byId.Sm.ratification_date ?? '', /^\d{4}-\d{2}$/);
   assert.equal(byId.S.version, '1.13.0');
   for (const id of ['Sm1p11', 'Ss1p11', 'Sm1p12', 'Ss1p12', 'Sm1p13', 'Ss1p13']) {
     assert.equal(byId[id].state, 'ratified', id);

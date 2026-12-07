@@ -18,6 +18,7 @@ const {
   manualVersions,
   pickVersion,
   reconcileStatus,
+  sameVersion,
 } = require('../scripts/udb-status.cjs');
 
 test('a version bump and ratification upstream reach an entry that already has both', () => {
@@ -78,9 +79,9 @@ test("a version bump with no usable date drops the old version's date", () => {
   assert.ok(changes.includes('ratification_date: 2021-11 -> (none)'), changes.join('; '));
 });
 
-test('both passes that write version and state go through the reconcile', () => {
-  // The gap pass wrote them directly, so the manual's precedence could be
-  // bypassed there and pass 1c would only report it afterwards.
+test('only pass 1c writes version, state and date, through the reconcile', () => {
+  // The gap pass wrote them with the minimal parser, which bypassed the
+  // manual's precedence and read `state: ratified # note` as the whole line.
   const src = fs.readFileSync(
     path.join(
       path.dirname(fileURLToPath(import.meta.url)),
@@ -90,8 +91,18 @@ test('both passes that write version and state go through the reconcile', () => 
     ),
     'utf8',
   );
-  assert.equal((src.match(/reconcileStatus\(/g) ?? []).length, 2);
+  assert.equal((src.match(/reconcileStatus\(/g) ?? []).length, 1);
   assert.doesNotMatch(src, /entry\.(version|state|ratification_date) = /);
+});
+
+test('a respelled version keeps its date', () => {
+  // UDB treats 1.0 and 1.0.0 as the same version; the date still belongs to it.
+  assert.ok(sameVersion('1.0', '1.0.0'));
+  assert.ok(!sameVersion('1.0', '1.1'));
+  const entry = { version: '1.0', state: 'ratified', ratification_date: '2019-05' };
+  reconcileStatus(entry, { version: '1.0.0', state: 'ratified', ratification_date: 'unknown' });
+  assert.equal(entry.version, '1.0.0');
+  assert.equal(entry.ratification_date, '2019-05');
 });
 
 test('the manual outranks UDB when UDB lags behind it', () => {

@@ -32,6 +32,18 @@ function pickVersion(versions) {
   return pool[pool.length - 1];
 }
 
+/** Whether two version strings name the same version ("1.0" and "1.0.0" do). */
+function sameVersion(a, b) {
+  const parts = (v) => {
+    const p = String(v)
+      .split('.')
+      .map((n) => Number(n));
+    while (p.length < 3) p.push(0);
+    return p.join('.');
+  };
+  return parts(a) === parts(b);
+}
+
 /** major.minor of a version string ("1.13.0" -> "1.13", "2" -> "2.0"). */
 function majorMinor(version) {
   const [major, minor] = String(version).split('.');
@@ -90,7 +102,8 @@ function reconcileStatus(entry, ver, manualVersion) {
     changes.push(`${field}: ${entry[field] ?? '(none)'} -> ${value}`);
     entry[field] = value;
   };
-  const versionChanged = version !== undefined && entry.version !== version;
+  const versionChanged =
+    version !== undefined && !(entry.version && sameVersion(entry.version, version));
   set('version', version);
   set('state', state);
   if (entry.state === 'ratified' && date) {
@@ -113,4 +126,4 @@ function reconcileStatus(entry, ver, manualVersion) {
   return { changes, held: null };
 }
 
-module.exports = { majorMinor, manualVersions, pickVersion, reconcileStatus };
+module.exports = { majorMinor, manualVersions, pickVersion, reconcileStatus, sameVersion };

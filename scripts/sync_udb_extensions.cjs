@@ -481,16 +481,11 @@ for (const id of gaps) {
   // merge new fields into the existing entry
   if (ext.long_name) entry.long_name = ext.long_name;
   if (ext.type) entry.type = ext.type;
+  // Version, state and ratification date are left to pass 1c, which reads
+  // UDB with the full YAML parser and defers to the ISA manual (#734). This
+  // minimal parser reads `state: ratified # note` as the whole line.
   const ver = pickVersion(ext.versions);
-  if (ver) {
-    // Version, state and date go through the same reconcile as pass 1c, so
-    // the ISA manual outranks UDB here too (#734).
-    const hadVersion = Boolean(entry.version);
-    const { held } = reconcileStatus(entry, ver, manualVersionOf.get(id.toLowerCase()));
-    if (held) console.log('  kept from the ISA manual: ' + id + ': ' + held);
-    if (!hadVersion && entry.version) versionsWritten++;
-    if (ver.url && !entry.url) entry.url = ver.url;
-  }
+  if (ver && ver.url && !entry.url) entry.url = ver.url;
 
   if (hasCsrs) {
     entry.csrs = csrs;
