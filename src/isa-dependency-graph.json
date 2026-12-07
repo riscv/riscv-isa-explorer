@@ -4,7 +4,7 @@
   "sources": {
     "udb": {
       "repo": "riscv/riscv-unified-db",
-      "commit": "af3eaf91a20d19d6d4ead9110f1ba3fb56a8035c",
+      "commit": "f17861818f13f91712097fee0f354faaa7b47dd2",
       "branch": "main",
       "path": "spec/std/isa/ext"
     },
