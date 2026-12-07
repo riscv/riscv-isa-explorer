@@ -1363,8 +1363,9 @@ test('pasting "counter" does not open H', async () => {
 test('pasting "mstatus" still opens the MSTATUS register', async () => {
   const { dom: d } = await mountAt('https://example.test/');
   pasteSearch(d, 'mstatus');
-  await waitFor(() => selectedCsr(d) === 'MSTATUS');
+  await waitFor(() => selectedCsr(d) === 'MSTATUS' && query(d).get('ext') === 'Sm');
   assert.equal(selectedCsr(d), 'MSTATUS', 'the MSTATUS register details should open');
+  assert.equal(query(d).has('insn'), false, 'no instruction should be selected');
 });
 
 test('pasting "Zba" still opens Zba', async () => {
@@ -1373,6 +1374,7 @@ test('pasting "Zba" still opens Zba', async () => {
   await waitFor(() => panelExt(d) === 'Zba' && query(d).get('ext') === 'Zba');
   assert.equal(panelExt(d), 'Zba');
   assert.equal(query(d).get('ext'), 'Zba');
+  assert.equal(query(d).has('insn'), false, 'no instruction should be selected');
 });
 
 const SANDBOX_KEY = 'riscv-landscape-sandbox';

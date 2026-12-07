@@ -178,7 +178,8 @@ test('then an exact CSR name, which also opens that register', () => {
     { instructionMetadata: { wait: { description: 'Reads fooctl.' } } },
   );
   assert.equal(withProse.csrName, 'fooctl');
-  assert.equal(withProse.mnemonic, 'WAIT');
+  assert.equal(withProse.mnemonic, null);
+  assert.deepEqual(withProse.hits, []);
 });
 
 test('then a substring of the name or short name', () => {
@@ -222,6 +223,7 @@ test('inside the chosen extension, a hit list of matching instructions is built'
   });
   assert.deepEqual(byProse.hits, ['SUB']);
   assert.equal(byProse.mnemonic, 'SUB');
-  const idAndFirstHit = pick([ext('A', { instructions: { AMOADD: insn('0x1') } })], 'a');
-  assert.equal(idAndFirstHit.mnemonic, 'AMOADD');
+  const exactId = pick([ext('A', { instructions: { AMOADD: insn('0x1') } })], 'a');
+  assert.equal(exactId.mnemonic, null);
+  assert.deepEqual(exactId.hits, []);
 });
