@@ -18,6 +18,7 @@ import {
   ASSEMBLY_FIXES,
   COMPILER_EXPLORER_COMPILERS,
   abiForMarch,
+  assemblyRecord,
   assemblySyntax,
   compilerExplorerSupports,
   compilerExplorerUrl,
@@ -149,6 +150,32 @@ test('width restrictions follow UDB, with tags only where UDB has no record', ()
   assert.equal(preferredXlen(['rv32_c_f'], metadata['c.flw'].defined_by), 32);
   assert.equal(preferredXlen(['rv64_i'], metadata.slli.defined_by), 64);
   assert.equal(preferredXlen(['rv_i'], null), 64);
+});
+
+test('a width row is written as its base mnemonic and keeps its own width', () => {
+  // Zilsd and Zclsd have only such rows, so without this neither showed any
+  // syntax, example or Compiler Explorer link.
+  const rows = [...instructions].filter(([key]) => /\.rv(?:32|64)$/.test(key));
+  assert.ok(rows.length >= 8, `expected the RV32 rows, found ${rows.length}`);
+  for (const [key, { ext, instruction }] of rows) {
+    const { name, record } = assemblyRecord(key, metadata);
+    assert.equal(name, key.replace(/\.rv(?:32|64)$/, ''), key);
+    assert.ok(record?.assembly, `${key}: no UDB template for ${name}`);
+    assert.ok(assemblySyntax(name, record.assembly).startsWith(`${name} `), key);
+    assert.ok(exampleAssembly(name, record.assembly, ext.id), key);
+    assert.equal(xlenRestriction(instruction.extension, metadata[key]), `RV${key.slice(-2)}`, key);
+  }
+
+  const written = (key) => {
+    const { name, record } = assemblyRecord(key, metadata);
+    return [assemblySyntax(name, record?.assembly), exampleAssembly(name, record?.assembly)];
+  };
+  // The register pairs start on even registers: a0 (x10) and a2 (x12).
+  assert.deepEqual(written('ld.rv32'), ['ld rd, imm(rs1)', 'ld a0, 16(a1)']);
+  assert.deepEqual(written('c.sdsp.rv32'), ['c.sdsp rs2, imm(sp)', 'c.sdsp a2, 16(sp)']);
+  // A row with its own record, or with no record at either name, is unchanged.
+  assert.equal(assemblyRecord('ld', metadata).record, metadata.ld);
+  assert.deepEqual(assemblyRecord('hret', metadata), { name: 'hret', record: null });
 });
 
 test('definedBy adds what the listed extension alone does not provide', () => {
@@ -355,7 +382,8 @@ const compile = (march, args, input) => {
 test('every example assembles', { skip: !CLANG && 'set RISCV_CLANG to run' }, () => {
   const failures = [];
   for (const [key] of instructions) {
-    const line = exampleAssembly(key, metadata[key]?.assembly);
+    const { name, record } = assemblyRecord(key, metadata);
+    const line = exampleAssembly(name, record?.assembly);
     if (!line) continue;
     const march = marchOf(key);
     const { error } = compile(

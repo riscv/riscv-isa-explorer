@@ -38,6 +38,27 @@ export const operandTemplate = (mnemonic, assembly) =>
   ASSEMBLY_FIXES[String(mnemonic || '').toLowerCase()] ??
   (typeof assembly === 'string' ? assembly : null);
 
+/**
+ * The mnemonic an assembler takes for a catalogue row, and the UDB record
+ * whose operand template it is written with.
+ *
+ * Where riscv-opcodes splits a mnemonic by width, the catalogue keeps its
+ * own row for the RV32 form (`ld.rv32` for Zilsd, `zext.h.rv32`, the Zclsd
+ * `c.ld.rv32`). UDB has one record for the mnemonic, whose operands are the
+ * same at either width, and no assembler takes `ld.rv32`. So such a row is
+ * written as its base mnemonic, from the base's template. Only the writing:
+ * the row's width still comes from its own tags (xlenRestriction).
+ *
+ * @returns {{name: string, record: object|null}}
+ */
+export function assemblyRecord(mnemonic, metadata) {
+  const name = String(mnemonic || '').toLowerCase();
+  if (metadata?.[name]) return { name, record: metadata[name] };
+  const base = name.match(/^(.+)\.rv(?:32|64)$/)?.[1];
+  if (base && metadata?.[base]) return { name: base, record: metadata[base] };
+  return { name, record: null };
+}
+
 /* ── Syntax ─────────────────────────────────────────────────────────────── */
 
 // UDB names integer registers xd/xs1; the specification writes rd/rs1.

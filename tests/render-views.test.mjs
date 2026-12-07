@@ -158,6 +158,28 @@ test('picking an instruction shows its details, references and encoding, and Clo
   noErrors(errors);
 });
 
+test('an RV32 width row is written with its base mnemonic', async () => {
+  // Zilsd lists only LD.RV32 and SD.RV32; the syntax is UDB's ld.
+  const { document, errors } = await mount('https://example.test/?ext=Zilsd');
+  const chip = await waitFor(() => button(document.querySelector('#detail-panel'), 'LD.RV32'));
+  assert.ok(chip, 'LD.RV32 chip missing');
+  chip.click();
+  const details = await waitFor(() =>
+    document.querySelector('[aria-label="Instruction details: LD.RV32"]'),
+  );
+  assert.ok(details, 'LD.RV32 details did not open');
+  const write = await waitFor(() => details.querySelector('#insn-write'));
+  assert.ok(write, 'Write it section missing');
+  assert.match(write.textContent, /ld rd, imm\(rs1\)/);
+  assert.match(write.textContent, /ld a0, 16\(a1\)/);
+  assert.doesNotMatch(write.textContent, /No assembly syntax/);
+  assert.ok(
+    [...write.querySelectorAll('a')].some((a) => /Compiler Explorer/.test(a.textContent)),
+    'Compiler Explorer link missing',
+  );
+  noErrors(errors);
+});
+
 test('a CSR chip opens its details', async () => {
   const { document, errors } = await mount('https://example.test/?ext=F');
   const chip = await waitFor(() => button(document.querySelector('#detail-panel'), 'FCSR'));
