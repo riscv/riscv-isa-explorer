@@ -19538,16 +19538,16 @@
    "firstPatch": "2023-04-16",
    "lastPosted": "2026-11-24",
    "review": {
-    "replies": 24,
+    "replies": 25,
     "people": 5
    },
    "earlier": [],
    "merged": null,
    "ai": {
     "model": "Claude Haiku 5.5",
-    "generated": "2026-12-02",
-    "inputHash": "2d3931c75fe7afa6",
-    "summary": "The Ssqosid series adds the srmcfg CSR, which binds each hart to a resource control ID and a monitoring counter ID, and implements CBQRI capacity and bandwidth controllers for QEMU's virt machine [1, 3, 25, 36, 40, 45]. Early reviews asked for the access-size handling and the shared header placement to be fixed, and the author responded by reworking the MMIO register sizes and the controller helpers [2, 17, 18, 19, 20, 22, 24]. The v6 review raised several issues: an assert that guest code could trigger through asymmetric AT property settings, missing migration state for the controllers and the srmcfg CSR, a stateen mask that left the srmcfg bit read-only zero, and a missing tests/tcg case for srmcfg [26, 27, 28]. The author agreed to remove the at_data option and index by AT encoding, mark the controllers unmigratable, add a VMState subsection and the stateen bit, and add tests, and a 32-bit register read problem reported by another reviewer was also raised [30, 32, 28]. The v7 and v8 revisions moved the controllers to the Resettable reset interface and added caps-initialisation helpers, which a reviewer requested so that callers do not silently lose default settings [37, 39]. The v9 posting adds a tcg test for srmcfg, which the author said was requested at a QEMU RISC-V call, and keeps the controllers opt-in so the default virt machine is unchanged, with device tree and ACPI generation deferred to follow-up series [42, 45].",
+    "generated": "2026-12-07",
+    "inputHash": "201da282ab63ccf9",
+    "summary": "The Ssqosid series adds the srmcfg CSR (RCID and MCID per hart) and a CBQRI capacity and bandwidth controller model to QEMU's virt machine, implementing only the register interface without emulating performance effects [1, 3, 36]. Reviewers raised several points: Radim Krčmář questioned the PRIV_VERSION symbol and the missing mstateen0.SRMCFG check, and Daniel Henrique Barboza asked for riscv_cpu_cfg() over env_archcpu() and for the 8-byte access-size handling to be fixed [5, 6, 12, 19]. Drew Fustini accepted the version and stateen points and agreed to squash the meson and Kconfig patches [14, 15]. The v6 review rounds raised further issues, including an assert reachable from guest MMIO writes, missing migration state, and a missing unrealize path, which Drew said he would address by removing the at_data property, marking the controllers unmigratable, and adding helpers [25, 26, 32]. Alistair Francis's review of v6 also found srmcfg stateen bit 55 was not ORed into the mstateen write masks and that the state was not migrated, and Drew agreed to fix both [27, 28]. Between v7 and v8, Daniel Henrique Barboza asked for the Resettable interface and caps-init helpers, which Drew agreed to add [37, 39]. The v9 revision adds a TCG test for the srmcfg CSR, and reviewers have acknowledged it [42, 45, 46].",
     "sources": [
      {
       "n": 1,
@@ -19556,52 +19556,46 @@
       "url": "https://lore.kernel.org/all/20230416232050.4094820-1-dfustini%40baylibre.com/"
      },
      {
-      "n": 2,
-      "date": "2023-04-18",
-      "from": "Alistair Francis",
-      "url": "https://lore.kernel.org/all/CAKmqyKPj8BRmGRtrFQiMw6PoutbZy2mHLRS5tFFs6Lx8x2ob3w%40mail.gmail.com/"
-     },
-     {
       "n": 3,
       "date": "2023-04-25",
       "from": "Drew Fustini",
       "url": "https://lore.kernel.org/all/20230425203834.1135306-1-dfustini%40baylibre.com/"
      },
      {
-      "n": 17,
-      "date": "2025-11-21",
+      "n": 5,
+      "date": "2025-11-20",
       "from": "Drew Fustini",
-      "url": "https://lore.kernel.org/all/aSC2FhUFlrKSSuwI%40x1/"
+      "url": "https://lore.kernel.org/all/20251119-riscv-ssqosid-cbqri-v1-0-3392fc760e48%40kernel.org/"
      },
      {
-      "n": 18,
-      "date": "2025-11-21",
+      "n": 6,
+      "date": "2025-11-20",
+      "from": "Daniel Henrique Barboza",
+      "url": "https://lore.kernel.org/all/3592062a-f5f1-4350-87c1-ee9c4753ba15%40ventanamicro.com/"
+     },
+     {
+      "n": 12,
+      "date": "2025-11-20",
+      "from": "Radim Krčmář",
+      "url": "https://lore.kernel.org/all/DEDNGGQCPNKP.25HNT2IHYB0C2%40ventanamicro.com/"
+     },
+     {
+      "n": 14,
+      "date": "2025-11-20",
       "from": "Drew Fustini",
-      "url": "https://lore.kernel.org/all/aSDCmrvONUgvzqbV%40x1/"
+      "url": "https://lore.kernel.org/all/aR9%2BNoQVkxq3mcP6%40x1/"
+     },
+     {
+      "n": 15,
+      "date": "2025-11-20",
+      "from": "Drew Fustini",
+      "url": "https://lore.kernel.org/all/aR%2BAhv6zR4c%2FVwWb%40x1/"
      },
      {
       "n": 19,
       "date": "2025-11-24",
       "from": "Radim Krčmář",
       "url": "https://lore.kernel.org/all/DEH2YXGOYGO7.1J2NUI1KD165O%40ventanamicro.com/"
-     },
-     {
-      "n": 20,
-      "date": "2025-11-24",
-      "from": "Radim Krčmář",
-      "url": "https://lore.kernel.org/all/DEH356RBYAIG.IS7SP4D5XLIQ%40ventanamicro.com/"
-     },
-     {
-      "n": 22,
-      "date": "2025-11-24",
-      "from": "Drew Fustini",
-      "url": "https://lore.kernel.org/all/aSSl6%2Bi5fa4%2BkD3Q%40x1/"
-     },
-     {
-      "n": 24,
-      "date": "2025-11-25",
-      "from": "Radim Krčmář",
-      "url": "https://lore.kernel.org/all/DEHR8WGZCTQW.3GFZR4PZNGOAH%40ventanamicro.com/"
      },
      {
       "n": 25,
@@ -19628,12 +19622,6 @@
       "url": "https://lore.kernel.org/all/auFlBAtOZSw94vnk%40thelio/"
      },
      {
-      "n": 30,
-      "date": "2026-10-28",
-      "from": "Prajwal N",
-      "url": "https://lore.kernel.org/all/b789deea-1d49-4d3e-8203-58ff42fcb930%40oss.qualcomm.com/"
-     },
-     {
       "n": 32,
       "date": "2026-10-29",
       "from": "Drew Fustini",
@@ -19658,12 +19646,6 @@
       "url": "https://lore.kernel.org/all/avS4gmUdTuByzCnb%40thelio/"
      },
      {
-      "n": 40,
-      "date": "2026-11-11",
-      "from": "Drew Fustini",
-      "url": "https://lore.kernel.org/all/20261111-riscv-ssqosid-cbqri-v8-0-121f6dcfb573%40kernel.org/"
-     },
-     {
       "n": 42,
       "date": "2026-11-23",
       "from": "Drew Fustini",
@@ -19674,6 +19656,12 @@
       "date": "2026-11-24",
       "from": "Drew Fustini",
       "url": "https://lore.kernel.org/all/20261124-riscv-ssqosid-cbqri-v9-0-73b961a3f1d9%40kernel.org/"
+     },
+     {
+      "n": 46,
+      "date": "2026-12-03",
+      "from": "Daniel Henrique Barboza",
+      "url": "https://lore.kernel.org/all/e5b6bbc7-e60e-4a92-92e3-a9ae4a01686b%40oss.qualcomm.com/"
      }
     ]
    }
