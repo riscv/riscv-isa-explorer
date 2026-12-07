@@ -39,6 +39,7 @@ import { coverOf, isBulk, title } from './upstream-history-lib.mjs';
 import {
   catalogueIds,
   keptSummary,
+  LORE_ARCHIVE,
   pendingHistory,
   seriesHistory,
   thread,
@@ -64,7 +65,9 @@ async function appliedCoverTitle(message) {
 const PREFIX = /^\s*((target\/)?(riscv|risc-v)(\/[\w./-]+)?\s*:\s*)+/i;
 
 export const qemuProject = (qemu) => ({
+  archive: LORE_ARCHIVE,
   list: LIST,
+  fallbackList: 'all',
   prefix: PREFIX,
   coverTitle: appliedCoverTitle,
   firstRelease: (sha) => firstRelease(qemu, sha),
