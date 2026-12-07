@@ -27,6 +27,7 @@ const { execFileSync } = require('child_process');
 // Required at the top so pass 1 (findCsrs) can use it too; `const` is not
 // hoisted, so a later require would be in the TDZ when pass 1 runs.
 const YAML = require('yaml');
+const { manualVersions, pickVersion, reconcileStatus } = require('./udb-status.cjs');
 
 const workspaceRoot = process.cwd();
 const catalogPath = path.join(workspaceRoot, 'src', 'riscv_extensions.json');
@@ -139,16 +140,7 @@ function parseYaml(filepath) {
   return result;
 }
 
-// Pick the version entry that best represents the extension's current status.
-// UDB lists versions oldest-first, so we take the newest ratified version if
-// any are ratified, otherwise the newest entry overall. Returns null when the
-// extension has no versions.
-function pickVersion(versions) {
-  if (!Array.isArray(versions) || versions.length === 0) return null;
-  const ratified = versions.filter((v) => v.state === 'ratified');
-  const pool = ratified.length ? ratified : versions;
-  return pool[pool.length - 1];
-}
+// pickVersion() lives in udb-status.cjs, beside the reconcile that uses it.
 
 // Truncate to at most `max` characters without cutting a word in half.
 // Trims to the last whitespace before the limit; falls back to a hard cut
@@ -437,6 +429,15 @@ const supervisorPattern = /^(Ss|Sm|Sv|Sd|Su|Sh|Sn)/;
  */
 const ALWAYS_WATCH = new Set([]);
 
+// The ISA manual's ratified list, which outranks UDB in both passes that
+// write version and state (scripts/udb-status.cjs, #734).
+// A workspace without the snapshot (the tests' fixtures) has nothing to defer to.
+const manualStatusPath = path.join(workspaceRoot, 'src', 'isa-manual-status.json');
+const manualStatus = fs.existsSync(manualStatusPath)
+  ? JSON.parse(fs.readFileSync(manualStatusPath, 'utf8'))
+  : {};
+const manualVersionOf = manualVersions(manualStatus, [...entryIndex.keys()]);
+
 const gaps = [];
 for (const [id, loc] of entryIndex) {
   const entry = loc.entries[loc.index];
@@ -480,28 +481,11 @@ for (const id of gaps) {
   // merge new fields into the existing entry
   if (ext.long_name) entry.long_name = ext.long_name;
   if (ext.type) entry.type = ext.type;
+  // Version, state and ratification date are left to pass 1c, which reads
+  // UDB with the full YAML parser and defers to the ISA manual (#734). This
+  // minimal parser reads `state: ratified # note` as the whole line.
   const ver = pickVersion(ext.versions);
-  if (ver) {
-    // The version number the rest of the toolchain has to pin against. UDB
-    // states it, pickVersion() already selects the right entry for state and
-    // ratification_date, and dropping the number here forced every downstream
-    // consumer to re-derive it or go without.
-    if (ver.version) {
-      entry.version = ver.version;
-      versionsWritten++;
-    }
-    if (ver.state) entry.state = ver.state;
-    // UDB writes `ratification_date: null` for unratified versions, which the
-    // minimal parser captures as the string "null" — treat that as absent.
-    // Only a real year-month is useful. UDB writes null for unratified versions,
-    // which the minimal parser captures as the string "null", and at least one
-    // entry carries the literal "unknown". Either would render as
-    // "Ratified unknown" in the badge, which says less than showing no date.
-    if (/^\d{4}-\d{2}$/.test(String(ver.ratification_date ?? ''))) {
-      entry.ratification_date = ver.ratification_date;
-    }
-    if (ver.url && !entry.url) entry.url = ver.url;
-  }
+  if (ver && ver.url && !entry.url) entry.url = ver.url;
 
   if (hasCsrs) {
     entry.csrs = csrs;
@@ -586,17 +570,21 @@ if (parseFailures > 0) {
 // E is deliberately absent here. UDB carries no E.yaml, so there is nothing to
 // inherit, and asserting a date we cannot source would be worse than saying
 // nothing.
-const UDB_ID_ALIASES = { RV32I: 'I', RV64I: 'I', RV128I: 'I' };
+//
+// RV128I is absent too: it is still a draft in the manual, and I.yaml's
+// ratified version describes RV32I and RV64I only. Once the sync took UDB's
+// state on every run (#734), the alias would have labelled RV128I ratified.
+const UDB_ID_ALIASES = { RV32I: 'I', RV64I: 'I' };
 
-let stateAdded = 0;
+// Every run reconciles version, state and ratification date with UDB, not
+// only when one is missing (#734): filling gaps only meant no later freeze,
+// version bump or ratification ever arrived, and Zibi kept a version UDB had
+// dropped. The ISA manual still outranks UDB (scripts/udb-status.cjs).
+
+let stateChanged = 0;
+const statusHeld = [];
 for (const [id, loc] of entryIndex) {
   const entry = loc.entries[loc.index];
-  // Re-parse only when something is still missing. The guard used to be on
-  // state alone, which meant an entry labelled by an earlier run could never
-  // gain a version: the version arrived later than the state, and every
-  // already-labelled entry short-circuited before reaching it.
-  if (entry.state && entry.version) continue;
-
   const udbId = UDB_ID_ALIASES[id] || id;
   const yamlPath = path.join(UDB_EXT_DIR, udbId + '.yaml');
   if (!fs.existsSync(yamlPath)) continue; // absent from UDB, nothing to say
@@ -610,35 +598,23 @@ for (const [id, loc] of entryIndex) {
     continue;
   }
 
-  const ver = pickVersion(doc && doc.versions);
-  if (!ver) continue;
-
-  // The number anything downstream has to pin against. UDB states it and
-  // pickVersion() has already chosen the entry state is read from, so taking
-  // the version from the same place keeps the two consistent by construction.
-  if (ver.version && !entry.version) {
-    entry.version = ver.version;
-    versionsWritten++;
-    updated++;
-  }
-
-  if (!ver.state) continue;
-  if (entry.state) continue; // already labelled, leave it
-
-  entry.state = ver.state;
-  // Only a real year-month is useful. UDB writes null for unratified versions,
-  // which the minimal parser captures as the string "null", and at least one
-  // entry carries the literal "unknown". Either would render as
-  // "Ratified unknown" in the badge, which says less than showing no date.
-  if (/^\d{4}-\d{2}$/.test(String(ver.ratification_date ?? ''))) {
-    entry.ratification_date = String(ver.ratification_date);
-  }
-  stateAdded++;
+  const hadVersion = Boolean(entry.version);
+  const { changes, held } = reconcileStatus(
+    entry,
+    pickVersion(doc && doc.versions),
+    manualVersionOf.get(id.toLowerCase()),
+  );
+  if (held) statusHeld.push(id + ': ' + held);
+  if (!changes.length) continue;
+  console.log('  ' + id + ': ' + changes.join(', '));
+  if (!hadVersion && entry.version) versionsWritten++;
+  stateChanged++;
   updated++;
 }
 
 console.log('');
-console.log('Ratification pass: ' + stateAdded + ' extension(s) gained a state');
+console.log('Ratification pass: ' + stateChanged + ' extension(s) changed to match UDB');
+for (const line of statusHeld) console.log('  kept from the ISA manual: ' + line);
 
 // ---- Pass 2: CSR coverage across the whole catalog ----
 //

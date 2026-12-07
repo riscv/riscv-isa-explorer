@@ -36,6 +36,12 @@ someone silently. Each release below records its catalogue size.
 
 ### Fixed
 
+- **The weekly UDB sync keeps each extension's version and state current**
+  (#734). It filled these only when they were missing, so a later version
+  bump or ratification never arrived: Zibi stayed at 0.7.0 after UDB ratified
+  1.0.0. Zvabd moves to 0.9.0 and Zvfofp8min to `development`, as UDB lists
+  them. The ISA manual still outranks UDB on what is ratified.
+
 - **The Parameters tab takes true and false in Sdtrig's trigger lists** (#719).
   Typing `true, false` in one of the four `SDTRIG_*_SUPPORTED_TRIGGERS` fields
   stored the words as text, so the value was always invalid, the UDB export
