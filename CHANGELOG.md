@@ -36,6 +36,9 @@ someone silently. Each release below records its catalogue size.
 
 ### Fixed
 
+- **The clang 21 job treats Zibi as a known gap** (#736). UDB ratified Zibi
+  1.0.0, and clang 21 does not accept it yet.
+
 - **The weekly UDB sync keeps each extension's version and state current**
   (#734). It filled these only when they were missing, so a later version
   bump or ratification never arrived: Zibi stayed at 0.7.0 after UDB ratified
