@@ -29,6 +29,7 @@ a row here and a test behind it.
 | Upstream history (Linux) | `src/upstream-history.json`, `src/upstream-history-index.json`, `src/upstreamHistory.js`, `src/UpstreamHistory.jsx`, `scripts/upstream-history-lib.mjs`, `scripts/upstream-curated.mjs`, `scripts/kernel-git.mjs`, `scripts/sync_upstream_history.mjs`, `scripts/summarize_upstream_history.mjs` | `upstream-history`, `render-smoke` |
 | Upstream history (QEMU) | `src/upstream-history-qemu.json`, `src/upstream-history-qemu-index.json`, `scripts/qemu-git.mjs`, `scripts/sync_qemu_history.mjs` | `qemu-history`, `upstream-history`, `render-smoke` |
 | Upstream history (GCC) | `src/upstream-history-gcc.json`, `src/upstream-history-gcc-index.json`, `scripts/gcc-git.mjs`, `scripts/sync_gcc_history.mjs` | `gcc-history`, `upstream-history` |
+| Upstream history (LLVM) | `src/upstream-history-llvm.json`, `src/upstream-history-llvm-index.json`, `scripts/llvm-git.mjs`, `scripts/llvm-review.mjs`, `scripts/sync_llvm_history.mjs` | `llvm-history`, `upstream-history` |
 | Toolchain support and timeline | `src/toolchain-support.json`, `src/toolchainSupport.js`, `src/ToolchainSupport.jsx`, `src/ToolchainTimeline.jsx`, `scripts/toolchain-support.mjs`, `scripts/sync_toolchain_support.mjs`, `scripts/check-toolchain-gaps.mjs` | `toolchain-support`, `toolchain-gaps`, `render-views` |
 | CSR details | `src/CsrDetails.jsx`, `src/csrLayout.js` | `csr-fields`, `csr-layout`, `render-views` |
 | Evolution | `src/evolutionModel.js`, `src/ExtensionEvolution.jsx` | `profile-export`, `copy-counts`, `render-views` |

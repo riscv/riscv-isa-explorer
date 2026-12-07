@@ -4,7 +4,8 @@ on:
   # Weekly, Monday 11:00 UTC, after the other Monday syncs and checks.
   #
   # Collects how each extension got into Linux (scripts/sync_upstream_history.mjs),
-  # QEMU (scripts/sync_qemu_history.mjs, #700), and GCC (scripts/sync_gcc_history.mjs, #708), then writes AI summaries only for series whose review discussion changed
+  # QEMU (scripts/sync_qemu_history.mjs, #700), GCC (scripts/sync_gcc_history.mjs, #708),
+  # and LLVM (scripts/sync_llvm_history.mjs, #709), then writes AI summaries only for series whose review discussion changed
   # (scripts/summarize_upstream_history.mjs), and opens one pull request when
   # the data changed. A person reads any new summary there before it merges.
   schedule:
@@ -99,6 +100,34 @@ jobs:
           git checkout -- src/upstream-history-gcc.json src/upstream-history-gcc-index.json
           echo "GCC: skipped (clone or collection failed)" | tee -a "$RUNNER_TEMP/report.txt"
 
+      # LLVM's history the same way: blobless, reading only RISCV.td /
+      # RISCVFeatures.td + release tags. --weekly skips scraping Phabricator
+      # archives already committed, hitting GitHub PRs only; non-fatal so
+      # outages never block Linux or QEMU refreshes.
+      - name: Clone LLVM
+        id: clone_llvm
+        continue-on-error: true
+        run: |
+          git clone --filter=blob:none --no-checkout \
+            https://github.com/llvm/llvm-project.git "$RUNNER_TEMP/llvm"
+          git -C "$RUNNER_TEMP/llvm" log -1 --format='LLVM at %h (%cs)'
+
+      - name: Collect the LLVM history
+        id: collect_llvm
+        if: steps.clone_llvm.outcome == 'success'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          node scripts/sync_llvm_history.mjs "$RUNNER_TEMP/llvm" --weekly | sed 's/^/LLVM: /' | tee -a "$RUNNER_TEMP/report.txt"
+
+      - name: Note skipped LLVM collection
+        if: steps.clone_llvm.outcome != 'success' || steps.collect_llvm.outcome != 'success'
+        run: |
+          git checkout -- src/upstream-history-llvm.json src/upstream-history-llvm-index.json
+          echo "LLVM: skipped (clone or collection failed)" | tee -a "$RUNNER_TEMP/report.txt"
+
       - name: Sign in to AWS
         uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
@@ -109,6 +138,7 @@ jobs:
       - name: Summarise new and changed series
         env:
           UPSTREAM_MODEL: ${{ secrets.UPSTREAM_MODEL_ARN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # pipefail: without it, tee's success would hide a failed run.
         run: |
           set -o pipefail
@@ -117,6 +147,11 @@ jobs:
           if [ "${{ steps.collect_gcc.outcome }}" = "success" ]; then
             if ! node scripts/summarize_upstream_history.mjs --gcc | sed 's/^/GCC: /' | tee -a "$RUNNER_TEMP/report.txt"; then
               echo "GCC summaries: skipped (summariser failed)" | tee -a "$RUNNER_TEMP/report.txt"
+            fi
+          fi
+          if [ "${{ steps.collect_llvm.outcome }}" = "success" ]; then
+            if ! node scripts/summarize_upstream_history.mjs --llvm | sed 's/^/LLVM: /' | tee -a "$RUNNER_TEMP/report.txt"; then
+              echo "LLVM summaries: skipped (summariser failed)" | tee -a "$RUNNER_TEMP/report.txt"
             fi
           fi
 
@@ -143,7 +178,8 @@ jobs:
         run: |
           if git diff --quiet src/upstream-history.json src/upstream-history-index.json \
             src/upstream-history-qemu.json src/upstream-history-qemu-index.json \
-            src/upstream-history-gcc.json src/upstream-history-gcc-index.json; then
+            src/upstream-history-gcc.json src/upstream-history-gcc-index.json \
+            src/upstream-history-llvm.json src/upstream-history-llvm-index.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Nothing changed."
           else
@@ -152,6 +188,11 @@ jobs:
               echo "gcc_note=GCC history was skipped in this run because cloning or fetching from sourceware failed." >> "$GITHUB_OUTPUT"
             else
               echo "gcc_note=" >> "$GITHUB_OUTPUT"
+            fi
+            if [ "${{ steps.clone_llvm.outcome }}" != "success" ] || [ "${{ steps.collect_llvm.outcome }}" != "success" ]; then
+              echo "llvm_note=LLVM history was skipped in this run because cloning or GitHub collection failed." >> "$GITHUB_OUTPUT"
+            else
+              echo "llvm_note=" >> "$GITHUB_OUTPUT"
             fi
             {
               echo 'report<<REPORT_EOF'
@@ -174,17 +215,18 @@ jobs:
           signoff: true
           title: 'data: sync the upstream history'
           body: |
-            Automated refresh of how each extension got into Linux, QEMU, and
-            GCC: the landing commit, its patch series and review, and the
-            release.
+            Automated refresh of how each extension got into Linux, QEMU, GCC,
+            and LLVM: the landing commit, its review thread, and the release.
             ${{ steps.changes.outputs.gcc_note }}
+            ${{ steps.changes.outputs.llvm_note }}
 
             ```
             ${{ steps.changes.outputs.report }}
             ```
 
             New or changed AI summaries are in `src/upstream-history.json`,
-            `src/upstream-history-qemu.json`, and `src/upstream-history-gcc.json` under each series' `ai`. Each sentence cites the review messages
+            `src/upstream-history-qemu.json`, `src/upstream-history-gcc.json`,
+            and `src/upstream-history-llvm.json` under each series' `ai`. Each sentence cites the review messages
             it rests on, and `npm test` checked every citation before this
             pull request opened; still read the new ones before merging.
 
@@ -198,3 +240,5 @@ jobs:
             src/upstream-history-qemu-index.json
             src/upstream-history-gcc.json
             src/upstream-history-gcc-index.json
+            src/upstream-history-llvm.json
+            src/upstream-history-llvm-index.json

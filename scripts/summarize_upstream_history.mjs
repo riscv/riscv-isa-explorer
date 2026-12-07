@@ -8,6 +8,7 @@
  *   node scripts/summarize_upstream_history.mjs --force V  # rewrite these extensions' summaries
  *   node scripts/summarize_upstream_history.mjs --qemu     # QEMU's history (#700) instead of Linux's
  *   node scripts/summarize_upstream_history.mjs --gcc      # GCC's history (#708) instead of Linux's
+ *   node scripts/summarize_upstream_history.mjs --llvm     # LLVM's history (#709) instead of Linux's
  *
  * The model is Claude Haiku 5.5 on Amazon Bedrock, through the AWS CLI with
  * whatever credentials it finds (the weekly workflow assumes an OIDC role).
@@ -41,6 +42,8 @@ import {
 } from './upstream-history-lib.mjs';
 import { DATA, LORE_ARCHIVE, thread, writeData } from './sync_upstream_history.mjs';
 import { GCC_DATA, GCC_INDEX } from './sync_gcc_history.mjs';
+import { LLVM_DATA, LLVM_INDEX } from './sync_llvm_history.mjs';
+import { llvmReviewMessages } from './llvm-review.mjs';
 import { QEMU_DATA, QEMU_INDEX } from './sync_qemu_history.mjs';
 
 export const MODEL_NAME = 'Claude Haiku 5.5';
@@ -228,7 +231,9 @@ export async function summarize(extensions, series, messages, call = converse) {
           n,
           date: byN.get(n).date.toISOString().slice(0, 10),
           from: personName(byN.get(n).from),
-          url: `${byN.get(n).archiveBase ?? `${LORE_ARCHIVE}/all`}/${encodeURIComponent(byN.get(n).messageId)}/`,
+          url:
+            byN.get(n).url ??
+            `${byN.get(n).archiveBase ?? `${LORE_ARCHIVE}/all`}/${encodeURIComponent(byN.get(n).messageId)}/`,
         })),
         usage,
       };
@@ -243,12 +248,15 @@ export async function main(argv = process.argv.slice(2)) {
   const only = new Set(argv.filter((a) => !a.startsWith('--')));
   const qemu = argv.includes('--qemu');
   const gcc = argv.includes('--gcc');
-  system = qemu ? systemFor('QEMU') : gcc ? systemFor('GCC') : SYSTEM;
+  const llvm = argv.includes('--llvm');
+  system = qemu ? systemFor('QEMU') : gcc ? systemFor('GCC') : llvm ? systemFor('LLVM') : SYSTEM;
   const files = qemu
     ? { file: QEMU_DATA, index: QEMU_INDEX }
     : gcc
       ? { file: GCC_DATA, index: GCC_INDEX }
-      : undefined;
+      : llvm
+        ? { file: LLVM_DATA, index: LLVM_INDEX }
+        : undefined;
   const data = JSON.parse(fs.readFileSync(files?.file ?? DATA, 'utf8'));
   const members = new Map();
   for (const [id, e] of Object.entries(data.extensions)) {
@@ -263,7 +271,7 @@ export async function main(argv = process.argv.slice(2)) {
   ];
   for (const [ids, series] of work) {
     if (only.size && !ids.some((id) => only.has(id))) continue;
-    const messages = await messagesFor(series);
+    const messages = llvm ? await llvmReviewMessages(series) : await messagesFor(series);
     const hash = inputHash(ids, series, messages);
     if (!force && series.ai?.inputHash === hash) {
       totals.kept += 1;
