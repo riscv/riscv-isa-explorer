@@ -392,6 +392,15 @@ export function parseMarchString(marchStr, allExts) {
   out.xlen = parseInt(xlenMatch[1], 10);
   s = s.slice(xlenMatch[1].length);
 
+  // GCC and LLVM reject a string whose first letter is not the base. Without this,
+  // rv64mafdc loaded M, A, F, D and C with no base ISA, and the RV64 was lost.
+  if (!/^[ieg]/.test(s)) {
+    out.warnings.push(
+      `Expected the base ISA (i, e or g) right after "rv${out.xlen}" (e.g. rv${out.xlen}imac).`,
+    );
+    return out;
+  }
+
   // Split on '_'. Part before first '_' contains concatenated single-letter extensions.
   const parts = s.split('_');
   const tokens = [];
