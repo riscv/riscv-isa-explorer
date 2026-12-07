@@ -46,6 +46,29 @@ test('the instruction catalogue is opt-in', () => {
   assert.ok(!lean.includes('mnemonic:'), 'the default must not carry instructions');
 });
 
+test('the optional instruction catalogue uses the selected XLEN', () => {
+  const instructionMetadata = JSON.parse(
+    fs.readFileSync(new URL('../src/instruction-metadata.json', import.meta.url), 'utf8'),
+  );
+  const rv64 = buildIsaConfigYaml(['RV64I', 'C', 'Zbb'], ALL, {
+    includeInstructions: true,
+    instructionMetadata,
+  }).yaml;
+  assert.match(rv64, /^ {2}- mnemonic: C\.ADDIW$/m);
+  assert.match(rv64, /^ {2}- mnemonic: ZEXT\.H$/m);
+  assert.ok(!/^ {2}- mnemonic: C\.JAL$/m.test(rv64), 'RV64 must omit C.JAL');
+  assert.ok(!/^ {2}- mnemonic: ZEXT\.H\.RV32$/m.test(rv64), 'RV64 must omit ZEXT.H.RV32');
+
+  const rv32 = buildIsaConfigYaml(['RV32I', 'C', 'Zbb'], ALL, {
+    includeInstructions: true,
+    instructionMetadata,
+  }).yaml;
+  assert.match(rv32, /^ {2}- mnemonic: C\.JAL$/m);
+  assert.match(rv32, /^ {2}- mnemonic: ZEXT\.H\.RV32$/m);
+  assert.ok(!/^ {2}- mnemonic: C\.ADDIW$/m.test(rv32), 'RV32 must omit C.ADDIW');
+  assert.ok(!/^ {2}- mnemonic: ZEXT\.H$/m.test(rv32), 'RV32 must omit ZEXT.H');
+});
+
 test('the same selection exports byte-identically', () => {
   // No timestamp: two exports of one configuration differing on a date defeats
   // diffing and version control, which is what a config file is for.
