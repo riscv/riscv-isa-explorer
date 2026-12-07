@@ -95,6 +95,19 @@ test('only pass 1c writes version, state and date, through the reconcile', () =>
   assert.doesNotMatch(src, /entry\.(version|state|ratification_date) = /);
 });
 
+test('an entry gaining its first version keeps its date', () => {
+  const entry = { state: 'ratified', ratification_date: '2021-11' };
+  reconcileStatus(entry, { version: '1.0.0', state: 'ratified', ratification_date: 'unknown' });
+  assert.deepEqual(entry, { state: 'ratified', ratification_date: '2021-11', version: '1.0.0' });
+});
+
+test('a version YAML parsed as a number is written as a string', () => {
+  const entry = { version: '2.1', state: 'ratified' };
+  const { changes } = reconcileStatus(entry, { version: 2.1, state: 'ratified' });
+  assert.deepEqual(changes, []);
+  assert.equal(entry.version, '2.1');
+});
+
 test('a respelled version keeps its date', () => {
   // UDB treats 1.0 and 1.0.0 as the same version; the date still belongs to it.
   assert.ok(sameVersion('1.0', '1.0.0'));
@@ -162,7 +175,7 @@ test('the catalogue agrees with UDB on version and state, except where the manua
   // The guard the fill-only sync lacked: CI clones UDB at the pinned commit,
   // so a stale version or state fails here instead of in the export check.
   const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const udb = path.resolve(process.env.UDB_DIR ?? path.join(root, '..', 'riscv-unified-db'));
+  const udb = path.resolve(process.env.UDB_DIR || path.join(root, '..', 'riscv-unified-db'));
   const extDir = path.join(udb, 'spec', 'std', 'isa', 'ext');
   if (!fs.existsSync(extDir)) return t.skip('no riscv-unified-db checkout available (set UDB_DIR)');
   const read = (f) => JSON.parse(fs.readFileSync(path.join(root, 'src', f), 'utf8'));

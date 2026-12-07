@@ -81,7 +81,8 @@ function reconcileStatus(entry, ver, manualVersion) {
   const changes = [];
   if (!ver) return { changes, held: null };
   const state = ver.state || undefined;
-  const version = ver.version || undefined;
+  // An unquoted `version: 2.1` parses as a number; the catalogue keeps strings.
+  const version = ver.version ? String(ver.version) : undefined;
   const date = DATE.test(String(ver.ratification_date ?? ''))
     ? String(ver.ratification_date)
     : undefined;
@@ -102,8 +103,10 @@ function reconcileStatus(entry, ver, manualVersion) {
     changes.push(`${field}: ${entry[field] ?? '(none)'} -> ${value}`);
     entry[field] = value;
   };
+  // Only a replaced version makes the old date wrong: an entry gaining its
+  // first version keeps the date it already had.
   const versionChanged =
-    version !== undefined && !(entry.version && sameVersion(entry.version, version));
+    Boolean(entry.version) && version !== undefined && !sameVersion(entry.version, version);
   set('version', version);
   set('state', state);
   if (entry.state === 'ratified' && date) {
