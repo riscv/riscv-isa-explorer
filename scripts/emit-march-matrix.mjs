@@ -77,6 +77,8 @@ for (const members of Object.values(PROFILES)) {
 // allowlist: when clang gains one, its row can move to `modern` and start gating.
 const CLANG21_UNSUPPORTED = new Set([
   'Zalasr',
+  // Ratified in UDB 2026-12 (riscv-unified-db#2864); clang 21 rejects it as unknown (#736).
+  'Zibi',
   'Zicfilp',
   'Zicfiss',
   'Ziccid',
