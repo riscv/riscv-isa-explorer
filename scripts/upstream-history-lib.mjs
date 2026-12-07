@@ -374,6 +374,8 @@ const CONSUMER = new RegExp(
   'i',
 );
 
+export const isConsumer = (text) => CONSUMER.test(text);
+
 /**
  * The other series that were attempts at the same support: begun before the
  * series that landed, and not another subsystem's use of the extension (the

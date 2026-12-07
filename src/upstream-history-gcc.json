@@ -5141,26 +5141,18 @@
    "ai": null
   },
   "Zvfofp8min": {
-   "title": "RISC-V: Add zvfbfa and zvfofp8min intrinsic.",
+   "title": "RISC-V: Add Zvfofp8min intrinsic support",
    "authors": [
-    "Dongyan Chen",
     "Lino Hsing-Yu Peng",
     "钟居哲"
    ],
    "versions": [
     {
      "version": "v1",
-     "date": "2025-04-14",
-     "author": "Dongyan Chen",
-     "resends": 0,
-     "href": "https://inbox.sourceware.org/gcc-patches/20250414082424.1921471-1-chendongyan@isrc.iscas.ac.cn/"
-    },
-    {
-     "version": "v1",
      "date": "2026-02-12",
      "author": "Lino Hsing-Yu Peng",
      "resends": 0,
-     "href": "https://inbox.sourceware.org/gcc-patches/20260212091326.2240990-1-linopeng@andestech.com/"
+     "href": "https://inbox.sourceware.org/gcc-patches/20260212091326.2240990-2-linopeng@andestech.com/"
     },
     {
      "version": "v2",
@@ -5184,11 +5176,11 @@
      "href": "https://inbox.sourceware.org/gcc-patches/cover.1779639878.git.linopeng@andestech.com/"
     }
    ],
-   "firstPatch": "2025-04-14",
+   "firstPatch": "2026-02-12",
    "lastPosted": "2026-05-24",
    "review": {
-    "replies": 18,
-    "people": 4
+    "replies": 17,
+    "people": 3
    },
    "earlier": [],
    "merged": {

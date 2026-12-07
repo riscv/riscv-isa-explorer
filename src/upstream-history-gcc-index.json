@@ -1620,8 +1620,8 @@
  },
  "Zvfofp8min": {
   "pending": {
-   "title": "RISC-V: Add zvfbfa and zvfofp8min intrinsic.",
-   "versions": 5,
+   "title": "RISC-V: Add Zvfofp8min intrinsic support",
+   "versions": 4,
    "lastPosted": "2026-05-24",
    "merged": true
   }

@@ -62,8 +62,11 @@ jobs:
           git -C "$RUNNER_TEMP/qemu" log -1 --format='QEMU at %h (%cs)'
 
       # GCC's history the same way: blobless, reading only riscv-common.c{,c}
-      # and riscv-ext.def.
+      # and riscv-ext.def. Kept non-fatal so GCC/sourceware outages never
+      # block Linux or QEMU refreshes.
       - name: Clone GCC
+        id: clone_gcc
+        continue-on-error: true
         run: |
           git clone --filter=blob:none --no-checkout \
             https://github.com/gcc-mirror/gcc.git "$RUNNER_TEMP/gcc"
@@ -83,9 +86,18 @@ jobs:
           node scripts/sync_qemu_history.mjs "$RUNNER_TEMP/qemu" | sed 's/^/QEMU: /' | tee -a "$RUNNER_TEMP/report.txt"
 
       - name: Collect the GCC history
+        id: collect_gcc
+        if: steps.clone_gcc.outcome == 'success'
+        continue-on-error: true
         run: |
           set -o pipefail
           node scripts/sync_gcc_history.mjs "$RUNNER_TEMP/gcc" | sed 's/^/GCC: /' | tee -a "$RUNNER_TEMP/report.txt"
+
+      - name: Note skipped GCC collection
+        if: steps.clone_gcc.outcome != 'success' || steps.collect_gcc.outcome != 'success'
+        run: |
+          git checkout -- src/upstream-history-gcc.json src/upstream-history-gcc-index.json
+          echo "GCC: skipped (clone or collection failed)" | tee -a "$RUNNER_TEMP/report.txt"
 
       - name: Sign in to AWS
         uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
@@ -102,7 +114,11 @@ jobs:
           set -o pipefail
           node scripts/summarize_upstream_history.mjs | tee -a "$RUNNER_TEMP/report.txt"
           node scripts/summarize_upstream_history.mjs --qemu | sed 's/^/QEMU: /' | tee -a "$RUNNER_TEMP/report.txt"
-          node scripts/summarize_upstream_history.mjs --gcc | sed 's/^/GCC: /' | tee -a "$RUNNER_TEMP/report.txt"
+          if [ "${{ steps.collect_gcc.outcome }}" = "success" ]; then
+            if ! node scripts/summarize_upstream_history.mjs --gcc | sed 's/^/GCC: /' | tee -a "$RUNNER_TEMP/report.txt"; then
+              echo "GCC summaries: skipped (summariser failed)" | tee -a "$RUNNER_TEMP/report.txt"
+            fi
+          fi
 
       - name: Summarise the run
         run: |
@@ -132,6 +148,11 @@ jobs:
             echo "Nothing changed."
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
+            if [ "${{ steps.clone_gcc.outcome }}" != "success" ] || [ "${{ steps.collect_gcc.outcome }}" != "success" ]; then
+              echo "gcc_note=GCC history was skipped in this run because cloning or fetching from sourceware failed." >> "$GITHUB_OUTPUT"
+            else
+              echo "gcc_note=" >> "$GITHUB_OUTPUT"
+            fi
             {
               echo 'report<<REPORT_EOF'
               cat "$RUNNER_TEMP/report.txt"
@@ -156,6 +177,7 @@ jobs:
             Automated refresh of how each extension got into Linux, QEMU, and
             GCC: the landing commit, its patch series and review, and the
             release.
+            ${{ steps.changes.outputs.gcc_note }}
 
             ```
             ${{ steps.changes.outputs.report }}

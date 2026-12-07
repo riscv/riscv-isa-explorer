@@ -28,7 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { commitAt, currentTable, firstRelease, tableCommits } from './gcc-git.mjs';
-import { isBulk } from './upstream-history-lib.mjs';
+import { isBulk, isConsumer } from './upstream-history-lib.mjs';
 import {
   catalogueIds,
   keptSummary,
@@ -92,11 +92,19 @@ const ZK = {
   why: 'Added to riscv_implied_info in Dec 2021 in the Scalar Cryptography series (v1.0.0-rc5/rc6); riscv_ext_version_table[] added them three months later',
 };
 
+const ZVFOFP8MIN = {
+  title: 'RISC-V: Add Zvfofp8min intrinsic support',
+  sha: '8bef821de3b31cda42c3b8a37008a7ea598c6c6c',
+  adds: ['Zvfofp8min'],
+  why: "Patch 1/8 of Lino Hsing-Yu Peng's Zvfofp8min series merged on trunk ahead of GCC 17; curated to separate it from an unrelated 2025 zvfbfa/zvfofp8min intrinsic posting",
+};
+
 /**
  * Histories the extension version/def tables alone cannot date accurately:
  * the initial port (A, C, D, F, M, RV32I, RV64I), RV32E, RV64E,
- * Zicsr/Zifencei (before riscv_ext_version_table[]), and Zk/Zkn/Zks (before
- * their version-table backfill).
+ * Zicsr/Zifencei (before riscv_ext_version_table[]), Zk/Zkn/Zks (before
+ * their version-table backfill), and Zvfofp8min (merged ahead of GCC 17 in
+ * a series whose title contains "intrinsic").
  */
 export const GCC_CURATED = {
   ...Object.fromEntries(PORT.adds.map((id) => [id, PORT])),
@@ -104,6 +112,7 @@ export const GCC_CURATED = {
   RV64E,
   ...Object.fromEntries(ZICSR_ZIFENCEI.adds.map((id) => [id, ZICSR_ZIFENCEI])),
   ...Object.fromEntries(ZK.adds.map((id) => [id, ZK])),
+  Zvfofp8min: ZVFOFP8MIN,
 };
 
 /**
@@ -190,7 +199,10 @@ export async function main([gcc, ...argv] = process.argv.slice(2)) {
         { project, curated: curated?.title ? curated : null },
       );
       if (h.missing === 'applied, not in a release yet') {
-        const p = h.pending ?? (await pendingHistory(id, LIST, GCC_ARCHIVE, []));
+        const p =
+          h.pending && (curated || !isConsumer(h.pending.title))
+            ? h.pending
+            : await pendingHistory(id, LIST, GCC_ARCHIVE, []);
         if (p) {
           only(id, 'pending');
           data.pending[id] = {

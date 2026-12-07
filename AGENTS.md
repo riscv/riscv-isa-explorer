@@ -48,6 +48,7 @@ For live-reload development: `npm run dev` (serves on :8080 with source maps).
 | `npm run sync:toolchains` | Regenerate `src/toolchain-support.json` (fetches from GitHub and sourceware) |
 | `npm run sync:upstream -- <path-to-linux>` | Regenerate `src/upstream-history.json` and its index: how each extension got into Linux (a kernel clone, blobless is enough, and lore.kernel.org) |
 | `npm run sync:upstream:qemu -- <path-to-qemu>` | Regenerate `src/upstream-history-qemu.json` and its index: how each extension got into QEMU (a blobless QEMU clone and lore.kernel.org) |
+| `npm run sync:upstream:gcc -- <path-to-gcc>` | Regenerate `src/upstream-history-gcc.json` and its index: how each extension got into GCC (a blobless GCC clone and `inbox.sourceware.org/gcc-patches/`) |
 | `npm run summarize:upstream` | Write AI summaries for new or changed series (Bedrock, needs AWS credentials; `--dry-run` sends nothing) |
 | `npm run sync:params -- <path-to-udb>` | Regenerate `src/isa-params.json` (UDB parameter definitions) |
 | `npm run graph:check -- <path-to-udb>` | Check dependency graph vs UDB |

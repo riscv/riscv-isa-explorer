@@ -23,7 +23,12 @@ import {
   gccProject,
 } from '../scripts/sync_gcc_history.mjs';
 import { buildIndex } from '../scripts/sync_upstream_history.mjs';
-import { archiveParts, checkCitations, seriesFor } from '../scripts/upstream-history-lib.mjs';
+import {
+  archiveParts,
+  checkCitations,
+  isConsumer,
+  seriesFor,
+} from '../scripts/upstream-history-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = JSON.parse(fs.readFileSync(GCC_DATA, 'utf8'));
@@ -237,7 +242,10 @@ test('committed GCC data names catalogue extensions, keeps dates in order, and m
   }
 
   for (const id of Object.keys(GCC_CURATED)) {
-    assert.ok(DATA.extensions[id], `curated ${id} missing from GCC extensions`);
+    assert.ok(
+      DATA.extensions[id] || DATA.pending[id]?.merged,
+      `curated ${id} missing from GCC extensions or pending merged`,
+    );
   }
   for (const id of Object.keys(GCC_PROVIDED)) {
     assert.ok(!DATA.pending[id], `provided ${id} should not appear in pending`);
@@ -249,8 +257,16 @@ test('committed GCC data names catalogue extensions, keeps dates in order, and m
   assert.equal(zkSeries.curated, true);
   assert.equal(zkSeries.versions.length, 2);
 
-  // Intrinsic-only series are filtered by seriesFor (e.g. Zvfbfa).
+  // Intrinsic-only series are filtered by seriesFor/isConsumer (e.g. Zvfbfa),
+  // while Zvfofp8min keeps Lino Hsing-Yu Peng's 2026 series without the 2025 posting.
   assert.equal(DATA.pending.Zvfbfa, undefined);
+  assert.equal(isConsumer('RISC-V: Add zvfbfa and zvfofp8min intrinsic.'), true);
+  assert.equal(DATA.pending.Zvfofp8min.title, 'RISC-V: Add Zvfofp8min intrinsic support');
+  assert.ok(DATA.pending.Zvfofp8min.firstPatch >= '2026-01-01');
+  assert.deepEqual(DATA.pending.Zvfofp8min.merged, {
+    commit: '8bef821de3b3',
+    applied: '2026-06-02',
+  });
   assert.deepEqual(
     seriesFor(
       [
