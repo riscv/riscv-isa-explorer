@@ -426,6 +426,16 @@ const LOCAL_EDGES = {
       ref: 'riscv/riscv-memory-tagging@76a5deef39782a8286104c74ff5a604a90d87fa8, src/mte_tag.adoc — Zimt encoding compatibility paragraph',
     },
   ],
+  // UDB has no Zvkgs.yaml, so without this the node had no edges at all and a
+  // selection of Zvkgs alone emitted rv64i_zvkgs: no vector unit under the
+  // .vs forms of vghsh/vgmul. The manual states the dependency outright.
+  Zvkgs: [
+    {
+      ext: 'Zvkg',
+      src: 'isa-manual',
+      ref: 'Vol.I vector-crypto.adoc, "Zvkg and Zvkgs - Vector GCM/GMAC" — Zvkgs depends on Zvkg',
+    },
+  ],
 };
 
 /** Base-ISA conflicts. Not dependencies, but they belong to the same graph. */

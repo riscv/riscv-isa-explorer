@@ -2082,8 +2082,13 @@
       ]
     },
     "Zvkgs": {
-      "requires": [],
-      "verified": "none"
+      "requires": [
+        {
+          "ext": "Zvkg",
+          "src": "isa-manual",
+          "ref": "Vol.I vector-crypto.adoc, \"Zvkg and Zvkgs - Vector GCM/GMAC\" — Zvkgs depends on Zvkg"
+        }
+      ]
     },
     "Zvkn": {
       "requires": [
