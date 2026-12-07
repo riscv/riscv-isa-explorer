@@ -157,6 +157,13 @@ Then `npm run sync` and `npm run check`.
   would need someone to remember it, and the explorer drifts from UDB (#670;
   #667 and #668 were closed for this). The one exception is the ISA manual
   outranking UDB on what is ratified (below).
+  The sync reconciles all three fields with UDB on every run, not only when
+  one is missing (`scripts/udb-status.cjs`, #734): filling gaps only meant
+  Zibi kept 0.7.0 after UDB ratified 1.0.0 and dropped 0.7.0, and every
+  export with Zibi failed `udb validate`. Where the manual lists an extension
+  as ratified, a UDB value that contradicts it is not written; the sync prints
+  it under "kept from the ISA manual". `tests/udb-status.test.mjs` fails when
+  the catalogue and UDB disagree at the pinned commit.
 - **The weekly UDB sync cannot ADD an extension.** `scripts/sync_udb_extensions.cjs`
   iterates the catalogue, so it enriches entries that already exist and is blind
   to anything upstream has that we do not. `npm run udb:check` watches that

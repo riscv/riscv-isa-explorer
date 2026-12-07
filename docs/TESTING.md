@@ -42,6 +42,7 @@ a row here and a test behind it.
 | UDB instruction ownership migration report | `scripts/report-instruction-owners.mjs` | `instruction-owners` |
 | Shared UDB instruction reader | `scripts/udb-instruction-reader.mjs` | `instruction-owners`, `udb-parser` |
 | Weekly UDB sync | `scripts/sync_udb_extensions.cjs` | `sync-tooling`, `csr-fields`, `catalog-coverage` |
+| The UDB sync takes each extension's version, state and ratification date from UDB on every run, deferring to the ISA manual's ratified list; the catalogue agrees with UDB at the pinned commit | `scripts/udb-status.cjs` | `udb-status` |
 | Opcodes drift report | `scripts/check-opcodes-drift.mjs` | `opcodes-drift` |
 | Documentation links | `scripts/map-doc-links.mjs` | `doc-links` |
 | Every outbound link (collected from the data and the source; checked weekly by `check-outbound-links.yml`) | `scripts/check-outbound-links.mjs` | `outbound-links` |
