@@ -90,11 +90,21 @@ function reconcileStatus(entry, ver, manualVersion) {
     changes.push(`${field}: ${entry[field] ?? '(none)'} -> ${value}`);
     entry[field] = value;
   };
+  const versionChanged = version !== undefined && entry.version !== version;
   set('version', version);
   set('state', state);
-  if (entry.state === 'ratified') {
+  if (entry.state === 'ratified' && date) {
     set('ratification_date', date);
-  } else if (entry.ratification_date !== undefined && state !== undefined) {
+  } else if (entry.state === 'ratified' && versionChanged && entry.ratification_date) {
+    // UDB has no usable date for the new version ("unknown", null): the one
+    // on the entry belongs to the version it replaced.
+    changes.push(`ratification_date: ${entry.ratification_date} -> (none)`);
+    delete entry.ratification_date;
+  } else if (
+    entry.state !== 'ratified' &&
+    entry.ratification_date !== undefined &&
+    state !== undefined
+  ) {
     // A date belongs to a ratified version; one left over from before a
     // version change would label a draft as ratified on that date.
     changes.push(`ratification_date: ${entry.ratification_date} -> (none)`);

@@ -429,6 +429,15 @@ const supervisorPattern = /^(Ss|Sm|Sv|Sd|Su|Sh|Sn)/;
  */
 const ALWAYS_WATCH = new Set([]);
 
+// The ISA manual's ratified list, which outranks UDB in both passes that
+// write version and state (scripts/udb-status.cjs, #734).
+// A workspace without the snapshot (the tests' fixtures) has nothing to defer to.
+const manualStatusPath = path.join(workspaceRoot, 'src', 'isa-manual-status.json');
+const manualStatus = fs.existsSync(manualStatusPath)
+  ? JSON.parse(fs.readFileSync(manualStatusPath, 'utf8'))
+  : {};
+const manualVersionOf = manualVersions(manualStatus, [...entryIndex.keys()]);
+
 const gaps = [];
 for (const [id, loc] of entryIndex) {
   const entry = loc.entries[loc.index];
@@ -474,24 +483,12 @@ for (const id of gaps) {
   if (ext.type) entry.type = ext.type;
   const ver = pickVersion(ext.versions);
   if (ver) {
-    // The version number the rest of the toolchain has to pin against. UDB
-    // states it, pickVersion() already selects the right entry for state and
-    // ratification_date, and dropping the number here forced every downstream
-    // consumer to re-derive it or go without.
-    if (ver.version) {
-      entry.version = ver.version;
-      versionsWritten++;
-    }
-    if (ver.state) entry.state = ver.state;
-    // UDB writes `ratification_date: null` for unratified versions, which the
-    // minimal parser captures as the string "null" — treat that as absent.
-    // Only a real year-month is useful. UDB writes null for unratified versions,
-    // which the minimal parser captures as the string "null", and at least one
-    // entry carries the literal "unknown". Either would render as
-    // "Ratified unknown" in the badge, which says less than showing no date.
-    if (/^\d{4}-\d{2}$/.test(String(ver.ratification_date ?? ''))) {
-      entry.ratification_date = ver.ratification_date;
-    }
+    // Version, state and date go through the same reconcile as pass 1c, so
+    // the ISA manual outranks UDB here too (#734).
+    const hadVersion = Boolean(entry.version);
+    const { held } = reconcileStatus(entry, ver, manualVersionOf.get(id.toLowerCase()));
+    if (held) console.log('  kept from the ISA manual: ' + id + ': ' + held);
+    if (!hadVersion && entry.version) versionsWritten++;
     if (ver.url && !entry.url) entry.url = ver.url;
   }
 
@@ -588,12 +585,6 @@ const UDB_ID_ALIASES = { RV32I: 'I', RV64I: 'I' };
 // only when one is missing (#734): filling gaps only meant no later freeze,
 // version bump or ratification ever arrived, and Zibi kept a version UDB had
 // dropped. The ISA manual still outranks UDB (scripts/udb-status.cjs).
-// A workspace without the snapshot (the tests' fixtures) has nothing to defer to.
-const manualStatusPath = path.join(workspaceRoot, 'src', 'isa-manual-status.json');
-const manualStatus = fs.existsSync(manualStatusPath)
-  ? JSON.parse(fs.readFileSync(manualStatusPath, 'utf8'))
-  : {};
-const manualVersionOf = manualVersions(manualStatus, [...entryIndex.keys()]);
 
 let stateChanged = 0;
 const statusHeld = [];

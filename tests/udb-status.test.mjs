@@ -64,6 +64,36 @@ test('a date is dropped when the entry is no longer ratified', () => {
   assert.ok(changes.includes('ratification_date: 2021-11 -> (none)'), changes.join('; '));
 });
 
+test("a version bump with no usable date drops the old version's date", () => {
+  // UDB allows `ratification_date: unknown` on a ratified version; keeping the
+  // previous version's date would date 2.0.0 by 1.0.0's ratification.
+  const entry = { version: '1.0.0', state: 'ratified', ratification_date: '2021-11' };
+  const { changes } = reconcileStatus(entry, {
+    version: '2.0.0',
+    state: 'ratified',
+    ratification_date: 'unknown',
+  });
+  assert.equal(entry.version, '2.0.0');
+  assert.equal(entry.ratification_date, undefined);
+  assert.ok(changes.includes('ratification_date: 2021-11 -> (none)'), changes.join('; '));
+});
+
+test('both passes that write version and state go through the reconcile', () => {
+  // The gap pass wrote them directly, so the manual's precedence could be
+  // bypassed there and pass 1c would only report it afterwards.
+  const src = fs.readFileSync(
+    path.join(
+      path.dirname(fileURLToPath(import.meta.url)),
+      '..',
+      'scripts',
+      'sync_udb_extensions.cjs',
+    ),
+    'utf8',
+  );
+  assert.equal((src.match(/reconcileStatus\(/g) ?? []).length, 2);
+  assert.doesNotMatch(src, /entry\.(version|state|ratification_date) = /);
+});
+
 test('the manual outranks UDB when UDB lags behind it', () => {
   // Sm 1.13: ratified in the manual while UDB still listed it frozen
   // (riscv-unified-db#2740). The hand fix in the catalogue must survive.
