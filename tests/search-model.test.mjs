@@ -210,7 +210,7 @@ test('inside the chosen extension, a hit list of matching instructions is built'
   const target = ext('Zfoo', { instructions });
   const exact = pick([target], 'add');
   assert.equal(exact.mnemonic, 'ADD');
-  assert.deepEqual(exact.hits, ['ADDI', 'ADD']);
+  assert.deepEqual(exact.hits, ['ADD', 'ADDI']);
   const byId = pick([target], 'zfoo');
   assert.deepEqual(byId.hits, []);
   assert.equal(byId.mnemonic, null);
@@ -226,4 +226,17 @@ test('inside the chosen extension, a hit list of matching instructions is built'
   const exactId = pick([ext('A', { instructions: { AMOADD: insn('0x1') } })], 'a');
   assert.equal(exactId.mnemonic, null);
   assert.deepEqual(exactId.hits, []);
+});
+
+test('an exact mnemonic match leads the hit list so the counter starts on the opened instruction', () => {
+  // C.ADDIW is listed before C.ADDI and also contains "c.addi" (#749).
+  const instructions = {
+    'C.ADDIW': insn('0x2001'),
+    'C.ADDI': insn('0x1'),
+    'C.ADDI16SP': insn('0x6101'),
+  };
+  const result = pick([ext('C', { instructions })], 'c.addi');
+  assert.equal(result.mnemonic, 'C.ADDI');
+  assert.deepEqual(result.hits, ['C.ADDI', 'C.ADDIW', 'C.ADDI16SP']);
+  assert.equal(result.hits[0], result.mnemonic);
 });

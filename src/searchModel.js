@@ -192,7 +192,13 @@ export function pickSearchTarget({
       }
     }
 
-    if (matchedMnemonic && !hits.includes(matchedMnemonic)) hits.unshift(matchedMnemonic);
+    // The exact match is the instruction that opens, so it leads the hits even
+    // when a longer mnemonic containing it is listed first.
+    if (matchedMnemonic) {
+      const at = hits.indexOf(matchedMnemonic);
+      if (at !== -1) hits.splice(at, 1);
+      hits.unshift(matchedMnemonic);
+    }
     if (!matchedMnemonic && hits.length) matchedMnemonic = hits[0];
     matchedDetails = matchedMnemonic ? targetExt?.instructions?.[matchedMnemonic] : null;
   }
