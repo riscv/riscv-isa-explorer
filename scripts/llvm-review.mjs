@@ -67,6 +67,26 @@ const stripTags = (html) =>
     .trim();
 
 const isBot = (name) => LLVM_BOT.test(String(name ?? '').trim());
+const isHandle = (name) => Boolean(name) && !/\s/.test(String(name).trim());
+const isGithubLogin = (name) => /^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(String(name ?? ''));
+
+function resolveActor(actor, { users = {}, creatorHandle = '', fallbackAuthor = '' } = {}) {
+  const clean = personName(actor);
+  if (!clean) return clean;
+  if (users[clean]) return personName(users[clean]);
+  if (users[actor]) return personName(users[actor]);
+  const cleanFallback = personName(fallbackAuthor);
+  if (
+    cleanFallback &&
+    !isHandle(cleanFallback) &&
+    creatorHandle &&
+    clean.toLowerCase() === creatorHandle.toLowerCase() &&
+    isHandle(clean)
+  ) {
+    return cleanFallback;
+  }
+  return clean;
+}
 
 /**
  * Collapses same-day revision updates into `resends` so `versions` stays
@@ -97,7 +117,7 @@ function collapseVersions(rawVersions, href) {
  * Extracts title, summary, versions, reviewers and numbered messages from a
  * static Phabricator archive HTML page (https://reviews.llvm.org/D...).
  */
-export function parsePhabricatorHtml(html, revId, fallbackAuthor = '') {
+export function parsePhabricatorHtml(html, revId, fallbackAuthor = '', users = {}) {
   const href = `https://reviews.llvm.org/${revId}`;
   const rawTitle = stripTags(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '');
   const title = rawTitle
@@ -112,10 +132,8 @@ export function parsePhabricatorHtml(html, revId, fallbackAuthor = '') {
   const summaryBody = stripTags(summaryHtml);
 
   const blocks = html.split(/class="phui-timeline-event-view/).slice(1);
-  const rawVersions = [];
-  const messages = [];
-  const acceptedBy = [];
-  let revAuthor = fallbackAuthor;
+  const rawEvents = [];
+  let revCreator = '';
 
   for (const block of blocks) {
     const anchor =
@@ -137,29 +155,41 @@ export function parsePhabricatorHtml(html, revId, fallbackAuthor = '') {
     const date = parsePhabDate(dateText);
     if (!date) continue;
 
-    if (/created this revision/i.test(titleText)) {
-      revAuthor = actor;
-      rawVersions.push({ date, author: actor });
-    } else if (/updated this revision to Diff/i.test(titleText)) {
-      rawVersions.push({ date, author: actor });
-    }
-
-    if (/accepted this revision/i.test(titleText)) {
-      if (actor !== revAuthor && !acceptedBy.includes(actor)) acceptedBy.push(actor);
-    }
-
+    if (/created this revision/i.test(titleText)) revCreator = actor;
     const remarkups = [...block.matchAll(/<div class="phabricator-remarkup">([\s\S]*?)<\/div>/g)]
       .map((m) => stripTags(m[1]))
       .filter(Boolean);
     const body = ownWords(remarkups.join('\n\n'));
-    if (body && body.split(/\s+/).length >= 4) {
+    rawEvents.push({ anchor, titleText, actor, date, body });
+  }
+
+  const nameOf = (actor) =>
+    resolveActor(actor, { users, creatorHandle: revCreator, fallbackAuthor });
+  const rawVersions = [];
+  const messages = [];
+  const acceptedBy = [];
+  let revAuthor = revCreator ? nameOf(revCreator) : personName(fallbackAuthor);
+
+  for (const ev of rawEvents) {
+    const name = nameOf(ev.actor);
+    if (/created this revision/i.test(ev.titleText)) {
+      revAuthor = name;
+      rawVersions.push({ date: ev.date, author: name });
+    } else if (/updated this revision to Diff/i.test(ev.titleText)) {
+      rawVersions.push({ date: ev.date, author: name });
+    }
+    if (/accepted this revision/i.test(ev.titleText)) {
+      if (name !== revAuthor && !acceptedBy.includes(name)) acceptedBy.push(name);
+    }
+    if (ev.body && ev.body.split(/\s+/).length >= 4) {
       messages.push({
-        messageId: `${revId}#${anchor || messages.length + 1}`,
-        from: actor,
-        date,
+        messageId: `${revId}#${ev.anchor || messages.length + 1}`,
+        from: name,
+        date: ev.date,
         subject: title,
-        body,
-        url: anchor ? `${href}#${anchor}` : href,
+        text: ev.body,
+        body: ev.body,
+        url: ev.anchor ? `${href}#${ev.anchor}` : href,
       });
     }
   }
@@ -170,12 +200,14 @@ export function parsePhabricatorHtml(html, revId, fallbackAuthor = '') {
   const versions = collapseVersions(rawVersions, href);
   const firstDate = rawVersions[0]?.date ?? messages[0]?.date ?? null;
   if (summaryBody && summaryBody.split(/\s+/).length >= 4 && firstDate) {
+    const text = ownWords(summaryBody);
     messages.unshift({
       messageId: `${revId}#summary`,
-      from: revAuthor || versions[0]?.author || fallbackAuthor,
+      from: revAuthor || versions[0]?.author || personName(fallbackAuthor),
       date: firstDate,
       subject: title,
-      body: ownWords(summaryBody),
+      text,
+      body: text,
       url: href,
     });
   }
@@ -191,7 +223,7 @@ export function parsePhabricatorHtml(html, revId, fallbackAuthor = '') {
   }
 
   const authors = new Set([revAuthor, ...versions.map((v) => v.author)].filter(Boolean));
-  const ignoreAuthors = new Set([...authors, fallbackAuthor].filter(Boolean));
+  const ignoreAuthors = new Set([...authors, personName(fallbackAuthor)].filter(Boolean));
   const replies = messages.filter(
     (m) => m.messageId !== `${revId}#summary` && !ignoreAuthors.has(m.from),
   );
@@ -202,6 +234,7 @@ export function parsePhabricatorHtml(html, revId, fallbackAuthor = '') {
     href,
     versions,
     authors: [...authors],
+    creatorHandle: revCreator,
     reviewedBy: acceptedBy,
     review: { replies: replies.length, people: repliers.length },
     messages,
@@ -218,10 +251,16 @@ export function parseGithubPr({
   issueComments = [],
   reviewComments = [],
   timeline = [],
+  users = {},
   fallbackAuthor = '',
 }) {
   const href = pr.html_url;
-  const author = pr.user?.name || pr.user?.login || fallbackAuthor;
+  const prLogin = pr.user?.login ?? '';
+  const nameOf = (login, inlineName = '') => {
+    if (inlineName && !isHandle(inlineName)) return personName(inlineName);
+    return resolveActor(login, { users, creatorHandle: prLogin, fallbackAuthor });
+  };
+  const author = nameOf(prLogin, pr.user?.name);
   const created = new Date(pr.created_at);
   const rawVersions = [{ date: created, author }];
 
@@ -229,7 +268,10 @@ export function parseGithubPr({
     if (ev.event !== 'head_ref_force_pushed') continue;
     const d = new Date(ev.created_at);
     if (!Number.isNaN(d.getTime()))
-      rawVersions.push({ date: d, author: ev.actor?.login || author });
+      rawVersions.push({
+        date: d,
+        author: ev.actor?.login ? nameOf(ev.actor.login) : author,
+      });
   }
   const versions = collapseVersions(rawVersions, href);
 
@@ -241,6 +283,7 @@ export function parseGithubPr({
       from: author,
       date: created,
       subject: pr.title,
+      text: bodyText,
       body: bodyText,
       url: href,
     });
@@ -257,9 +300,10 @@ export function parseGithubPr({
     if (url) seenUrls.add(url);
     messages.push({
       messageId: id,
-      from: login,
+      from: nameOf(login),
       date: d,
       subject: pr.title,
+      text,
       body: text,
       url: url || href,
     });
@@ -267,12 +311,13 @@ export function parseGithubPr({
 
   for (const r of reviews) {
     const login = r.user?.login;
-    if (login && !isBot(login) && login !== pr.user?.login) {
+    if (login && !isBot(login) && login !== prLogin) {
+      const reviewer = nameOf(login, r.user?.name);
       if (
         (r.state === 'APPROVED' || r.state === 'CHANGES_REQUESTED') &&
-        !reviewedBy.includes(login)
+        !reviewedBy.includes(reviewer)
       ) {
-        reviewedBy.push(login);
+        reviewedBy.push(reviewer);
       }
     }
     pushComment(`pr-${pr.number}-rev-${r.id}`, login, r.submitted_at, r.body, r.html_url);
@@ -294,8 +339,8 @@ export function parseGithubPr({
     m.n = i + 1;
   }
 
-  const authors = new Set([author, pr.user?.login].filter(Boolean));
-  const ignoreAuthors = new Set([...authors, fallbackAuthor].filter(Boolean));
+  const authors = new Set([author].filter(Boolean));
+  const ignoreAuthors = new Set([...authors, personName(fallbackAuthor)].filter(Boolean));
   const replies = messages.filter(
     (m) => m.messageId !== `pr-${pr.number}-body` && !ignoreAuthors.has(m.from),
   );
@@ -305,7 +350,7 @@ export function parseGithubPr({
     title: pr.title,
     href,
     versions,
-    authors: [author].filter(Boolean),
+    authors: [...authors],
     reviewedBy,
     review: { replies: replies.length, people: repliers.length },
     messages,
@@ -314,12 +359,17 @@ export function parseGithubPr({
 
 async function fetchRetrying(url, options = {}, attempts = 4) {
   for (let attempt = 1; ; attempt += 1) {
-    const res = await fetch(url, {
-      ...options,
-      headers: { 'user-agent': USER_AGENT, ...options.headers },
-    });
-    if ((res.status !== 429 && res.status < 500) || attempt === attempts) return res;
-    const wait = Number(res.headers.get('retry-after')) || 3 * 2 ** (attempt - 1);
+    let res;
+    try {
+      res = await fetch(url, {
+        ...options,
+        headers: { 'user-agent': USER_AGENT, ...options.headers },
+      });
+      if ((res.status !== 429 && res.status < 500) || attempt === attempts) return res;
+    } catch (err) {
+      if (attempt === attempts) throw err;
+    }
+    const wait = Number(res?.headers?.get?.('retry-after')) || 3 * 2 ** (attempt - 1);
     await new Promise((r) => setTimeout(r, wait * 1000));
   }
 }
@@ -340,16 +390,64 @@ export async function fetchPhabricator(
   return html;
 }
 
-async function githubJson(apiPath, { token, fetchImpl = fetchRetrying } = {}) {
-  const res = await fetchImpl(`https://api.github.com/${apiPath}`, {
+async function githubRequest(urlOrPath, { token, fetchImpl = fetchRetrying } = {}) {
+  const url = urlOrPath.startsWith('https://') ? urlOrPath : `https://api.github.com/${urlOrPath}`;
+  const res = await fetchImpl(url, {
     headers: {
       Accept: 'application/vnd.github+json',
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
   });
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`GitHub ${apiPath}: HTTP ${res.status}`);
-  return res.json();
+  if (res.status === 404) return { data: null, next: null };
+  if (!res.ok) throw new Error(`GitHub ${urlOrPath}: HTTP ${res.status}`);
+  const link = res.headers?.get?.('link') ?? '';
+  const next = link.match(/<([^>]+)>;\s*rel="next"/)?.[1] ?? null;
+  return { data: await res.json(), next };
+}
+
+async function githubJson(apiPath, options = {}) {
+  return (await githubRequest(apiPath, options)).data;
+}
+
+/** Follows GitHub `Link: rel="next"` headers until the last page. */
+async function githubPaginate(apiPath, options = {}) {
+  const items = [];
+  let url = apiPath;
+  while (url) {
+    const { data, next } = await githubRequest(url, options);
+    if (!Array.isArray(data)) break;
+    items.push(...data);
+    url = next;
+  }
+  return items;
+}
+
+/** Resolves GitHub login -> profile display name (cached in `.cache/upstream-history/llvm-users.json`). */
+export async function fetchGithubUsers(
+  logins,
+  {
+    token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN,
+    cacheDir = LLVM_CACHE,
+    fetchImpl = fetchRetrying,
+  } = {},
+) {
+  const cacheFile = path.join(cacheDir, 'llvm-users.json');
+  const cached = fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, 'utf8')) : {};
+  let dirty = false;
+  for (const raw of logins) {
+    const login = String(raw ?? '').trim();
+    if (!login || isBot(login) || !isGithubLogin(login) || login in cached) continue;
+    const profile = await githubJson(`users/${encodeURIComponent(login)}`, { token, fetchImpl });
+    cached[login] = profile?.name ? personName(profile.name) : '';
+    dirty = true;
+  }
+  if (dirty) {
+    fs.mkdirSync(cacheDir, { recursive: true });
+    fs.writeFileSync(cacheFile, JSON.stringify(cached, null, 2));
+  }
+  const out = {};
+  for (const login of logins) if (cached[login]) out[login] = cached[login];
+  return out;
 }
 
 export async function fetchGithubPr(
@@ -361,36 +459,52 @@ export async function fetchGithubPr(
   } = {},
 ) {
   const file = path.join(cacheDir, `llvm-pr-${prNumber}.json`);
-  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
-  const pr = await githubJson(`repos/llvm/llvm-project/pulls/${prNumber}`, { token, fetchImpl });
-  if (!pr) return null;
-  const [reviews, issueComments, reviewComments, timeline] = await Promise.all([
-    githubJson(`repos/llvm/llvm-project/pulls/${prNumber}/reviews?per_page=100`, {
-      token,
-      fetchImpl,
-    }),
-    githubJson(`repos/llvm/llvm-project/issues/${prNumber}/comments?per_page=100`, {
-      token,
-      fetchImpl,
-    }),
-    githubJson(`repos/llvm/llvm-project/pulls/${prNumber}/comments?per_page=100`, {
-      token,
-      fetchImpl,
-    }),
-    githubJson(`repos/llvm/llvm-project/issues/${prNumber}/timeline?per_page=100`, {
-      token,
-      fetchImpl,
-    }),
-  ]);
-  const bundle = {
-    pr,
-    reviews: reviews ?? [],
-    issueComments: issueComments ?? [],
-    reviewComments: reviewComments ?? [],
-    timeline: timeline ?? [],
-  };
-  fs.mkdirSync(cacheDir, { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(bundle));
+  let bundle = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  let dirty = false;
+  if (!bundle) {
+    const pr = await githubJson(`repos/llvm/llvm-project/pulls/${prNumber}`, { token, fetchImpl });
+    if (!pr) return null;
+    const [reviews, issueComments, reviewComments, timeline] = await Promise.all([
+      githubPaginate(`repos/llvm/llvm-project/pulls/${prNumber}/reviews?per_page=100`, {
+        token,
+        fetchImpl,
+      }),
+      githubPaginate(`repos/llvm/llvm-project/issues/${prNumber}/comments?per_page=100`, {
+        token,
+        fetchImpl,
+      }),
+      githubPaginate(`repos/llvm/llvm-project/pulls/${prNumber}/comments?per_page=100`, {
+        token,
+        fetchImpl,
+      }),
+      githubPaginate(`repos/llvm/llvm-project/issues/${prNumber}/timeline?per_page=100`, {
+        token,
+        fetchImpl,
+      }),
+    ]);
+    bundle = { pr, reviews, issueComments, reviewComments, timeline };
+    dirty = true;
+  }
+  const logins = new Set(
+    [
+      bundle.pr?.user?.login,
+      ...(bundle.reviews ?? []).map((r) => r.user?.login),
+      ...(bundle.issueComments ?? []).map((c) => c.user?.login),
+      ...(bundle.reviewComments ?? []).map((c) => c.user?.login),
+      ...(bundle.timeline ?? []).map((e) => e.actor?.login),
+    ].filter(Boolean),
+  );
+  const missingUsers = !bundle.users || [...logins].some((l) => !(l in bundle.users));
+  if (missingUsers && (token || fetchImpl !== fetchRetrying || !fs.existsSync(file))) {
+    const users = await fetchGithubUsers([...logins], { token, cacheDir, fetchImpl });
+    bundle.users = { ...bundle.users, ...users };
+    for (const l of logins) if (!(l in bundle.users)) bundle.users[l] = '';
+    dirty = true;
+  }
+  if (dirty) {
+    fs.mkdirSync(cacheDir, { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(bundle));
+  }
   return bundle;
 }
 
@@ -404,15 +518,22 @@ export async function fetchOpenRiscvPrs({
   const file = path.join(cacheDir, `llvm-open-prs-${today}.json`);
   if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
   const items = [];
-  for (let page = 1; page <= 4; page += 1) {
+  let totalCount = 0;
+  for (let page = 1; page <= 10; page += 1) {
     const q = encodeURIComponent('repo:llvm/llvm-project is:pr is:open [RISCV] in:title');
     const res = await githubJson(`search/issues?q=${q}&per_page=100&page=${page}`, {
       token,
       fetchImpl,
     });
     if (!res?.items?.length) break;
+    totalCount = res.total_count ?? items.length + res.items.length;
     items.push(...res.items);
-    if (items.length >= (res.total_count ?? 0) || res.items.length < 100) break;
+    if (items.length >= totalCount || res.items.length < 100) break;
+  }
+  if (totalCount > items.length) {
+    throw new Error(
+      `Open RISC-V PR search truncated (${items.length} of ${totalCount} results exceeded GitHub Search limit)`,
+    );
   }
   fs.mkdirSync(cacheDir, { recursive: true });
   fs.writeFileSync(file, JSON.stringify(items));
@@ -422,17 +543,26 @@ export async function fetchOpenRiscvPrs({
 /** Reads messages (with citation URLs) for summarize_upstream_history.mjs --llvm. */
 export async function llvmReviewMessages(series, options = {}) {
   const href = series.versions?.[0]?.href ?? '';
+  const fallbackAuthor = series.people?.author ?? '';
+  const ensureText = (msgs) => msgs.map((m) => ({ ...m, text: m.text ?? m.body }));
   const prMatch = href.match(/github\.com\/llvm\/llvm-project\/pull\/(\d+)/);
   if (prMatch) {
     const bundle = await fetchGithubPr(Number(prMatch[1]), options);
     if (!bundle) return [];
-    return parseGithubPr(bundle).messages;
+    return ensureText(parseGithubPr({ ...bundle, fallbackAuthor }).messages);
   }
   const phabMatch = href.match(/reviews\.llvm\.org\/(D\d+)/i);
   if (phabMatch) {
     const html = await fetchPhabricator(phabMatch[1].toUpperCase(), options);
     if (!html) return [];
-    return parsePhabricatorHtml(html, phabMatch[1].toUpperCase()).messages;
+    const creatorHandle = series.people?.seriesAuthors?.[0] ?? '';
+    const users =
+      creatorHandle && fallbackAuthor && !/\s/.test(creatorHandle) && /\s/.test(fallbackAuthor)
+        ? { [creatorHandle]: fallbackAuthor }
+        : {};
+    return ensureText(
+      parsePhabricatorHtml(html, phabMatch[1].toUpperCase(), fallbackAuthor, users).messages,
+    );
   }
   return [];
 }

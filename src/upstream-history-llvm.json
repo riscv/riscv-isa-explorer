@@ -18,19 +18,19 @@
     "author": "Shao-Ce SUN",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "asb"
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "achieveartificialintelligence"
+     "Shao-Ce SUN"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-01-20",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D117789"
     }
@@ -64,19 +64,19 @@
     "author": "Craig Topper",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "asb"
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "craig.topper"
+     "Craig Topper"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-06-26",
-     "author": "craig.topper",
+     "author": "Craig Topper",
      "resends": 2,
      "href": "https://reviews.llvm.org/D153742"
     }
@@ -110,27 +110,27 @@
     "author": "Michael Maitland",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "jaidTw",
-     "topperc"
+     "Jesse Huang",
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "michaelmaitland"
+     "Michael Maitland"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-01-30",
-     "author": "michaelmaitland",
+     "author": "Michael Maitland",
      "resends": 1,
      "href": "https://github.com/llvm/llvm-project/pull/79929"
     },
     {
      "version": "v2",
      "date": "2024-02-05",
-     "author": "michaelmaitland",
+     "author": "Michael Maitland",
      "resends": 1,
      "href": "https://github.com/llvm/llvm-project/pull/79929"
     }
@@ -168,20 +168,20 @@
     "author": "Craig Topper",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "dtcxzyw",
-     "lenary"
+     "Yingwei Zheng",
+     "Sam Elliott"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "topperc"
+     "Craig Topper"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-08-20",
-     "author": "topperc",
+     "author": "Craig Topper",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/105148"
     }
@@ -216,26 +216,26 @@
     "author": "Alex Bradbury",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "reames"
+     "Philip Reames"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "asb"
+     "Alex Bradbury"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2017-11-10",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 1,
      "href": "https://reviews.llvm.org/D39893"
     },
     {
      "version": "v2",
      "date": "2017-11-21",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D39893"
     }
@@ -269,40 +269,40 @@
     "author": "WuXinlong",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "VincentWu"
+     "Wu Xinlong"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-09-19",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134177"
     },
     {
      "version": "v2",
      "date": "2022-09-25",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D134177"
     },
     {
      "version": "v3",
      "date": "2022-09-27",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134177"
     },
     {
      "version": "v4",
      "date": "2022-11-23",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134177"
     }
@@ -338,160 +338,159 @@
      "Shao-Ce Sun"
     ],
     "reviewedBy": [
-     "asb"
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Shao-Ce SUN",
-     "achieveartificialintelligence"
+     "Shao-Ce SUN"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2021-10-12",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 1,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v2",
      "date": "2021-10-26",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 2,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v3",
      "date": "2021-11-10",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v4",
      "date": "2021-11-21",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v5",
      "date": "2021-11-24",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v6",
      "date": "2021-12-02",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v7",
      "date": "2021-12-27",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v8",
      "date": "2022-01-03",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 2,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v9",
      "date": "2022-01-05",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v10",
      "date": "2022-01-06",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v11",
      "date": "2022-01-10",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v12",
      "date": "2022-01-12",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 1,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v13",
      "date": "2022-01-15",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v14",
      "date": "2022-01-17",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v15",
      "date": "2022-01-20",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v16",
      "date": "2022-01-24",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v17",
      "date": "2022-02-01",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v18",
      "date": "2022-02-10",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v19",
      "date": "2022-02-25",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v20",
      "date": "2022-02-27",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 1,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v21",
      "date": "2022-02-28",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     }
@@ -528,20 +527,20 @@
     "author": "Wang Pengcheng",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "dtcxzyw",
-     "topperc"
+     "Yingwei Zheng",
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "wangpc-pp"
+     "Pengcheng Wang"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-03-04",
-     "author": "wangpc-pp",
+     "author": "Pengcheng Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/83831"
     }
@@ -575,20 +574,20 @@
     "author": "Wang Pengcheng",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "yetingk",
-     "topperc"
+     "Yeting Kuo",
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "wangpc-pp"
+     "Pengcheng Wang"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-12-26",
-     "author": "wangpc-pp",
+     "author": "Pengcheng Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/76395"
     }
@@ -622,19 +621,19 @@
     "author": "Pengcheng Wang",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "wangpc-pp"
+     "Pengcheng Wang"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2026-02-06",
-     "author": "wangpc-pp",
+     "author": "Pengcheng Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/180139"
     }
@@ -668,40 +667,40 @@
     "author": "WuXinlong",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "VincentWu"
+     "Wu Xinlong"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-09-19",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134176"
     },
     {
      "version": "v2",
      "date": "2022-09-25",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134176"
     },
     {
      "version": "v3",
      "date": "2022-09-27",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134176"
     },
     {
      "version": "v4",
      "date": "2022-11-22",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134176"
     }
@@ -735,19 +734,19 @@
     "author": "Wang Pengcheng",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "wangpc-pp"
+     "Pengcheng Wang"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-01-22",
-     "author": "wangpc-pp",
+     "author": "Pengcheng Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/78970"
     }
@@ -782,54 +781,54 @@
     "author": "Pengcheng Wang",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "wangpc-pp"
+     "Pengcheng Wang"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-01-04",
-     "author": "wangpc-pp",
+     "author": "Pengcheng Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/76893"
     },
     {
      "version": "v2",
      "date": "2024-01-19",
-     "author": "wangpc-pp",
+     "author": "Pengcheng Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/76893"
     },
     {
      "version": "v3",
      "date": "2024-04-11",
-     "author": "wangpc-pp",
+     "author": "Pengcheng Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/76893"
     },
     {
      "version": "v4",
      "date": "2024-05-30",
-     "author": "wangpc-pp",
+     "author": "Pengcheng Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/76893"
     },
     {
      "version": "v5",
      "date": "2024-06-05",
-     "author": "wangpc-pp",
+     "author": "Pengcheng Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/76893"
     },
     {
      "version": "v6",
      "date": "2024-06-11",
-     "author": "wangpc-pp",
+     "author": "Pengcheng Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/76893"
     }
@@ -865,20 +864,20 @@
      "ln8-8"
     ],
     "reviewedBy": [
-     "topperc",
-     "wangpc-pp"
+     "Craig Topper",
+     "Pengcheng Wang"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "JivanH"
+     "Jivan Hakobyan"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-12-12",
-     "author": "JivanH",
+     "author": "Jivan Hakobyan",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/75182"
     }
@@ -912,41 +911,41 @@
     "author": "Iris Shi",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "wangpc-pp",
-     "topperc"
+     "Pengcheng Wang",
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "IrisUntainted"
+     "Iris Shi"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2025-05-10",
-     "author": "IrisUntainted",
+     "author": "Iris Shi",
      "resends": 2,
      "href": "https://github.com/llvm/llvm-project/pull/139369"
     },
     {
      "version": "v2",
      "date": "2025-05-11",
-     "author": "IrisUntainted",
+     "author": "Iris Shi",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/139369"
     },
     {
      "version": "v3",
      "date": "2025-05-12",
-     "author": "IrisUntainted",
+     "author": "Iris Shi",
      "resends": 5,
      "href": "https://github.com/llvm/llvm-project/pull/139369"
     },
     {
      "version": "v4",
      "date": "2025-05-13",
-     "author": "IrisUntainted",
+     "author": "Iris Shi",
      "resends": 1,
      "href": "https://github.com/llvm/llvm-project/pull/139369"
     }
@@ -980,26 +979,26 @@
     "author": "Philip Reames",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "jrtc27"
+     "Jessica Clarke"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "reames"
+     "Philip Reames"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-02-13",
-     "author": "reames",
+     "author": "Philip Reames",
      "resends": 0,
      "href": "https://reviews.llvm.org/D143953"
     },
     {
      "version": "v2",
      "date": "2023-02-14",
-     "author": "reames",
+     "author": "Philip Reames",
      "resends": 1,
      "href": "https://reviews.llvm.org/D143953"
     }
@@ -1034,27 +1033,26 @@
     "author": "Craig Topper",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "asb"
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "reames",
-     "craig.topper"
+     "Craig Topper"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-02-16",
-     "author": "reames",
+     "author": "Craig Topper",
      "resends": 0,
      "href": "https://reviews.llvm.org/D144215"
     },
     {
      "version": "v2",
      "date": "2023-04-21",
-     "author": "craig.topper",
+     "author": "Craig Topper",
      "resends": 2,
      "href": "https://reviews.llvm.org/D144215"
     }
@@ -1090,41 +1088,40 @@
     "coDevelopedBy": [],
     "reviewedBy": [
      "t.p.northover",
-     "jyknight"
+     "James Y Knight"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Alex Bradbury",
-     "asb"
+     "Alex Bradbury"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2016-08-16",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D23561"
     },
     {
      "version": "v2",
      "date": "2016-08-26",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 1,
      "href": "https://reviews.llvm.org/D23561"
     },
     {
      "version": "v3",
      "date": "2016-10-08",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D23561"
     },
     {
      "version": "v4",
      "date": "2016-10-09",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D23561"
     }
@@ -1145,7 +1142,7 @@
     "sha": "26bb1b1dab8b",
     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
     "applied": "2022-01-15",
-    "committer": "eopXD"
+    "committer": "Yueh-Ting (eop) Chen"
    },
    "release": {
     "version": "14",
@@ -1155,92 +1152,92 @@
    "partial": false,
    "curated": false,
    "people": {
-    "author": "eopXD",
+    "author": "Yueh-Ting (eop) Chen",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "eopXD"
+     "Yueh-Ting (eop) Chen"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2021-08-25",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 2,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v2",
      "date": "2021-10-23",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 1,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v3",
      "date": "2021-10-27",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 8,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v4",
      "date": "2021-10-30",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 2,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v5",
      "date": "2021-11-01",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 0,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v6",
      "date": "2021-12-09",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 0,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v7",
      "date": "2021-12-13",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 0,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v8",
      "date": "2021-12-14",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 1,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v9",
      "date": "2021-12-15",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 0,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v10",
      "date": "2021-12-29",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 0,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v11",
      "date": "2022-01-14",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 1,
      "href": "https://reviews.llvm.org/D108694"
     }
@@ -1262,6 +1259,7 @@
     "Zvl4096b",
     "Zvl512b",
     "Zvl64b",
+    "Zvl65536b",
     "Zvl8192b"
    ],
    "ai": null
@@ -1271,7 +1269,7 @@
     "sha": "29f11e4fb704",
     "subject": "[RISCV] Bump vector crypto to v1.0 RC2",
     "applied": "2023-08-18",
-    "committer": "4vtomat"
+    "committer": "Brandon Wu"
    },
    "release": {
     "version": "18",
@@ -1281,29 +1279,29 @@
    "partial": false,
    "curated": true,
    "people": {
-    "author": "4vtomat",
+    "author": "Brandon Wu",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "4vtomat"
+     "Brandon Wu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-08-16",
-     "author": "4vtomat",
+     "author": "Brandon Wu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D158067"
     },
     {
      "version": "v2",
      "date": "2023-08-17",
-     "author": "4vtomat",
+     "author": "Brandon Wu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D158067"
     }
@@ -1337,40 +1335,40 @@
     "author": "Alex Bradbury",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "reames"
+     "Philip Reames"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "asb"
+     "Alex Bradbury"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-04-26",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D149248"
     },
     {
      "version": "v2",
      "date": "2023-05-17",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D149248"
     },
     {
      "version": "v3",
      "date": "2023-06-14",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D149248"
     },
     {
      "version": "v4",
      "date": "2023-06-28",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D149248"
     }
@@ -1404,26 +1402,26 @@
     "author": "Shao-Ce SUN",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "wangpc-pp"
+     "Pengcheng Wang"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "sunshaoce"
+     "Shaoce SUN"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-12-23",
-     "author": "sunshaoce",
+     "author": "Shaoce SUN",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/120936"
     },
     {
      "version": "v2",
      "date": "2025-01-03",
-     "author": "sunshaoce",
+     "author": "Shaoce SUN",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/120936"
     }
@@ -1458,19 +1456,19 @@
     "author": "Craig Topper",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "asb"
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "topperc"
+     "Craig Topper"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-02-05",
-     "author": "topperc",
+     "author": "Craig Topper",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/80747"
     }
@@ -1504,26 +1502,26 @@
     "author": "Monad",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "YanWQ-monad"
+     "Monad"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-05-31",
-     "author": "YanWQ-monad",
+     "author": "Monad",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/93952"
     },
     {
      "version": "v2",
      "date": "2024-06-12",
-     "author": "YanWQ-monad",
+     "author": "Monad",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/93952"
     }
@@ -1558,19 +1556,19 @@
     "author": "Monad",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "YanWQ-monad"
+     "Monad"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-06-11",
-     "author": "YanWQ-monad",
+     "author": "Monad",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/95163"
     }
@@ -1605,7 +1603,7 @@
     "author": "ksyx",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -1693,19 +1691,19 @@
     "author": "Alex Bradbury",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "wangpc-pp"
+     "Pengcheng Wang"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "asb"
+     "Alex Bradbury"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-10-27",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/113820"
     }
@@ -1739,26 +1737,26 @@
     "author": "Alex Bradbury",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "reames"
+     "Philip Reames"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "asb"
+     "Alex Bradbury"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-04-05",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 1,
      "href": "https://reviews.llvm.org/D147610"
     },
     {
      "version": "v2",
      "date": "2023-04-12",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D147610"
     }
@@ -1792,47 +1790,47 @@
     "author": "Yeting Kuo",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "yetingk"
+     "Yeting Kuo"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-09-12",
-     "author": "yetingk",
+     "author": "Yeting Kuo",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/66043"
     },
     {
      "version": "v2",
      "date": "2023-12-12",
-     "author": "yetingk",
+     "author": "Yeting Kuo",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/66043"
     },
     {
      "version": "v3",
      "date": "2023-12-13",
-     "author": "yetingk",
+     "author": "Yeting Kuo",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/66043"
     },
     {
      "version": "v4",
      "date": "2023-12-26",
-     "author": "yetingk",
+     "author": "Yeting Kuo",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/66043"
     },
     {
      "version": "v5",
      "date": "2023-12-28",
-     "author": "yetingk",
+     "author": "Yeting Kuo",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/66043"
     }
@@ -1868,70 +1866,70 @@
      "Craig Topper"
     ],
     "reviewedBy": [
-     "craig.topper",
-     "luismarques"
+     "Craig Topper",
+     "Luís Marques"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "VincentWu",
-     "craig.topper"
+     "Wu Xinlong",
+     "Craig Topper"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-08-03",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D131141"
     },
     {
      "version": "v2",
      "date": "2022-08-22",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D131141"
     },
     {
      "version": "v3",
      "date": "2022-08-23",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D131141"
     },
     {
      "version": "v4",
      "date": "2022-08-28",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 2,
      "href": "https://reviews.llvm.org/D131141"
     },
     {
      "version": "v5",
      "date": "2022-08-29",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D131141"
     },
     {
      "version": "v6",
      "date": "2022-09-27",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D131141"
     },
     {
      "version": "v7",
      "date": "2023-01-25",
-     "author": "craig.topper",
+     "author": "Craig Topper",
      "resends": 8,
      "href": "https://reviews.llvm.org/D131141"
     },
     {
      "version": "v8",
      "date": "2023-01-26",
-     "author": "craig.topper",
+     "author": "Craig Topper",
      "resends": 2,
      "href": "https://reviews.llvm.org/D131141"
     }
@@ -1965,19 +1963,19 @@
     "author": "Craig Topper",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "asb"
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "topperc"
+     "Craig Topper"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-05-02",
-     "author": "topperc",
+     "author": "Craig Topper",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/90818"
     }
@@ -2011,8 +2009,8 @@
     "author": "dong-miao",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc",
-     "lenary"
+     "Craig Topper",
+     "Sam Elliott"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -2059,28 +2057,28 @@
     "author": "Mingzhu Yan",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc",
-     "lenary",
-     "wangpc-pp"
+     "Craig Topper",
+     "Sam Elliott",
+     "Pengcheng Wang"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "trdthg"
+     "Mingzhu Yan"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2025-03-21",
-     "author": "trdthg",
+     "author": "Mingzhu Yan",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/132321"
     },
     {
      "version": "v2",
      "date": "2025-11-27",
-     "author": "trdthg",
+     "author": "Mingzhu Yan",
      "resends": 1,
      "href": "https://github.com/llvm/llvm-project/pull/132321"
     }
@@ -2114,19 +2112,19 @@
     "author": "Brandon Wu",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "4vtomat"
+     "Brandon Wu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-11-10",
-     "author": "4vtomat",
+     "author": "Brandon Wu",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/115657"
     }
@@ -2160,34 +2158,34 @@
     "author": "Craig Topper",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "frasercrmck",
-     "asb"
+     "Fraser Cormack",
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "craig.topper"
+     "Craig Topper"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2021-01-13",
-     "author": "craig.topper",
+     "author": "Craig Topper",
      "resends": 0,
      "href": "https://reviews.llvm.org/D94617"
     },
     {
      "version": "v2",
      "date": "2021-01-20",
-     "author": "craig.topper",
+     "author": "Craig Topper",
      "resends": 0,
      "href": "https://reviews.llvm.org/D94617"
     },
     {
      "version": "v3",
      "date": "2021-01-21",
-     "author": "craig.topper",
+     "author": "Craig Topper",
      "resends": 0,
      "href": "https://reviews.llvm.org/D94617"
     }
@@ -2221,40 +2219,40 @@
     "author": "Alex Bradbury",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "kito-cheng"
+     "Kito Cheng"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "asb"
+     "Alex Bradbury"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-01-16",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D117432"
     },
     {
      "version": "v2",
      "date": "2022-01-27",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D117432"
     },
     {
      "version": "v3",
      "date": "2022-02-07",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D117432"
     },
     {
      "version": "v4",
      "date": "2022-03-15",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D117432"
     }
@@ -2289,54 +2287,54 @@
     "author": "WuXinlong",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "VincentWu"
+     "Wu Xinlong"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-07-19",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D130141"
     },
     {
      "version": "v2",
      "date": "2022-07-20",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D130141"
     },
     {
      "version": "v3",
      "date": "2022-07-25",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D130141"
     },
     {
      "version": "v4",
      "date": "2022-07-29",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D130141"
     },
     {
      "version": "v5",
      "date": "2022-07-30",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D130141"
     },
     {
      "version": "v6",
      "date": "2022-08-15",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D130141"
     }
@@ -2370,33 +2368,33 @@
     "author": "Min-Yih Hsu",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "mshockwave"
+     "Min-Yih Hsu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-01-17",
-     "author": "mshockwave",
+     "author": "Min-Yih Hsu",
      "resends": 1,
      "href": "https://github.com/llvm/llvm-project/pull/78489"
     },
     {
      "version": "v2",
      "date": "2024-01-18",
-     "author": "mshockwave",
+     "author": "Min-Yih Hsu",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/78489"
     },
     {
      "version": "v3",
      "date": "2024-01-19",
-     "author": "mshockwave",
+     "author": "Min-Yih Hsu",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/78489"
     }
@@ -2430,20 +2428,20 @@
     "author": "Ying Chen",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc",
-     "wangpc-pp"
+     "Craig Topper",
+     "Pengcheng Wang"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "punkyc"
+     "Ying Chen"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2025-05-27",
-     "author": "punkyc",
+     "author": "Ying Chen",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/141572"
     }
@@ -2477,26 +2475,26 @@
     "author": "Craig Topper",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "preames"
+     "Philip Reames"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "topperc"
+     "Craig Topper"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-01-25",
-     "author": "topperc",
+     "author": "Craig Topper",
      "resends": 1,
      "href": "https://github.com/llvm/llvm-project/pull/79399"
     },
     {
      "version": "v2",
      "date": "2024-02-01",
-     "author": "topperc",
+     "author": "Craig Topper",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/79399"
     }
@@ -2546,61 +2544,61 @@
     "author": "Shao-Ce SUN",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "asb"
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "achieveartificialintelligence"
+     "Shao-Ce SUN"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2021-10-14",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 1,
      "href": "https://reviews.llvm.org/D111866"
     },
     {
      "version": "v2",
      "date": "2021-10-18",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D111866"
     },
     {
      "version": "v3",
      "date": "2021-10-25",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D111866"
     },
     {
      "version": "v4",
      "date": "2021-10-28",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D111866"
     },
     {
      "version": "v5",
      "date": "2021-11-02",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D111866"
     },
     {
      "version": "v6",
      "date": "2021-11-04",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D111866"
     },
     {
      "version": "v7",
      "date": "2021-11-05",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D111866"
     }
@@ -2634,104 +2632,103 @@
     "author": "Hsiangkai Wang",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "asb"
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Hsiangkai Wang",
-     "HsiangKai"
+     "Hsiangkai Wang"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2019-11-18",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 0,
      "href": "https://reviews.llvm.org/D69987"
     },
     {
      "version": "v2",
      "date": "2020-02-02",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 0,
      "href": "https://reviews.llvm.org/D69987"
     },
     {
      "version": "v3",
      "date": "2020-02-06",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 0,
      "href": "https://reviews.llvm.org/D69987"
     },
     {
      "version": "v4",
      "date": "2020-02-19",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 5,
      "href": "https://reviews.llvm.org/D69987"
     },
     {
      "version": "v5",
      "date": "2020-03-10",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 0,
      "href": "https://reviews.llvm.org/D69987"
     },
     {
      "version": "v6",
      "date": "2020-03-11",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 0,
      "href": "https://reviews.llvm.org/D69987"
     },
     {
      "version": "v7",
      "date": "2020-04-02",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 1,
      "href": "https://reviews.llvm.org/D69987"
     },
     {
      "version": "v8",
      "date": "2020-04-18",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 0,
      "href": "https://reviews.llvm.org/D69987"
     },
     {
      "version": "v9",
      "date": "2020-04-23",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 1,
      "href": "https://reviews.llvm.org/D69987"
     },
     {
      "version": "v10",
      "date": "2020-05-07",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 0,
      "href": "https://reviews.llvm.org/D69987"
     },
     {
      "version": "v11",
      "date": "2020-05-19",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 0,
      "href": "https://reviews.llvm.org/D69987"
     },
     {
      "version": "v12",
      "date": "2020-05-28",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 1,
      "href": "https://reviews.llvm.org/D69987"
     },
     {
      "version": "v13",
      "date": "2020-06-04",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 2,
      "href": "https://reviews.llvm.org/D69987"
     }
@@ -2765,110 +2762,110 @@
     "author": "WuXinlong",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "VincentWu"
+     "Wu Xinlong"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-08-28",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v2",
      "date": "2022-08-29",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v3",
      "date": "2022-09-12",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v4",
      "date": "2022-09-27",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v5",
      "date": "2023-02-13",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v6",
      "date": "2023-04-03",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v7",
      "date": "2023-04-22",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v8",
      "date": "2023-04-24",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v9",
      "date": "2023-04-25",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v10",
      "date": "2023-04-27",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v11",
      "date": "2023-05-02",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v12",
      "date": "2023-05-04",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v13",
      "date": "2023-05-06",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v14",
      "date": "2023-05-07",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D132819"
     }
@@ -2902,7 +2899,7 @@
     "author": "SForeKeeper",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -2969,27 +2966,27 @@
     "author": "Shao-Ce SUN",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "kito-cheng"
+     "Kito Cheng"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "achieveartificialintelligence",
-     "sunshaoce"
+     "Shao-Ce SUN",
+     "Shaoce SUN"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-03-15",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 2,
      "href": "https://reviews.llvm.org/D121670"
     },
     {
      "version": "v2",
      "date": "2022-06-20",
-     "author": "sunshaoce",
+     "author": "Shaoce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D121670"
     }
@@ -3023,27 +3020,27 @@
     "author": "Jim Lin",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc",
-     "wangpc-pp"
+     "Craig Topper",
+     "Pengcheng Wang"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "tclin914"
+     "Jim Lin"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2025-07-29",
-     "author": "tclin914",
+     "author": "Jim Lin",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/151106"
     },
     {
      "version": "v2",
      "date": "2025-08-28",
-     "author": "tclin914",
+     "author": "Jim Lin",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/151106"
     }
@@ -3064,7 +3061,7 @@
     "sha": "74c1fa60b5f5",
     "subject": "[RISCV] Add Smaia and Ssaia extensions support",
     "applied": "2023-05-02",
-    "committer": "4vtomat"
+    "committer": "Brandon Wu"
    },
    "release": {
     "version": "17",
@@ -3074,29 +3071,29 @@
    "partial": false,
    "curated": false,
    "people": {
-    "author": "4vtomat",
+    "author": "Brandon Wu",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "kito-cheng"
+     "Kito Cheng"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "4vtomat"
+     "Brandon Wu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-04-11",
-     "author": "4vtomat",
+     "author": "Brandon Wu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D148066"
     },
     {
      "version": "v2",
      "date": "2023-04-23",
-     "author": "4vtomat",
+     "author": "Brandon Wu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D148066"
     }
@@ -3131,61 +3128,61 @@
     "author": "Jianjian GUAN",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "michaelmaitland"
+     "Michael Maitland"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "jacquesguan"
+     "Jianjian GUAN"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-05-25",
-     "author": "jacquesguan",
+     "author": "Jianjian GUAN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D151414"
     },
     {
      "version": "v2",
      "date": "2023-05-31",
-     "author": "jacquesguan",
+     "author": "Jianjian GUAN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D151414"
     },
     {
      "version": "v3",
      "date": "2023-06-14",
-     "author": "jacquesguan",
+     "author": "Jianjian GUAN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D151414"
     },
     {
      "version": "v4",
      "date": "2023-07-27",
-     "author": "jacquesguan",
+     "author": "Jianjian GUAN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D151414"
     },
     {
      "version": "v5",
      "date": "2023-08-01",
-     "author": "jacquesguan",
+     "author": "Jianjian GUAN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D151414"
     },
     {
      "version": "v6",
      "date": "2023-08-14",
-     "author": "jacquesguan",
+     "author": "Jianjian GUAN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D151414"
     },
     {
      "version": "v7",
      "date": "2023-08-22",
-     "author": "jacquesguan",
+     "author": "Jianjian GUAN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D151414"
     }
@@ -3219,7 +3216,7 @@
     "author": "dong-miao",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "wangpc-pp"
+     "Pengcheng Wang"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -3265,26 +3262,26 @@
     "author": "Alex Bradbury",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "reames"
+     "Philip Reames"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "asb"
+     "Alex Bradbury"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2017-11-10",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D39895"
     },
     {
      "version": "v2",
      "date": "2017-11-21",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D39895"
     }
@@ -3318,40 +3315,40 @@
     "author": "Alex Bradbury",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "kito-cheng"
+     "Kito Cheng"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "asb"
+     "Alex Bradbury"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-01-16",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D117433"
     },
     {
      "version": "v2",
      "date": "2022-01-27",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D117433"
     },
     {
      "version": "v3",
      "date": "2022-02-07",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D117433"
     },
     {
      "version": "v4",
      "date": "2022-03-15",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D117433"
     }
@@ -3385,26 +3382,26 @@
     "author": "Piyou Chen",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "reames"
+     "Philip Reames"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "BeMg"
+     "Piyou Chen"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-10-23",
-     "author": "BeMg",
+     "author": "Piyou Chen",
      "resends": 2,
      "href": "https://reviews.llvm.org/D136571"
     },
     {
      "version": "v2",
      "date": "2022-10-25",
-     "author": "BeMg",
+     "author": "Piyou Chen",
      "resends": 2,
      "href": "https://reviews.llvm.org/D136571"
     }
@@ -3438,33 +3435,33 @@
     "author": "Wu Xinlong",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "VincentWu"
+     "Wu Xinlong"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-01-18",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D117640"
     },
     {
      "version": "v2",
      "date": "2022-01-19",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D117640"
     },
     {
      "version": "v3",
      "date": "2022-01-20",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D117640"
     }
@@ -3498,40 +3495,40 @@
     "author": "Yeting Kuo",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "fakepaper56"
+     "Yeting Kuo"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-08-07",
-     "author": "fakepaper56",
+     "author": "Yeting Kuo",
      "resends": 0,
      "href": "https://reviews.llvm.org/D157362"
     },
     {
      "version": "v2",
      "date": "2023-08-08",
-     "author": "fakepaper56",
+     "author": "Yeting Kuo",
      "resends": 0,
      "href": "https://reviews.llvm.org/D157362"
     },
     {
      "version": "v3",
      "date": "2023-08-10",
-     "author": "fakepaper56",
+     "author": "Yeting Kuo",
      "resends": 0,
      "href": "https://reviews.llvm.org/D157362"
     },
     {
      "version": "v4",
      "date": "2023-08-14",
-     "author": "fakepaper56",
+     "author": "Yeting Kuo",
      "resends": 0,
      "href": "https://reviews.llvm.org/D157362"
     }
@@ -3565,33 +3562,33 @@
     "author": "Luke Lau",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "asb"
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "lukel97"
+     "Luke Lau"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-01-09",
-     "author": "lukel97",
+     "author": "Luke Lau",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/77458"
     },
     {
      "version": "v2",
      "date": "2024-01-11",
-     "author": "lukel97",
+     "author": "Luke Lau",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/77458"
     },
     {
      "version": "v3",
      "date": "2024-01-18",
-     "author": "lukel97",
+     "author": "Luke Lau",
      "resends": 1,
      "href": "https://github.com/llvm/llvm-project/pull/77458"
     }
@@ -3631,7 +3628,7 @@
     "author": "realqhc",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -3677,19 +3674,19 @@
     "author": "Yingwei Zheng",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "dtcxzyw"
+     "Yingwei Zheng"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-01-30",
-     "author": "dtcxzyw",
+     "author": "Yingwei Zheng",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/80005"
     }
@@ -3723,20 +3720,20 @@
     "author": "Liao Chunyu",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "lenary",
-     "wangpc-pp"
+     "Sam Elliott",
+     "Pengcheng Wang"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "ChunyuLiao"
+     "Liao Chunyu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2026-05-08",
-     "author": "ChunyuLiao",
+     "author": "Liao Chunyu",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/196459"
     }
@@ -3757,7 +3754,7 @@
     "sha": "8eae99dfe541",
     "subject": "[RISCV] Add the zve extension according to the v1.0 spec",
     "applied": "2022-01-20",
-    "committer": "eopXD"
+    "committer": "Yueh-Ting (eop) Chen"
    },
    "release": {
     "version": "14",
@@ -3767,92 +3764,92 @@
    "partial": false,
    "curated": false,
    "people": {
-    "author": "eopXD",
+    "author": "Yueh-Ting (eop) Chen",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "eopXD"
+     "Yueh-Ting (eop) Chen"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2021-10-27",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 8,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v2",
      "date": "2021-10-30",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 0,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v3",
      "date": "2021-11-01",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 2,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v4",
      "date": "2021-11-03",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 0,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v5",
      "date": "2021-11-04",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 0,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v6",
      "date": "2021-11-06",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 2,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v7",
      "date": "2022-01-15",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 4,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v8",
      "date": "2022-01-16",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 2,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v9",
      "date": "2022-01-17",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 0,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v10",
      "date": "2022-01-18",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 1,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v11",
      "date": "2022-01-19",
-     "author": "eopXD",
+     "author": "Yueh-Ting (eop) Chen",
      "resends": 3,
      "href": "https://reviews.llvm.org/D112408"
     }
@@ -3877,7 +3874,7 @@
     "sha": "9795aa042a84",
     "subject": "[RISCV] Support vector crypto extension ISA string and assembly",
     "applied": "2023-03-25",
-    "committer": "4vtomat"
+    "committer": "Brandon Wu"
    },
    "release": {
     "version": "17",
@@ -3887,57 +3884,57 @@
    "partial": false,
    "curated": false,
    "people": {
-    "author": "4vtomat",
+    "author": "Brandon Wu",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "4vtomat"
+     "Brandon Wu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-01-13",
-     "author": "4vtomat",
+     "author": "Brandon Wu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141672"
     },
     {
      "version": "v2",
      "date": "2023-01-31",
-     "author": "4vtomat",
+     "author": "Brandon Wu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141672"
     },
     {
      "version": "v3",
      "date": "2023-02-16",
-     "author": "4vtomat",
+     "author": "Brandon Wu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141672"
     },
     {
      "version": "v4",
      "date": "2023-03-09",
-     "author": "4vtomat",
+     "author": "Brandon Wu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141672"
     },
     {
      "version": "v5",
      "date": "2023-03-14",
-     "author": "4vtomat",
+     "author": "Brandon Wu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141672"
     },
     {
      "version": "v6",
      "date": "2023-03-21",
-     "author": "4vtomat",
+     "author": "Brandon Wu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141672"
     }
@@ -3949,7 +3946,6 @@
    "earlier": [],
    "firstPatch": "2023-01-13",
    "adds": [
-    "Zvkb",
     "Zvkg",
     "Zvkn",
     "Zvkned",
@@ -3981,8 +3977,8 @@
      "Tie"
     ],
     "reviewedBy": [
-     "lenary",
-     "wangpc-pp"
+     "Sam Elliott",
+     "Pengcheng Wang"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -4035,26 +4031,26 @@
     "author": "Liao Chunyu",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "ChunyuLiao"
+     "Liao Chunyu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2025-04-21",
-     "author": "ChunyuLiao",
+     "author": "Liao Chunyu",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/136556"
     },
     {
      "version": "v2",
      "date": "2025-04-22",
-     "author": "ChunyuLiao",
+     "author": "Liao Chunyu",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/136556"
     }
@@ -4088,76 +4084,76 @@
     "author": "WuXinlong",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "kito-cheng",
-     "craig.topper"
+     "Kito Cheng",
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "VincentWu"
+     "Wu Xinlong"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-09-14",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v2",
      "date": "2022-09-26",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v3",
      "date": "2022-10-22",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v4",
      "date": "2023-02-14",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v5",
      "date": "2023-04-03",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v6",
      "date": "2023-04-22",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v7",
      "date": "2023-04-25",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v8",
      "date": "2023-04-26",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v9",
      "date": "2023-05-02",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133863"
     }
@@ -4191,47 +4187,47 @@
     "author": "Alex Bradbury",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "asb"
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "shiva0217"
+     "Alex Bradbury"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2017-11-13",
-     "author": "shiva0217",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D40001"
     },
     {
      "version": "v2",
      "date": "2017-11-15",
-     "author": "shiva0217",
+     "author": "Alex Bradbury",
      "resends": 1,
      "href": "https://reviews.llvm.org/D40001"
     },
     {
      "version": "v3",
      "date": "2017-11-19",
-     "author": "shiva0217",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D40001"
     },
     {
      "version": "v4",
      "date": "2017-11-22",
-     "author": "shiva0217",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D40001"
     },
     {
      "version": "v5",
      "date": "2017-11-26",
-     "author": "shiva0217",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D40001"
     }
@@ -4265,34 +4261,34 @@
     "author": "Alex Bradbury",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper",
-     "reames"
+     "Craig Topper",
+     "Philip Reames"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "asb"
+     "Alex Bradbury"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-04-05",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 1,
      "href": "https://reviews.llvm.org/D147612"
     },
     {
      "version": "v2",
      "date": "2023-04-12",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D147612"
     },
     {
      "version": "v3",
      "date": "2023-05-17",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D147612"
     }
@@ -4326,26 +4322,26 @@
     "author": "Philip Reames",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "asb"
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "reames"
+     "Philip Reames"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-09-02",
-     "author": "reames",
+     "author": "Philip Reames",
      "resends": 1,
      "href": "https://reviews.llvm.org/D133239"
     },
     {
      "version": "v2",
      "date": "2022-09-06",
-     "author": "reames",
+     "author": "Philip Reames",
      "resends": 1,
      "href": "https://reviews.llvm.org/D133239"
     }
@@ -4379,50 +4375,50 @@
     "author": "Boyao Wang",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "lenary",
-     "wangpc-pp",
-     "topperc",
-     "arichardson"
+     "Sam Elliott",
+     "Pengcheng Wang",
+     "Craig Topper",
+     "Alexander Richardson"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "BoyaoWang430"
+     "Boyao Wang"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2025-02-17",
-     "author": "BoyaoWang430",
+     "author": "Boyao Wang",
      "resends": 3,
      "href": "https://github.com/llvm/llvm-project/pull/127463"
     },
     {
      "version": "v2",
      "date": "2025-02-18",
-     "author": "BoyaoWang430",
+     "author": "Boyao Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/127463"
     },
     {
      "version": "v3",
      "date": "2025-06-24",
-     "author": "BoyaoWang430",
+     "author": "Boyao Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/127463"
     },
     {
      "version": "v4",
      "date": "2025-06-25",
-     "author": "BoyaoWang430",
+     "author": "Boyao Wang",
      "resends": 3,
      "href": "https://github.com/llvm/llvm-project/pull/127463"
     },
     {
      "version": "v5",
      "date": "2025-07-03",
-     "author": "BoyaoWang430",
+     "author": "Boyao Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/127463"
     }
@@ -4456,28 +4452,28 @@
     "author": "Pengcheng Wang",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "michaelmaitland",
-     "topperc",
-     "dtcxzyw"
+     "Michael Maitland",
+     "Craig Topper",
+     "Yingwei Zheng"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "wangpc-pp"
+     "Pengcheng Wang"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-08-14",
-     "author": "wangpc-pp",
+     "author": "Pengcheng Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/103709"
     },
     {
      "version": "v2",
      "date": "2024-08-19",
-     "author": "wangpc-pp",
+     "author": "Pengcheng Wang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/103709"
     }
@@ -4512,21 +4508,21 @@
     "author": "Jesse Huang",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "topperc",
-     "kito-cheng",
-     "wangpc-pp"
+     "Craig Topper",
+     "Kito Cheng",
+     "Pengcheng Wang"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "jaidTw"
+     "Jesse Huang"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-04-12",
-     "author": "jaidTw",
+     "author": "Jesse Huang",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/88474"
     }
@@ -4560,34 +4556,34 @@
     "author": "Alex Bradbury",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper",
-     "reames"
+     "Craig Topper",
+     "Philip Reames"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "asb"
+     "Alex Bradbury"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-04-05",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 1,
      "href": "https://reviews.llvm.org/D147611"
     },
     {
      "version": "v2",
      "date": "2023-04-12",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D147611"
     },
     {
      "version": "v3",
      "date": "2023-05-17",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D147611"
     }
@@ -4621,26 +4617,26 @@
     "author": "Craig Topper",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "kito-cheng"
+     "Kito Cheng"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "craig.topper"
+     "Craig Topper"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-03-09",
-     "author": "craig.topper",
+     "author": "Craig Topper",
      "resends": 0,
      "href": "https://reviews.llvm.org/D121345"
     },
     {
      "version": "v2",
      "date": "2022-03-14",
-     "author": "craig.topper",
+     "author": "Craig Topper",
      "resends": 0,
      "href": "https://reviews.llvm.org/D121345"
     }
@@ -4674,19 +4670,19 @@
     "author": "Yeting Kuo",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "kito-cheng"
+     "Kito Cheng"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "fakepaper56"
+     "Yeting Kuo"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-12-27",
-     "author": "fakepaper56",
+     "author": "Yeting Kuo",
      "resends": 2,
      "href": "https://reviews.llvm.org/D140692"
     }
@@ -4720,76 +4716,76 @@
     "author": "Jun Sha (Joshua)",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper",
-     "asb"
+     "Craig Topper",
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "joshua-arch1"
+     "Jun Sha (Joshua)"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-01-17",
-     "author": "joshua-arch1",
+     "author": "Jun Sha (Joshua)",
      "resends": 1,
      "href": "https://reviews.llvm.org/D141984"
     },
     {
      "version": "v2",
      "date": "2023-01-28",
-     "author": "joshua-arch1",
+     "author": "Jun Sha (Joshua)",
      "resends": 2,
      "href": "https://reviews.llvm.org/D141984"
     },
     {
      "version": "v3",
      "date": "2023-01-29",
-     "author": "joshua-arch1",
+     "author": "Jun Sha (Joshua)",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141984"
     },
     {
      "version": "v4",
      "date": "2023-01-30",
-     "author": "joshua-arch1",
+     "author": "Jun Sha (Joshua)",
      "resends": 1,
      "href": "https://reviews.llvm.org/D141984"
     },
     {
      "version": "v5",
      "date": "2023-01-31",
-     "author": "joshua-arch1",
+     "author": "Jun Sha (Joshua)",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141984"
     },
     {
      "version": "v6",
      "date": "2023-02-02",
-     "author": "joshua-arch1",
+     "author": "Jun Sha (Joshua)",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141984"
     },
     {
      "version": "v7",
      "date": "2023-02-06",
-     "author": "joshua-arch1",
+     "author": "Jun Sha (Joshua)",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141984"
     },
     {
      "version": "v8",
      "date": "2023-02-08",
-     "author": "joshua-arch1",
+     "author": "Jun Sha (Joshua)",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141984"
     },
     {
      "version": "v9",
      "date": "2023-02-09",
-     "author": "joshua-arch1",
+     "author": "Jun Sha (Joshua)",
      "resends": 1,
      "href": "https://reviews.llvm.org/D141984"
     }
@@ -4823,8 +4819,8 @@
     "author": "T-Tie",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "dtcxzyw",
-     "topperc"
+     "Yingwei Zheng",
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -4878,48 +4874,48 @@
     "author": "Job Noorman",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "kito-cheng",
-     "asb"
+     "Kito Cheng",
+     "Alex Bradbury"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "jobnoorman"
+     "Job Noorman"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-02-08",
-     "author": "jobnoorman",
+     "author": "Job Noorman",
      "resends": 1,
      "href": "https://reviews.llvm.org/D143570"
     },
     {
      "version": "v2",
      "date": "2023-02-09",
-     "author": "jobnoorman",
+     "author": "Job Noorman",
      "resends": 1,
      "href": "https://reviews.llvm.org/D143570"
     },
     {
      "version": "v3",
      "date": "2023-02-20",
-     "author": "jobnoorman",
+     "author": "Job Noorman",
      "resends": 1,
      "href": "https://reviews.llvm.org/D143570"
     },
     {
      "version": "v4",
      "date": "2023-03-08",
-     "author": "jobnoorman",
+     "author": "Job Noorman",
      "resends": 0,
      "href": "https://reviews.llvm.org/D143570"
     },
     {
      "version": "v5",
      "date": "2023-03-23",
-     "author": "jobnoorman",
+     "author": "Job Noorman",
      "resends": 2,
      "href": "https://reviews.llvm.org/D143570"
     }
@@ -4953,19 +4949,19 @@
     "author": "Eric Gouriou",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "4vtomat"
+     "Brandon Wu"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "ego"
+     "Eric Gouriou"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-06-04",
-     "author": "ego",
+     "author": "Eric Gouriou",
      "resends": 0,
      "href": "https://reviews.llvm.org/D152117"
     }
@@ -5000,41 +4996,41 @@
     "author": "Eric Gouriou",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "asb",
-     "4vtomat"
+     "Alex Bradbury",
+     "Brandon Wu"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "ego"
+     "Eric Gouriou"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-04-16",
-     "author": "ego",
+     "author": "Eric Gouriou",
      "resends": 0,
      "href": "https://reviews.llvm.org/D148483"
     },
     {
      "version": "v2",
      "date": "2023-04-18",
-     "author": "ego",
+     "author": "Eric Gouriou",
      "resends": 1,
      "href": "https://reviews.llvm.org/D148483"
     },
     {
      "version": "v3",
      "date": "2023-04-19",
-     "author": "ego",
+     "author": "Eric Gouriou",
      "resends": 0,
      "href": "https://reviews.llvm.org/D148483"
     },
     {
      "version": "v4",
      "date": "2023-04-20",
-     "author": "ego",
+     "author": "Eric Gouriou",
      "resends": 1,
      "href": "https://reviews.llvm.org/D148483"
     }
@@ -5072,19 +5068,19 @@
     "author": "Alex Bradbury",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "asb"
+     "Alex Bradbury"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-03-27",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D146946"
     }
@@ -5121,14 +5117,14 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "asb"
+     "Alex Bradbury"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2019-03-17",
-     "author": "asb",
+     "author": "Alex Bradbury",
      "resends": 0,
      "href": "https://reviews.llvm.org/D59470"
     }
@@ -5165,33 +5161,33 @@
      "Philip Reames"
     ],
     "reviewedBy": [
-     "topperc"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "mehnadnerd"
+     "Brendan Sweeney"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-01-29",
-     "author": "mehnadnerd",
+     "author": "Brendan Sweeney",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/79911"
     },
     {
      "version": "v2",
      "date": "2024-01-30",
-     "author": "mehnadnerd",
+     "author": "Brendan Sweeney",
      "resends": 3,
      "href": "https://github.com/llvm/llvm-project/pull/79911"
     },
     {
      "version": "v3",
      "date": "2024-01-31",
-     "author": "mehnadnerd",
+     "author": "Brendan Sweeney",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/79911"
     }
@@ -5225,133 +5221,132 @@
     "author": "Wu Xinlong",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
      "Wu Xinlong",
-     "VincentWu",
-     "achieveartificialintelligence"
+     "Shao-Ce SUN"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2021-03-07",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v2",
      "date": "2021-03-08",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v3",
      "date": "2021-03-12",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v4",
      "date": "2021-03-13",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 2,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v5",
      "date": "2021-04-04",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v6",
      "date": "2021-04-14",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v7",
      "date": "2021-04-15",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v8",
      "date": "2021-05-09",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v9",
      "date": "2021-05-12",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v10",
      "date": "2021-09-11",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v11",
      "date": "2021-10-18",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v12",
      "date": "2021-10-19",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v13",
      "date": "2021-11-21",
-     "author": "achieveartificialintelligence",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v14",
      "date": "2022-01-04",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v15",
      "date": "2022-01-18",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 2,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v16",
      "date": "2022-01-21",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 2,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v17",
      "date": "2022-01-23",
-     "author": "VincentWu",
+     "author": "Wu Xinlong",
      "resends": 1,
      "href": "https://reviews.llvm.org/D98136"
     }
@@ -5394,27 +5389,27 @@
     "author": "Jim Lin",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "lenary",
-     "topperc"
+     "Sam Elliott",
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "tclin914"
+     "Jim Lin"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2025-09-05",
-     "author": "tclin914",
+     "author": "Jim Lin",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/157014"
     },
     {
      "version": "v2",
      "date": "2025-09-19",
-     "author": "tclin914",
+     "author": "Jim Lin",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/157014"
     }
@@ -5448,19 +5443,19 @@
     "author": "Alex Fan",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper"
+     "Craig Topper"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "alexfanqi"
+     "Alex Fan"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-01-21",
-     "author": "alexfanqi",
+     "author": "Alex Fan",
      "resends": 1,
      "href": "https://reviews.llvm.org/D117874"
     }
@@ -5496,7 +5491,7 @@
      "Sam Elliott"
     ],
     "reviewedBy": [
-     "lenary"
+     "Sam Elliott"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -5545,28 +5540,28 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "reames"
+     "Philip Reames"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-09-07",
-     "author": "reames",
+     "author": "Philip Reames",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133443"
     },
     {
      "version": "v2",
      "date": "2022-09-15",
-     "author": "reames",
+     "author": "Philip Reames",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133443"
     },
     {
      "version": "v3",
      "date": "2022-09-19",
-     "author": "reames",
+     "author": "Philip Reames",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133443"
     }
@@ -5600,40 +5595,40 @@
     "author": "Kito Cheng",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "reames"
+     "Philip Reames"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "kito-cheng"
+     "Kito Cheng"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-10-26",
-     "author": "kito-cheng",
+     "author": "Kito Cheng",
      "resends": 0,
      "href": "https://reviews.llvm.org/D136817"
     },
     {
      "version": "v2",
      "date": "2022-10-27",
-     "author": "kito-cheng",
+     "author": "Kito Cheng",
      "resends": 0,
      "href": "https://reviews.llvm.org/D136817"
     },
     {
      "version": "v3",
      "date": "2022-10-28",
-     "author": "kito-cheng",
+     "author": "Kito Cheng",
      "resends": 0,
      "href": "https://reviews.llvm.org/D136817"
     },
     {
      "version": "v4",
      "date": "2022-12-27",
-     "author": "kito-cheng",
+     "author": "Kito Cheng",
      "resends": 0,
      "href": "https://reviews.llvm.org/D136817"
     }
@@ -5669,20 +5664,20 @@
      "Jesse Huang"
     ],
     "reviewedBy": [
-     "topperc",
-     "lenary"
+     "Craig Topper",
+     "Sam Elliott"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "4vtomat"
+     "Brandon Wu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2025-11-04",
-     "author": "4vtomat",
+     "author": "Brandon Wu",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/166322"
     }
@@ -5716,76 +5711,76 @@
     "author": "Hsiangkai Wang",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "craig.topper",
-     "jrtc27"
+     "Craig Topper",
+     "Jessica Clarke"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "HsiangKai"
+     "Hsiangkai Wang"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2020-11-03",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 0,
      "href": "https://reviews.llvm.org/D90738"
     },
     {
      "version": "v2",
      "date": "2020-11-04",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 1,
      "href": "https://reviews.llvm.org/D90738"
     },
     {
      "version": "v3",
      "date": "2020-11-05",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 1,
      "href": "https://reviews.llvm.org/D90738"
     },
     {
      "version": "v4",
      "date": "2020-11-11",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 1,
      "href": "https://reviews.llvm.org/D90738"
     },
     {
      "version": "v5",
      "date": "2020-11-18",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 1,
      "href": "https://reviews.llvm.org/D90738"
     },
     {
      "version": "v6",
      "date": "2020-11-24",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 2,
      "href": "https://reviews.llvm.org/D90738"
     },
     {
      "version": "v7",
      "date": "2020-11-25",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 0,
      "href": "https://reviews.llvm.org/D90738"
     },
     {
      "version": "v8",
      "date": "2020-11-28",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 1,
      "href": "https://reviews.llvm.org/D90738"
     },
     {
      "version": "v9",
      "date": "2020-12-01",
-     "author": "HsiangKai",
+     "author": "Hsiangkai Wang",
      "resends": 3,
      "href": "https://reviews.llvm.org/D90738"
     }
@@ -5819,19 +5814,19 @@
     "author": "Piyou Chen",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "kito-cheng"
+     "Kito Cheng"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "BeMg"
+     "Piyou Chen"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-10-23",
-     "author": "BeMg",
+     "author": "Piyou Chen",
      "resends": 2,
      "href": "https://reviews.llvm.org/D136570"
     }
@@ -5870,106 +5865,106 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "PaoloS",
-     "simoncook"
+     "Paolo Savini",
+     "Simon Cook"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2019-08-02",
-     "author": "PaoloS",
+     "author": "Paolo Savini",
      "resends": 0,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v2",
      "date": "2019-08-07",
-     "author": "PaoloS",
+     "author": "Paolo Savini",
      "resends": 1,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v3",
      "date": "2019-08-30",
-     "author": "PaoloS",
+     "author": "Paolo Savini",
      "resends": 0,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v4",
      "date": "2019-09-02",
-     "author": "PaoloS",
+     "author": "Paolo Savini",
      "resends": 0,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v5",
      "date": "2019-09-04",
-     "author": "PaoloS",
+     "author": "Paolo Savini",
      "resends": 0,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v6",
      "date": "2019-09-17",
-     "author": "PaoloS",
+     "author": "Paolo Savini",
      "resends": 0,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v7",
      "date": "2019-11-15",
-     "author": "PaoloS",
+     "author": "Paolo Savini",
      "resends": 0,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v8",
      "date": "2020-02-03",
-     "author": "PaoloS",
+     "author": "Paolo Savini",
      "resends": 0,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v9",
      "date": "2020-02-07",
-     "author": "simoncook",
+     "author": "Simon Cook",
      "resends": 1,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v10",
      "date": "2020-03-17",
-     "author": "simoncook",
+     "author": "Simon Cook",
      "resends": 1,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v11",
      "date": "2020-03-18",
-     "author": "simoncook",
+     "author": "Simon Cook",
      "resends": 0,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v12",
      "date": "2020-03-24",
-     "author": "PaoloS",
+     "author": "Paolo Savini",
      "resends": 0,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v13",
      "date": "2020-03-25",
-     "author": "PaoloS",
+     "author": "Paolo Savini",
      "resends": 1,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v14",
      "date": "2020-03-29",
-     "author": "PaoloS",
+     "author": "Paolo Savini",
      "resends": 0,
      "href": "https://reviews.llvm.org/D65649"
     }
@@ -5981,7 +5976,6 @@
    "earlier": [],
    "firstPatch": "2019-08-02",
    "adds": [
-    "B",
     "Zbb",
     "Zbc",
     "Zbs"
@@ -7861,6 +7855,7 @@
     "Zvl4096b",
     "Zvl512b",
     "Zvl64b",
+    "Zvl65536b",
     "Zvl8192b"
    ]
   },
@@ -7876,6 +7871,7 @@
     "Zvl4096b",
     "Zvl512b",
     "Zvl64b",
+    "Zvl65536b",
     "Zvl8192b"
    ]
   },
@@ -7891,6 +7887,7 @@
     "Zvl4096b",
     "Zvl512b",
     "Zvl64b",
+    "Zvl65536b",
     "Zvl8192b"
    ]
   },
@@ -7906,6 +7903,7 @@
     "Zvl4096b",
     "Zvl512b",
     "Zvl64b",
+    "Zvl65536b",
     "Zvl8192b"
    ]
   },
@@ -7921,6 +7919,7 @@
     "Zvl4096b",
     "Zvl512b",
     "Zvl64b",
+    "Zvl65536b",
     "Zvl8192b"
    ]
   },
@@ -7936,6 +7935,7 @@
     "Zvl4096b",
     "Zvl512b",
     "Zvl64b",
+    "Zvl65536b",
     "Zvl8192b"
    ]
   },
@@ -7951,6 +7951,7 @@
     "Zvl4096b",
     "Zvl512b",
     "Zvl64b",
+    "Zvl65536b",
     "Zvl8192b"
    ]
   },
@@ -7966,6 +7967,7 @@
     "Zvl32b",
     "Zvl512b",
     "Zvl64b",
+    "Zvl65536b",
     "Zvl8192b"
    ]
   },
@@ -7981,6 +7983,7 @@
     "Zvl32b",
     "Zvl4096b",
     "Zvl64b",
+    "Zvl65536b",
     "Zvl8192b"
    ]
   },
@@ -7996,12 +7999,25 @@
     "Zvl32b",
     "Zvl4096b",
     "Zvl512b",
+    "Zvl65536b",
     "Zvl8192b"
    ]
   },
   "Zvl65536b": {
    "series": "26bb1b1dab8b",
-   "landedWith": []
+   "landedWith": [
+    "Zvl1024b",
+    "Zvl128b",
+    "Zvl16384b",
+    "Zvl2048b",
+    "Zvl256b",
+    "Zvl32768b",
+    "Zvl32b",
+    "Zvl4096b",
+    "Zvl512b",
+    "Zvl64b",
+    "Zvl8192b"
+   ]
   },
   "Zvl8192b": {
    "series": "26bb1b1dab8b",
@@ -8015,7 +8031,8 @@
     "Zvl32b",
     "Zvl4096b",
     "Zvl512b",
-    "Zvl64b"
+    "Zvl64b",
+    "Zvl65536b"
    ]
   }
  },
@@ -8053,13 +8070,13 @@
   "Smpmpdeleg": {
    "title": "[RISCV]Support Sspmp, Sspmpen and Smpmpdeleg Extensions",
    "authors": [
-    "ChunyuLiao"
+    "Liao Chunyu"
    ],
    "versions": [
     {
      "version": "v1",
      "date": "2026-07-06",
-     "author": "ChunyuLiao",
+     "author": "Liao Chunyu",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/207696"
     }
@@ -8080,13 +8097,13 @@
   "Sspmp": {
    "title": "[RISCV]Support Sspmp, Sspmpen and Smpmpdeleg Extensions",
    "authors": [
-    "ChunyuLiao"
+    "Liao Chunyu"
    ],
    "versions": [
     {
      "version": "v1",
      "date": "2026-07-06",
-     "author": "ChunyuLiao",
+     "author": "Liao Chunyu",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/207696"
     }
@@ -8107,13 +8124,13 @@
   "Sspmpen": {
    "title": "[RISCV]Support Sspmp, Sspmpen and Smpmpdeleg Extensions",
    "authors": [
-    "ChunyuLiao"
+    "Liao Chunyu"
    ],
    "versions": [
     {
      "version": "v1",
      "date": "2026-07-06",
-     "author": "ChunyuLiao",
+     "author": "Liao Chunyu",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/207696"
     }

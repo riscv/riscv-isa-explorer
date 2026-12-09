@@ -100,7 +100,7 @@ export async function messagesFor(series, readThread = thread) {
   return out;
 }
 
-const render = (m) =>
+export const render = (m) =>
   `[${m.n}] ${m.date.toISOString().slice(0, 10)} | ${personName(m.from)} | ${m.version} | ${m.subject}\n${m.text}\n`;
 
 /** Everything the model is shown, so a summary is rewritten when any of it changes. */
@@ -245,6 +245,7 @@ export async function summarize(extensions, series, messages, call = converse) {
 export async function main(argv = process.argv.slice(2)) {
   const dryRun = argv.includes('--dry-run');
   const force = argv.includes('--force');
+  const weekly = argv.includes('--weekly');
   const only = new Set(argv.filter((a) => !a.startsWith('--')));
   const qemu = argv.includes('--qemu');
   const gcc = argv.includes('--gcc');
@@ -271,6 +272,11 @@ export async function main(argv = process.argv.slice(2)) {
   ];
   for (const [ids, series] of work) {
     if (only.size && !ids.some((id) => only.has(id))) continue;
+    const isPhab = llvm && /reviews\.llvm\.org\/D\d+/i.test(series.versions?.[0]?.href ?? '');
+    if (weekly && !force && isPhab && series.ai?.inputHash) {
+      totals.kept += 1;
+      continue;
+    }
     const messages = llvm ? await llvmReviewMessages(series) : await messagesFor(series);
     const hash = inputHash(ids, series, messages);
     if (!force && series.ai?.inputHash === hash) {

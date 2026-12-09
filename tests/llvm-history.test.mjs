@@ -20,6 +20,9 @@ import {
 } from '../scripts/llvm-git.mjs';
 import {
   LLVM_BOT,
+  fetchGithubPr,
+  fetchOpenRiscvPrs,
+  llvmReviewMessages,
   parseGithubPr,
   parsePhabDate,
   parsePhabricatorHtml,
@@ -31,6 +34,11 @@ import {
   LLVM_INDEX,
   LLVM_PROVIDED,
 } from '../scripts/sync_llvm_history.mjs';
+import {
+  inputHash,
+  render as renderSummaryPrompt,
+  summarize,
+} from '../scripts/summarize_upstream_history.mjs';
 import { buildIndex } from '../scripts/sync_upstream_history.mjs';
 import { checkCitations } from '../scripts/upstream-history-lib.mjs';
 
@@ -258,11 +266,13 @@ test('parsePhabricatorHtml and parseGithubPr normalize review discussions cleanl
       <div class="phui-timeline-title"><a class="phui-link-person">llvmbot</a> closed this revision.<span class="phui-timeline-extra">Nov 21 2019, 9:00 AM</span></div>
     </div></body></html>
   `;
-  const parsedPhab = parsePhabricatorHtml(phabHtml, 'D69987');
+  const parsedPhab = parsePhabricatorHtml(phabHtml, 'D69987', 'Alice Example');
   assert.equal(parsedPhab.title, '[RISCV] Assemble v-ext');
   assert.equal(parsedPhab.versions.length, 1);
+  assert.deepEqual(parsedPhab.authors, ['Alice Example']);
   assert.deepEqual(parsedPhab.reviewedBy, ['bob']);
   assert.deepEqual(parsedPhab.review, { replies: 1, people: 1 });
+  assert.ok(parsedPhab.messages.every((m) => m.text && m.text === m.body));
   assert.ok(!LLVM_BOT.test('bob'));
   assert.ok(LLVM_BOT.test('llvmbot'));
 
@@ -275,6 +285,7 @@ test('parsePhabricatorHtml and parseGithubPr normalize review discussions cleanl
       user: { login: 'asb', name: 'Alex Bradbury' },
       body: 'Ratified ABI issue is resolved, so remove experimental.',
     },
+    users: { topperc: 'Craig Topper' },
     reviews: [
       {
         id: 11,
@@ -294,8 +305,150 @@ test('parsePhabricatorHtml and parseGithubPr normalize review discussions cleanl
     ],
   });
   assert.equal(parsedPr.versions.length, 2);
-  assert.deepEqual(parsedPr.reviewedBy, ['topperc']);
+  assert.deepEqual(parsedPr.authors, ['Alex Bradbury']);
+  assert.deepEqual(parsedPr.reviewedBy, ['Craig Topper']);
   assert.deepEqual(parsedPr.review, { replies: 1, people: 1 });
+  assert.ok(parsedPr.messages.every((m) => m.text && m.text === m.body));
+  assert.equal(parsedPr.messages[1].from, 'Craig Topper');
+});
+
+test('summarize_upstream_history renders LLVM messages with text and cites their URLs', async () => {
+  const tmpCache = fs.mkdtempSync(path.join(os.tmpdir(), 'llvm-sum-test-'));
+  try {
+    fs.writeFileSync(
+      path.join(tmpCache, 'llvm-pr-109651.json'),
+      JSON.stringify({
+        pr: {
+          number: 109651,
+          title: '[RISCV] Mark Zacas as non-experimental',
+          html_url: 'https://github.com/llvm/llvm-project/pull/109651',
+          created_at: '2024-09-20T09:00:00Z',
+          user: { login: '4vtomat' },
+          body: 'Ratified ABI issue is resolved, so Zacas is no longer experimental.',
+        },
+        users: { '4vtomat': 'Brandon Wu', topperc: 'Craig Topper' },
+        reviews: [
+          {
+            id: 11,
+            state: 'APPROVED',
+            submitted_at: '2024-09-22T10:00:00Z',
+            html_url: 'https://github.com/llvm/llvm-project/pull/109651#pullrequestreview-11',
+            user: { login: 'topperc' },
+            body: 'LGTM once the release notes mention Zacas graduation.',
+          },
+        ],
+        issueComments: [],
+        reviewComments: [],
+        timeline: [],
+      }),
+    );
+    const series = {
+      commit: { sha: '614aeda93b22', subject: '[RISCV] Mark Zacas as non-experimental (#109651)' },
+      release: { version: '20', date: '2025-03-04' },
+      firstPatch: '2024-09-20',
+      people: { author: 'Brandon Wu', reviewedBy: ['Craig Topper'] },
+      versions: [
+        {
+          version: 'v1',
+          date: '2024-09-20',
+          href: 'https://github.com/llvm/llvm-project/pull/109651',
+        },
+      ],
+    };
+    const msgs = await llvmReviewMessages(series, { cacheDir: tmpCache });
+    assert.equal(msgs.length, 2);
+    const rendered = msgs.map(renderSummaryPrompt).join('\n');
+    assert.ok(!rendered.includes('undefined'), 'prompt must not render undefined message text');
+    assert.match(rendered, /Ratified ABI issue is resolved/);
+    assert.match(rendered, /LGTM once the release notes/);
+    const hash = inputHash(['Zacas'], series, msgs);
+    assert.equal(hash.length, 16);
+
+    const fakeResult = await summarize(['Zacas'], series, msgs, () => ({
+      text: 'Zacas dropped its experimental flag once the ABI resolved [1, 2].',
+      usage: { input: 100, output: 20, calls: 1 },
+    }));
+    assert.ok(fakeResult);
+    assert.equal(
+      fakeResult.sources[1].url,
+      'https://github.com/llvm/llvm-project/pull/109651#pullrequestreview-11',
+    );
+  } finally {
+    fs.rmSync(tmpCache, { recursive: true, force: true });
+  }
+});
+
+test('GitHub PR and open-PR pagination follow Link headers and fail loudly on truncation', async () => {
+  const tmpCache = fs.mkdtempSync(path.join(os.tmpdir(), 'llvm-page-test-'));
+  try {
+    const pageFetch = async (url) => {
+      const jsonRes = (body, link = '') => ({
+        status: 200,
+        ok: true,
+        headers: new Headers(link ? { link } : {}),
+        json: async () => body,
+      });
+      if (url.endsWith('/pulls/42')) {
+        return jsonRes({
+          number: 42,
+          title: '[RISCV] Add TestExt',
+          html_url: 'https://github.com/llvm/llvm-project/pull/42',
+          created_at: '2025-01-01T00:00:00Z',
+          user: { login: 'u1' },
+          body: 'Initial support.',
+        });
+      }
+      if (url.includes('/reviews?per_page=100') && !url.includes('page=2')) {
+        return jsonRes(
+          [
+            {
+              id: 1,
+              state: 'COMMENTED',
+              submitted_at: '2025-01-02T00:00:00Z',
+              user: { login: 'u2' },
+              body: 'First page comment.',
+            },
+          ],
+          '<https://api.github.com/repos/llvm/llvm-project/pulls/42/reviews?per_page=100&page=2>; rel="next"',
+        );
+      }
+      if (url.includes('/reviews?per_page=100&page=2')) {
+        return jsonRes([
+          {
+            id: 2,
+            state: 'APPROVED',
+            submitted_at: '2025-01-03T00:00:00Z',
+            user: { login: 'u2' },
+            body: 'Second page approval.',
+          },
+        ]);
+      }
+      if (url.includes('/users/u1')) return jsonRes({ name: 'User One' });
+      if (url.includes('/users/u2')) return jsonRes({ name: 'User Two' });
+      return jsonRes([]);
+    };
+
+    const bundle = await fetchGithubPr(42, { cacheDir: tmpCache, fetchImpl: pageFetch });
+    assert.equal(bundle.reviews.length, 2);
+    assert.deepEqual(bundle.users, { u1: 'User One', u2: 'User Two' });
+
+    const truncatedSearch = async () => ({
+      status: 200,
+      ok: true,
+      headers: new Headers(),
+      json: async () => ({
+        total_count: 1050,
+        items: Array.from({ length: 100 }, (_, i) => ({ number: i + 1, title: '[RISCV] X' })),
+      }),
+    });
+    const searchCache = path.join(tmpCache, 'trunc');
+    await assert.rejects(
+      () => fetchOpenRiscvPrs({ cacheDir: searchCache, fetchImpl: truncatedSearch }),
+      /truncated/i,
+    );
+  } finally {
+    fs.rmSync(tmpCache, { recursive: true, force: true });
+  }
 });
 
 test('llvm-git reads pre-2021 experimental names, reverts, backports, and format guards', () => {
@@ -372,10 +525,17 @@ test('committed LLVM data names catalogue extensions, keeps dates in order, agre
         : s.release.version;
       const clamp = (v) => (v && Number(v) < 14 ? '14' : v);
       assert.equal(clamp(supVer), ts.supported ?? null, `${id} supported release mismatch`);
-      if (expVer && Number(expVer) >= 14 && id !== 'Ssqosid') {
+      if (expVer && Number(expVer) >= 14) {
         assert.equal(expVer, ts.experimental ?? null, `${id} experimental release mismatch`);
       }
     }
+
+    assert.ok(s.adds.includes(id), `${id} missing from ${e.series}.adds`);
+    assert.deepEqual(
+      [id, ...(e.landedWith ?? [])].sort(),
+      [...s.adds].sort(),
+      `${id} landedWith disagrees with ${e.series}.adds`,
+    );
 
     if (s.ai) {
       assert.equal(s.ai.model, 'Claude Haiku 5.5');
@@ -407,6 +567,14 @@ test('committed LLVM data names catalogue extensions, keeps dates in order, agre
     assert.ok(!DATA.pending[id], `provided ${id} should not appear in pending`);
   }
 
+  for (const [key, s] of Object.entries(DATA.series)) {
+    const members = Object.entries(DATA.extensions)
+      .filter(([, e]) => e.series === key)
+      .map(([id]) => id)
+      .sort();
+    assert.deepEqual([...s.adds].sort(), members, `series ${key} adds mismatch`);
+  }
+
   // Specific traps from #727 verified:
   assert.equal(DATA.series[DATA.extensions.Zicond.series].release.version, '17');
   assert.equal(DATA.extensions.Zicond.experimental.until.release.version, '18');
@@ -416,6 +584,8 @@ test('committed LLVM data names catalogue extensions, keeps dates in order, agre
   assert.equal(DATA.series[DATA.extensions.Zacas.series].release.version, '17');
   assert.equal(DATA.extensions.Zacas.experimental.until.release.version, '20');
   assert.equal(DATA.series[DATA.extensions.B.series].release.version, '19');
+  assert.ok(!DATA.series.fae40bd5a1d4.adds.includes('B'));
+  assert.ok(DATA.series['26bb1b1dab8b'].adds.includes('Zvl65536b'));
   assert.equal(DATA.series[DATA.extensions.V.series].release.version, '11');
   assert.equal(DATA.series[DATA.extensions.Zba.series].release.version, '12');
 });

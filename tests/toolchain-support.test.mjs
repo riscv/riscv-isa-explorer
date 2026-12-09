@@ -65,6 +65,8 @@ test('LLVM 19+: named and unnamed extension records, and the Zvl loop', () => {
   const named = parseLlvmFeatures(`
 def FeatureStdExtZba
     : RISCVExtension<"zba", 1, 0, "'Zba' (Address Generation)">;
+def FeaturesStdExtSsqosid
+    : RISCVExperimentalExtension<"ssqosid", 1, 0, "'Ssqosid'">;
 def FeatureStdExtZacas
     : RISCVExperimentalExtension<"zacas", 1, 0, "'Zacas'">;
 def FeatureStdExtZvl32b : RISCVExtension<"zvl32b", 1, 0, "Zvl", [], "ZvlLen", "32">;
@@ -75,6 +77,7 @@ foreach i = { 6-8 } in {
 }`);
   assert.deepEqual(Object.fromEntries(named), {
     zba: 'supported',
+    ssqosid: 'experimental',
     zacas: 'experimental',
     zvl32b: 'supported',
     zvl64b: 'supported',

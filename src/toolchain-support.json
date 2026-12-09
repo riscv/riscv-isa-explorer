@@ -1113,6 +1113,7 @@
     "ssqosid": {
       "llvm": {
         "supported": "20",
+        "experimental": "19",
         "assemblyOnly": true
       },
       "binutils": {

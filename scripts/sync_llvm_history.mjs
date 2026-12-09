@@ -31,6 +31,7 @@ import {
 } from './llvm-git.mjs';
 import {
   fetchGithubPr,
+  fetchGithubUsers,
   fetchOpenRiscvPrs,
   fetchPhabricator,
   parseGithubPr,
@@ -106,7 +107,7 @@ export const LLVM_PROVIDED = {
 const emptyData = () => ({ series: {}, extensions: {}, listed: {}, bundles: {}, pending: {} });
 const appliedIso = (c) => new Date(c.commit.committer.date).toISOString().slice(0, 10);
 
-async function collectReview(commit, { weekly = false, existing = null } = {}) {
+async function collectReview(commit, { weekly = false, existing = null, handleMap = null } = {}) {
   const ref = reviewRefOf(commit.commit.message);
   if (!ref) return null;
   if (weekly && ref.type === 'phab' && existing && existing.versions?.length) {
@@ -126,7 +127,18 @@ async function collectReview(commit, { weekly = false, existing = null } = {}) {
   }
   const html = await fetchPhabricator(ref.id);
   if (!html) return null;
-  return parsePhabricatorHtml(html, ref.id, author);
+  const parsed = parsePhabricatorHtml(html, ref.id, author);
+  if (
+    handleMap &&
+    parsed.creatorHandle &&
+    !/\s/.test(parsed.creatorHandle) &&
+    author &&
+    /\s/.test(author) &&
+    !handleMap.has(parsed.creatorHandle)
+  ) {
+    handleMap.set(parsed.creatorHandle, author);
+  }
+  return parsed;
 }
 
 export async function main([llvm, ...args] = process.argv.slice(2)) {
@@ -171,6 +183,7 @@ export async function main([llvm, ...args] = process.argv.slice(2)) {
 
   const report = { collected: [], listed: [], missing: [], pending: [] };
   const seriesCache = new Map();
+  const handleMap = new Map();
   const only = (id, form) => {
     for (const key of ['extensions', 'listed', 'bundles', 'pending'])
       if (key !== form) delete data[key][id];
@@ -229,7 +242,11 @@ export async function main([llvm, ...args] = process.argv.slice(2)) {
 
     let review = seriesCache.get(key);
     if (review === undefined) {
-      review = await collectReview(commit, { weekly, existing: previous.series?.[key] });
+      review = await collectReview(commit, {
+        weekly,
+        existing: previous.series?.[key],
+        handleMap,
+      });
       seriesCache.set(key, review);
     }
     if (!review || !review.versions?.length) {
@@ -373,14 +390,71 @@ export async function main([llvm, ...args] = process.argv.slice(2)) {
     report.pending.push(id);
   }
 
-  for (const e of Object.values(data.extensions))
-    e.landedWith = e.landedWith.filter(
-      (o) => !data.extensions[o] || data.extensions[o].series === e.series,
-    );
   for (const [id, e] of Object.entries(data.extensions))
     if (!data.series[e.series]) delete data.extensions[id];
   const used = new Set(Object.values(data.extensions).map((e) => e.series));
   for (const key of Object.keys(data.series)) if (!used.has(key)) delete data.series[key];
+
+  // Keep each series's `adds` and every extension's `landedWith` consistent with
+  // the final mapping (e.g. Zvl65536b joins 26bb1b1dab8b, curated B leaves fae40bd5a1d4).
+  for (const [key, s] of Object.entries(data.series)) {
+    s.adds = Object.entries(data.extensions)
+      .filter(([, e]) => e.series === key)
+      .map(([id]) => id)
+      .sort();
+  }
+  for (const [id, e] of Object.entries(data.extensions)) {
+    e.landedWith = (data.series[e.series]?.adds ?? []).filter((x) => x !== id);
+  }
+
+  // Resolve handles (Phabricator/GitHub usernames) to commit author names or GitHub profile names.
+  for (const s of Object.values(data.series)) {
+    const commitAuthor = s.people?.author ?? '';
+    const firstSeriesAuthor = s.people?.seriesAuthors?.[0] ?? '';
+    if (
+      firstSeriesAuthor &&
+      !/\s/.test(firstSeriesAuthor) &&
+      commitAuthor &&
+      /\s/.test(commitAuthor) &&
+      !handleMap.has(firstSeriesAuthor)
+    ) {
+      handleMap.set(firstSeriesAuthor, commitAuthor);
+    }
+  }
+  const singleHandles = new Set();
+  const collectHandle = (name) => {
+    if (name && !/\s/.test(name)) singleHandles.add(name);
+  };
+  for (const s of Object.values(data.series)) {
+    collectHandle(s.commit?.committer);
+    collectHandle(s.people?.author);
+    for (const a of s.people?.seriesAuthors ?? []) collectHandle(a);
+    for (const r of s.people?.reviewedBy ?? []) collectHandle(r);
+    for (const v of s.versions ?? []) collectHandle(v.author);
+  }
+  for (const p of Object.values(data.pending ?? {})) {
+    for (const a of p.authors ?? []) collectHandle(a);
+    for (const v of p.versions ?? []) collectHandle(v.author);
+  }
+  const ghUsers = await fetchGithubUsers([...singleHandles].filter((h) => !handleMap.has(h)));
+  for (const [login, display] of Object.entries(ghUsers)) {
+    if (display) handleMap.set(login, display);
+  }
+  const resolveName = (n) => handleMap.get(n) ?? n;
+  const dedupResolved = (arr) => [...new Set((arr ?? []).map(resolveName).filter(Boolean))];
+  for (const [key, s] of Object.entries(data.series)) {
+    if (s.commit?.committer) s.commit.committer = resolveName(s.commit.committer);
+    s.people.author = resolveName(s.people.author);
+    s.people.seriesAuthors = dedupResolved(s.people.seriesAuthors);
+    s.people.reviewedBy = dedupResolved(s.people.reviewedBy);
+    for (const v of s.versions ?? []) v.author = resolveName(v.author);
+    s.ai = keptSummary(previous.series?.[key], s);
+  }
+  for (const [id, p] of Object.entries(data.pending ?? {})) {
+    p.authors = dedupResolved(p.authors);
+    for (const v of p.versions ?? []) v.author = resolveName(v.author);
+    p.ai = keptSummary(previous.pending?.[id], p);
+  }
 
   if (!wanted && report.collected.length < 100) {
     throw new Error(

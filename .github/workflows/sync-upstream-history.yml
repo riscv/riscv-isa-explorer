@@ -150,7 +150,7 @@ jobs:
             fi
           fi
           if [ "${{ steps.collect_llvm.outcome }}" = "success" ]; then
-            if ! node scripts/summarize_upstream_history.mjs --llvm | sed 's/^/LLVM: /' | tee -a "$RUNNER_TEMP/report.txt"; then
+            if ! node scripts/summarize_upstream_history.mjs --llvm --weekly | sed 's/^/LLVM: /' | tee -a "$RUNNER_TEMP/report.txt"; then
               echo "LLVM summaries: skipped (summariser failed)" | tee -a "$RUNNER_TEMP/report.txt"
             fi
           fi
