@@ -32,6 +32,11 @@ someone silently. Each release below records its catalogue size.
 
 ### Changed
 
+- **The toolchain section says when once** (#742). The Linux and QEMU lines
+  under the chips repeated each release and could read as a different date:
+  B showed `QEMU 7.0+` beside "experimental (x-) until QEMU 9.1", which is
+  QEMU's own `b` switch. Each line is now in its chip's tooltip, after the
+  standing, and the chip still opens the history.
 - **The upstream history's cards lead with the release a reader can rely on**
   (#706). For QEMU, the first card is the release where the extension became an
   ordinary switch, with the option to type (`-cpu rv64,b=on`); one that arrived
