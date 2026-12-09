@@ -14,6 +14,7 @@ import instructionMetadata from './instruction-metadata.json';
 import instructionIntrinsics from './instruction-intrinsics.json';
 import instructionReferences from './instruction-references.json';
 import {
+  assemblyRecord,
   assemblySyntax,
   compilerExplorerUrl,
   exampleAssembly,
@@ -145,8 +146,10 @@ export default function InstructionUsage({
     const intrinsic = instructionIntrinsics[key];
     const xlenOnly = xlenRestriction(instruction.extension, meta);
     const xlen = preferredXlen(instruction.extension, meta?.defined_by);
-    const syntax = assemblySyntax(key, meta?.assembly);
-    const example = exampleAssembly(key, meta?.assembly, extension?.id);
+    // A width row such as ld.rv32 is written as its base mnemonic.
+    const written = assemblyRecord(key, instructionMetadata);
+    const syntax = assemblySyntax(written.name, written.record?.assembly);
+    const example = exampleAssembly(written.name, written.record?.assembly, extension?.id);
     const prototype = intrinsic ? prototypeFor(intrinsic.prototypes, xlen) : null;
 
     const marchFor = (extra) =>
