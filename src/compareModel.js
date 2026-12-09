@@ -304,6 +304,10 @@ export function buildProfileComparison(
 
 const KIND_FOR_PREFIX = { e: 'ext', i: 'instr', p: 'profile' };
 const PREFIX_FOR_KIND = { ext: 'e', instr: 'i', profile: 'p' };
+// Own keys only: a plain-object lookup also answers for inherited names such
+// as `constructor` or `__proto__`.
+const ownValue = (obj, key) =>
+  Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : undefined;
 
 /**
  * Encodes a comparison for the `cmp` URL parameter.
@@ -313,7 +317,7 @@ const PREFIX_FOR_KIND = { ext: 'e', instr: 'i', profile: 'p' };
  * @returns {string} '' when there is nothing to encode
  */
 export function buildComparePermalink(kind, keys) {
-  const prefix = PREFIX_FOR_KIND[kind];
+  const prefix = ownValue(PREFIX_FOR_KIND, kind);
   const list = (keys || []).filter(Boolean);
   if (!prefix || list.length === 0) return '';
   return `${prefix}:${list.join(',')}`;
@@ -335,7 +339,7 @@ export function parseComparePermalink(value, allExts) {
   if (!raw) return { kind: null, resolved: [], dropped: [], overflow: [] };
 
   const colon = raw.indexOf(':');
-  const kind = colon > 0 ? KIND_FOR_PREFIX[raw.slice(0, colon).toLowerCase()] : undefined;
+  const kind = colon > 0 ? ownValue(KIND_FOR_PREFIX, raw.slice(0, colon).toLowerCase()) : undefined;
   if (!kind) return { kind: null, resolved: [], dropped: [raw], overflow: [] };
 
   const byExtId = new Map(
