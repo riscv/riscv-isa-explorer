@@ -327,6 +327,72 @@ test('the builder catalog updates instructions and clears stale row selection ac
   noErrors(errors);
 });
 
+test('Locked RVA23 pins conditional Zcd, Ssccfg/Smcdeleg remove together, and Zve32x respects Zvl128b', async () => {
+  const { document, errors } = await mount('https://example.test/');
+  byLabel(document, 'ISA Configuration Builder mode').click();
+  const addRv64 = await waitFor(() => document.querySelector('#ext-RV64I .workspace-tile-btn'));
+  addRv64.click();
+  byLabel(document, 'Open the builder panel').click();
+  const studio = await waitFor(() => byLabel(document, 'ISA Configuration Builder Studio'));
+
+  // 1. Start from RVA23 -> Zcd is added via requiresWhen and stays locked.
+  button(studio, 'Profile: Custom Base').click();
+  const rva23Btn = await waitFor(() =>
+    [...studio.querySelectorAll('button')].find(
+      (b) => b.textContent.includes('RVA23') && !b.textContent.includes('23.1'),
+    ),
+  );
+  rva23Btn.click();
+  const zcdLocked = await waitFor(() =>
+    [...studio.querySelectorAll('span[title]')].find(
+      (s) => s.textContent.includes('Zcd') && /Required by C/.test(s.getAttribute('title')),
+    ),
+  );
+  assert.ok(zcdLocked, 'Zcd should be locked by C under Locked RVA23');
+  assert.equal(byLabel(studio, 'Remove Zcd'), null, 'Remove Zcd should not be enabled');
+
+  // 2. Ssccfg + Smcdeleg: neither locks the other and removing one drops both.
+  const openCfg = async (cfg) => {
+    const res = await mount(`https://example.test/?cfg=${cfg}`);
+    byLabel(res.document, 'Open the builder panel')?.click();
+    return {
+      doc: res.document,
+      panel: await waitFor(() => byLabel(res.document, 'ISA Configuration Builder Studio')),
+      errs: res.errors,
+    };
+  };
+
+  const co = await openCfg('1;a:RV64I,Ssccfg,Smcdeleg,S,Sm,U,Sscsrind');
+  const rmSsccfg = await waitFor(() => byLabel(co.panel, 'Remove Ssccfg'));
+  assert.ok(rmSsccfg, 'Ssccfg should be removable');
+  assert.ok(byLabel(co.panel, 'Remove Smcdeleg'), 'Smcdeleg should be removable');
+  rmSsccfg.click();
+  await waitFor(() => !byLabel(co.panel, 'Remove Ssccfg'));
+  assert.equal(
+    byLabel(co.panel, 'Remove Smcdeleg'),
+    null,
+    'Smcdeleg should be removed with Ssccfg',
+  );
+
+  // 3. Zve32x + Zvl128b: Zve32x is locked until Zvl128b and Zvl64b are removed.
+  const v = await openCfg('1;a:RV64I,Zve32x,Zvl128b,Zvl64b,Zvl32b,Zicsr');
+  await waitFor(() => byLabel(v.panel, 'Remove Zvl128b'));
+  assert.equal(byLabel(v.panel, 'Remove Zve32x'), null, 'Zve32x should be locked by Zvl128b');
+  byLabel(v.panel, 'Remove Zvl128b').click();
+  const rmZvl64 = await waitFor(() => byLabel(v.panel, 'Remove Zvl64b'));
+  rmZvl64.click();
+  const rmZve32x = await waitFor(() => byLabel(v.panel, 'Remove Zve32x'));
+  assert.ok(rmZve32x, 'Zve32x should unlock once Zvl128b and Zvl64b are gone');
+  rmZve32x.click();
+  await waitFor(() => !byLabel(v.panel, 'Remove Zve32x'));
+  assert.equal(byLabel(v.panel, 'Remove Zvl32b'), null, 'Zvl32b should be removed with Zve32x');
+  byLabel(v.panel, 'Close ISA Configuration Builder').click();
+  (await waitFor(() => v.doc.querySelector('#ext-M .workspace-tile-btn'))).click();
+  await waitFor(() => v.doc.querySelector('#ext-M')?.style.borderColor);
+  assert.doesNotMatch(v.doc.body.textContent, /Architecturally Incomplete/);
+  noErrors([...errors, ...co.errs, ...v.errs]);
+});
+
 test('the builder ring shows only while builder mode is on', async () => {
   // With builder mode off the tile's +/- button is hidden, so a ring left on
   // the tiles read as a selection nobody could undo from the grid.

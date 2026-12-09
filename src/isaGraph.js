@@ -71,6 +71,19 @@ export const INCOMPATIBLE_WITH = Object.fromEntries(
     .filter(([, conflicts]) => conflicts.length > 0),
 );
 
+/** `{ Smcdeleg: ['Ssccfg'], ... }` - mutual co-requisite pairs, catalogued only. */
+export const COREQUISITES = Object.fromEntries(
+  Object.entries(graphData.nodes)
+    .filter(([id]) => isCatalogued(id))
+    .map(([id, node]) => [
+      id,
+      (node.requires ?? [])
+        .filter((r) => isCorequisite(graphData.nodes, id, r) && isCatalogued(r.ext))
+        .map((r) => r.ext),
+    ])
+    .filter(([, peers]) => peers.length > 0),
+);
+
 // ---------------------------------------------------------------------------
 // Structural validation
 // ---------------------------------------------------------------------------
@@ -408,13 +421,21 @@ export function resolveSelection({
     }
     return true;
   };
+  const conditional = [];
+  const seenConditional = new Set();
   for (const withAbsent of [false, true]) {
     let changed = true;
     while (changed) {
       changed = false;
       for (const id of [...resolved]) {
         for (const edge of nodes[id]?.requiresWhen ?? []) {
-          if (resolved.has(edge.ext) || !holds(edge.when ?? {}, withAbsent)) continue;
+          if (!holds(edge.when ?? {}, withAbsent)) continue;
+          const condKey = `${id}->${edge.ext}`;
+          if (!seenConditional.has(condKey)) {
+            seenConditional.add(condKey);
+            conditional.push({ ext: edge.ext, by: id });
+          }
+          if (resolved.has(edge.ext)) continue;
           add(edge.ext, pathTo.get(id) ?? [id]);
           changed = true;
         }
@@ -446,7 +467,7 @@ export function resolveSelection({
     if (impliedBy.length) redundant.push({ ext: id, impliedBy });
   }
 
-  return { resolved: [...resolved], implied, redundant, conflicts, choices, unknown };
+  return { resolved: [...resolved], implied, redundant, conflicts, choices, conditional, unknown };
 }
 
 /**
