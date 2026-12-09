@@ -165,7 +165,10 @@ function SummaryLine({ project, text, onOpen }) {
 const readUrl = () => {
   try {
     const project = new URLSearchParams(window.location.search).get(HISTORY_PARAM);
-    return PROJECTS[project] ? project : null;
+    // Own keys only: ?history=constructor (or toString, __proto__) passed a
+    // plain PROJECTS[project] lookup, and reading its missing index blanked
+    // the whole page on the first render.
+    return project && Object.hasOwn(PROJECTS, project) ? project : null;
   } catch {
     return null;
   }

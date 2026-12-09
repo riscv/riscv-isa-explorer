@@ -69,6 +69,10 @@ someone silently. Each release below records its catalogue size.
 - **Searching an exact CSR name or extension id opens only that** (#718).
   Searching `mstatus` also selected WFI and `Zba` selected ADD.UW; an exact
   CSR or id now opens the register or extension alone, as clicking it does.
+- **A `?history=` link naming no project no longer blanks the page** (#747).
+  `?history=constructor`, `toString` or `__proto__` passed a plain lookup of
+  the project table and crashed the first render; such a value is now dropped,
+  as `?history=gcc` already was.
 
 ## [1.20.0] - 2026-12-02
 
