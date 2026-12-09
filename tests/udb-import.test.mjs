@@ -97,6 +97,21 @@ test('invalid values load and are listed; they do not block', () => {
   assert.deepEqual(r.paramChoices.MSTATUS_FS_LEGAL_VALUES, [0]);
 });
 
+test('an integer below the safe range keeps its exact value, like one above it', () => {
+  const yaml = (value) =>
+    YAML.stringify(doc({ params: { MXLEN: 64, ARCH_ID_VALUE: 0 } })).replace(
+      'ARCH_ID_VALUE: 0',
+      `ARCH_ID_VALUE: ${value}`,
+    );
+  assert.deepEqual(read(yaml('-9007199254740993')).paramChoices.ARCH_ID_VALUE, {
+    $int: '-9007199254740993',
+  });
+  assert.deepEqual(read(yaml('9007199254740993')).paramChoices.ARCH_ID_VALUE, {
+    $int: '9007199254740993',
+  });
+  assert.equal(read(yaml('-9007199254740991')).paramChoices.ARCH_ID_VALUE, -9007199254740991);
+});
+
 test('a single number where UDB has a list loads and is listed as invalid', () => {
   const r = importUdbConfig(
     doc({

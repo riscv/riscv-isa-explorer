@@ -27,8 +27,13 @@ const versionOf = (spec) =>
     .trim();
 // UDB reads a missing minor or patch number as 0, so 2.1 and 2.1.0 are one version.
 const fullVersion = (v) => [...v.split('.'), '0', '0'].slice(0, 3).join('.');
+// Only a BigInt Number holds exactly becomes a Number; any other stays exact.
 const plain = (v) =>
-  typeof v === 'bigint' && v <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(v) : v;
+  typeof v === 'bigint' &&
+  v <= BigInt(Number.MAX_SAFE_INTEGER) &&
+  v >= BigInt(Number.MIN_SAFE_INTEGER)
+    ? Number(v)
+    : v;
 const deep = (v) => (Array.isArray(v) ? v.map(deep) : plain(v));
 
 /**
