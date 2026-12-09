@@ -1059,6 +1059,23 @@ test('?history=linux opens the history over the extension, and Esc closes only i
   assert.deepEqual(realErrors(errors), []);
 });
 
+test('a ?history= value that names no project is dropped, even an Object.prototype name', async () => {
+  // A plain lookup let these through, and the page rendered nothing.
+  for (const value of ['constructor', 'toString', '__proto__', 'gcc']) {
+    const { dom: d, errors } = await mountAt(`https://example.test/?ext=Zawrs&history=${value}`);
+    const panel = () => d.window.document.getElementById('detail-panel');
+    await waitFor(() => panel()?.classList.contains('panel-open'));
+    assert.ok(
+      panel()?.classList.contains('panel-open'),
+      `${value}: the details panel did not open`,
+    );
+    assert.equal(historyDialog(d), null, `${value}: no history dialog should open`);
+    assert.equal(query(d).has('history'), false, `${value}: ?history= should be dropped`);
+    assert.equal(query(d).get('ext'), 'Zawrs', value);
+    assert.deepEqual(realErrors(errors), [], value);
+  }
+});
+
 test('closing the history returns focus to what opened it, and a click outside closes it', async () => {
   const { dom: d } = await mountAt('https://example.test/?ext=Zawrs');
   await waitFor(() => panelOpen(d));
