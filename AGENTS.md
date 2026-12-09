@@ -400,7 +400,10 @@ Then `npm run sync` and `npm run check`.
   of files (`src/upstream-history-qemu*.json`); `summarize_upstream_history.mjs
   --qemu` writes its summaries. The interface is one dialog for both
   (`PROJECTS` in `src/UpstreamHistory.jsx`): the panel's Linux and QEMU chips
-  and its per-project lines open it, `?history=linux|qemu` names the project,
+  open it and carry each project's one-line path in their tooltip (#742; a
+  separate line repeated the release and could read as a different date), and
+  only an extension with no chips (no `-march` token: S, Sv39) gets per-project
+  lines with their own button. `?history=linux|qemu` names the project,
   and a switch in the dialog moves between them. Each project's data is its
   own lazy chunk; only the indexes are in the bundle.
   GCC's history (#708) is collected the same way by

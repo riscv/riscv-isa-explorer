@@ -5,6 +5,7 @@ import {
   HistoryDialog,
   HistorySummary,
   historyProjects,
+  summaryText,
   useHistoryDialog,
 } from './UpstreamHistory.jsx';
 
@@ -59,14 +60,14 @@ const STYLES = {
   },
 };
 
-function Chip({ state, title, children, onClick }) {
+function Chip({ state, title, history, children, onClick }) {
   if (onClick)
     return (
       <button
         type="button"
         className={`${CHIP} cursor-pointer underline decoration-dotted underline-offset-2`}
         style={STYLES[state]}
-        title={`${title}. Click for how it got there`}
+        title={`${title}.${history ? ` Upstream: ${history}.` : ''} Click for how it got there`}
         onClick={onClick}
       >
         {children}
@@ -123,7 +124,7 @@ function standingTitle(s) {
     : `Not ${verb} ${s.name} ${s.newest}, the newest release`;
 }
 
-function StandingRow({ label, title, support, onOpen = {} }) {
+function StandingRow({ label, title, support, onOpen = {}, history = {} }) {
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       <span
@@ -134,7 +135,13 @@ function StandingRow({ label, title, support, onOpen = {} }) {
         {label}
       </span>
       {support.map((s) => (
-        <Chip key={s.key} state={s.state} title={standingTitle(s)} onClick={onOpen[s.key]}>
+        <Chip
+          key={s.key}
+          state={s.state}
+          title={standingTitle(s)}
+          history={history[s.key]}
+          onClick={onOpen[s.key]}
+        >
           {s.state === 'none' ? `${s.name}: not yet` : `${s.name} ${s.since}+`}
           {s.state === 'experimental' && <span className="italic">experimental</span>}
           {s.assemblyOnly && <span className="italic">assembly only</span>}
@@ -162,6 +169,10 @@ export function ExtensionToolchains({ id }) {
   );
   // No -march spelling (Sdtrig, Sm), so no tool rows: the history of the
   // work towards Linux and QEMU support still has a place (#665).
+  // With chips, each project's history line is in its chip's tooltip and the
+  // chip opens the dialog (#742): a second line repeating the release, which
+  // can read as a different date (QEMU's own `b` switch vs Zba/Zbb/Zbs), only
+  // confused. Without a -march token there is no chip, so the lines stay.
   if (!build && openHistory)
     return (
       <div>
@@ -197,8 +208,8 @@ export function ExtensionToolchains({ id }) {
           title="Emulator and kernel"
           support={run}
           onOpen={Object.fromEntries(projects.map((k) => [k, () => setHistoryOpen(k)]))}
+          history={Object.fromEntries(projects.map((k) => [k, summaryText(k, id)]))}
         />
-        <HistorySummary id={id} onOpen={openHistory} />
       </div>
       {dialog}
     </div>

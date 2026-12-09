@@ -1097,14 +1097,18 @@ test('the QEMU chip opens the QEMU history, and the dialog switches between proj
   const { dom: d, errors } = await mountAt('https://example.test/?ext=Zawrs');
   await waitFor(() => panelOpen(d));
   const panel = d.window.document.getElementById('detail-panel');
-  // One path line per project, each with its own button.
-  assert.match(panel.textContent, /First Linux patch/);
-  assert.match(panel.textContent, /First QEMU patch/);
-  assert.ok(panel.querySelector('button[aria-label="View the QEMU history"]'));
+  // Each project's path is in its chip's tooltip, not on a line of its own (#742).
+  assert.doesNotMatch(panel.textContent, /First (Linux|QEMU) patch/);
+  assert.equal(panel.querySelector('button[aria-label="View the QEMU history"]'), null);
   const chip = [...panel.querySelectorAll('button')].find((b) =>
     /^QEMU /.test(b.textContent.trim()),
   );
   assert.ok(chip, 'the QEMU chip should be a button for an extension with a QEMU history');
+  assert.match(chip.title, /Upstream: First QEMU patch \d{4}-\d{2}/);
+  const linux = [...panel.querySelectorAll('button')].find((b) =>
+    /^Linux /.test(b.textContent.trim()),
+  );
+  assert.match(linux.title, /Upstream: First Linux patch/);
   chip.focus();
   chip.click();
   await waitFor(() => historyDialog(d));
@@ -1129,11 +1133,34 @@ test('?history=qemu opens the QEMU history, and an experimental switch says so',
   const { dom: d, errors } = await mountAt('https://example.test/?ext=Svukte&history=qemu');
   await waitFor(() => historyDialog(d));
   assert.match(d.window.document.getElementById('history-title').textContent, /QEMU/);
-  assert.match(
-    d.window.document.getElementById('detail-panel').textContent,
-    /still experimental \(x-\)/,
+  const chip = [...d.window.document.querySelectorAll('#detail-panel button')].find((b) =>
+    /^QEMU /.test(b.textContent.trim()),
   );
+  assert.match(chip.title, /still experimental \(x-\)/);
   assert.deepEqual(realErrors(errors), []);
+});
+
+test('an extension with a history but no chips keeps its Upstream lines', async () => {
+  // Sv39 has no -march token, so no chip can carry its history.
+  const { dom: d } = await mountAt('https://example.test/?ext=Sv39');
+  await waitFor(() => panelOpen(d));
+  const panel = d.window.document.getElementById('detail-panel');
+  await waitFor(() => panel.querySelector('button[aria-label^="View the "]'));
+  assert.ok(panel.querySelector('button[aria-label^="View the "]'));
+});
+
+test("a bundle's QEMU and Linux chips say what their own history counts (#742)", async () => {
+  // B: QEMU emulated Zba, Zbb and Zbs from 7.0, but its own `b` switch came
+  // later; the tooltip carries both, so the chip and the history agree.
+  const { dom: d } = await mountAt('https://example.test/?ext=B');
+  await waitFor(() => panelOpen(d));
+  const chip = (name) =>
+    [...d.window.document.querySelectorAll('#detail-panel button')].find((b) =>
+      new RegExp(`^${name} `).test(b.textContent.trim()),
+    );
+  await waitFor(() => chip('QEMU'));
+  assert.match(chip('QEMU').title, /QEMU 7\.0 and later.*Upstream: First QEMU patch .*until QEMU 9\.1/);
+  assert.match(chip('Linux').title, /Upstream: Detected through Zba \(6\.5\), Zbb \(6\.3\)/);
 });
 
 test('a bundle steps through its parts with the arrow keys', async () => {
