@@ -30,14 +30,19 @@ export const computeLockedExtensions = ({
   seedProfile,
   baselineLocked,
   smartDependencies = {},
+  corequisites = {},
   profiles = {},
+  resolve = null,
+  closure = null,
+  baseIds = null,
 }) => {
   const selected = workspaceIds instanceof Set ? workspaceIds : new Set(workspaceIds ?? []);
   const locked = new Map();
 
   const pin = (id, reason) => {
     if (!locked.has(id)) locked.set(id, []);
-    locked.get(id).push(reason);
+    const reasons = locked.get(id);
+    if (!reasons.includes(reason)) reasons.push(reason);
   };
 
   if (seedProfile && baselineLocked) {
@@ -48,11 +53,108 @@ export const computeLockedExtensions = ({
 
   for (const ext of selected) {
     for (const dep of smartDependencies[ext] || []) {
-      if (selected.has(dep)) pin(dep, ext);
+      // Mutual co-requisites are removed together unless something else holds one.
+      if (selected.has(dep) && !(corequisites[ext] || []).includes(dep)) pin(dep, ext);
+    }
+  }
+
+  if (resolve && selected.size > 0) {
+    const ids = [...selected];
+    const base = baseIds ? (ids.find((id) => baseIds.has(id)) ?? null) : null;
+    const { choices = [], conditional = [] } = resolve({
+      selected: ids,
+      base,
+      applyChoiceDefaults: false,
+    });
+
+    for (const { ext, by } of conditional) {
+      if (selected.has(ext) && selected.has(by)) pin(ext, by);
+    }
+
+    for (const choice of choices) {
+      if (!selected.has(choice.node)) continue;
+      const present = choice.options.filter((opt) => selected.has(opt));
+      if (present.length !== 1) continue;
+      const sole = present[0];
+      // Skip locking when `choice.node` is only held by `sole` itself (e.g.
+      // Zve32x -> Zvl32b); removing `sole` drops both together.
+      const heldExternally = locked.get(choice.node)?.some((reason) => reason !== sole);
+      if (closure && closure(sole).has(choice.node) && !heldExternally) continue;
+      pin(sole, choice.node);
+    }
+  }
+
+  // If external locks hold one half of a co-requisite pair, its partner stays locked too.
+  let propagated = true;
+  while (propagated) {
+    propagated = false;
+    for (const ext of selected) {
+      if (!locked.has(ext)) continue;
+      for (const peer of corequisites[ext] || []) {
+        if (selected.has(peer) && !locked.has(peer)) {
+          pin(peer, ext);
+          propagated = true;
+        }
+      }
     }
   }
 
   return locked;
+};
+
+/**
+ * All extensions removed alongside an unlocked `id`: its unpinned co-requisites
+ * and any choice-group node that `id` pulled in which has no other satisfier or
+ * holder left once `id` is gone.
+ */
+export const removalsFor = (
+  id,
+  {
+    workspaceIds,
+    locked = new Map(),
+    corequisites = {},
+    resolve = null,
+    closure = null,
+    baseIds = null,
+  },
+) => {
+  const selected = workspaceIds instanceof Set ? workspaceIds : new Set(workspaceIds ?? []);
+  const removed = new Set();
+  if (!selected.has(id) || locked.has(id)) return removed;
+
+  removed.add(id);
+  for (const peer of corequisites[id] || []) {
+    if (selected.has(peer) && !locked.has(peer)) removed.add(peer);
+  }
+
+  if (resolve && closure) {
+    let changed = true;
+    while (changed) {
+      changed = false;
+      const remaining = [...selected].filter((ext) => !removed.has(ext));
+      const base = baseIds ? (remaining.find((ext) => baseIds.has(ext)) ?? null) : null;
+      const { choices = [] } = resolve({
+        selected: remaining,
+        base,
+        applyChoiceDefaults: false,
+      });
+      for (const choice of choices) {
+        if (choice.satisfiedBy) continue;
+        const candidate = choice.node;
+        if (removed.has(candidate) || !closure(id).has(candidate)) continue;
+        const heldByRemaining = remaining.some(
+          (ext) => ext !== candidate && closure(ext).has(candidate),
+        );
+        const heldExternally = locked.get(candidate)?.some((reason) => !removed.has(reason));
+        if (!heldByRemaining && !heldExternally) {
+          removed.add(candidate);
+          changed = true;
+        }
+      }
+    }
+  }
+
+  return removed;
 };
 
 /**

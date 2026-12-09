@@ -60,7 +60,7 @@ import { ExtensionToolchains } from './ToolchainSupport.jsx';
 import { useHistoryAskContext } from './UpstreamHistory.jsx';
 import CsrDetails, { CsrChipList } from './CsrDetails.jsx';
 import { focusableWithin, nextFocus } from './focusTrap.js';
-import { computeLockedExtensions, missingMandatory } from './workspaceLock.js';
+import { computeLockedExtensions, missingMandatory, removalsFor } from './workspaceLock.js';
 import { parameterNames } from './isaParams.js';
 import {
   CONFIG_PARAM,
@@ -89,7 +89,7 @@ import {
 // resolveSelection(), which checks them over the resolved closure rather than
 // only over what the user clicked.
 import { BASE_ISA_IDS, SMART_DEPENDENCIES, buildCombinedCatalog } from './marchUtils.js';
-import { resolveSelection, closure, conditionallyImplied } from './isaGraph.js';
+import { resolveSelection, closure, conditionallyImplied, COREQUISITES } from './isaGraph.js';
 import {
   profileMembership,
   profileExtensionRows,
@@ -1360,7 +1360,11 @@ const RISCVExplorer = () => {
         seedProfile,
         baselineLocked,
         smartDependencies: SMART_DEPENDENCIES,
+        corequisites: COREQUISITES,
         profiles: PROFILES,
+        resolve: resolveSelection,
+        closure,
+        baseIds: BASE_ISA_IDS,
       }),
     [workspaceIds, seedProfile, baselineLocked],
   );
@@ -1383,7 +1387,11 @@ const RISCVExplorer = () => {
           seedProfile,
           baselineLocked,
           smartDependencies: SMART_DEPENDENCIES,
+          corequisites: COREQUISITES,
           profiles: PROFILES,
+          resolve: resolveSelection,
+          closure,
+          baseIds: BASE_ISA_IDS,
         });
 
         const arrToAdd = Array.isArray(idsToAdd) ? idsToAdd : [idsToAdd];
@@ -1399,7 +1407,16 @@ const RISCVExplorer = () => {
               showToast(`Cannot remove ${id}: required by ${currentLocked.get(id).join(', ')}`);
               continue; // block removal
             }
-            next.delete(id);
+            for (const removed of removalsFor(id, {
+              workspaceIds: next,
+              locked: currentLocked,
+              corequisites: COREQUISITES,
+              resolve: resolveSelection,
+              closure,
+              baseIds: BASE_ISA_IDS,
+            })) {
+              next.delete(removed);
+            }
             continue;
           }
 
@@ -6381,15 +6398,24 @@ const RISCVExplorer = () => {
               }
               if (!workspaceIds.has(id)) return;
 
+              const removed = removalsFor(id, {
+                workspaceIds,
+                locked: lockedExtensions,
+                corequisites: COREQUISITES,
+                resolve: resolveSelection,
+                closure,
+                baseIds: BASE_ISA_IDS,
+              });
+
               // Reaching here means the removal will happen. A mandatory extension
               // can only be unlocked, so this is the deliberate divergence path.
               const divergesFromProfile = Boolean(
-                seedProfile && (PROFILES[seedProfile] || []).includes(id),
+                seedProfile && (PROFILES[seedProfile] || []).some((m) => removed.has(m)),
               );
 
               setWorkspaceIds((prev) => {
                 const next = new Set(prev);
-                next.delete(id);
+                for (const r of removed) next.delete(r);
                 return next;
               });
 
