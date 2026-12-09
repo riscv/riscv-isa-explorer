@@ -61,6 +61,9 @@ someone silently. Each release below records its catalogue size.
 - **The Standard Equivalent and Compressed Equivalents buttons work after a search**
   (#715). Searching `c.addi` and clicking ADDI stayed on C.ADDI; following an
   equivalent now clears the search, as a tile click does.
+- **Searching an exact CSR name or extension id opens only that** (#718).
+  Searching `mstatus` also selected WFI and `Zba` selected ADD.UW; an exact
+  CSR or id now opens the register or extension alone, as clicking it does.
 
 ## [1.20.0] - 2026-12-02
 

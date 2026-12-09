@@ -130,6 +130,7 @@ export function pickSearchTarget({
   let matchedCsrName = null;
 
   let targetExt = allExts.find((ext) => ext.id.toLowerCase() === q);
+  const matchedId = Boolean(targetExt);
 
   if (!targetExt) {
     const instructionSearchOrder = searchFirst
@@ -177,7 +178,7 @@ export function pickSearchTarget({
   }
 
   const hits = [];
-  if (targetExt) {
+  if (targetExt && !matchedId && !matchedCsrName) {
     if (targetExt.instructions && typeof targetExt.instructions === 'object') {
       for (const [mnemonic, details] of Object.entries(targetExt.instructions)) {
         const prose = instructionMetadata[mnemonic.toLowerCase()];

@@ -1363,8 +1363,9 @@ test('pasting "counter" does not open H', async () => {
 test('pasting "mstatus" still opens the MSTATUS register', async () => {
   const { dom: d } = await mountAt('https://example.test/');
   pasteSearch(d, 'mstatus');
-  await waitFor(() => selectedCsr(d) === 'MSTATUS');
+  await waitFor(() => selectedCsr(d) === 'MSTATUS' && query(d).get('ext') === 'Sm');
   assert.equal(selectedCsr(d), 'MSTATUS', 'the MSTATUS register details should open');
+  assert.equal(query(d).has('insn'), false, 'no instruction should be selected');
 });
 
 test('pasting "Zba" still opens Zba', async () => {
@@ -1373,6 +1374,17 @@ test('pasting "Zba" still opens Zba', async () => {
   await waitFor(() => panelExt(d) === 'Zba' && query(d).get('ext') === 'Zba');
   assert.equal(panelExt(d), 'Zba');
   assert.equal(query(d).get('ext'), 'Zba');
+  assert.equal(query(d).has('insn'), false, 'no instruction should be selected');
+});
+
+test('an exact id search closes the instruction that was open', async () => {
+  const { dom: d } = await mountAt('https://example.test/?ext=RV32I&insn=ADD');
+  await waitFor(() => query(d).get('insn') === 'ADD');
+  pasteSearch(d, 'Zba');
+  await waitFor(() => panelExt(d) === 'Zba' && query(d).get('ext') === 'Zba');
+  assert.equal(panelExt(d), 'Zba');
+  assert.equal(query(d).get('ext'), 'Zba');
+  assert.equal(query(d).has('insn'), false, 'the open instruction should be closed');
 });
 
 const SANDBOX_KEY = 'riscv-landscape-sandbox';
@@ -1402,6 +1414,7 @@ test('pasting "Xext1" opens the sandbox extension and highlights its tile', asyn
   await waitFor(() => panelExt(d) === 'Xext1' && query(d).get('ext') === 'Xext1');
   assert.equal(panelExt(d), 'Xext1', 'the details panel should open Xext1');
   assert.equal(query(d).get('ext'), 'Xext1', 'the address bar should carry ?ext=Xext1');
+  assert.equal(query(d).has('insn'), false, 'no instruction should be selected');
   assert.ok(tileClasses(d, 'Xext1').contains('ext-tile-active'), 'the Xext1 tile should be marked');
   assert.deepEqual(realErrors(errors), [], 'console errors while searching');
 });
