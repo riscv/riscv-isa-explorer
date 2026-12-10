@@ -73,6 +73,11 @@ someone silently. Each release below records its catalogue size.
   `?history=constructor`, `toString` or `__proto__` passed a plain lookup of
   the project table and crashed the first render; such a value is now dropped,
   as `?history=gcc` already was.
+- **The Encoding Validator and Sandbox fields are named by their labels** (#758).
+  Their headings were `<div>`s or `<label>`s tied to nothing, so a screen reader
+  read the placeholder (`-----------------000-----1100111`, `0x67`), or nothing
+  for the Sandbox's Opcode Space select; each label now names its field, and
+  clicking it focuses the field.
 
 ## [1.20.0] - 2026-12-02
 
