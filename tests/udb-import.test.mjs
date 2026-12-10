@@ -133,6 +133,15 @@ test('what the file lacks, misnames or adds is reported', () => {
   assert.ok(r.ids.includes('F'));
 });
 
+test('Sm spelled in another case is read as Sm and not reported missing', () => {
+  for (const sm of [{ name: 'sm' }, 'SM']) {
+    const r = importUdbConfig(doc({ implemented_extensions: [{ name: 'I' }, sm] }), ALL);
+    assert.ok(r.ids.includes('Sm'), `${JSON.stringify(sm)} imports Sm`);
+    assert.doesNotMatch(r.warnings.join('\n'), /Sm is not listed/);
+    assert.match(r.info.join('\n'), /read as Sm/);
+  }
+});
+
 test('a version written without its trailing zeros is the same version', () => {
   const mismatches = (extensions) =>
     importUdbConfig(doc({ implemented_extensions: extensions }), ALL).warnings.filter((w) =>

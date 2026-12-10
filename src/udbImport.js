@@ -110,7 +110,8 @@ export function importUdbConfig(doc, catalog) {
   if (!base) {
     errors.push('implemented_extensions has no I or E, so there is no base ISA.');
   }
-  if (!list.some((e) => (typeof e === 'string' ? e : e?.name) === 'Sm')) {
+  // The extension read, not the spelling: "sm" is read as Sm above.
+  if (!ids.includes('Sm')) {
     warnings.push(
       'Sm is not listed. Every hart has M-mode, and UDB defines MXLEN and every M-mode parameter under Sm, so udb validate cfg rejects the file without it.',
     );
