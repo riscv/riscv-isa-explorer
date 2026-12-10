@@ -262,6 +262,60 @@ test('the Extension Sandbox opens', async () => {
   noErrors(errors);
 });
 
+/*
+ * Each field's name, as a screen reader reads it, from the <label> tied to it.
+ * A visible label that is a <div>, or a <label> tied to nothing, leaves a field
+ * named by its placeholder ("e.g. MYOP", "-----------------000-----1100111"),
+ * and the Sandbox's opcode <select> named by nothing at all.
+ */
+const fieldLabels = (root) =>
+  [...root.querySelectorAll('input, select')].map(
+    (field) => field.labels?.[0]?.textContent.replace(/\s+/g, ' ').trim() ?? null,
+  );
+
+test('the Encoder Validator fields are named by their visible labels', async () => {
+  const { document, errors } = await mount('https://example.test/');
+  byLabel(document, 'Encoding Validator').click();
+  const dialog = await waitFor(() =>
+    document.querySelector('[aria-labelledby="encoder-validator-title"]'),
+  );
+  assert.ok(dialog, 'Encoder Validator dialog missing');
+  assert.deepEqual(fieldLabels(dialog), [
+    'Proposed Mnemonic (optional)',
+    'Encoding (required if no match/mask)',
+    'Match (hex)',
+    'Mask (hex)',
+  ]);
+  noErrors(errors);
+});
+
+test('the Sandbox editor fields are named by their visible labels', async () => {
+  const { document, errors } = await mount('https://example.test/');
+  byLabel(document, 'Extension Sandbox').click();
+  const sandbox = await waitFor(() => document.querySelector('[aria-labelledby="sandbox-title"]'));
+  assert.ok(sandbox, 'Sandbox dialog missing');
+  const click = async (match) => {
+    const target = await waitFor(() =>
+      [...document.querySelectorAll('button')].find((b) => match.test(b.textContent.trim())),
+    );
+    assert.ok(target, `no button matching ${match}`);
+    target.click();
+  };
+  await click(/^\+ Custom Extension/);
+  await click(/^Create Custom Extension/i);
+  await click(/^Add Format$/);
+  await click(/^RR-type/);
+  await waitFor(() => sandbox.querySelector('input[placeholder="XMYOP"]'));
+  assert.deepEqual(fieldLabels(sandbox), [
+    'Extension ID',
+    'Description',
+    'Opcode Space',
+    'Mnemonic',
+    'Notes',
+  ]);
+  noErrors(errors);
+});
+
 test('the About dialog opens', async () => {
   const { document, errors } = await mount('https://example.test/');
   button(document, 'About').click();
