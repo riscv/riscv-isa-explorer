@@ -14,7 +14,7 @@ import React from 'react';
 import { ArrowRight, Binary, ChevronLeft, ChevronRight } from 'lucide-react';
 import { encodingLayout } from './encodingLayout.js';
 
-export default function EncodingDiagram({ encoding, diffMask }) {
+export default function EncodingDiagram({ encoding, diffMask, variableFields }) {
   const scrollRef = React.useRef(null);
   const rafRef = React.useRef(null);
   const dragRef = React.useRef(null);
@@ -24,7 +24,7 @@ export default function EncodingDiagram({ encoding, diffMask }) {
     clientWidth: 0,
   });
 
-  const layout = encodingLayout(encoding);
+  const layout = encodingLayout(encoding, variableFields);
   if (!layout) {
     return (
       <div
@@ -148,7 +148,7 @@ export default function EncodingDiagram({ encoding, diffMask }) {
               viewports narrower than that floor. */}
           <div
             className="riscv-bit-row grid w-full rounded-md border border-(--riscv-border-2) overflow-hidden"
-            style={{ gridTemplateColumns: `repeat(${width}, minmax(0, 1fr))` }}
+            data-width={width}
           >
             {bits.split('').map((bit, i) => {
               const isVar = bit === '-';

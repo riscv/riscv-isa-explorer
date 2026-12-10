@@ -1844,6 +1844,10 @@ pre,
   grid-template-columns: repeat(32, minmax(0, 1fr));
   min-width: 288px;
 }
+/* A compressed instruction: 16 bits (EncodingDiagram sets data-width). */
+.riscv-bit-row[data-width='16'] {
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+}
 .riscv-bit-cell {
   font-size: clamp(8px, 0.85vw, 12px);
   padding: 0;
