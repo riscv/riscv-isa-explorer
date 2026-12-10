@@ -24,6 +24,10 @@ someone silently. Each release below records its catalogue size.
 
 ### Fixed
 
+- **Zcd, Zcf, Zcb and Zicfiss compressed instructions show their standard
+  equivalent** (#768). `C.FLD`, `C.FLW`, `C.LBU`, `C.SSPUSH` and eleven more
+  had no Compressed Mapping, and `FLD`, `LBU` and the others listed no
+  compressed forms. Each expansion is the one riscv-unified-db states.
 - **Sm is highlighted under Volume II** (#745). Sm (Machine ISA) was dimmed
   under the Vol II filter, so searching `mret` found nothing and `mie` opened
   Smrnmi; it is now classified with S, U, H and N.
