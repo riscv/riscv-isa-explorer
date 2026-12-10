@@ -13,6 +13,13 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Zcd, Zcf, Zcb and Zicfiss compressed instructions show their standard
+  equivalent** (#768). `C.FLD`, `C.FLW`, `C.LBU`, `C.SSPUSH` and eleven more
+  had no Compressed Mapping, and `FLD`, `LBU` and the others listed no
+  compressed forms. Each expansion is the one riscv-unified-db states.
+
 ## [1.21.0] - 2026-12-11
 
 Catalogue: 215 entries, unchanged; nothing is added or removed. Zibi is now
