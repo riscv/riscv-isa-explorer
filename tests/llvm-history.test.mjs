@@ -20,6 +20,8 @@ import {
 } from '../scripts/llvm-git.mjs';
 import {
   LLVM_BOT,
+  canonicalName,
+  confirmedCommitName,
   fetchGithubPr,
   fetchOpenRiscvPrs,
   llvmReviewMessages,
@@ -266,7 +268,9 @@ test('parsePhabricatorHtml and parseGithubPr normalize review discussions cleanl
       <div class="phui-timeline-title"><a class="phui-link-person">llvmbot</a> closed this revision.<span class="phui-timeline-extra">Nov 21 2019, 9:00 AM</span></div>
     </div></body></html>
   `;
-  const parsedPhab = parsePhabricatorHtml(phabHtml, 'D69987', 'Alice Example');
+  const parsedPhab = parsePhabricatorHtml(phabHtml, 'D69987', 'Alice Example', {
+    alice: 'Alice Example',
+  });
   assert.equal(parsedPhab.title, '[RISCV] Assemble v-ext');
   assert.equal(parsedPhab.versions.length, 1);
   assert.deepEqual(parsedPhab.authors, ['Alice Example']);
@@ -275,6 +279,35 @@ test('parsePhabricatorHtml and parseGithubPr normalize review discussions cleanl
   assert.ok(parsedPhab.messages.every((m) => m.text && m.text === m.body));
   assert.ok(!LLVM_BOT.test('bob'));
   assert.ok(LLVM_BOT.test('llvmbot'));
+
+  // Without a confirmed mapping, commit author must NOT overwrite the Phabricator creator (D40001).
+  const unconfirmedPhab = parsePhabricatorHtml(phabHtml, 'D69987', 'Alex Bradbury');
+  assert.deepEqual(unconfirmedPhab.authors, ['alice']);
+  assert.equal(
+    confirmedCommitName('shiva0217', {
+      authorName: 'Alex Bradbury',
+      authorEmail: 'asb@lowrisc.org',
+      message: 'MC support\n\nPatch by Shiva Chen.',
+    }),
+    '',
+  );
+  assert.equal(
+    confirmedCommitName('reames', {
+      authorName: 'Craig Topper',
+      authorEmail: 'craig.topper@sifive.com',
+      message: 'Landing on behalf of author',
+    }),
+    '',
+  );
+  assert.equal(
+    confirmedCommitName('craig.topper', {
+      authorName: 'Craig Topper',
+      authorEmail: 'craig.topper@sifive.com',
+      message: 'Differential Revision: https://reviews.llvm.org/D153742',
+    }),
+    'Craig Topper',
+  );
+  assert.equal(canonicalName('Shaoce SUN'), 'Shao-Ce SUN');
 
   const parsedPr = parseGithubPr({
     pr: {
@@ -517,6 +550,7 @@ test('committed LLVM data names catalogue extensions, keeps dates in order, agre
       `${id} applied ${s.commit.applied} > release ${s.release.date}`,
     );
 
+    // P has no entry in toolchain-support.json because NON_MARCH_IDS (src/marchUtils.js) excludes it from -march on purpose; LLVM data is right (experimental since 21).
     const ts = TOOLCHAIN.extensions[id.toLowerCase()]?.llvm;
     if (ts && !id.startsWith('RV')) {
       const expVer = e.experimental ? s.release.version : null;
@@ -573,7 +607,18 @@ test('committed LLVM data names catalogue extensions, keeps dates in order, agre
       .map(([id]) => id)
       .sort();
     assert.deepEqual([...s.adds].sort(), members, `series ${key} adds mismatch`);
+    assert.notEqual(s.commit.committer, 'GitHub', `series ${key} left GitHub web-merge committer`);
   }
+
+  // Review attribution & canonicalization checks (#740):
+  assert.deepEqual(DATA.series['9f6aec4b7aab'].people.seriesAuthors, ['shiva0217']);
+  assert.ok(
+    DATA.series['9f6aec4b7aab'].versions.every((v) => v.author === 'shiva0217'),
+    'D40001 version authors must stay shiva0217, not Alex Bradbury',
+  );
+  const rawJson = JSON.stringify(DATA);
+  assert.ok(!rawJson.includes('Shaoce SUN'), 'Shaoce SUN must be merged into Shao-Ce SUN');
+  assert.ok(!rawJson.includes('Shao-Ce Sun'), 'Shao-Ce Sun must be merged into Shao-Ce SUN');
 
   // Specific traps from #727 verified:
   assert.equal(DATA.series[DATA.extensions.Zicond.series].release.version, '17');

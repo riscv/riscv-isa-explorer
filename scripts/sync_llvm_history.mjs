@@ -30,8 +30,9 @@ import {
   tableCommits,
 } from './llvm-git.mjs';
 import {
+  canonicalName,
+  confirmedCommitName,
   fetchGithubPr,
-  fetchGithubUsers,
   fetchOpenRiscvPrs,
   fetchPhabricator,
   parseGithubPr,
@@ -128,15 +129,15 @@ async function collectReview(commit, { weekly = false, existing = null, handleMa
   const html = await fetchPhabricator(ref.id);
   if (!html) return null;
   const parsed = parsePhabricatorHtml(html, ref.id, author);
-  if (
-    handleMap &&
-    parsed.creatorHandle &&
-    !/\s/.test(parsed.creatorHandle) &&
-    author &&
-    /\s/.test(author) &&
-    !handleMap.has(parsed.creatorHandle)
-  ) {
-    handleMap.set(parsed.creatorHandle, author);
+  if (handleMap && parsed.creatorHandle) {
+    const confirmed = confirmedCommitName(parsed.creatorHandle, {
+      authorName: author,
+      authorEmail: commit.commit.author.email,
+      message: commit.commit.message,
+    });
+    if (confirmed && !handleMap.has(parsed.creatorHandle)) {
+      handleMap.set(parsed.creatorHandle, confirmed);
+    }
   }
   return parsed;
 }
@@ -299,25 +300,27 @@ export async function main([llvm, ...args] = process.argv.slice(2)) {
     }
 
     if (!data.series[key]) {
-      const revBy = trailers(message, 'Reviewed-by');
+      const revBy = trailers(message, 'Reviewed-by').map(canonicalName);
       const mergedReviewedBy = [...new Set([...revBy, ...(review.reviewedBy ?? [])])];
+      const committerName = personName(commit.commit.committer.name);
       const seriesObj = {
         commit: {
           sha: key,
           subject,
           applied,
-          committer: personName(commit.commit.committer.name),
+          // GitHub's web-merge identity adds nothing to attribution; leave empty like missing trailers.
+          committer: committerName === 'GitHub' ? '' : canonicalName(committerName),
         },
         release,
         title: review.title || subject,
         partial: false,
         curated: Boolean(curated),
         people: {
-          author: personName(commit.commit.author.name),
-          coDevelopedBy: trailers(message, 'Co-authored-by'),
+          author: canonicalName(commit.commit.author.name),
+          coDevelopedBy: [...new Set(trailers(message, 'Co-authored-by').map(canonicalName))],
           reviewedBy: mergedReviewedBy,
-          ackedBy: trailers(message, 'Acked-by'),
-          testedBy: trailers(message, 'Tested-by'),
+          ackedBy: [...new Set(trailers(message, 'Acked-by').map(canonicalName))],
+          testedBy: [...new Set(trailers(message, 'Tested-by').map(canonicalName))],
           seriesAuthors: review.authors,
         },
         versions: review.versions,
@@ -407,46 +410,20 @@ export async function main([llvm, ...args] = process.argv.slice(2)) {
     e.landedWith = (data.series[e.series]?.adds ?? []).filter((x) => x !== id);
   }
 
-  // Resolve handles (Phabricator/GitHub usernames) to commit author names or GitHub profile names.
-  for (const s of Object.values(data.series)) {
-    const commitAuthor = s.people?.author ?? '';
-    const firstSeriesAuthor = s.people?.seriesAuthors?.[0] ?? '';
-    if (
-      firstSeriesAuthor &&
-      !/\s/.test(firstSeriesAuthor) &&
-      commitAuthor &&
-      /\s/.test(commitAuthor) &&
-      !handleMap.has(firstSeriesAuthor)
-    ) {
-      handleMap.set(firstSeriesAuthor, commitAuthor);
-    }
-  }
-  const singleHandles = new Set();
-  const collectHandle = (name) => {
-    if (name && !/\s/.test(name)) singleHandles.add(name);
-  };
-  for (const s of Object.values(data.series)) {
-    collectHandle(s.commit?.committer);
-    collectHandle(s.people?.author);
-    for (const a of s.people?.seriesAuthors ?? []) collectHandle(a);
-    for (const r of s.people?.reviewedBy ?? []) collectHandle(r);
-    for (const v of s.versions ?? []) collectHandle(v.author);
-  }
-  for (const p of Object.values(data.pending ?? {})) {
-    for (const a of p.authors ?? []) collectHandle(a);
-    for (const v of p.versions ?? []) collectHandle(v.author);
-  }
-  const ghUsers = await fetchGithubUsers([...singleHandles].filter((h) => !handleMap.has(h)));
-  for (const [login, display] of Object.entries(ghUsers)) {
-    if (display) handleMap.set(login, display);
-  }
-  const resolveName = (n) => handleMap.get(n) ?? n;
+  // Apply only confirmed Phabricator creator -> commit author names (never look up
+  // Phabricator handles as GitHub logins) and normalize canonical contributor names.
+  const resolveName = (n) => canonicalName(handleMap.get(n) ?? n);
   const dedupResolved = (arr) => [...new Set((arr ?? []).map(resolveName).filter(Boolean))];
   for (const [key, s] of Object.entries(data.series)) {
-    if (s.commit?.committer) s.commit.committer = resolveName(s.commit.committer);
+    if (s.commit?.committer) {
+      s.commit.committer = s.commit.committer === 'GitHub' ? '' : resolveName(s.commit.committer);
+    }
     s.people.author = resolveName(s.people.author);
-    s.people.seriesAuthors = dedupResolved(s.people.seriesAuthors);
+    s.people.coDevelopedBy = dedupResolved(s.people.coDevelopedBy);
     s.people.reviewedBy = dedupResolved(s.people.reviewedBy);
+    s.people.ackedBy = dedupResolved(s.people.ackedBy);
+    s.people.testedBy = dedupResolved(s.people.testedBy);
+    s.people.seriesAuthors = dedupResolved(s.people.seriesAuthors);
     for (const v of s.versions ?? []) v.author = resolveName(v.author);
     s.ai = keptSummary(previous.series?.[key], s);
   }

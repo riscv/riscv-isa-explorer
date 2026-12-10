@@ -23,14 +23,14 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Shao-Ce SUN"
+     "achieveartificialintelligence"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-01-20",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D117789"
     }
@@ -97,7 +97,7 @@
     "sha": "0bf165e383ac",
     "subject": "[RISCV] Add support for RISC-V Pointer Masking (#79929)",
     "applied": "2024-02-05",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "19",
@@ -155,7 +155,7 @@
     "sha": "0ca77f6656a7",
     "subject": "[RISCV] Add CSRs and an instruction for Smctr and Ssctr extensions. (#105148)",
     "applied": "2024-08-22",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "20",
@@ -274,35 +274,35 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Wu Xinlong"
+     "VincentWu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-09-19",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134177"
     },
     {
      "version": "v2",
      "date": "2022-09-25",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D134177"
     },
     {
      "version": "v3",
      "date": "2022-09-27",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134177"
     },
     {
      "version": "v4",
      "date": "2022-11-23",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134177"
     }
@@ -335,7 +335,7 @@
    "people": {
     "author": "Shao-Ce SUN",
     "coDevelopedBy": [
-     "Shao-Ce Sun"
+     "Shao-Ce SUN"
     ],
     "reviewedBy": [
      "Alex Bradbury"
@@ -343,154 +343,155 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Shao-Ce SUN"
+     "Shao-Ce SUN",
+     "achieveartificialintelligence"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2021-10-12",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 1,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v2",
      "date": "2021-10-26",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 2,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v3",
      "date": "2021-11-10",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v4",
      "date": "2021-11-21",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v5",
      "date": "2021-11-24",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v6",
      "date": "2021-12-02",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v7",
      "date": "2021-12-27",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v8",
      "date": "2022-01-03",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 2,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v9",
      "date": "2022-01-05",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v10",
      "date": "2022-01-06",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v11",
      "date": "2022-01-10",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v12",
      "date": "2022-01-12",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 1,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v13",
      "date": "2022-01-15",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v14",
      "date": "2022-01-17",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v15",
      "date": "2022-01-20",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v16",
      "date": "2022-01-24",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v17",
      "date": "2022-02-01",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v18",
      "date": "2022-02-10",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v19",
      "date": "2022-02-25",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v20",
      "date": "2022-02-27",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 1,
      "href": "https://reviews.llvm.org/D93298"
     },
     {
      "version": "v21",
      "date": "2022-02-28",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D93298"
     }
@@ -514,7 +515,7 @@
     "sha": "0fbe45bdb909",
     "subject": "[RISCV] Add support of Sscofpmf (#83831)",
     "applied": "2024-03-05",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "19",
@@ -561,7 +562,7 @@
     "sha": "13cdee9047d2",
     "subject": "[RISCV][MC] Add support for experimental Zcmop extension (#76395)",
     "applied": "2023-12-28",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "18",
@@ -608,7 +609,7 @@
     "sha": "151fadecd15b",
     "subject": "[RISCV][MC] Support experimental Zvabd instructions",
     "applied": "2026-02-09",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "23",
@@ -672,35 +673,35 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Wu Xinlong"
+     "VincentWu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-09-19",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134176"
     },
     {
      "version": "v2",
      "date": "2022-09-25",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134176"
     },
     {
      "version": "v3",
      "date": "2022-09-27",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134176"
     },
     {
      "version": "v4",
      "date": "2022-11-22",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D134176"
     }
@@ -721,7 +722,7 @@
     "sha": "1a14c446dd80",
     "subject": "[RISCV][MC] Add experimental support of Zaamo and Zalrsc",
     "applied": "2024-01-25",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "19",
@@ -768,7 +769,7 @@
     "sha": "1bebb99324a1",
     "subject": "[RISCV] Add B extension (#76893)",
     "applied": "2024-06-11",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "19",
@@ -849,7 +850,7 @@
     "sha": "1d76692cf831",
     "subject": "[RISCV][MC] Add support for experimental Zimop extension (#75182)",
     "applied": "2023-12-26",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "18",
@@ -898,7 +899,7 @@
     "sha": "1e503d08e1b6",
     "subject": "[RISCV][MC] Add support for Q extension (#139369)",
     "applied": "2025-05-15",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "21",
@@ -979,7 +980,7 @@
     "author": "Philip Reames",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "Jessica Clarke"
+     "jrtc27"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -1038,6 +1039,7 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
+     "Philip Reames",
      "Craig Topper"
     ]
    },
@@ -1045,7 +1047,7 @@
     {
      "version": "v1",
      "date": "2023-02-16",
-     "author": "Craig Topper",
+     "author": "Philip Reames",
      "resends": 0,
      "href": "https://reviews.llvm.org/D144215"
     },
@@ -1088,7 +1090,7 @@
     "coDevelopedBy": [],
     "reviewedBy": [
      "t.p.northover",
-     "James Y Knight"
+     "jyknight"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -1142,7 +1144,7 @@
     "sha": "26bb1b1dab8b",
     "subject": "[RISCV] Add the zvl extension according to the v1.0 spec",
     "applied": "2022-01-15",
-    "committer": "Yueh-Ting (eop) Chen"
+    "committer": "eopXD"
    },
    "release": {
     "version": "14",
@@ -1152,7 +1154,7 @@
    "partial": false,
    "curated": false,
    "people": {
-    "author": "Yueh-Ting (eop) Chen",
+    "author": "eopXD",
     "coDevelopedBy": [],
     "reviewedBy": [
      "Craig Topper"
@@ -1160,84 +1162,84 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Yueh-Ting (eop) Chen"
+     "eopXD"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2021-08-25",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 2,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v2",
      "date": "2021-10-23",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 1,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v3",
      "date": "2021-10-27",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 8,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v4",
      "date": "2021-10-30",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 2,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v5",
      "date": "2021-11-01",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 0,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v6",
      "date": "2021-12-09",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 0,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v7",
      "date": "2021-12-13",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 0,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v8",
      "date": "2021-12-14",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 1,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v9",
      "date": "2021-12-15",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 0,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v10",
      "date": "2021-12-29",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 0,
      "href": "https://reviews.llvm.org/D108694"
     },
     {
      "version": "v11",
      "date": "2022-01-14",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 1,
      "href": "https://reviews.llvm.org/D108694"
     }
@@ -1269,7 +1271,7 @@
     "sha": "29f11e4fb704",
     "subject": "[RISCV] Bump vector crypto to v1.0 RC2",
     "applied": "2023-08-18",
-    "committer": "Brandon Wu"
+    "committer": "4vtomat"
    },
    "release": {
     "version": "18",
@@ -1279,7 +1281,7 @@
    "partial": false,
    "curated": true,
    "people": {
-    "author": "Brandon Wu",
+    "author": "4vtomat",
     "coDevelopedBy": [],
     "reviewedBy": [
      "Craig Topper"
@@ -1287,21 +1289,21 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Brandon Wu"
+     "4vtomat"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-08-16",
-     "author": "Brandon Wu",
+     "author": "4vtomat",
      "resends": 1,
      "href": "https://reviews.llvm.org/D158067"
     },
     {
      "version": "v2",
      "date": "2023-08-17",
-     "author": "Brandon Wu",
+     "author": "4vtomat",
      "resends": 0,
      "href": "https://reviews.llvm.org/D158067"
     }
@@ -1389,7 +1391,7 @@
     "sha": "2fae5bdea7c2",
     "subject": "[RISCV] Add support of Sdext,Sdtrig extentions (#120936)",
     "applied": "2025-01-03",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "20",
@@ -1407,21 +1409,21 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Shaoce SUN"
+     "Shao-Ce SUN"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2024-12-23",
-     "author": "Shaoce SUN",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/120936"
     },
     {
      "version": "v2",
      "date": "2025-01-03",
-     "author": "Shaoce SUN",
+     "author": "Shao-Ce SUN",
      "resends": 0,
      "href": "https://github.com/llvm/llvm-project/pull/120936"
     }
@@ -1443,7 +1445,7 @@
     "sha": "2faeea313fef",
     "subject": "[RISCV] Add Ssqosid support to -march. (#80747)",
     "applied": "2024-02-06",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "19",
@@ -1489,7 +1491,7 @@
     "sha": "2fe72385a496",
     "subject": "[RISCV] Add Smcsrind and Sscsrind extension (#93952)",
     "applied": "2024-06-12",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "19",
@@ -1543,7 +1545,7 @@
     "sha": "307d91ee62f2",
     "subject": "[RISCV] Add smcdeleg and ssccfg extensions (#95163)",
     "applied": "2024-06-12",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "19",
@@ -1678,7 +1680,7 @@
     "sha": "35f6cc6af09f",
     "subject": "[RISCV] Add the Sha extension (#113820)",
     "applied": "2024-10-28",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "20",
@@ -1777,7 +1779,7 @@
     "sha": "3dc0638cfc19",
     "subject": "[RISCV] Add MC layer support for Zicfiss. (#66043)",
     "applied": "2023-12-30",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "18",
@@ -1867,12 +1869,12 @@
     ],
     "reviewedBy": [
      "Craig Topper",
-     "Luís Marques"
+     "luismarques"
     ],
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Wu Xinlong",
+     "VincentWu",
      "Craig Topper"
     ]
    },
@@ -1880,42 +1882,42 @@
     {
      "version": "v1",
      "date": "2022-08-03",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D131141"
     },
     {
      "version": "v2",
      "date": "2022-08-22",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D131141"
     },
     {
      "version": "v3",
      "date": "2022-08-23",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D131141"
     },
     {
      "version": "v4",
      "date": "2022-08-28",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 2,
      "href": "https://reviews.llvm.org/D131141"
     },
     {
      "version": "v5",
      "date": "2022-08-29",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D131141"
     },
     {
      "version": "v6",
      "date": "2022-09-27",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D131141"
     },
@@ -1950,7 +1952,7 @@
     "sha": "44645996b0ab",
     "subject": "[RISCV] Add smstateen extension (#90818)",
     "applied": "2024-05-02",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "19",
@@ -1996,7 +1998,7 @@
     "sha": "480202f0d16f",
     "subject": "[RISCV] Add Zilsd and Zclsd Extensions (#131094)",
     "applied": "2025-03-19",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "21",
@@ -2044,7 +2046,7 @@
     "sha": "4847f47122ca",
     "subject": "[RISCV] Add Svrsw60t59b extension (#132321)",
     "applied": "2026-01-20",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "23",
@@ -2099,7 +2101,7 @@
     "sha": "4a7dbede6bad",
     "subject": "[RISCV] Support `svukte` extension (#115657)",
     "applied": "2024-11-27",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "20",
@@ -2158,7 +2160,7 @@
     "author": "Craig Topper",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "Fraser Cormack",
+     "frasercrmck",
      "Alex Bradbury"
     ],
     "ackedBy": [],
@@ -2292,49 +2294,49 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Wu Xinlong"
+     "VincentWu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-07-19",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D130141"
     },
     {
      "version": "v2",
      "date": "2022-07-20",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D130141"
     },
     {
      "version": "v3",
      "date": "2022-07-25",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D130141"
     },
     {
      "version": "v4",
      "date": "2022-07-29",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D130141"
     },
     {
      "version": "v5",
      "date": "2022-07-30",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D130141"
     },
     {
      "version": "v6",
      "date": "2022-08-15",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D130141"
     }
@@ -2355,7 +2357,7 @@
     "sha": "5330daad41d7",
     "subject": "[RISCV] Add support for Smepmp 1.0 (#78489)",
     "applied": "2024-01-19",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "18",
@@ -2415,7 +2417,7 @@
     "sha": "5483190216cb",
     "subject": "[RISCV] Add shlcofideleg extension (#141572)",
     "applied": "2025-05-30",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "21",
@@ -2462,7 +2464,7 @@
     "sha": "58c494f47cf5",
     "subject": "[RISCV] Add -march support for many of the S extensions mentioned in the profile specification. (#79399)",
     "applied": "2024-02-02",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "19",
@@ -2549,56 +2551,56 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Shao-Ce SUN"
+     "achieveartificialintelligence"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2021-10-14",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 1,
      "href": "https://reviews.llvm.org/D111866"
     },
     {
      "version": "v2",
      "date": "2021-10-18",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D111866"
     },
     {
      "version": "v3",
      "date": "2021-10-25",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D111866"
     },
     {
      "version": "v4",
      "date": "2021-10-28",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D111866"
     },
     {
      "version": "v5",
      "date": "2021-11-02",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D111866"
     },
     {
      "version": "v6",
      "date": "2021-11-04",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D111866"
     },
     {
      "version": "v7",
      "date": "2021-11-05",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D111866"
     }
@@ -2767,105 +2769,105 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Wu Xinlong"
+     "VincentWu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-08-28",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v2",
      "date": "2022-08-29",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v3",
      "date": "2022-09-12",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v4",
      "date": "2022-09-27",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v5",
      "date": "2023-02-13",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v6",
      "date": "2023-04-03",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v7",
      "date": "2023-04-22",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v8",
      "date": "2023-04-24",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v9",
      "date": "2023-04-25",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v10",
      "date": "2023-04-27",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v11",
      "date": "2023-05-02",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v12",
      "date": "2023-05-04",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v13",
      "date": "2023-05-06",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D132819"
     },
     {
      "version": "v14",
      "date": "2023-05-07",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D132819"
     }
@@ -2971,22 +2973,22 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Shao-Ce SUN",
-     "Shaoce SUN"
+     "achieveartificialintelligence",
+     "sunshaoce"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-03-15",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 2,
      "href": "https://reviews.llvm.org/D121670"
     },
     {
      "version": "v2",
      "date": "2022-06-20",
-     "author": "Shaoce SUN",
+     "author": "sunshaoce",
      "resends": 0,
      "href": "https://reviews.llvm.org/D121670"
     }
@@ -3007,7 +3009,7 @@
     "sha": "717771e13da9",
     "subject": "[RISCV] Implement MC support for Zvfbfa extension (#151106)",
     "applied": "2025-08-28",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "22",
@@ -3061,7 +3063,7 @@
     "sha": "74c1fa60b5f5",
     "subject": "[RISCV] Add Smaia and Ssaia extensions support",
     "applied": "2023-05-02",
-    "committer": "Brandon Wu"
+    "committer": "4vtomat"
    },
    "release": {
     "version": "17",
@@ -3071,7 +3073,7 @@
    "partial": false,
    "curated": false,
    "people": {
-    "author": "Brandon Wu",
+    "author": "4vtomat",
     "coDevelopedBy": [],
     "reviewedBy": [
      "Kito Cheng"
@@ -3079,21 +3081,21 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Brandon Wu"
+     "4vtomat"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-04-11",
-     "author": "Brandon Wu",
+     "author": "4vtomat",
      "resends": 1,
      "href": "https://reviews.llvm.org/D148066"
     },
     {
      "version": "v2",
      "date": "2023-04-23",
-     "author": "Brandon Wu",
+     "author": "4vtomat",
      "resends": 0,
      "href": "https://reviews.llvm.org/D148066"
     }
@@ -3128,7 +3130,7 @@
     "author": "Jianjian GUAN",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "Michael Maitland"
+     "michaelmaitland"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -3203,7 +3205,7 @@
     "sha": "75c75fc16e8a",
     "subject": "[RISCV]Add svvptc extension (#113882)",
     "applied": "2024-10-28",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "20",
@@ -3387,21 +3389,21 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Piyou Chen"
+     "BeMg"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-10-23",
-     "author": "Piyou Chen",
+     "author": "BeMg",
      "resends": 2,
      "href": "https://reviews.llvm.org/D136571"
     },
     {
      "version": "v2",
      "date": "2022-10-25",
-     "author": "Piyou Chen",
+     "author": "BeMg",
      "resends": 2,
      "href": "https://reviews.llvm.org/D136571"
     }
@@ -3440,28 +3442,28 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Wu Xinlong"
+     "VincentWu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-01-18",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D117640"
     },
     {
      "version": "v2",
      "date": "2022-01-19",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D117640"
     },
     {
      "version": "v3",
      "date": "2022-01-20",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D117640"
     }
@@ -3500,35 +3502,35 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Yeting Kuo"
+     "fakepaper56"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-08-07",
-     "author": "Yeting Kuo",
+     "author": "fakepaper56",
      "resends": 0,
      "href": "https://reviews.llvm.org/D157362"
     },
     {
      "version": "v2",
      "date": "2023-08-08",
-     "author": "Yeting Kuo",
+     "author": "fakepaper56",
      "resends": 0,
      "href": "https://reviews.llvm.org/D157362"
     },
     {
      "version": "v3",
      "date": "2023-08-10",
-     "author": "Yeting Kuo",
+     "author": "fakepaper56",
      "resends": 0,
      "href": "https://reviews.llvm.org/D157362"
     },
     {
      "version": "v4",
      "date": "2023-08-14",
-     "author": "Yeting Kuo",
+     "author": "fakepaper56",
      "resends": 0,
      "href": "https://reviews.llvm.org/D157362"
     }
@@ -3549,7 +3551,7 @@
     "sha": "8649328060b4",
     "subject": "[RISCV] Add support for new unprivileged extensions defined in profiles spec (#77458)",
     "applied": "2024-01-18",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "18",
@@ -3615,7 +3617,7 @@
     "sha": "88284e4efce0",
     "subject": "[RISCV] Support Zb*/P Shared Instructions (#127160)",
     "applied": "2025-02-15",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "21",
@@ -3661,7 +3663,7 @@
     "sha": "89f87c387627",
     "subject": "[RISCV][MC] Add MC layer support for the experimental zabha extension (#80005)",
     "applied": "2024-01-31",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "19",
@@ -3707,7 +3709,7 @@
     "sha": "8b9cfeac98b9",
     "subject": "[RISCV] Add support for Ziccid 1.0 (#196459)",
     "applied": "2026-05-08",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "23",
@@ -3754,7 +3756,7 @@
     "sha": "8eae99dfe541",
     "subject": "[RISCV] Add the zve extension according to the v1.0 spec",
     "applied": "2022-01-20",
-    "committer": "Yueh-Ting (eop) Chen"
+    "committer": "eopXD"
    },
    "release": {
     "version": "14",
@@ -3764,7 +3766,7 @@
    "partial": false,
    "curated": false,
    "people": {
-    "author": "Yueh-Ting (eop) Chen",
+    "author": "eopXD",
     "coDevelopedBy": [],
     "reviewedBy": [
      "Craig Topper"
@@ -3772,84 +3774,84 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Yueh-Ting (eop) Chen"
+     "eopXD"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2021-10-27",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 8,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v2",
      "date": "2021-10-30",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 0,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v3",
      "date": "2021-11-01",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 2,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v4",
      "date": "2021-11-03",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 0,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v5",
      "date": "2021-11-04",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 0,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v6",
      "date": "2021-11-06",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 2,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v7",
      "date": "2022-01-15",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 4,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v8",
      "date": "2022-01-16",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 2,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v9",
      "date": "2022-01-17",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 0,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v10",
      "date": "2022-01-18",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 1,
      "href": "https://reviews.llvm.org/D112408"
     },
     {
      "version": "v11",
      "date": "2022-01-19",
-     "author": "Yueh-Ting (eop) Chen",
+     "author": "eopXD",
      "resends": 3,
      "href": "https://reviews.llvm.org/D112408"
     }
@@ -3874,7 +3876,7 @@
     "sha": "9795aa042a84",
     "subject": "[RISCV] Support vector crypto extension ISA string and assembly",
     "applied": "2023-03-25",
-    "committer": "Brandon Wu"
+    "committer": "4vtomat"
    },
    "release": {
     "version": "17",
@@ -3884,7 +3886,7 @@
    "partial": false,
    "curated": false,
    "people": {
-    "author": "Brandon Wu",
+    "author": "4vtomat",
     "coDevelopedBy": [],
     "reviewedBy": [
      "Craig Topper"
@@ -3892,49 +3894,49 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Brandon Wu"
+     "4vtomat"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2023-01-13",
-     "author": "Brandon Wu",
+     "author": "4vtomat",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141672"
     },
     {
      "version": "v2",
      "date": "2023-01-31",
-     "author": "Brandon Wu",
+     "author": "4vtomat",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141672"
     },
     {
      "version": "v3",
      "date": "2023-02-16",
-     "author": "Brandon Wu",
+     "author": "4vtomat",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141672"
     },
     {
      "version": "v4",
      "date": "2023-03-09",
-     "author": "Brandon Wu",
+     "author": "4vtomat",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141672"
     },
     {
      "version": "v5",
      "date": "2023-03-14",
-     "author": "Brandon Wu",
+     "author": "4vtomat",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141672"
     },
     {
      "version": "v6",
      "date": "2023-03-21",
-     "author": "Brandon Wu",
+     "author": "4vtomat",
      "resends": 0,
      "href": "https://reviews.llvm.org/D141672"
     }
@@ -3962,7 +3964,7 @@
     "sha": "9c2190eb5dac",
     "subject": "[RISCV] Add support for Ziccamoc (#136694)",
     "applied": "2025-04-25",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "21",
@@ -4018,7 +4020,7 @@
     "sha": "9e26c797ae96",
     "subject": "[RISCV] Add smcntrpmf extension (#136556)",
     "applied": "2025-04-22",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "21",
@@ -4090,70 +4092,70 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Wu Xinlong"
+     "VincentWu"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-09-14",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v2",
      "date": "2022-09-26",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v3",
      "date": "2022-10-22",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v4",
      "date": "2023-02-14",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v5",
      "date": "2023-04-03",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v6",
      "date": "2023-04-22",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v7",
      "date": "2023-04-25",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v8",
      "date": "2023-04-26",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133863"
     },
     {
      "version": "v9",
      "date": "2023-05-02",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D133863"
     }
@@ -4192,42 +4194,42 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Alex Bradbury"
+     "shiva0217"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2017-11-13",
-     "author": "Alex Bradbury",
+     "author": "shiva0217",
      "resends": 0,
      "href": "https://reviews.llvm.org/D40001"
     },
     {
      "version": "v2",
      "date": "2017-11-15",
-     "author": "Alex Bradbury",
+     "author": "shiva0217",
      "resends": 1,
      "href": "https://reviews.llvm.org/D40001"
     },
     {
      "version": "v3",
      "date": "2017-11-19",
-     "author": "Alex Bradbury",
+     "author": "shiva0217",
      "resends": 0,
      "href": "https://reviews.llvm.org/D40001"
     },
     {
      "version": "v4",
      "date": "2017-11-22",
-     "author": "Alex Bradbury",
+     "author": "shiva0217",
      "resends": 0,
      "href": "https://reviews.llvm.org/D40001"
     },
     {
      "version": "v5",
      "date": "2017-11-26",
-     "author": "Alex Bradbury",
+     "author": "shiva0217",
      "resends": 0,
      "href": "https://reviews.llvm.org/D40001"
     }
@@ -4362,7 +4364,7 @@
     "sha": "a7521a81c4b7",
     "subject": "[RISCV][MC] Add MC support of Zibi experimental extension (#127463)",
     "applied": "2025-09-12",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "22",
@@ -4439,7 +4441,7 @@
     "sha": "a80a90e34b1f",
     "subject": "[RISCV][MC] Support experimental extensions Zvbc32e and Zvkgs (#103709)",
     "applied": "2024-08-19",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "20",
@@ -4495,7 +4497,7 @@
     "sha": "b09056968569",
     "subject": "[RISCV] Support Zama16b1p0 (#88474)",
     "applied": "2024-04-17",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "19",
@@ -4675,14 +4677,14 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Yeting Kuo"
+     "fakepaper56"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-12-27",
-     "author": "Yeting Kuo",
+     "author": "fakepaper56",
      "resends": 2,
      "href": "https://reviews.llvm.org/D140692"
     }
@@ -4806,7 +4808,7 @@
     "sha": "c17a914675f8",
     "subject": "[RISCV] Add Smdbltrp and Ssdbltrp extension (#111837)",
     "applied": "2024-11-08",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "20",
@@ -4949,7 +4951,7 @@
     "author": "Eric Gouriou",
     "coDevelopedBy": [],
     "reviewedBy": [
-     "Brandon Wu"
+     "4vtomat"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -4997,7 +4999,7 @@
     "coDevelopedBy": [],
     "reviewedBy": [
      "Alex Bradbury",
-     "Brandon Wu"
+     "4vtomat"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -5145,7 +5147,7 @@
     "sha": "e296cedcd686",
     "subject": "[RISCV][MC] MC layer support for the experimental zalasr extension (#79911)",
     "applied": "2024-02-01",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "19",
@@ -5227,126 +5229,127 @@
     "testedBy": [],
     "seriesAuthors": [
      "Wu Xinlong",
-     "Shao-Ce SUN"
+     "VincentWu",
+     "achieveartificialintelligence"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2021-03-07",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v2",
      "date": "2021-03-08",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v3",
      "date": "2021-03-12",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v4",
      "date": "2021-03-13",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 2,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v5",
      "date": "2021-04-04",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v6",
      "date": "2021-04-14",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v7",
      "date": "2021-04-15",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v8",
      "date": "2021-05-09",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v9",
      "date": "2021-05-12",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v10",
      "date": "2021-09-11",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v11",
      "date": "2021-10-18",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v12",
      "date": "2021-10-19",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v13",
      "date": "2021-11-21",
-     "author": "Shao-Ce SUN",
+     "author": "achieveartificialintelligence",
      "resends": 0,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v14",
      "date": "2022-01-04",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v15",
      "date": "2022-01-18",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 2,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v16",
      "date": "2022-01-21",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 2,
      "href": "https://reviews.llvm.org/D98136"
     },
     {
      "version": "v17",
      "date": "2022-01-23",
-     "author": "Wu Xinlong",
+     "author": "VincentWu",
      "resends": 1,
      "href": "https://reviews.llvm.org/D98136"
     }
@@ -5376,7 +5379,7 @@
     "sha": "e747223c03e1",
     "subject": "[RISCV] Implement MC support for Zvfofp8min extension (#157014)",
     "applied": "2025-09-19",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "22",
@@ -5476,7 +5479,7 @@
     "sha": "ed6ddffb583b",
     "subject": "[RISCV] Add Smrnmi extension (#111668)",
     "applied": "2024-10-25",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "20",
@@ -5649,7 +5652,7 @@
     "sha": "f6138015ef17",
     "subject": "[RISCV][llvm] Support Smpmpmt version 0.6 (#166322)",
     "applied": "2025-11-10",
-    "committer": "GitHub"
+    "committer": ""
    },
    "release": {
     "version": "22",
@@ -5712,7 +5715,7 @@
     "coDevelopedBy": [],
     "reviewedBy": [
      "Craig Topper",
-     "Jessica Clarke"
+     "jrtc27"
     ],
     "ackedBy": [],
     "testedBy": [],
@@ -5819,14 +5822,14 @@
     "ackedBy": [],
     "testedBy": [],
     "seriesAuthors": [
-     "Piyou Chen"
+     "BeMg"
     ]
    },
    "versions": [
     {
      "version": "v1",
      "date": "2022-10-23",
-     "author": "Piyou Chen",
+     "author": "BeMg",
      "resends": 2,
      "href": "https://reviews.llvm.org/D136570"
     }
@@ -5866,7 +5869,7 @@
     "testedBy": [],
     "seriesAuthors": [
      "Paolo Savini",
-     "Simon Cook"
+     "simoncook"
     ]
    },
    "versions": [
@@ -5929,21 +5932,21 @@
     {
      "version": "v9",
      "date": "2020-02-07",
-     "author": "Simon Cook",
+     "author": "simoncook",
      "resends": 1,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v10",
      "date": "2020-03-17",
-     "author": "Simon Cook",
+     "author": "simoncook",
      "resends": 1,
      "href": "https://reviews.llvm.org/D65649"
     },
     {
      "version": "v11",
      "date": "2020-03-18",
-     "author": "Simon Cook",
+     "author": "simoncook",
      "resends": 0,
      "href": "https://reviews.llvm.org/D65649"
     },

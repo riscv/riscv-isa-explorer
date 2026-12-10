@@ -126,13 +126,18 @@ const START = '\u001e';
 
 /** One commit's metadata in the shape sync_llvm_history reads. */
 export function commitAt(repo, sha) {
-  const head = git(repo, ['show', '-s', `--format=%H${SEP}%an${SEP}%cn${SEP}%cI${SEP}%B`, sha]);
-  const [full, author, committer, date, ...message] = head.split(SEP);
+  const head = git(repo, [
+    'show',
+    '-s',
+    `--format=%H${SEP}%an${SEP}%ae${SEP}%cn${SEP}%cI${SEP}%B`,
+    sha,
+  ]);
+  const [full, author, authorEmail, committer, date, ...message] = head.split(SEP);
   return {
     sha: full.trim(),
     commit: {
       message: message.join(SEP).replace(/\n+$/, ''),
-      author: { name: author },
+      author: { name: author, email: authorEmail },
       committer: { name: committer, date },
     },
   };
@@ -211,7 +216,7 @@ export function tableCommits(repo) {
     '--no-merges',
     '--no-renames',
     '--unified=4',
-    `--format=${START}%H${SEP}%an${SEP}%cn${SEP}%cI${SEP}%B${SEP}`,
+    `--format=${START}%H${SEP}%an${SEP}%ae${SEP}%cn${SEP}%cI${SEP}%B${SEP}`,
     '-p',
     '--',
     ...TABLE_FILES,
@@ -228,7 +233,7 @@ export function tableCommits(repo) {
 
   const out = [];
   for (const chunk of log.split(START).slice(1)) {
-    const [sha, author, committer, date, ...rest] = chunk.split(SEP);
+    const [sha, author, authorEmail, committer, date, ...rest] = chunk.split(SEP);
     const diff = rest.pop();
     const message = rest.join(SEP).replace(/\n+$/, '');
     const subject = message.split('\n')[0];
@@ -285,7 +290,7 @@ export function tableCommits(repo) {
         sha,
         commit: {
           message,
-          author: { name: author },
+          author: { name: author, email: authorEmail },
           committer: { name: committer, date },
         },
         adds,

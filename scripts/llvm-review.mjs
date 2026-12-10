@@ -67,25 +67,52 @@ const stripTags = (html) =>
     .trim();
 
 const isBot = (name) => LLVM_BOT.test(String(name ?? '').trim());
-const isHandle = (name) => Boolean(name) && !/\s/.test(String(name).trim());
 const isGithubLogin = (name) => /^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(String(name ?? ''));
+const normToken = (s) =>
+  String(s ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
 
-function resolveActor(actor, { users = {}, creatorHandle = '', fallbackAuthor = '' } = {}) {
+const CANONICAL_NAMES = {
+  'Shaoce SUN': 'Shao-Ce SUN',
+  'Shao-Ce Sun': 'Shao-Ce SUN',
+};
+
+export const canonicalName = (name) => {
+  const clean = personName(name);
+  return CANONICAL_NAMES[clean] ?? clean;
+};
+
+/**
+ * Confirms a Phabricator creator handle against a git commit's author name and email.
+ * Refuses commits landed on another contributor's behalf (e.g. `Patch by Shiva Chen.`
+ * committed under Alex Bradbury's SVN account) or where the author name/email do not match.
+ */
+export function confirmedCommitName(
+  handle,
+  { authorName = '', authorEmail = '', message = '' } = {},
+) {
+  const cleanName = canonicalName(authorName);
+  if (!handle || !cleanName || !/\s/.test(cleanName)) return '';
+  if (/^(?:Patch|Contributed|Author)\s*(?:by|:)/im.test(String(message))) return '';
+  const h = normToken(handle);
+  if (h.length < 3) return '';
+  const local = normToken(String(authorEmail).split('@')[0]);
+  const full = normToken(cleanName);
+  const parts = cleanName.toLowerCase().split(/\s+/).map(normToken).filter(Boolean);
+  if (local === h || full === h) return cleanName;
+  if (local.length >= 4 && (local.includes(h) || h.includes(local))) return cleanName;
+  if (parts.some((p) => p.length >= 4 && h.includes(p))) return cleanName;
+  if (parts.length >= 2 && h === `${parts[0]}${parts.at(-1)[0]}`) return cleanName;
+  return '';
+}
+
+function resolveActor(actor, { users = {} } = {}) {
   const clean = personName(actor);
   if (!clean) return clean;
-  if (users[clean]) return personName(users[clean]);
-  if (users[actor]) return personName(users[actor]);
-  const cleanFallback = personName(fallbackAuthor);
-  if (
-    cleanFallback &&
-    !isHandle(cleanFallback) &&
-    creatorHandle &&
-    clean.toLowerCase() === creatorHandle.toLowerCase() &&
-    isHandle(clean)
-  ) {
-    return cleanFallback;
-  }
-  return clean;
+  if (users[clean]) return canonicalName(users[clean]);
+  if (users[actor]) return canonicalName(users[actor]);
+  return canonicalName(clean);
 }
 
 /**
@@ -163,12 +190,11 @@ export function parsePhabricatorHtml(html, revId, fallbackAuthor = '', users = {
     rawEvents.push({ anchor, titleText, actor, date, body });
   }
 
-  const nameOf = (actor) =>
-    resolveActor(actor, { users, creatorHandle: revCreator, fallbackAuthor });
+  const nameOf = (actor) => resolveActor(actor, { users });
   const rawVersions = [];
   const messages = [];
   const acceptedBy = [];
-  let revAuthor = revCreator ? nameOf(revCreator) : personName(fallbackAuthor);
+  let revAuthor = revCreator ? nameOf(revCreator) : canonicalName(fallbackAuthor);
 
   for (const ev of rawEvents) {
     const name = nameOf(ev.actor);
@@ -257,8 +283,8 @@ export function parseGithubPr({
   const href = pr.html_url;
   const prLogin = pr.user?.login ?? '';
   const nameOf = (login, inlineName = '') => {
-    if (inlineName && !isHandle(inlineName)) return personName(inlineName);
-    return resolveActor(login, { users, creatorHandle: prLogin, fallbackAuthor });
+    if (inlineName && /\s/.test(inlineName.trim())) return canonicalName(inlineName);
+    return resolveActor(login, { users });
   };
   const author = nameOf(prLogin, pr.user?.name);
   const created = new Date(pr.created_at);
@@ -555,13 +581,8 @@ export async function llvmReviewMessages(series, options = {}) {
   if (phabMatch) {
     const html = await fetchPhabricator(phabMatch[1].toUpperCase(), options);
     if (!html) return [];
-    const creatorHandle = series.people?.seriesAuthors?.[0] ?? '';
-    const users =
-      creatorHandle && fallbackAuthor && !/\s/.test(creatorHandle) && /\s/.test(fallbackAuthor)
-        ? { [creatorHandle]: fallbackAuthor }
-        : {};
     return ensureText(
-      parsePhabricatorHtml(html, phabMatch[1].toUpperCase(), fallbackAuthor, users).messages,
+      parsePhabricatorHtml(html, phabMatch[1].toUpperCase(), fallbackAuthor).messages,
     );
   }
   return [];
