@@ -34,7 +34,6 @@ const plain = (v) =>
   v >= BigInt(Number.MIN_SAFE_INTEGER)
     ? Number(v)
     : v;
-const deep = (v) => (Array.isArray(v) ? v.map(deep) : plain(v));
 
 /**
  * @param {object} doc the parsed configuration
@@ -130,7 +129,7 @@ export function importUdbConfig(doc, catalog) {
       continue;
     }
     if (value === null || value === undefined) continue; // a TODO left blank
-    paramChoices[pname] = toStored(deep(value));
+    paramChoices[pname] = toStored(value);
   }
 
   let summary = null;
