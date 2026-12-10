@@ -11,8 +11,9 @@
  */
 import React from 'react';
 import { ArrowRight, Binary, ChevronLeft, ChevronRight } from 'lucide-react';
+import { encodingLayout } from './encodingLayout.js';
 
-export default function EncodingDiagram({ encoding, diffMask }) {
+export default function EncodingDiagram({ encoding, diffMask, variableFields }) {
   const scrollRef = React.useRef(null);
   const rafRef = React.useRef(null);
   const dragRef = React.useRef(null);
@@ -22,8 +23,8 @@ export default function EncodingDiagram({ encoding, diffMask }) {
     clientWidth: 0,
   });
 
-  const normalized = String(encoding || '').replace(/\s+/g, '');
-  if (normalized.length !== 32) {
+  const layout = encodingLayout(encoding, variableFields);
+  if (!layout) {
     return (
       <div
         className="font-mono text-[12px] bg-(--riscv-surface-2) border border-(--riscv-border-2) rounded-sm px-2 py-1 break-all"
@@ -34,41 +35,8 @@ export default function EncodingDiagram({ encoding, diffMask }) {
     );
   }
 
-  // RISC-V standard R-type field ranges (bit index from MSB=0):
-  // bit 31..25 → funct7 (i=0..6)
-  // bit 24..20 → rs2    (i=7..11)
-  // bit 19..15 → rs1    (i=12..16)
-  // bit 14..12 → funct3 (i=17..19)
-  // bit 11..7  → rd     (i=20..24)
-  // bit 6..0   → opcode (i=25..31)
-  const getFieldClass = (i, isVar) => {
-    if (isVar) return 'enc-var';
-    if (i <= 6) return 'enc-funct7';
-    if (i <= 11) return 'enc-rs2';
-    if (i <= 16) return 'enc-rs1';
-    if (i <= 19) return 'enc-funct3';
-    if (i <= 24) return 'enc-rd';
-    return 'enc-opcode';
-  };
-
-  const getFieldName = (i) => {
-    if (i <= 6) return 'funct7';
-    if (i <= 11) return 'rs2';
-    if (i <= 16) return 'rs1';
-    if (i <= 19) return 'funct3';
-    if (i <= 24) return 'rd';
-    return 'opcode';
-  };
-
-  // Build field label spans for the legend row
-  const FIELD_LABELS = [
-    { name: 'funct7', from: 0, to: 6, cls: 'enc-funct7' },
-    { name: 'rs2', from: 7, to: 11, cls: 'enc-rs2' },
-    { name: 'rs1', from: 12, to: 16, cls: 'enc-rs1' },
-    { name: 'funct3', from: 17, to: 19, cls: 'enc-funct3' },
-    { name: 'rd', from: 20, to: 24, cls: 'enc-rd' },
-    { name: 'opcode', from: 25, to: 31, cls: 'enc-opcode' },
-  ];
+  const { width, offset, bits, fields, legend } = layout;
+  const last = width - 1;
 
   const updateScrollState = React.useCallback(() => {
     const el = scrollRef.current;
@@ -113,7 +81,7 @@ export default function EncodingDiagram({ encoding, diffMask }) {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     };
-  }, [updateScrollState, normalized]);
+  }, [updateScrollState, bits]);
 
   const maxScrollLeft = Math.max(0, scrollState.scrollWidth - scrollState.clientWidth);
   const canScroll = maxScrollLeft > 0;
@@ -170,7 +138,7 @@ export default function EncodingDiagram({ encoding, diffMask }) {
       <div ref={scrollRef} className="overflow-x-auto">
         <div className="block w-full">
           {/* Bit cells */}
-          {/* All 32 bits share the available width rather than each taking a
+          {/* All bits share the available width rather than each taking a
               fixed 20px. At 20px the row was 640px wide, which does not fit the
               detail panel, so reading an encoding meant scrolling a 32-cell
               strip through a window a dozen cells wide — the one view where
@@ -178,14 +146,16 @@ export default function EncodingDiagram({ encoding, diffMask }) {
               minmax(0,1fr) lets the cells shrink; the min-width below keeps
               them legible, and the scroller survives underneath it for
               viewports narrower than that floor. */}
-          <div className="riscv-bit-row grid w-full rounded-md border border-(--riscv-border-2) overflow-hidden">
-            {normalized.split('').map((bit, i) => {
+          <div
+            className="riscv-bit-row grid w-full rounded-md border border-(--riscv-border-2) overflow-hidden"
+            data-width={width}
+          >
+            {bits.split('').map((bit, i) => {
               const isVar = bit === '-';
-              const isGroupEnd = (i + 1) % 4 === 0 && i !== 31;
+              const isGroupEnd = (i + 1) % 4 === 0 && i !== last;
               const value = isVar ? 'x' : bit;
-              const fieldCls = getFieldClass(i, isVar);
-              const fieldName = getFieldName(i);
-              const isDiff = Array.isArray(diffMask) && diffMask[i] === true;
+              const { cls: fieldCls, name: fieldName } = fields[i];
+              const isDiff = Array.isArray(diffMask) && diffMask[i + offset] === true;
               return (
                 <div
                   key={`${i}-${bit}`}
@@ -193,7 +163,7 @@ export default function EncodingDiagram({ encoding, diffMask }) {
                   className={[
                     'riscv-bit-cell h-7 flex items-center justify-center font-mono font-medium border-r',
                     fieldCls,
-                    i === 31 ? 'border-r-0' : isGroupEnd ? 'border-r-2' : '',
+                    i === last ? 'border-r-0' : isGroupEnd ? 'border-r-2' : '',
                     isDiff ? 'riscv-bit-diff' : '',
                   ].join(' ')}
                   /* Native title, not the site's data-tooltip. The custom
@@ -207,8 +177,8 @@ export default function EncodingDiagram({ encoding, diffMask }) {
                      browser chrome and cannot be clipped. */
                   title={
                     isDiff
-                      ? `bit[${31 - i}] — ${fieldName} — differs`
-                      : `bit[${31 - i}] — ${fieldName}`
+                      ? `bit[${last - i}] — ${fieldName} — differs`
+                      : `bit[${last - i}] — ${fieldName}`
                   }
                 >
                   {value}
@@ -222,13 +192,13 @@ export default function EncodingDiagram({ encoding, diffMask }) {
             className="mt-1 flex justify-between text-[10px] font-mono px-0.5"
             style={{ color: 'var(--riscv-text-3)' }}
           >
-            <span>31</span>
+            <span>{last}</span>
             <span>0</span>
           </div>
 
           {/* Field legend row */}
           <div className="mt-2 flex gap-1.5 flex-wrap">
-            {FIELD_LABELS.map(({ name, cls }) => (
+            {legend.map(({ name, cls }) => (
               <span
                 key={name}
                 className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[10px] font-mono font-bold border ${cls}`}

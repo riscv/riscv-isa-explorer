@@ -204,6 +204,7 @@ export function buildInstructionComparison(items) {
     })),
     rows: INSTRUCTION_FIELDS.map((field) => makeRow(field, list)),
     bitDiff: encodingBitDiff(list.map((it) => it.instr.encoding)),
+    variableFields: list.map((it) => it.instr.variable_fields ?? null),
   };
 }
 
