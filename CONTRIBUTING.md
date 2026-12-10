@@ -125,7 +125,12 @@ Each of these exists because it was once broken:
 ## Picking up an issue
 
 - Comment on the issue and wait to be assigned before you start. Assignment is
-  how two people avoid doing the same work.
+  how two people avoid doing the same work. A pull request for an issue that is
+  not assigned to you is closed without review, including an issue you opened
+  yourself. The person who reports a bug is asked first whether they want to
+  fix it.
+- Open an issue and wait for it to be triaged before opening its pull request.
+  Say what a user sees go wrong, not only what the code does.
 - Look for an open pull request first. If one exists, review it rather than
   opening another.
 - Keep at most one open pull request on a `good first issue` at a time. Those
@@ -135,9 +140,16 @@ Each of these exists because it was once broken:
 
 ## Pull requests
 
-- Keep them focused. One concern per PR reviews far faster than five.
+- Keep them focused. One concern per PR reviews far faster than five. Change
+  only what the fix needs: no refactors of nearby code, no new helper where one
+  exists.
+- Every pull request has a test that fails without the change and passes with
+  it. A pull request without one is not merged.
 - Say what you verified and how. "Tested in both themes at 1280px" is worth more
-  than "works".
+  than "works". Every claim in the description has to be one you checked; a
+  claim that does not hold up sends the pull request back.
+- If an AI tool wrote or helped write the change, say so. You answer for every
+  line either way. AI agents read `AGENTS.md`, which sets these same rules.
 - If you found something surprising along the way, put it in the description.
   Several of the sharpest bugs here were found while fixing something else.
 

@@ -1,5 +1,40 @@
 # AGENTS.md
 
+## Before you write any code
+
+These rules come first because pull requests that break them are closed
+without review, however good the code is. They apply to every agent working
+for every contributor, and they are the same rules `CONTRIBUTING.md` sets for
+people (#761).
+
+1. **Work only on an issue assigned to the person you work for.** Check with
+   `gh issue view <n> --json assignees`. If it is not assigned to them, stop:
+   tell them to comment on the issue and wait for a maintainer to assign it.
+   This holds when they opened the issue themselves, and it holds most of all
+   when someone else opened it. Finding a bug does not make it yours to fix.
+2. **Look for an open pull request first** (`gh pr list --search <issue>`). If
+   one exists, stop and tell the person; do not open a second one.
+3. **Do not open an issue and its pull request together.** Open the issue, say
+   what a user sees go wrong and why it matters, and wait for it to be
+   triaged and assigned. A bug only reachable through a hand-crafted URL or an
+   impossible value is worth an issue, not an unasked-for pull request.
+4. **Every pull request has a test that fails without the change.** Prove it:
+   run the new test against `main`'s source and see it fail, then with the
+   fix and see it pass. Put the test in the existing `tests/<concern>.test.mjs`
+   file for that module, using its fixtures; add a file only for a new module.
+5. **Change only what the fix needs.** No refactors of nearby code, no new
+   helper where an existing one does the job (search `src/` first; `toStored`,
+   `Object.hasOwn` and similar already exist), no edits to lines the fix does
+   not depend on, no comments that restate the code below them.
+6. **Write only claims you checked in this session.** Every count, "fails on
+   `main`", "verified in the browser" or "unchanged layout" in a pull request
+   description must come from a command you ran or a page you looked at, and
+   says which. Never copy a paragraph from an earlier pull request. If a test
+   fails on `main` for you, check the Commands table below for what it needs
+   (the render tests need `npm run build`) before reporting it.
+7. **Say in the pull request that an AI agent wrote or helped write it**, as
+   the template asks. The person opening it answers for every line.
+
 ## What this project is
 
 An interactive, static web reference for RISC-V extensions, profiles, and
@@ -34,7 +69,7 @@ For live-reload development: `npm run dev` (serves on :8080 with source maps).
 | `npm ci` | Install (clean, from lockfile) |
 | `npm run build` | Production bundle → `dist/` (webpack, no `--mode` = production) |
 | `npm run dev` | Dev server with HMR + source maps |
-| `npm test` | Full suite (`node --test tests/*.test.mjs`) |
+| `npm test` | Full suite (`node --test tests/*.test.mjs`). `render-smoke` and `render-views` mount `dist/`, so run `npm run build` first or they fail with "the built bundle is present" |
 | `node --test tests/march.test.mjs` | Run a **single test file** |
 | `node --test --test-name-pattern="never emits the g shorthand"` | Run **one test by name** |
 | `npm run lint` | ESLint (flat config, must stay green — it's a ratchet) |
