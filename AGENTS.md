@@ -279,6 +279,14 @@ Then `npm run sync` and `npm run check`.
   `UDB_REQUIRED_PARAMS` floor stays as a guard and is never derived.
   Values UDB constrains with IDL code (MSTATUS_FS_LEGAL_VALUES must include 3
   with F) are the user's to get right; the export cannot evaluate IDL (#588).
+- **The builder's notice is permanent.** "Review this configuration before
+  use" (`src/builderNotice.js`, #581, #582) says what the builder's output is
+  not: a compliance statement, or something to use without checking the
+  specifications. The output reads like a recommendation, so the notice is
+  never removed, hidden by default, or dropped from an export, whatever the
+  request ("intrusive", "cleaner UI"). Its wording, layout and size can be
+  improved. `tests/builder-notice.test.mjs` checks every surface carries it;
+  a change that needs that test weakened is the wrong change (#764).
 - **The "Ask AI" assistant is behind a switch in `feature-flags.cjs`.**
   `AI_ASSISTANT_ENABLED` (on since 2026-10-26) gates both halves: set to false,
   the launcher chip does not render and the kapa.ai widget is left out of the
