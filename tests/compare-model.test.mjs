@@ -256,8 +256,8 @@ test('a missing or unknown kind prefix yields no kind and no throw', () => {
 });
 
 test('a prefix inherited from Object.prototype is not a kind', () => {
-  // A plain-object lookup returned the inherited constructor function for
-  // these, so the link parsed as a comparison of no recognized kind.
+  // Each is inherited from Object.prototype, so a plain-object lookup returned
+  // a value for it and the link parsed as a comparison of no known kind.
   for (const prefix of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
     const bad = `${prefix}:RV32I.SLLI,Zba.ADD.UW`;
     const parsed = parseComparePermalink(bad, allExts);
