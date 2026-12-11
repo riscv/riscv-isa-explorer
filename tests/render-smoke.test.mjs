@@ -1075,7 +1075,7 @@ test('a ?history= value that names no project is dropped, even an Object.prototy
   for (const value of ['constructor', 'toString', '__proto__', 'gcc']) {
     const { dom: d, errors } = await mountAt(`https://example.test/?ext=Zawrs&history=${value}`);
     const panel = () => d.window.document.getElementById('detail-panel');
-    await waitFor(() => panel()?.classList.contains('panel-open'));
+    await waitFor(() => panel()?.classList.contains('panel-open') && !query(d).has('history'));
     assert.ok(
       panel()?.classList.contains('panel-open'),
       `${value}: the details panel did not open`,
