@@ -25,7 +25,7 @@ const REQUIREMENT_TONE = {
 };
 const REQUIREMENT_LABEL = { mandatory: 'Mandatory', implied: 'Implied', optional: 'Optional' };
 
-function Cell({ row, value, bitDiff }) {
+function Cell({ row, value, bitDiff, variableFields }) {
   if (row.render === 'requirement') {
     // Same rule as presence below: colour is spent only where the profiles
     // disagree, so an extension every profile mandates does not shout.
@@ -60,7 +60,7 @@ function Cell({ row, value, bitDiff }) {
   }
 
   if (row.render === 'encoding') {
-    return <EncodingDiagram encoding={value} diffMask={bitDiff} />;
+    return <EncodingDiagram encoding={value} diffMask={bitDiff} variableFields={variableFields} />;
   }
 
   if (row.render === 'presence') {
@@ -514,7 +514,12 @@ export default function CompareView({
                         key={`${row.key}-${model.columns[i].key}`}
                         className={`compare-cell ${row.allSame ? 'compare-same' : 'compare-diff'}`}
                       >
-                        <Cell row={row} value={value} bitDiff={model.bitDiff} />
+                        <Cell
+                          row={row}
+                          value={value}
+                          bitDiff={model.bitDiff}
+                          variableFields={model.variableFields?.[i]}
+                        />
                       </div>
                     ))}
                   </React.Fragment>
