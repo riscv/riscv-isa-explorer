@@ -13,26 +13,36 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-11
+
+Catalogue: 215 entries, unchanged; nothing is added or removed. Zibi is now
+ratified at 1.0.0 (was frozen, 0.7.0), so an export that names Zibi carries
+the new version; `-march` strings carry no versions and do not change. Zvabd
+moves to 0.9.0 and Zvfofp8min to `development` (#735). The builder's YAML export lists only the instructions
+the selected base's width has (#720).
+
 ### Added
 
-- **How each extension got into LLVM/Clang is collected, as for Linux, QEMU, and GCC**
-  (#709). Records the commit adding each RISC-V extension to `RISCV.td` or
-  `RISCVFeatures.td`, pre-2021 `experimental-*` arrivals and graduations from
-  `-menable-experimental-extensions` (accounting for reverted promotions such as
-  Zacas), release-branch backports (`llvmorg-N.(0|1).0`), and review discussions
-  from Phabricator (`reviews.llvm.org`) pre-Sept 2023 and GitHub PRs afterwards.
-  Committed Phabricator revisions stay frozen while the weekly workflow refreshes
-  GitHub PRs alongside Linux, QEMU, and GCC (`src/upstream-history-llvm*.json`;
-  UI to follow).
-- **How each extension got into GCC is collected, as for Linux and QEMU** (#708).
-  For the 152 extensions GCC has released from GCC 7 onward, the data records
-  the commit that added each one to `gcc/common/config/riscv/riscv-common.c{,c}`
-  or `gcc/config/riscv/riscv-ext.def`, the patch series behind it on
+- **How each extension got into GCC is collected, as for Linux and QEMU**
+  (#716). For the 152 extensions GCC has released from GCC 7 onward, the data
+  records the commit that added each one to
+  `gcc/common/config/riscv/riscv-common.c{,c}` or
+  `gcc/config/riscv/riscv-ext.def`, the patch series behind it on
   `gcc-patches` (`inbox.sourceware.org`), its versions, review, and first
   `releases/gcc-N.1.0` release. Extensions merged on trunk for GCC 17 or under
-  review appear under `pending`, and the weekly `sync-upstream-history` workflow
-  refreshes and summarizes them alongside Linux and QEMU (UI to follow).
-- **QEMU's history starts at its RISC-V port** (#710). A, C, D, F, M, S, U,
+  review appear under `pending`. The weekly `sync-upstream-history` workflow
+  refreshes and summarizes them alongside Linux and QEMU. The data is
+  collected only; the interface follows.
+- **How each extension got into LLVM/Clang is collected too** (#740). For 169
+  extensions, the data records the commit adding each one to `RISCV.td` or
+  `RISCVFeatures.td`, including the pre-2021 `experimental-*` names, when it
+  stopped needing `-menable-experimental-extensions` (reverted promotions
+  such as Zacas's are skipped), backports onto release branches, and the
+  review on Phabricator (`reviews.llvm.org`, before September 2023) or on
+  GitHub after it. Phabricator is read once and committed; the weekly
+  workflow refreshes the GitHub pull requests. The data is collected only;
+  the interface follows.
+- **QEMU's history starts at its RISC-V port** (#711). A, C, D, F, M, S, U,
   RV32I, RV64I and the Sv32, Sv39, Sv48 and Sv57 paging modes now open the
   history of Michael Clark's port series (v1 to v8 on qemu-devel, 142 review
   replies from 27 people, QEMU 2.12 in 2018). Before, the letters were listed
@@ -41,13 +51,13 @@ someone silently. Each release below records its catalogue size.
 
 ### Changed
 
-- **The toolchain section says when once** (#742). The Linux and QEMU lines
+- **The toolchain section says when once** (#743). The Linux and QEMU lines
   under the chips repeated each release and could read as a different date:
   B showed `QEMU 7.0+` beside "experimental (x-) until QEMU 9.1", which is
   QEMU's own `b` switch. Each line is now in its chip's tooltip, after the
   standing, and the chip still opens the history.
 - **The upstream history's cards lead with the release a reader can rely on**
-  (#706). For QEMU, the first card is the release where the extension became an
+  (#707). For QEMU, the first card is the release where the extension became an
   ordinary switch, with the option to type (`-cpu rv64,b=on`); one that arrived
   as an `x-` switch gets a card for that period and its option; one QEMU always
   enables says it has no switch. "First patch to" now ends at the release that
@@ -55,38 +65,90 @@ someone silently. Each release below records its catalogue size.
   the experimental 9.0. Versions and review share a card, for Linux too. QEMU's
   switch names come from `target/riscv/cpu.c`, including its old ones (`x-aia`
   for Smaia, `debug` for Sdtrig).
+- **The weekly UDB sync keeps each extension's version and state current**
+  (#735). It filled these only when they were missing, so a later version
+  bump or ratification never arrived: Zibi stayed at 0.7.0 after UDB ratified
+  1.0.0. The ISA manual still outranks UDB on what is ratified.
+- **Data synced from upstream**: extension metadata and CSRs from
+  riscv-unified-db (#731), the ISA manual's ratified list (#732), and how each
+  extension got into Linux and QEMU (#712, #733).
+- **Search matching is a pure module with a test per rule** (#717). No change
+  to what a search finds.
+- **Contributing rules for pull requests** (#763, #765). A pull request needs
+  an assigned issue and a test that fails without the change, and says if an
+  AI tool helped. The builder's notice is recorded as permanent.
+- Dependency updates: GitHub Actions (#729) and the webpack toolchain (#730).
 
 ### Fixed
 
-- **The clang 21 job treats Zibi as a known gap** (#736). UDB ratified Zibi
-  1.0.0, and clang 21 does not accept it yet.
-
-- **The weekly UDB sync keeps each extension's version and state current**
-  (#734). It filled these only when they were missing, so a later version
-  bump or ratification never arrived: Zibi stayed at 0.7.0 after UDB ratified
-  1.0.0. Zvabd moves to 0.9.0 and Zvfofp8min to `development`, as UDB lists
-  them. The ISA manual still outranks UDB on what is ratified.
-
+- **The builder's locks follow conditional, choice and co-requisite rules**
+  (#744). In Locked RVA23, Zcd (required by C when D is present) could be
+  removed; Smcdeleg and Ssccfg locked each other so neither could go; and
+  removing the only choice that satisfied Zvl128b (Zve32x) left it
+  unsatisfied. Each now behaves as the dependency graph says.
+- **The builder's instruction catalogue matches the base's width** (#720).
+  An RV32 base listed RV64-only instructions (C.ADDIW, C.LD, LD) and an RV64
+  base listed RV32-only ones (C.JAL, ZEXT.H.RV32), which also inflated the
+  instruction counts and the YAML export.
+- **An RV32 width row shows its syntax** (#738). `LD.RV32`, `SD.RV32`, the
+  Zclsd `C.*.RV32` rows, `ZEXT.H.RV32` and `REV8.RV32` said no assembly syntax
+  was recorded; they now use their base mnemonic's syntax, example and
+  Compiler Explorer link, still marked RV32 only.
+- **Selecting Zvkgs brings in Zvkg** (#728). The ISA manual says Zvkgs
+  depends on Zvkg; selecting Zvkgs alone gave `rv64i_zvkgs` with no vector
+  base.
+- **An imported `-march` must start with its base** (#723). `rv64mafdc`,
+  `rv64h` and `rv32_zba` loaded extensions with no base ISA and no warning;
+  they are now refused, as compilers refuse them.
+- **The UDB import keeps an integer below the safe range exact** (#755).
+  `-9007199254740993` was rounded to `-9007199254740992`; it is now kept, as
+  one above the range already was.
+- **The UDB import accepts Sm spelled `sm`** (#757). It reported Sm missing.
+- **A compare link with a prefix such as `constructor` is refused** (#752).
+  `?cmp=constructor:...` opened comparison mode with nothing in it; it is now
+  dropped like any unknown prefix.
+- **A `?history=` link naming no project no longer blanks the page** (#748).
+  `?history=constructor`, `toString` or `__proto__` passed a plain lookup of
+  the project table and crashed the first render; such a value is now dropped,
+  as `?history=gcc` already was.
+- **The search hit list starts on the instruction that opens** (#750).
+  Searching `c.addi` opened C.ADDI but counted C.ADDIW as hit 1 of 5.
+- **Searching an exact CSR name or extension id opens only that** (#739).
+  Searching `mstatus` also selected WFI and `Zba` selected ADD.UW; an exact
+  CSR or id now opens the register or extension alone, as clicking it does.
+- **The Standard Equivalent and Compressed Equivalents buttons work after a
+  search** (#715). Searching `c.addi` and clicking ADDI stayed on C.ADDI;
+  following an equivalent now clears the search, as a tile click does.
 - **The Parameters tab takes true and false in Sdtrig's trigger lists** (#719).
   Typing `true, false` in one of the four `SDTRIG_*_SUPPORTED_TRIGGERS` fields
   stored the words as text, so the value was always invalid, the UDB export
   wrote `["true", "false"]`, and `SDTRIG_ITRIGGER_SUPPORTED_INTERRUPTS` never
   came into scope.
-- **The Standard Equivalent and Compressed Equivalents buttons work after a search**
-  (#715). Searching `c.addi` and clicking ADDI stayed on C.ADDI; following an
-  equivalent now clears the search, as a tile click does.
-- **Searching an exact CSR name or extension id opens only that** (#718).
-  Searching `mstatus` also selected WFI and `Zba` selected ADD.UW; an exact
-  CSR or id now opens the register or extension alone, as clicking it does.
-- **A `?history=` link naming no project no longer blanks the page** (#747).
-  `?history=constructor`, `toString` or `__proto__` passed a plain lookup of
-  the project table and crashed the first render; such a value is now dropped,
-  as `?history=gcc` already was.
-- **The Encoding Validator and Sandbox fields are named by their labels** (#758).
-  Their headings were `<div>`s or `<label>`s tied to nothing, so a screen reader
-  read the placeholder (`-----------------000-----1100111`, `0x67`), or nothing
-  for the Sandbox's Opcode Space select; each label now names its field, and
-  clicking it focuses the field.
+- **The Encoding Validator and Sandbox fields are named by their labels**
+  (#759). Their headings were `<div>`s or `<label>`s tied to nothing, so a
+  screen reader read the placeholder (`-----------------000-----1100111`,
+  `0x67`), or nothing for the Sandbox's Opcode Space select; each label now
+  names its field, and clicking it focuses the field.
+- **The builder's Configuration view is its tab's panel** (#726). Both tabs
+  pointed `aria-controls` at an element that existed only on the Parameters
+  tab.
+- **The clang 21 job treats Zibi as a known gap** (#737). UDB ratified Zibi
+  1.0.0, and clang 21 does not accept it yet.
+- **The UDB validation test runs from a path with a space, or on Windows**
+  (#724). It built its paths from a URL-encoded string and crashed at load.
+
+### Contributors
+
+Thanks to everyone who wrote code or reported an issue for this release:
+
+- @AdityasagarR123: the GCC and LLVM upstream history; reported the search hit list
+- @LakshyaBagani: the compare link, UDB integer, UDB `sm` and search hit list fixes, and reported the first three
+- @Mani7527: the equivalent-instruction and Sdtrig boolean fixes
+- @NeoSamyak: the exact CSR and id search, the search module, and reported both
+- @rpsene: QEMU's port history, the history cards and toolchain chips, the UDB version sync, contributing rules, release
+- @shubhamrai9122-creator: the Zvkgs dependency and the `-march` base check, and reported the second
+- @tuhinbuilds: the builder's locks and XLEN filter, and reported both
+- @vikash2006-dot: the `?history=` fix, the RV32 width rows, the Configuration tab panel, the label fix, the test paths, and reported the `?history=` and tab panel issues
 
 ## [1.20.0] - 2026-12-02
 
