@@ -84,6 +84,7 @@ For live-reload development: `npm run dev` (serves on :8080 with source maps).
 | `npm run sync:upstream -- <path-to-linux>` | Regenerate `src/upstream-history.json` and its index: how each extension got into Linux (a kernel clone, blobless is enough, and lore.kernel.org) |
 | `npm run sync:upstream:qemu -- <path-to-qemu>` | Regenerate `src/upstream-history-qemu.json` and its index: how each extension got into QEMU (a blobless QEMU clone and lore.kernel.org) |
 | `npm run sync:upstream:gcc -- <path-to-gcc>` | Regenerate `src/upstream-history-gcc.json` and its index: how each extension got into GCC (a blobless GCC clone and `inbox.sourceware.org/gcc-patches/`) |
+| `npm run sync:upstream:llvm -- <path-to-llvm>` | Regenerate `src/upstream-history-llvm.json` and its index: how each extension got into LLVM/Clang (a blobless llvm-project clone, Phabricator archive, and GitHub PRs; pass `--weekly` in CI to skip re-fetching committed Phabricator metadata) |
 | `npm run summarize:upstream` | Write AI summaries for new or changed series (Bedrock, needs AWS credentials; `--dry-run` sends nothing) |
 | `npm run sync:params -- <path-to-udb>` | Regenerate `src/isa-params.json` (UDB parameter definitions) |
 | `npm run graph:check -- <path-to-udb>` | Check dependency graph vs UDB |
@@ -467,6 +468,23 @@ Then `npm run sync` and `npm run check`.
   (sorted numerically). The data lives in its own pair of files
   (`src/upstream-history-gcc*.json`); `summarize_upstream_history.mjs --gcc`
   writes its summaries (citing each series' sourceware/lore archive URL).
+  LLVM's history (#709) is collected by `scripts/sync_llvm_history.mjs` using
+  `scripts/llvm-git.mjs` and `scripts/llvm-review.mjs`. `tableCommits()` walks
+  `llvm/lib/Target/RISCV/RISCV.td` and `RISCVFeatures.td` in one `git log -p`
+  pass covering legacy `SubtargetFeature<"experimental-*">` forms, `RISCVExtension`,
+  `FeatureRV32E`, `Zvl*b` loops, reverted promotions (`Zacas` `#83195`/`#99898`/
+  `#109651`), and full reverts + recommits (`Zfinx`, `Zfa`); `releaseTableHistory()`
+  checks `llvmorg-N.(0|1).0` tags directly (plus `RISCVISAInfo.cpp` for LLVM
+  14–18) so release-branch backports (`Zfinx` 14, `Zicond` 18, `Zalasr` 22)
+  match shipped releases. Reviews come from Phabricator (`reviews.llvm.org`)
+  pre-Sept 2023 and GitHub PRs afterwards (`--weekly` skips committed
+  Phabricator data in `sync_llvm_history.mjs` and already-summarized
+  Phabricator revisions in `summarize_upstream_history.mjs --llvm --weekly`).
+  Direct 2017 commits with no review (`M`,
+  `A`, `RV64I`) sit under `listed`, while base ISAs and re-added drafts (`B`,
+  `Zvkb`, `Zvl65536b`) are curated in `LLVM_CURATED`. The data lives in
+  `src/upstream-history-llvm*.json`; `summarize_upstream_history.mjs --llvm`
+  writes its summaries.
 - **`dist/` and `node_modules/` are generated** (dist is git-ignored / rebuilt;
   eslint ignores both). Don't hand-edit `dist/`.
 - **`gh-pages` branch is machine-published** by CI on every push to `main`.

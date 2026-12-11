@@ -15,6 +15,15 @@ someone silently. Each release below records its catalogue size.
 
 ### Added
 
+- **How each extension got into LLVM/Clang is collected, as for Linux, QEMU, and GCC**
+  (#709). Records the commit adding each RISC-V extension to `RISCV.td` or
+  `RISCVFeatures.td`, pre-2021 `experimental-*` arrivals and graduations from
+  `-menable-experimental-extensions` (accounting for reverted promotions such as
+  Zacas), release-branch backports (`llvmorg-N.(0|1).0`), and review discussions
+  from Phabricator (`reviews.llvm.org`) pre-Sept 2023 and GitHub PRs afterwards.
+  Committed Phabricator revisions stay frozen while the weekly workflow refreshes
+  GitHub PRs alongside Linux, QEMU, and GCC (`src/upstream-history-llvm*.json`;
+  UI to follow).
 - **How each extension got into GCC is collected, as for Linux and QEMU** (#708).
   For the 152 extensions GCC has released from GCC 7 onward, the data records
   the commit that added each one to `gcc/common/config/riscv/riscv-common.c{,c}`
