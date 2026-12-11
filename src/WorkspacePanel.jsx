@@ -2326,12 +2326,14 @@ export default function WorkspacePanel({
                             marginBottom: 6,
                           }}
                         >
-                          32-Bit Encoding Breakdown
+                          {inspectedRowInstruction.encoding &&
+                          /^-{16}.*(00|01|10)$/.test(
+                            String(inspectedRowInstruction.encoding).replace(/\s+/g, ''),
+                          )
+                            ? '16-Bit Encoding Breakdown'
+                            : '32-Bit Encoding Breakdown'}
                         </div>
-                        <EncodingDiagram
-                          encoding={inspectedRowInstruction.encoding}
-                          variableFields={inspectedRowInstruction.variable_fields}
-                        />
+                        <EncodingDiagram encoding={inspectedRowInstruction.encoding} />
                       </div>
                     )}
 
