@@ -1821,7 +1821,7 @@ export default function WorkspacePanel({
                           {MARCH_NOTE}
                         </p>
 
-                        <MarchToolchains march={encodeResult.march} />
+                        <MarchToolchains ids={workspaceIds} />
 
                         {unverifiedGraphIds.length > 0 && (
                           <div

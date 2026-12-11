@@ -13,6 +13,10 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+### Fixed
+
+- Pass selected extension IDs directly to `marchRequirements()` instead of re-parsing `-march` in `MarchToolchains`, remove `marchTokens()`, and return `[]` on empty selections so `"null+"` cannot render (#714).
+
 ## [1.21.0] - 2026-12-11
 
 Catalogue: 215 entries, unchanged; nothing is added or removed. Zibi is now
