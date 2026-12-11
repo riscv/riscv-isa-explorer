@@ -45,6 +45,7 @@ import {
   Sunset,
   GitCompare,
   PenLine,
+  GraduationCap,
 } from 'lucide-react';
 import extensions from './riscv_extensions.json';
 import instructionMetadata from './instruction-metadata.json';
@@ -2812,6 +2813,17 @@ const RISCVExplorer = () => {
                     About
                   </button>
 
+                  {/* The sister site: where to learn RISC-V before (or while)
+                      exploring the ISA. Same origin, so it opens in this tab. */}
+                  <a
+                    href="/learn/"
+                    className="riscv-btn tooltip-wide tooltip-bottom-right ml-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap"
+                    data-tooltip="Learn RISC-V: community-picked courses, books, tools, open cores and boards, with learning paths from first steps to contributing."
+                  >
+                    <GraduationCap size={12} />
+                    Learn RISC-V
+                  </a>
+
                   {/* A preview needs somewhere for the findings to go, and it
                       should be reachable from the caveat rather than buried in
                       a footer nobody scrolls to. */}
@@ -5194,6 +5206,9 @@ const RISCVExplorer = () => {
             </a>
           </div>
           <div className="flex items-center gap-3">
+            <a href="/learn/" className="hover:underline whitespace-nowrap" style={{ color: 'var(--riscv-violet)' }}>
+              Learn RISC-V
+            </a>
             <a
               href="https://github.com/riscv/riscv-unified-db"
               target="_blank"

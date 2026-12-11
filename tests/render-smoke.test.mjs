@@ -796,6 +796,17 @@ test('the page declares itself a tech preview and offers somewhere to report', (
   assert.match(link.rel, /noopener/, 'external link needs rel=noopener');
 });
 
+test('the header and the footer link to Learn RISC-V', () => {
+  // The sister site on the same origin: where a newcomer learns the ISA this
+  // page catalogues. Same tab, because it is the same site.
+  const doc = dom.window.document;
+  const links = [...doc.querySelectorAll('a[href="/learn/"]')];
+  assert.equal(links.length, 2, 'expected one Learn RISC-V link in the header and one in the footer');
+  assert.ok(links.every((a) => /Learn RISC-V/.test(a.textContent)), 'both links should read Learn RISC-V');
+  assert.ok(doc.querySelector('footer').contains(links[1]), 'the second link belongs to the footer');
+  assert.ok(links.every((a) => !a.target), 'a same-site link opens in the same tab');
+});
+
 /*
  * Desktop Esc closes the details panel from a window capture listener, which runs before
  * every other key handler, so it has to step aside wherever Esc belongs to something else.
