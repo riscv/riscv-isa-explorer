@@ -60,6 +60,7 @@ someone silently. Each release below records its catalogue size.
   added no instructions, or only some, to the instruction list and the YAML
   export, because they are tagged for the parent extension. An instruction that
   several selected extensions list appears once and names each of them.
+- **Builder toolchain support no longer shows "null+" on empty selections** (#714). The builder's `Accepted by` row now reads the tokens emitted by `buildMarchString()` directly instead of re-parsing `-march`, and `marchTokens()` is removed.
 
 ## [1.21.0] - 2026-12-11
 
