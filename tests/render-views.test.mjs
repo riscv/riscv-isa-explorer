@@ -381,6 +381,85 @@ test('the builder catalog updates instructions and clears stale row selection ac
   noErrors(errors);
 });
 
+test('the builder catalog pages through sorted and filtered instructions', async () => {
+  const { window, document, errors } = await mount('https://example.test/?cfg=1;p:RVA23');
+  byLabel(document, 'Open the builder panel')?.click();
+  const pagination = await waitFor(() => byLabel(document, 'Instruction catalog pagination'));
+  assert.ok(pagination, 'catalog pagination did not render');
+  const studio = byLabel(document, 'ISA Configuration Builder Studio');
+  const rows = pagination.previousElementSibling;
+  const range = pagination.querySelector('[role="status"]');
+  const previous = button(pagination, 'Previous');
+  const next = button(pagination, 'Next');
+  const firstRow = rows.firstElementChild.textContent;
+  assert.match(range.textContent, /Showing 1–200 of /);
+  assert.equal(rows.childElementCount, 200);
+  assert.ok(previous.disabled);
+
+  rows.scrollTop = 300;
+  next.click();
+  await waitFor(() => range.textContent.includes('Showing 201–400 of '));
+  assert.match(range.textContent, /Showing 201–400 of /);
+  assert.equal(rows.childElementCount, 200);
+  assert.notEqual(rows.firstElementChild.textContent, firstRow);
+  assert.equal(rows.scrollTop, 0);
+  previous.click();
+  await waitFor(() => previous.disabled);
+  assert.equal(rows.firstElementChild.textContent, firstRow);
+
+  next.click();
+  await waitFor(() => !previous.disabled);
+  button(studio, 'Mnemonic').click();
+  await waitFor(() => previous.disabled);
+  assert.match(range.textContent, /Showing 1–200 of /);
+  assert.notEqual(rows.firstElementChild.textContent, firstRow);
+
+  next.click();
+  await waitFor(() => !previous.disabled);
+  const filter = studio.querySelector('input[placeholder="Filter mnemonic, extension, match..."]');
+  const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+  setValue.call(filter, 'V');
+  filter.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await waitFor(() => previous.disabled);
+  const filteredTotal = Number(range.textContent.split(' of ')[1].replaceAll(',', ''));
+  assert.ok(filteredTotal > 200);
+  assert.match(range.textContent, /Showing 1–200 of /);
+  for (let start = 200; start < filteredTotal; start += 200) {
+    const end = Math.min(start + 200, filteredTotal);
+    const expected = `Showing ${start + 1}–${end} of ${filteredTotal.toLocaleString()}`;
+    next.click();
+    await waitFor(() => range.textContent === expected);
+    assert.equal(range.textContent, expected);
+    assert.equal(rows.childElementCount, end - start);
+  }
+  assert.ok(next.disabled);
+
+  byLabel(studio, 'Clear catalog filter').click();
+  await waitFor(() => previous.disabled);
+  assert.match(range.textContent, /Showing 1–200 of /);
+
+  setValue.call(filter, 'VWMUL.VV');
+  filter.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await waitFor(() => !pagination.isConnected);
+  assert.equal(rows.childElementCount, 1);
+  assert.match(rows.textContent, /VWMUL\.VV/);
+
+  byLabel(studio, 'Clear catalog filter').click();
+  const restored = await waitFor(() => byLabel(studio, 'Instruction catalog pagination'));
+  button(restored, 'Next').click();
+  await waitFor(() => restored.textContent.includes('Showing 201–400 of '));
+  button(studio, 'Decode / Import').click();
+  const marchInput = await waitFor(() =>
+    studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr"]'),
+  );
+  setValue.call(marchInput, 'rv64iv');
+  marchInput.dispatchEvent(new window.Event('input', { bubbles: true }));
+  button(studio, 'Parse').click();
+  await waitFor(() => button(restored, 'Previous').disabled);
+  assert.match(restored.textContent, /Showing 1–200 of /);
+  noErrors(errors);
+});
+
 test('Locked RVA23 pins conditional Zcd, Ssccfg/Smcdeleg remove together, and Zve32x respects Zvl128b', async () => {
   const { document, errors } = await mount('https://example.test/');
   byLabel(document, 'ISA Configuration Builder mode').click();
