@@ -30,7 +30,6 @@ import {
   extensionSupport,
   marchRequirements,
   marchToken,
-  marchTokens,
   toolchainTimeline,
 } from '../src/toolchainSupport.js';
 import { NON_MARCH_IDS } from '../src/marchUtils.js';
@@ -496,25 +495,12 @@ test('Compiler Explorer’s exclusions are exactly what its clang takes only as 
   assert.deepEqual([...notAccepted].sort(), [...COMPILER_EXPLORER_UNSUPPORTED].sort());
 });
 
-test('marchTokens splits the single letters from the rest', () => {
-  assert.deepEqual(marchTokens('rv64imafdcv_zba_zvbb'), [
-    'rv64i',
-    'm',
-    'a',
-    'f',
-    'd',
-    'c',
-    'v',
-    'zba',
-    'zvbb',
-  ]);
-  assert.deepEqual(marchTokens('not-a-march'), []);
-});
-
 test('marchRequirements: the newest minimum, experimental and missing tokens', () => {
-  const byTool = (march) =>
-    Object.fromEntries(marchRequirements(data, march).map((r) => [r.key, r]));
-  const plain = byTool('rv64imafdcv_zicsr_zvbb');
+  const byTool = (ids) => Object.fromEntries(marchRequirements(data, ids).map((r) => [r.key, r]));
+  assert.deepEqual(marchRequirements(data, []), []);
+  assert.deepEqual(marchRequirements(data, ['Xmycustom']), []);
+
+  const plain = byTool(['RV64I', 'M', 'A', 'F', 'D', 'C', 'V', 'Zicsr', 'Zvbb']);
   assert.equal(plain.llvm.minimum, '18');
   assert.equal(plain.gcc.minimum, '14');
   assert.equal(plain.binutils.minimum, '2.41');
@@ -522,28 +508,32 @@ test('marchRequirements: the newest minimum, experimental and missing tokens', (
   // The builder lists what builds code; QEMU and Linux are left to the panel.
   assert.deepEqual(Object.keys(plain), ['llvm', 'gcc', 'binutils']);
 
-  const proposal = byTool('rv64imafdcv_zvabd');
+  const proposal = byTool(['RV64I', 'M', 'A', 'F', 'D', 'C', 'V', 'Zvabd']);
   assert.deepEqual(proposal.llvm.experimental, ['zvabd']);
   assert.deepEqual(proposal.gcc.missing, ['zvabd']);
 
   // Compared by release order: Linux 6.11 is newer than 6.8, though 6.11 < 6.8
   // as a decimal.
-  const [linux] = marchRequirements(data, 'rv64imafdcv_zvbb_zawrs', ['linux']);
+  const [linux] = marchRequirements(
+    data,
+    ['RV64I', 'M', 'A', 'F', 'D', 'C', 'V', 'Zvbb', 'Zawrs'],
+    ['linux'],
+  );
   assert.equal(linux.minimum, '6.11');
 
   // The base keeps its width: RV64E needs Clang 17, RV128I builds nowhere.
-  assert.equal(byTool('rv64e').llvm.minimum, '17');
+  assert.equal(byTool(['RV64E']).llvm.minimum, '17');
   // and Clang only assembles for it.
-  assert.deepEqual(byTool('rv64e').llvm.assemblyOnly, ['rv64e']);
-  assert.deepEqual(byTool('rv64imafdc_zba').llvm.assemblyOnly, []);
-  assert.equal(byTool('rv32e').llvm.minimum, '14');
-  for (const tool of Object.values(byTool('rv128i'))) {
+  assert.deepEqual(byTool(['RV64E']).llvm.assemblyOnly, ['rv64e']);
+  assert.deepEqual(byTool(['RV64I', 'M', 'A', 'F', 'D', 'C', 'Zba']).llvm.assemblyOnly, []);
+  assert.equal(byTool(['RV32E']).llvm.minimum, '14');
+  for (const tool of Object.values(byTool(['RV128I']))) {
     assert.deepEqual(tool.missing, ['rv128i'], tool.key);
     assert.equal(tool.minimum, null, tool.key);
   }
 
   // A token the data does not know (a sandbox extension) is not guessed at.
-  assert.equal(byTool('rv64i_xmycustom').llvm.minimum, '14');
+  assert.equal(byTool(['RV64I', 'Xmycustom']).llvm.minimum, '14');
 });
 
 test('every scanned release carries its date, in order', () => {
@@ -602,7 +592,11 @@ test('extensionSupport: one standing per tool, and none for non-march ids', () =
   const zvfbfa = Object.fromEntries(extensionSupport(data, 'Zvfbfa').map((s) => [s.key, s]));
   assert.equal(zvfbfa.llvm.state, 'experimental');
   assert.equal(zvfbfa.llvm.assemblyOnly, true);
-  const [clang] = marchRequirements(data, 'rv64imafdcv_zvfbfa', ['llvm']);
+  const [clang] = marchRequirements(
+    data,
+    ['RV64I', 'M', 'A', 'F', 'D', 'C', 'V', 'Zvfbfa'],
+    ['llvm'],
+  );
   assert.deepEqual(clang.assemblyOnly, ['zvfbfa']);
   // The first scanned release is a floor, not a date: say "or earlier".
   const smaia = extensionSupport(data, 'Smaia').find((s) => s.key === 'qemu');

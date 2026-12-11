@@ -226,8 +226,8 @@ const assemblyNote = (r) =>
     : '';
 // An assembly-only base means Clang cannot compile for this -march at all.
 const noCodegen = (r) => r.assemblyOnly.some((token) => /^rv\d+[ie]$/.test(token));
-export function MarchToolchains({ march }) {
-  const requirements = marchRequirements(toolchainData, march);
+export function MarchToolchains({ ids }) {
+  const requirements = marchRequirements(toolchainData, ids);
   if (!requirements.length) return null;
   return (
     <div className="flex flex-wrap items-center gap-1.5">
