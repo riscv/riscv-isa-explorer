@@ -255,6 +255,19 @@ test('a missing or unknown kind prefix yields no kind and no throw', () => {
   assert.doesNotThrow(() => parseComparePermalink('e:Zba', undefined));
 });
 
+test('a prefix inherited from Object.prototype is not a kind', () => {
+  // Each is inherited from Object.prototype, so a plain-object lookup returned
+  // a value for it and the link parsed as a comparison of no known kind.
+  for (const prefix of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
+    const bad = `${prefix}:RV32I.SLLI,Zba.ADD.UW`;
+    const parsed = parseComparePermalink(bad, allExts);
+    assert.equal(parsed.kind, null, `expected no kind for ${JSON.stringify(bad)}`);
+    assert.deepEqual(parsed.resolved, []);
+    assert.deepEqual(parsed.dropped, [bad]);
+    assert.equal(buildComparePermalink(prefix, ['Zba']), '');
+  }
+});
+
 test('duplicates collapse without landing in resolved twice, dropped, or overflow', () => {
   const dup = parseComparePermalink('e:Zba,Zba,Zbb', allExts);
   assert.deepEqual(dup.resolved, ['Zba', 'Zbb']);
