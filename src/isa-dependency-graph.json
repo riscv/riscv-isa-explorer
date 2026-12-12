@@ -2085,8 +2085,8 @@
       "requires": [
         {
           "ext": "Zvkg",
-          "src": "isa-manual",
-          "ref": "Vol.I vector-crypto.adoc, \"Zvkg and Zvkgs - Vector GCM/GMAC\" — Zvkgs depends on Zvkg"
+          "src": "clang",
+          "ref": "clang experimental zvkgs 0.7 implies +zvkg (RISCVFeatures.td); the proposal says \"Zvkgs depends on Zvkg\" (riscv/riscv-isa-manual#2369, open)"
         }
       ]
     },

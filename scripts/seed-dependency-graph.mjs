@@ -428,12 +428,15 @@ const LOCAL_EDGES = {
   ],
   // UDB has no Zvkgs.yaml, so without this the node had no edges at all and a
   // selection of Zvkgs alone emitted rv64i_zvkgs: no vector unit under the
-  // .vs forms of vghsh/vgmul. The manual states the dependency outright.
+  // .vs forms of vghsh/vgmul. Zvkgs is not in the merged manual: its text is
+  // an open pull request there. clang ships it as experimental and implies
+  // Zvkg, so the edge is marked src:clang to show the weaker backing. Move it
+  // to isa-manual if the proposal merges.
   Zvkgs: [
     {
       ext: 'Zvkg',
-      src: 'isa-manual',
-      ref: 'Vol.I vector-crypto.adoc, "Zvkg and Zvkgs - Vector GCM/GMAC" — Zvkgs depends on Zvkg',
+      src: 'clang',
+      ref: 'clang experimental zvkgs 0.7 implies +zvkg (RISCVFeatures.td); the proposal says "Zvkgs depends on Zvkg" (riscv/riscv-isa-manual#2369, open)',
     },
   ],
 };
