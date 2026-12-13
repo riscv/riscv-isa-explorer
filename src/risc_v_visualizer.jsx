@@ -1645,7 +1645,7 @@ const RISCVExplorer = () => {
     const vol2Ids = new Set();
 
     for (const ext of extensions.standard || []) {
-      if (['S', 'U', 'H', 'N'].includes(ext.id)) vol2Ids.add(ext.id);
+      if (['S', 'U', 'H', 'N', 'Sm'].includes(ext.id)) vol2Ids.add(ext.id);
     }
     // Every privileged group is Volume II. Derived from the key prefix rather
     // than listed by name: enumerating them meant a new group could be added to
