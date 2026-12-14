@@ -1,7 +1,7 @@
 {
   "source": {
     "repo": "riscv/riscv-isa-manual",
-    "commit": "b5c67aeee77d1b7c2f5c31c5205f137c72863ade"
+    "commit": "dcc31ea98426202daa870ae739d2ab37e811a91a"
   },
   "volumes": {
     "unprivileged": {
