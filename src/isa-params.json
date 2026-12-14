@@ -4,7 +4,7 @@
   "sources": {
     "udb": {
       "repo": "riscv/riscv-unified-db",
-      "commit": "f17861818f13f91712097fee0f354faaa7b47dd2",
+      "commit": "aad3de668b4f3d5413327a12d53a7453e15de31b",
       "branch": "main",
       "path": "spec/std/isa/param"
     }
