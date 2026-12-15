@@ -1396,6 +1396,44 @@ test('after a search, the standard and compressed equivalents open', async () =>
   assert.deepEqual(realErrors(errors), []);
 });
 
+test('Zcd, Zcf, Zcb and Zicfiss instructions link to their standard equivalents (#768)', async () => {
+  const tooltips = (d) =>
+    [...d.window.document.querySelectorAll('#detail-panel button')].map((el) =>
+      el.getAttribute('data-tooltip'),
+    );
+  for (const [ext, insn, compressed] of [
+    ['D', 'FLD', ['C.FLD', 'C.FLDSP']],
+    ['D', 'FSD', ['C.FSD', 'C.FSDSP']],
+    ['F', 'FLW', ['C.FLW', 'C.FLWSP']],
+    ['F', 'FSW', ['C.FSW', 'C.FSWSP']],
+    ['RV32I', 'LBU', ['C.LBU']],
+    ['RV32I', 'LH', ['C.LH']],
+    ['RV32I', 'LHU', ['C.LHU']],
+    ['RV32I', 'SB', ['C.SB']],
+    ['RV32I', 'SH', ['C.SH']],
+    ['Zicfiss', 'SSPUSH', ['C.SSPUSH']],
+    ['Zicfiss', 'SSPOPCHK', ['C.SSPOPCHK']],
+  ]) {
+    const { dom: d, errors } = await mountAt(`https://example.test/?ext=${ext}&insn=${insn}`);
+    await waitFor(() => tooltips(d).includes(`Open ${compressed[0]} details`));
+    for (const c of compressed) {
+      assert.ok(tooltips(d).includes(`Open ${c} details`), `${insn} should list ${c}`);
+    }
+    assert.deepEqual(realErrors(errors), []);
+  }
+
+  const { dom: d, errors } = await mountAt('https://example.test/?ext=Zcd&insn=C.FLD');
+  const at = () => `${query(d).get('ext')} ${query(d).get('insn')}`;
+  await waitFor(() => tooltips(d).includes('Open standard instruction details'));
+  [...d.window.document.querySelectorAll('#detail-panel button')]
+    .filter((el) => el.getAttribute('data-tooltip') === 'Open standard instruction details')
+    .at(-1)
+    .click();
+  await waitFor(() => at() === 'D FLD');
+  assert.equal(at(), 'D FLD', 'C.FLD should open its standard equivalent');
+  assert.deepEqual(realErrors(errors), []);
+});
+
 test('pasting "vector" opens V, with no register selected', async () => {
   const { dom: d, errors } = await mountAt('https://example.test/');
   pasteSearch(d, 'vector');
