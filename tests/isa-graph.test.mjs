@@ -117,9 +117,11 @@ test('known dependencies survived the move off the hand-written table', () => {
 });
 
 test('Zvkgs depends on Zvkg, so it brings a vector unit with it', () => {
-  // The manual: "Zvkgs depends on Zvkg." UDB has no Zvkgs.yaml, so the edge is
-  // ours. Without it, Zvkgs alone resolved to rv64i_zvkgs with no vector ISA.
+  // The Zvkgs proposal (riscv/riscv-isa-manual#2369, not merged) and clang both
+  // say Zvkgs requires Zvkg. UDB has no Zvkgs.yaml, so the edge is ours.
+  // Without it, Zvkgs alone resolved to rv64i_zvkgs with no vector ISA.
   assert.deepEqual(SMART_DEPENDENCIES.Zvkgs, ['Zvkg']);
+  assert.equal(DEPENDENCY_GRAPH.nodes.Zvkgs.requires[0].src, 'clang', 'not in the merged manual');
   const { resolved } = resolveSelection({ selected: ['RV64I', 'Zvkgs'], base: 'RV64I' });
   for (const id of ['Zvkg', 'Zve32x', 'Zicsr']) {
     assert.ok(resolved.includes(id), `Zvkgs should pull in ${id}`);
