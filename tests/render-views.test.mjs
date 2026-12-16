@@ -589,3 +589,13 @@ test('the Ask AI launcher follows its feature flag', async () => {
   chip.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   assert.equal(opened.length, 1, 'Enter on the launcher did not open kapa');
 });
+
+test('a compressed instruction renders 16 bit cells', async () => {
+  const { document, errors } = await mount('https://example.test/?ext=C&insn=C.ADDI');
+  const cells = await waitFor(() => {
+    const list = document.querySelectorAll('.riscv-bit-cell');
+    return list.length ? list : null;
+  });
+  assert.equal(cells.length, 16);
+  noErrors(errors);
+});
