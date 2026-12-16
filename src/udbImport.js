@@ -80,9 +80,14 @@ export function importUdbConfig(doc, catalog) {
   const byLower = new Map(catalog.map((e) => [e.id.toLowerCase(), e]));
   const ids = [];
   for (const entry of list) {
-    const name = typeof entry === 'string' ? entry : entry?.name;
+    // UDB full configs accept [name, version] pairs alongside strings and { name, version } objects.
+    const [name, rawVersion] = Array.isArray(entry)
+      ? entry
+      : typeof entry === 'string'
+        ? [entry, '']
+        : [entry?.name, entry?.version];
     if (typeof name !== 'string' || !name) continue;
-    const version = versionOf(typeof entry === 'object' ? entry.version : '');
+    const version = versionOf(rawVersion);
     if (name === 'I' || name === 'E') {
       const base = BASE_FOR[name][mxlen];
       if (!base) {
