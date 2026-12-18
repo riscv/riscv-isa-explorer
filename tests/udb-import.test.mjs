@@ -224,10 +224,13 @@ test('mixed implemented_extensions entries ignore malformed values without throw
         { name: 'Sm', version: '= 1.13.0' },
         'M',
         ['Zca', '1.0.0'],
+        ['C'],
+        ['D', '2.2', 'extra'],
         null,
         [],
         ['', '1.0'],
         [42, '1.0'],
+        [42n],
       ],
     }),
     ALL,
@@ -236,6 +239,10 @@ test('mixed implemented_extensions entries ignore malformed values without throw
   for (const id of ['RV64I', 'Sm', 'M', 'Zca']) {
     assert.ok(r.ids.includes(id), `expected ${id} in imported selection`);
   }
+  for (const rejected of ['C', 'D', 'F']) {
+    assert.ok(!r.ids.includes(rejected), `expected ${rejected} not to be imported`);
+  }
+  assert.match(r.warnings.join('\n'), /expected \[name, version\]/);
 });
 
 test('a value an extension fixes is not stored as a choice', () => {

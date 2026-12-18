@@ -81,11 +81,22 @@ export function importUdbConfig(doc, catalog) {
   const ids = [];
   for (const entry of list) {
     // UDB full configs accept [name, version] pairs alongside strings and { name, version } objects.
-    const [name, rawVersion] = Array.isArray(entry)
-      ? entry
-      : typeof entry === 'string'
-        ? [entry, '']
-        : [entry?.name, entry?.version];
+    let name;
+    let rawVersion;
+    if (Array.isArray(entry)) {
+      if (entry.length !== 2) {
+        warnings.push(
+          `Ignored implemented_extensions list of length ${entry.length}: expected [name, version].`,
+        );
+        continue;
+      }
+      [name, rawVersion] = entry;
+    } else if (typeof entry === 'string') {
+      name = entry;
+    } else {
+      name = entry?.name;
+      rawVersion = entry?.version;
+    }
     if (typeof name !== 'string' || !name) continue;
     const version = versionOf(rawVersion);
     if (name === 'I' || name === 'E') {
