@@ -156,7 +156,7 @@ test('what the file lacks, misnames or adds is reported', () => {
 });
 
 test('Sm spelled in another case is read as Sm and not reported missing', () => {
-  for (const sm of [{ name: 'sm' }, 'SM']) {
+  for (const sm of [{ name: 'sm' }, 'SM', ['sm', '1.13.0']]) {
     const r = importUdbConfig(doc({ implemented_extensions: [{ name: 'I' }, sm] }), ALL);
     assert.ok(r.ids.includes('Sm'), `${JSON.stringify(sm)} imports Sm`);
     assert.doesNotMatch(r.warnings.join('\n'), /Sm is not listed/);
@@ -186,6 +186,63 @@ test('a version written without its trailing zeros is the same version', () => {
       version,
     );
   }
+});
+
+test('implemented_extensions accepts the [name, version] array form (#797)', () => {
+  const r = read(`
+    $schema: config_schema.json#
+    kind: architecture configuration
+    type: fully configured
+    name: rv32-example
+    params:
+      MXLEN: 32
+    implemented_extensions:
+      - [I, "2.1"]
+      - [Sm, "1.13.0"]
+      - [M, "2.0"]
+      - [Zicsr, "2.0.0"]
+      - [D, "9.9.9"]
+      - [Xbogus, "1.0.0"]
+  `);
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.errors, []);
+  for (const id of ['RV32I', 'Sm', 'M', 'Zicsr', 'F', 'D']) {
+    assert.ok(r.ids.includes(id), `expected ${id} in imported selection`);
+  }
+  const w = r.warnings.join('\n');
+  assert.doesNotMatch(w, /M: the file pins/);
+  assert.doesNotMatch(w, /Zicsr: the file pins/);
+  assert.match(w, /D: the file pins 9\.9\.9/);
+  assert.match(w, /Xbogus is not in the catalogue/);
+});
+
+test('mixed implemented_extensions entries ignore malformed values without throwing (#797)', () => {
+  const r = importUdbConfig(
+    doc({
+      implemented_extensions: [
+        ['I', '2.1'],
+        { name: 'Sm', version: '= 1.13.0' },
+        'M',
+        ['Zca', '1.0.0'],
+        ['C'],
+        ['D', '2.2', 'extra'],
+        null,
+        [],
+        ['', '1.0'],
+        [42, '1.0'],
+        [42n],
+      ],
+    }),
+    ALL,
+  );
+  assert.equal(r.ok, true);
+  for (const id of ['RV64I', 'Sm', 'M', 'Zca']) {
+    assert.ok(r.ids.includes(id), `expected ${id} in imported selection`);
+  }
+  for (const rejected of ['C', 'D', 'F']) {
+    assert.ok(!r.ids.includes(rejected), `expected ${rejected} not to be imported`);
+  }
+  assert.match(r.warnings.join('\n'), /expected \[name, version\]/);
 });
 
 test('a value an extension fixes is not stored as a choice', () => {
