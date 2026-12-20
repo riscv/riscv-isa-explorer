@@ -561,6 +561,148 @@ test('each builder tab controls a tabpanel that it labels', async () => {
   noErrors(errors);
 });
 
+test('VLEN appears once under Zvl32b, drives Zvl*b, respects the floor, and undoes cleanly', async () => {
+  const { window, document, errors } = await mount(
+    'https://example.test/?cfg=1;a:RV64I,Zve64x,Zve32x,Zvl64b,Zvl32b',
+  );
+  const setSelectValue = Object.getOwnPropertyDescriptor(
+    window.HTMLSelectElement.prototype,
+    'value',
+  ).set;
+  const pick = (select, value) => {
+    setSelectValue.call(select, value);
+    select.dispatchEvent(new window.Event('change', { bubbles: true }));
+  };
+  byLabel(document, 'Open the builder panel')?.click();
+  const paramsTab = await waitFor(() => document.getElementById('builder-tab-parameters'));
+  paramsTab.click();
+  const row = () => document.getElementById('param-VLEN');
+  const select = () => byLabel(document, 'VLEN value');
+  const hasFloor = (el, min, exts) => {
+    const m = el?.textContent.match(/at least (\d+) \(([^)]+)\)/);
+    if (!m || Number(m[1]) !== min) return false;
+    const got = m[2].split(', ').sort();
+    return got.length === exts.length && [...exts].sort().every((e, i) => got[i] === e);
+  };
+  await waitFor(row);
+
+  assert.equal(
+    Boolean(document.getElementById('vlen-title')),
+    false,
+    'top VLEN picker should be gone',
+  );
+  assert.equal(
+    Boolean(byLabel(document, 'Guaranteed VLEN')),
+    false,
+    'top VLEN button group should be gone',
+  );
+  assert.equal(document.querySelectorAll('#param-VLEN').length, 1);
+  assert.match(row().closest('details').querySelector('summary').textContent, /^Zvl32b\b/);
+  const noteId = select().getAttribute('aria-describedby');
+  assert.ok(noteId, 'VLEN select should describe its effect on Zvl*b and -march');
+  const note = document.getElementById(noteId);
+  assert.ok(note && row().contains(note));
+  assert.match(note.textContent, /no VLEN flag.*Zvl\*b.*-march/);
+  assert.equal(select().value, '');
+  assert.ok(hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+
+  pick(select(), '256');
+  await waitFor(() => hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  assert.equal(select().value, '256');
+  assert.ok(hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  assert.match(document.body.textContent, /VLEN = 256 \(floor 64 → 256 \(Zvl256b\)\)/);
+
+  // Zve64x holds the floor at 64, so asking for 32 leaves both VLEN and Zvl*b at 64.
+  pick(select(), '32');
+  await waitFor(() => hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+  assert.equal(select().value, '64');
+  assert.doesNotMatch(row().textContent, /Zvl256b|Zvl128b/);
+  assert.equal(Boolean(row().querySelector('[role="alert"]')), false);
+  assert.match(
+    document.body.textContent,
+    /floor stays 64: a selected vector extension requires it/,
+  );
+
+  pick(select(), '32');
+  await waitFor(() => select()?.value === '64');
+  assert.equal(Boolean(row().querySelector('[role="alert"]')), false);
+
+  const undo = () => byLabel(document, 'Undo the last change (Ctrl/⌘+Z)');
+  const redo = () => byLabel(document, 'Redo (Shift+Ctrl/⌘+Z)');
+  undo().click();
+  await waitFor(() => select()?.value === '256');
+  assert.ok(hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+
+  undo().click();
+  await waitFor(() => select()?.value === '');
+  assert.ok(hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+
+  redo().click();
+  await waitFor(() => select()?.value === '256');
+  assert.ok(hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+
+  // Clearing VLEN drops the optional Zvl256b while keeping Zve64x's Zvl64b floor.
+  pick(select(), '');
+  await waitFor(() => hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+  assert.equal(select().value, '');
+  assert.doesNotMatch(row().textContent, /Zvl256b|Zvl128b/);
+
+  // Resetting all parameter values also drops Zvl256b/Zvl128b back to Zve64x's floor, and Undo restores both.
+  pick(select(), '256');
+  await waitFor(() => hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  byLabel(document, 'Reset all parameter values').click();
+  const confirmReset = await waitFor(() =>
+    byLabel(document, 'Click again to reset all 1 parameter value (undo brings them back)'),
+  );
+  confirmReset.click();
+  await waitFor(() => select()?.value === '' && hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+  assert.doesNotMatch(row().textContent, /Zvl256b|Zvl128b/);
+  undo().click();
+  await waitFor(() => select()?.value === '256');
+  assert.ok(hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  redo().click();
+  await waitFor(() => select()?.value === '' && hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+  assert.doesNotMatch(row().textContent, /Zvl256b|Zvl128b/);
+  noErrors(errors);
+
+  // Without a vector extension holding a floor, clearing VLEN removes Zvl*b; Undo restores both.
+  const lone = await mount('https://example.test/?cfg=1;a:RV64I,Zvl256b,Zvl128b,Zvl64b,Zvl32b');
+  const loneSetSelect = Object.getOwnPropertyDescriptor(
+    lone.window.HTMLSelectElement.prototype,
+    'value',
+  ).set;
+  const lonePick = (el, value) => {
+    loneSetSelect.call(el, value);
+    el.dispatchEvent(new lone.window.Event('change', { bubbles: true }));
+  };
+  byLabel(lone.document, 'Open the builder panel')?.click();
+  const loneTab = await waitFor(() => lone.document.getElementById('builder-tab-parameters'));
+  loneTab.click();
+  const loneRow = () => lone.document.getElementById('param-VLEN');
+  const loneSelect = () => byLabel(lone.document, 'VLEN value');
+  await waitFor(loneRow);
+  lonePick(loneSelect(), '256');
+  await waitFor(() => loneSelect()?.value === '256');
+  lonePick(loneSelect(), '');
+  await waitFor(() => !loneRow());
+  assert.equal(Boolean(loneRow()), false);
+  byLabel(lone.document, 'Undo the last change (Ctrl/⌘+Z)').click();
+  await waitFor(loneRow);
+  assert.equal(loneSelect().value, '256');
+  assert.ok(hasFloor(loneRow(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  noErrors(lone.errors);
+
+  // With no vector extension at all, neither the old picker nor VLEN renders.
+  const bare = await mount('https://example.test/?cfg=1;a:RV64I');
+  byLabel(bare.document, 'Open the builder panel')?.click();
+  const bareTab = await waitFor(() => bare.document.getElementById('builder-tab-parameters'));
+  bareTab.click();
+  await waitFor(() => bare.document.getElementById('params-title'));
+  assert.equal(Boolean(bare.document.getElementById('vlen-title')), false);
+  assert.equal(Boolean(bare.document.getElementById('param-VLEN')), false);
+  noErrors(bare.errors);
+});
+
 test('the Ask AI launcher follows its feature flag', async () => {
   const { window, document } = await mount('https://example.test/');
   const flags = await import('../feature-flags.cjs');

@@ -13,6 +13,15 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+### Changed
+
+- **A single `VLEN` dropdown under `Zvl32b` replaces the top vector length
+  picker** (#807). The Parameters tab showed both a "Vector length (VLEN):"
+  button row at the top and a `VLEN` dropdown under `Zvl32b`. Only the `VLEN`
+  control under `Zvl32b` remains; changing, clearing, or resetting it updates
+  the `Zvl*b` extensions and `-march` string while keeping any higher floor a
+  selected vector extension requires.
+
 ### Fixed
 
 - **Sm is highlighted under Volume II** (#745). Sm (Machine ISA) was dimmed

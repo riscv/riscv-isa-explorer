@@ -234,6 +234,6 @@ test('parameters live in one place: the tab has VLEN and conflicts, the old card
   assert.match(panel, /Edit parameters/);
   assert.match(panel, /onSetVlen=\{onSetVlen\}/);
   const view = fs.readFileSync(new URL('../src/ParametersView.jsx', import.meta.url), 'utf8');
-  assert.match(view, /function VlenPicker/);
+  assert.doesNotMatch(view, /function VlenPicker/, 'VLEN lives under Zvl32b only (#795)');
   assert.match(view, /function ConflictNotice/);
 });
