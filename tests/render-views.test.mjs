@@ -460,6 +460,107 @@ test('the builder catalog pages through sorted and filtered instructions', async
   noErrors(errors);
 });
 
+test('a -march string pasted on the empty builder shows the Decode notes (#798)', async () => {
+  // The start page parsed the string but only the Decode tab rendered the
+  // result, so a string it could not read and a dropped extension said nothing.
+  const { window, document, errors } = await mount('https://example.test/');
+  byLabel(document, 'ISA Configuration Builder mode').click();
+  (await waitFor(() => byLabel(document, 'Open the builder panel'))).click();
+  const studio = await waitFor(() => byLabel(document, 'ISA Configuration Builder Studio'));
+  assert.ok(studio, 'builder dialog did not open');
+  const input = studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr_zifencei"]');
+  const box = input.parentElement.parentElement;
+  // The live regions are there before the first Parse, so a note added to them is announced.
+  const alert = box.querySelector('[role="alert"]');
+  assert.ok(alert, 'no alert region before Parse');
+  assert.equal(alert.textContent, '');
+  assert.ok(box.querySelector('[role="status"]'), 'no status region before Parse');
+  const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+  const type = (march) => {
+    setValue.call(input, march);
+    input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  };
+
+  type('-march=rv64imac_zicsr');
+  button(studio, 'Parse').click();
+  await waitFor(() => alert.textContent);
+  assert.match(alert.textContent, /Expected string to start with "rv"/);
+
+  type('rv64imac_zicsr_zbbb');
+  await waitFor(() => !alert.textContent);
+  assert.equal(alert.textContent, '', 'the alert stayed after the string changed');
+  button(studio, 'Parse').click();
+  const status = await waitFor(() =>
+    [...studio.querySelectorAll('[role="status"]')].find((s) =>
+      s.textContent.includes('Not in catalog'),
+    ),
+  );
+  assert.ok(status, 'no status note for the dropped extension');
+  assert.match(status.textContent, /Not in catalog \(1\)zbbb/);
+  // The loaded string opens the Decode tab, whose input points at the notes it now shows.
+  const decodeInput = studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr"]');
+  const notes = document.getElementById(decodeInput.getAttribute('aria-describedby'));
+  assert.equal(notes?.parentElement, status, 'the Decode input does not describe the notes');
+  assert.ok(
+    await waitFor(() => document.activeElement === decodeInput),
+    'Decode input not focused',
+  );
+
+  // Clearing the builder brings the start page back without the loaded string's notes.
+  button(studio, 'Clear all').click();
+  const emptyInput = await waitFor(() =>
+    studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr_zifencei"]'),
+  );
+  assert.ok(emptyInput, 'the start page did not come back');
+  const emptyBox = emptyInput.parentElement.parentElement;
+  for (const role of ['status', 'alert']) {
+    assert.equal(emptyBox.querySelector(`[role="${role}"]`)?.textContent, '', `stale ${role} note`);
+  }
+
+  // The Decode tab was already open, and a new paste still moves focus to its input.
+  setValue.call(emptyInput, 'rv64imac');
+  emptyInput.dispatchEvent(new window.Event('input', { bubbles: true }));
+  button(studio, 'Parse').click();
+  const focused = await waitFor(
+    () =>
+      document.activeElement?.placeholder === 'e.g. rv64gc_zba_zbb_zicsr' && document.activeElement,
+  );
+  assert.ok(focused, 'focus did not move to the Decode input');
+
+  // Clearing again and parsing the same string, unedited, moves focus once more.
+  // Let the last focus timer run first, and click the way a pointer does, so
+  // focus starts on the button rather than the input.
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  const clear = button(studio, 'Clear all');
+  clear.focus();
+  clear.click();
+  const againInput = await waitFor(() =>
+    studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr_zifencei"]'),
+  );
+  assert.equal(againInput.value, 'rv64imac');
+  const parse = button(studio, 'Parse');
+  parse.focus();
+  parse.click();
+  assert.ok(
+    await waitFor(
+      () =>
+        document.activeElement?.placeholder === 'e.g. rv64gc_zba_zbb_zicsr' &&
+        document.activeElement,
+    ),
+    'focus did not move to the Decode input after the same string was parsed again',
+  );
+
+  // A profile picked after Clear all does not bring back the pasted string's notes.
+  button(studio, 'Clear all').click();
+  const profile = await waitFor(() =>
+    [...studio.querySelectorAll('button')].find((b) => b.textContent.startsWith('RVA22')),
+  );
+  profile.click();
+  await waitFor(() => studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr"]'));
+  assert.equal(document.getElementById('march-parse-notes'), null, 'stale notes after a profile');
+  noErrors(errors);
+});
+
 test('Locked RVA23 pins conditional Zcd, Ssccfg/Smcdeleg remove together, and Zve32x respects Zvl128b', async () => {
   const { document, errors } = await mount('https://example.test/');
   byLabel(document, 'ISA Configuration Builder mode').click();
