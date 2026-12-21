@@ -2684,6 +2684,8 @@ const RISCVExplorer = () => {
         : 0,
     [activeVolume, allExtsList, volumeMembership],
   );
+  const selectedRequirement = selectedExt ? profileRequirement(selectedExt.id) : null;
+  const selectedIsRequired = selectedRequirement && selectedRequirement.requirement !== 'optional';
 
   return (
     <div
@@ -5098,21 +5100,30 @@ const RISCVExplorer = () => {
                           className={`
                       mt-4 p-3 rounded text-xs flex items-center gap-2 border
                       ${
-                        isHighlighted(selectedExt.id)
+                        selectedIsRequired
                           ? 'bg-yellow-900/20 border-yellow-700/30 text-yellow-200'
                           : 'bg-slate-800 border-slate-700 text-slate-500'
                       }
                     `}
                         >
-                          {isHighlighted(selectedExt.id) ? (
+                          {selectedIsRequired ? (
                             <>
                               <div className="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse" />
-                              Required in <strong>{activeProfile}</strong>
+                              {selectedRequirement.requirement === 'mandatory' ? (
+                                <>
+                                  Mandatory in <strong>{activeProfile}</strong>
+                                </>
+                              ) : (
+                                <>
+                                  Implied in <strong>{activeProfile}</strong> by{' '}
+                                  {selectedRequirement.impliedBy.join(', ')}
+                                </>
+                              )}
                             </>
                           ) : (
                             <>
                               <div className="w-1.5 h-1.5 rounded-full bg-slate-600" />
-                              Not required in {activeProfile}
+                              {selectedRequirement ? 'Optional' : 'Not required'} in {activeProfile}
                             </>
                           )}
                         </div>
@@ -6317,17 +6328,26 @@ const RISCVExplorer = () => {
                     className={`
                       mt-2 p-4 rounded-xl flex items-center gap-3 border text-[13px]
                       ${
-                        isHighlighted(selectedExt.id)
+                        selectedIsRequired
                           ? 'bg-yellow-900/20 border-yellow-700/30 text-yellow-200'
                           : 'bg-slate-800/50 border-slate-700/50 text-slate-400'
                       }
                     `}
                   >
-                    {isHighlighted(selectedExt.id) ? (
+                    {selectedIsRequired ? (
                       <>
                         <div className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" />
                         <div>
-                          Required in <strong>{activeProfile}</strong>
+                          {selectedRequirement.requirement === 'mandatory' ? (
+                            <>
+                              Mandatory in <strong>{activeProfile}</strong>
+                            </>
+                          ) : (
+                            <>
+                              Implied in <strong>{activeProfile}</strong> by{' '}
+                              {selectedRequirement.impliedBy.join(', ')}
+                            </>
+                          )}
                         </div>
                       </>
                     ) : (
@@ -6337,7 +6357,8 @@ const RISCVExplorer = () => {
                           style={{ background: 'var(--riscv-muted)' }}
                         />
                         <div>
-                          Not required in <strong>{activeProfile}</strong>
+                          {selectedRequirement ? 'Optional' : 'Not required'} in{' '}
+                          <strong>{activeProfile}</strong>
                         </div>
                       </>
                     )}

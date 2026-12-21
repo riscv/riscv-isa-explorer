@@ -25,6 +25,10 @@ someone silently. Each release below records its catalogue size.
   They exist only when both are implemented, which each page now says. The
   builder and its YAML export list them only when both are selected; Zacas
   alone used to include them.
+- **The details panel agrees with the tiles on profile membership** (#803). With
+  RVA23 highlighted it said "Not required" for Zca and Zvl128b, which RVA23
+  implies. The panel and the expanded view now say Mandatory, Implied (and by
+  what) or Optional.
 
 ## [1.21.0] - 2026-12-11
 
