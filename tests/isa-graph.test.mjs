@@ -773,8 +773,16 @@ test('IDL requirements become edges, and the node is never marked verified', () 
   assert.ok(n.Shgatpa.params.some((p) => p.name === 'GSTAGE_MODE_BARE' && p.value === true));
 });
 
-test("grouped parameter constraints are kept (Sstvala's eleven)", () => {
+test("grouped parameter constraints are kept (Sstvala's)", () => {
+  // UDB lists them under one `param: {allOf: [...]}`. The ten every revision
+  // has: riscv-unified-db#3054 dropped an eleventh, for breakpoints (#810).
   const names = (DEPENDENCY_GRAPH.nodes.Sstvala.params ?? []).map((p) => p.name);
-  assert.equal(names.length, 11, names.join(', '));
-  assert.ok(names.includes('REPORT_VA_IN_STVAL_ON_BREAKPOINT'));
+  const faults = ['INSTRUCTION', 'LOAD', 'STORE_AMO'].flatMap((access) =>
+    ['ACCESS_FAULT', 'PAGE_FAULT', 'MISALIGNED'].map(
+      (fault) => `REPORT_VA_IN_STVAL_ON_${access}_${fault}`,
+    ),
+  );
+  for (const name of [...faults, 'REPORT_ENCODING_IN_STVAL_ON_ILLEGAL_INSTRUCTION']) {
+    assert.ok(names.includes(name), `${name} missing from ${names.join(', ')}`);
+  }
 });

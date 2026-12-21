@@ -5092,7 +5092,10 @@
     "people": 3
    },
    "earlier": [],
-   "merged": null,
+   "merged": {
+    "commit": "3eaabb026f6c",
+    "applied": "2026-11-18"
+   },
    "ai": null
   },
   "Zvdota": {
@@ -5137,7 +5140,10 @@
     "people": 3
    },
    "earlier": [],
-   "merged": null,
+   "merged": {
+    "commit": "3eaabb026f6c",
+    "applied": "2026-11-18"
+   },
    "ai": null
   },
   "Zvfofp8min": {

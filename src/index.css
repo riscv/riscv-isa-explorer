@@ -1641,21 +1641,13 @@ pre,
 }
 
 /* Comparison grid. The attribute column is sticky horizontally and the header
-   row sticky vertically, so a wide comparison stays readable while scrolled. */
+   row sticky vertically, so a wide comparison stays readable while scrolled.
+   min-content is the sum of the column minimums CompareView sets: past that
+   the grid scrolls. max-content let the longest description set every column's
+   width, which pushed the second extension off screen (#779). */
 .compare-grid {
   display: grid;
-  min-width: max-content;
-}
-
-/* The grid is min-width: max-content so several columns scroll rather than
-   squash. That works while every cell is short. An instruction list is not:
-   30 chips laid out on one line give the cell a max-content width of about
-   2000px, which the column then takes, pushing the second extension off the
-   viewport entirely. flex-wrap never fires because the column grew to fit.
-   Bounding the chips container caps what it contributes to max-content, so the
-   chips wrap and the columns stay comparable side by side. */
-.compare-chips {
-  max-width: 30rem;
+  min-width: min-content;
 }
 .compare-head {
   position: sticky;

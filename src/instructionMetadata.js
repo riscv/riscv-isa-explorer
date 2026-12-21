@@ -11,7 +11,7 @@ export function instructionSynopsis(description) {
     .replace(/\r/g, '')
     .split(/\n\s*\n/)
     .map((paragraph) => paragraph.trim())
-    .find((paragraph) => paragraph && !/^(?:<%-|\[%|\|===|\[={1,2})/.test(paragraph));
+    .find((paragraph) => paragraph && !/^(?:<%-|\{%|\[%|\|===|\[={1,2})/.test(paragraph));
 
   if (!lead) return '';
 
@@ -20,7 +20,7 @@ export function instructionSynopsis(description) {
       // Correct this confirmed upstream grammar typo in the user-facing synopsis.
       .replace(/^Can causes\b/, 'Can cause')
       .split(/\s+\[(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i)[0]
-      .replace(/<%[\s\S]*?%>/g, ''),
+      .replace(/<%[\s\S]*?%>|\{%[\s\S]*?%\}/g, ''),
   )
     .replace(/\s+/g, ' ')
     .trim();
@@ -57,3 +57,15 @@ export const tagXlen = (extensionTags) => {
   if (tags.length && tags.every((tag) => tag.startsWith('rv64_'))) return 64;
   return null;
 };
+
+/*
+ * Opcode tags for instructions that need two extensions, neither of which
+ * requires the other: amocas.b exists only with both Zabha and Zacas (Zabha
+ * chapter of the unprivileged manual; riscv-unified-db#3021). Listed rather
+ * than read out of the tag, whose parts are not always extensions we list.
+ */
+const TAG_REQUIRES = { rv_zabha_zacas: ['Zabha', 'Zacas'] };
+
+/** The extensions an instruction needs together, or [] when one is enough. */
+export const tagRequires = (extensionTags) =>
+  (Array.isArray(extensionTags) ? extensionTags : []).flatMap((tag) => TAG_REQUIRES[tag] ?? []);

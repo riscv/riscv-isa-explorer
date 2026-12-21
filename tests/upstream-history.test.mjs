@@ -12,6 +12,7 @@ import {
   checkCitations,
   reviewReplies,
   versionLabel,
+  aboutInput,
   decodeBody,
   decodeMime,
   dropDisguisedReplies,
@@ -23,6 +24,7 @@ import {
   ownWords,
   parseAtom,
   parseMbox,
+  senderDay,
   part,
   personName,
   coverOf,
@@ -52,8 +54,14 @@ import path from 'node:path';
 import {
   MODEL_NAME,
   inputHash,
+  instructions,
+  markAuthors,
   messagesFor,
+  render,
   summarize,
+  TRANSCRIPTS,
+  whyRejected,
+  worthSummarising,
 } from '../scripts/summarize_upstream_history.mjs';
 import {
   bundleRelease,
@@ -159,6 +167,115 @@ test('an mbox splits into messages with their headers and decoded bodies', () =>
   assert.match(cover.body, /^From the archive$/m, 'mboxrd escaping undone');
   assert.equal(reply.inReplyTo, 'cover@x');
   assert.equal(reply.date.toISOString().slice(0, 10), '2023-12-21');
+});
+
+test('a multipart message is read as its plain text, decoded', () => {
+  const [signed, alternative, flat, bare] = parseMbox(`From mboxrd@z Thu Jan  1 00:00:00 1970
+From: Conor Dooley <conor@example.org>
+Message-ID: <1@x>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+\tprotocol="application/pgp-signature"; boundary="Zd9+b/c"
+
+--Zd9+b/c
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+> a quoted line that was wrapped by the mai=
+ler
+Is this ratif=
+ied?
+
+--Zd9+b/c
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+iHUEABYI
+--Zd9+b/c--
+
+From mboxrd@z Thu Jan  1 00:00:00 1970
+From: Jiawei <j@example.org>
+Message-ID: <2@x>
+Content-Type: multipart/mixed; boundary=outer
+
+--outer
+Content-Type: multipart/alternative; boundary=inner
+
+--inner
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+VGhhbmtzLCBwdXNoZWQu
+--inner
+Content-Type: text/html; charset="UTF-8"
+
+<blockquote>someone else's words</blockquote>
+--inner--
+--outer--
+
+From mboxrd@z Thu Jan  1 00:00:00 1970
+From: a <a@example.org>
+Message-ID: <3@x>
+Content-Type: text/plain
+
+--- a line of dashes stays
+From mboxrd@z Thu Jan  1 00:00:00 1970
+From: b <b@example.org>
+Message-ID: <4@x>
+Content-Type: multipart/mixed; boundary=b
+
+--b
+
+A part without headers is plain text.
+--b--
+`);
+  assert.equal(ownWords(signed.body), 'Is this ratified?');
+  assert.equal(alternative.body.trim(), 'Thanks, pushed.');
+  assert.equal(flat.body.trim(), '--- a line of dashes stays');
+  assert.equal(bare.body.trim(), 'A part without headers is plain text.');
+  assert.equal(bare.from, 'b <b@example.org>');
+});
+
+test("a message is dated by its sender's calendar, not UTC's", () => {
+  const evening = parseMbox(
+    'From mboxrd@z Thu Jan  1 00:00:00 1970\nDate: Tue, 15 Aug 2023 19:26:38 -0600\n\nToday we met.',
+  )[0];
+  assert.equal(evening.date.toISOString().slice(0, 10), '2023-08-16');
+  assert.equal(evening.day, '2023-08-15');
+  assert.equal(senderDay('Wed, 02 Jul 2025 00:10:00 +0800'), '2025-07-02');
+  assert.equal(senderDay('5 June 2024 10:00 GMT'), '2024-06-05', 'no weekday, long month');
+  assert.equal(senderDay(''), null);
+  const line = render({ ...messages(1)[0], day: '2024-04-25' });
+  assert.match(line, /^\[1\] 2024-04-25 \| /, 'the model sees the local date');
+});
+
+test('the model is told which messages the series author wrote', () => {
+  const [reviewer, author] = markAuthors(series, [
+    messages(1)[0],
+    { ...messages(2)[1], from: 'Andrew Jones <a@x>' },
+  ]);
+  assert.match(render(author), /\| Andrew Jones \(series author\) \| v3 \|/);
+  assert.doesNotMatch(render(reviewer), /series author/);
+  // Phabricator: the series has the name, the messages the handle.
+  const phab = markAuthors({ versions: [{ author: 'Alex Bradbury' }] }, [
+    { from: 'asb', messageId: 'D1#summary' },
+    { from: 'reames', messageId: 'D1#1' },
+    { from: 'asb', messageId: 'D1#2' },
+  ]);
+  assert.deepEqual(
+    phab.map((m) => m.byAuthor),
+    [true, false, true],
+  );
+  assert.deepEqual(
+    markAuthors({ authors: ['Jiawei'], versions: [] }, [{ from: 'Jiawei <j@x>' }])[0].byAuthor,
+    true,
+    'a series in review lists its authors directly',
+  );
+});
+
+test('a merged series is not described as waiting for a Linux release in every project', () => {
+  const text = instructions(['Zibi'], { ...series, merged: { commit: 'x' } });
+  assert.match(text, /merged, not in a release yet/);
+  assert.doesNotMatch(text, /Linux/);
 });
 
 const entry = ({ id, subject, author, date, parent = null }) =>
@@ -572,6 +689,15 @@ test('the series in review for an extension: names it, is not a consumer, latest
     'latest first; KVM use and a different extension left out',
   );
   assert.deepEqual(seriesFor(groups, 'Smnope'), []);
+  const short = groupSeries([
+    post('f', '[PATCH] hw/intc/riscv_aplic: constrain sourcecfg[i].SM values', 'A', '2026-12-17'),
+    post('s', '[PATCH] riscv: Add ISA extension parsing for Sm and Ss', 'B', '2026-10-01'),
+  ]);
+  assert.deepEqual(
+    seriesFor(short, 'Sm').map((g) => g.title),
+    ['riscv: Add ISA extension parsing for Sm and Ss'],
+    'a register field called SM is not Sm',
+  );
   const ctr = groupSeries([
     post(
       'c',
@@ -670,6 +796,86 @@ test('ownWords keeps what the writer added', () => {
   ].join('\n');
   assert.equal(ownWords(body), 'My point about wrs.nto.');
   assert.equal(ownWords('text\n-- \nsignature'), 'text');
+  // Gmail wraps the attribution; its first line named the wrong writer (#838).
+  const wrapped = [
+    'On Wed, Feb 14, 2024 at 2:35 PM Daniel Henrique Barboza',
+    '<dbarboza@example.org> wrote:',
+    '>',
+    '> It relies on another series.',
+    '',
+    'Indeed!',
+  ].join('\n');
+  assert.equal(ownWords(wrapped), 'Indeed!');
+  assert.equal(ownWords('在 2026/6/16 3:30, Robin Dapp 写道:\n> x\nYes.'), 'Yes.');
+  const prose = 'On RV32 this fails in 3 tests.\nI tried what you wrote.';
+  assert.equal(ownWords(prose), prose);
+});
+
+test('a patch without a cover letter is described by its own text', async () => {
+  const mail = (messageId, from, subject, body) => ({
+    messageId,
+    from: `${from} <x@example.org>`,
+    subject,
+    body,
+    date: new Date('2026-12-11T10:00:00Z'),
+  });
+  const about = 'This adds the Sdext extension to the option parser.';
+  const lone = [
+    mail('p@x', 'Kito Cheng', '[PATCH] RISC-V: Add Sdext', about),
+    mail('r@x', 'Kito Cheng', 'Re: [PATCH] RISC-V: Add Sdext', 'Thanks, pushed to trunk'),
+    mail('o@x', 'Someone Else', '[PATCH] another patch in the thread', 'It does other things.'),
+  ];
+  const at = (id) => ({
+    versions: [{ version: 'v1', href: `https://inbox.sourceware.org/gcc-patches/${id}/` }],
+  });
+  const texts = async (id, thread) =>
+    (await messagesFor(at(id), async () => thread)).map((m) => m.text);
+  assert.deepEqual(await texts('p@x', lone), [about, 'Thanks, pushed to trunk']);
+  const covered = [
+    mail('c@x', 'Jiawei', '[PATCH 0/1] RISC-V: Add Sdext', 'The cover letter of the series.'),
+    mail('d@x', 'Jiawei', '[PATCH 1/1] RISC-V: Add Sdext', about),
+  ];
+  assert.deepEqual(await texts('c@x', covered), ['The cover letter of the series.']);
+  covered[0].subject = '[RFC PATCH 0/1] RISC-V: Add Sdext';
+  covered[1].inReplyTo = 'c@x';
+  assert.deepEqual(await texts('c@x', covered), ['The cover letter of the series.']);
+});
+
+test('a summary that talks about its input, or about what is missing, is rejected', async () => {
+  for (const bad of [
+    'The messages do not record how this was settled [1].',
+    'The thread contains no reply to that question [1].',
+    'The only message is a short reply from Kito Cheng [1].',
+    'No reviewer comments, objections or replies followed [1].',
+    'It was posted as v1, and no further version is recorded [1].',
+  ])
+    assert.ok(aboutInput(bad), bad);
+  for (const good of [
+    'Topper asked for the message to state the specific extensions involved [1].',
+    'Later in the thread Samuel Holland asked for a backport [1].',
+    'It saves the thread pointer and drops the error message [1].',
+    'Reviewers agreed that no trap was needed [1].',
+    'Version 2 fixed spelling errors in the commit messages [1].',
+  ])
+    assert.equal(aboutInput(good), '', good);
+  const answers = ['The messages do not say more [1].', 'It adds Zawrs to the kernel. [1]'];
+  const prompts = [];
+  const r = await summarize(['Zawrs'], series, messages(2), (user) => {
+    prompts.push(user);
+    return { text: answers[prompts.length - 1] };
+  });
+  assert.match(prompts[1], /talks about its input or what is missing: "The messages"/);
+  assert.equal(r.summary, 'It adds Zawrs to the kernel [1].', 'the citation joins its sentence');
+});
+
+test('a series nobody described is not sent to the model', () => {
+  assert.equal(worthSummarising([{ text: 'Thanks, pushed :)' }]), false);
+  assert.equal(worthSummarising([{ text: 'word '.repeat(30).trim() }]), true);
+});
+
+test("an initial in a sender's name does not look like the end of a sentence", () => {
+  const m = { ...messages(1)[0], from: 'Maciej W. Rozycki <m@x>' };
+  assert.match(render(m), /\| Maciej W Rozycki \|/);
 });
 
 test('the citation gate: every sentence cites, every citation exists', () => {
@@ -687,6 +893,14 @@ test('the citation gate: every sentence cites, every citation exists', () => {
     'a message that does not exist',
   );
   assert.deepEqual(checkCitations('It adds Zawrs [0].', 4).invalid, ['0']);
+  const inside = checkCitations('Kito asked for a change [3], and it landed `x[9]` [1].', 4);
+  assert.deepEqual(inside.cited, [1, 3], 'a citation inside a sentence is a source too');
+  assert.equal(inside.ok, true, 'an index in code is not a citation');
+  assert.deepEqual(
+    checkCitations('Kito asked for a change [9], and it landed [1].', 4).invalid,
+    ['9'],
+    'a citation inside a sentence must exist',
+  );
   assert.equal(checkCitations('[1].', 4).ok, false, 'a bare citation says nothing');
   assert.equal(checkCitations('Yes [1].', 4).ok, false);
   const uncited = checkCitations('It adds Zawrs [1]. Everyone agreed.', 4);
@@ -787,6 +1001,29 @@ test('a summary failing the gate is retried once, then dropped', async () => {
     null,
     'nothing to summarise',
   );
+});
+
+test('a retry says what was wrong with the first answer', async () => {
+  const prompts = [];
+  const answers = ['It adds Zawrs [1-2]. Nobody objected.', 'It adds Zawrs here [1, 2].'];
+  const r = await summarize(['Zawrs'], series, messages(2), (user) => {
+    prompts.push(user);
+    return { text: answers[prompts.length - 1] };
+  });
+  assert.equal(r.summary, answers[1]);
+  assert.doesNotMatch(prompts[0], /previous answer/);
+  assert.match(prompts[1], /not a message number: \[1-2\]/);
+  assert.match(prompts[1], /without citations at the end: "Nobody objected\."/);
+  assert.equal(whyRejected(answers[1], 2), '');
+});
+
+test('the weekly workflow keeps what the summaries were written from', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const workflow = fs.readFileSync(
+    path.join(root, '.github/workflows/sync-upstream-history.yml'),
+    'utf8',
+  );
+  assert.ok(workflow.includes(`path: ${path.relative(root, TRANSCRIPTS)}/`));
 });
 
 test('a long discussion is summarised in parts, each citing only its own messages', async () => {
@@ -1334,6 +1571,19 @@ test('every AI summary passes the gate, cites real messages and names no account
       assert.match(src.url, /^https:\/\/lore\.kernel\.org\/all\//, key);
   }
   assert.ok(summaries >= 5, `expected summaries, found ${summaries}`);
+});
+
+test('every message a summary cites is in its sources, for all four projects', () => {
+  for (const project of ['', '-qemu', '-gcc', '-llvm']) {
+    const { series, pending } = read(`../src/upstream-history${project}.json`);
+    for (const [key, { ai }] of [...Object.entries(series), ...Object.entries(pending ?? {})]) {
+      if (!ai) continue;
+      const sources = ai.sources.map((x) => x.n);
+      const check = checkCitations(ai.summary, Math.max(...sources));
+      assert.deepEqual(sources, check.cited, `${project} ${key}`);
+      assert.equal(check.ok, true, `${project} ${key}`);
+    }
+  }
 });
 
 test('every extension in review is one Linux does not support, with its versions in order', () => {

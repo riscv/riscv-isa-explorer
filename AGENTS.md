@@ -243,8 +243,8 @@ Then `npm run sync` and `npm run check`.
   gates.** Global coverage asks "is this encoding in the catalogue anywhere" —
   that is `complete`, and a failure there is unambiguous. Per-extension coverage
   asks "does an extension upstream attributes it to actually list it", and sits
-  far lower (≈49%) because attribution differences are often legitimate: UDB
-  files AMOCAS.B under Zabha, this catalogue under Zacas. Watch it move; do not
+  far lower (≈54%) because attribution differences are often legitimate: UDB
+  files VADD.VV under Zvl32b, this catalogue under V. Watch it move; do not
   gate on it. Reporting only the first is how five extensions shipped with empty
   instruction maps while every check passed.
   Pass `--published` (the weekly workflow does, and so does
@@ -424,7 +424,11 @@ Then `npm run sync` and `npm run check`.
   authors. `scripts/summarize_upstream_history.mjs` then asks Claude Haiku 5.5
   on Bedrock for one paragraph per series, only when the series' messages
   changed; every sentence must cite numbered messages (`checkCitations`), and a
-  summary that fails twice is dropped, never kept unchecked. The weekly
+  summary that fails twice is never published: the series keeps the checked
+  summary it had, or none. `aboutInput` also rejects one that talks about the
+  messages or about what they lack (#838). What the model was
+  shown and answered is kept per series (`TRANSCRIPTS`) and uploaded with the
+  run as `summary-transcripts`: check summaries against that (#832). The weekly
   workflow signs in through GitHub OIDC to a role that may only call that model
   through the explorer's inference profile; both ARNs are repository secrets.
   The dialog's Ask AI question is about the extension and its family, never the
@@ -468,6 +472,9 @@ Then `npm run sync` and `npm run check`.
   (sorted numerically). The data lives in its own pair of files
   (`src/upstream-history-gcc*.json`); `summarize_upstream_history.mjs --gcc`
   writes its summaries (citing each series' sourceware/lore archive URL).
+  GCC's and LLVM's tables list only the members of Zvdota and Zvbdota, so
+  `FAMILIES` in `scripts/upstream-curated.mjs` names them: a family has landed
+  once every member has, and is experimental while any member is (#831).
   LLVM's history (#709) is collected by `scripts/sync_llvm_history.mjs` using
   `scripts/llvm-git.mjs` and `scripts/llvm-review.mjs`. `tableCommits()` walks
   `llvm/lib/Target/RISCV/RISCV.td` and `RISCVFeatures.td` in one `git log -p`

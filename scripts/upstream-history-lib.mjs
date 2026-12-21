@@ -63,24 +63,69 @@ export function decodeBody(body, encoding = '') {
   return body;
 }
 
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+/**
+ * The calendar day a Date header gives, in the sender's own time zone:
+ * "Tue, 15 Aug 2023 19:26:38 -0600" is the 15th, though it is the 16th in UTC.
+ * Null when the header has no such date.
+ */
+export function senderDay(header) {
+  const [, day, month, year] = header.match(/\b(\d{1,2}) ([A-Za-z]{3})[a-z]* (\d{4})\b/) ?? [];
+  const index = MONTHS.indexOf(month?.toLowerCase());
+  return index < 0 ? null : `${year}-${String(index + 1).padStart(2, '0')}-${day.padStart(2, '0')}`;
+}
+
+/** A message's headers, by name, and what follows them. */
+function splitHead(raw) {
+  const cut = raw.search(/\r?\n\r?\n/);
+  const head = (cut < 0 ? raw : raw.slice(0, cut)).replace(/\r?\n[ \t]+/g, ' ');
+  return {
+    header: (name) =>
+      (head.match(new RegExp(`^${name}:[ \\t]*(.*)$`, 'mi')) ?? [])[1]?.trim() ?? '',
+    rest: cut < 0 ? '' : raw.slice(cut).replace(/^\r?\n\r?\n/, ''),
+  };
+}
+
+/**
+ * The text of a message or of one of its parts. A multipart message is its
+ * first part with plain text: the others are an HTML copy, which repeats what
+ * the message quotes without marking it, or a signature. Null when there is
+ * no plain text.
+ */
+function plainText(header, body) {
+  const type = header('Content-Type');
+  const boundary = /^multipart\//i.test(type) && type.match(/\bboundary="?([^";]+)"?/i)?.[1];
+  if (!boundary)
+    return !type || /^text\/plain\b/i.test(type)
+      ? decodeBody(body, header('Content-Transfer-Encoding'))
+      : null;
+  for (const raw of `\n${body}`.split(`\n--${boundary}`).slice(1)) {
+    if (raw.startsWith('--')) break; // the closing boundary
+    // A part without headers of its own starts with the empty line after them.
+    const part = splitHead(raw.replace(/^[ \t]*\r?\n/, '').replace(/^(?=\r?\n)/, 'X:\n'));
+    const text = plainText(part.header, part.rest);
+    if (text !== null) return text;
+  }
+  return null;
+}
+
 /** The messages of an mboxrd file, as lore serves a thread (t.mbox). */
 export function parseMbox(text) {
   return text
     .split(/^From mboxrd@z .*$/m)
     .filter((m) => m.trim())
     .map((raw) => {
-      const cut = raw.search(/\r?\n\r?\n/);
-      const head = (cut < 0 ? raw : raw.slice(0, cut)).replace(/\r?\n[ \t]+/g, ' ');
-      const header = (name) =>
-        (head.match(new RegExp(`^${name}:[ \\t]*(.*)$`, 'mi')) ?? [])[1]?.trim() ?? '';
-      const body = cut < 0 ? '' : raw.slice(cut).replace(/^\r?\n\r?\n/, '');
+      const { header, rest } = splitHead(raw.replace(/^\r?\n/, ''));
+      const body = rest.replace(/^>(>*From )/gm, '$1');
       return {
         from: decodeMime(header('From')),
         subject: decodeMime(header('Subject')),
         date: new Date(header('Date')),
+        day: senderDay(header('Date')),
         messageId: header('Message-ID').replace(/[<>]/g, ''),
         inReplyTo: header('In-Reply-To').replace(/[<>]/g, ''),
-        body: decodeBody(body.replace(/^>(>*From )/gm, '$1'), header('Content-Transfer-Encoding')),
+        body: plainText(header, body) ?? decodeBody(body, header('Content-Transfer-Encoding')),
       };
     });
 }
@@ -436,11 +481,17 @@ export function span(from, to) {
 /** What a reply's writer added: no quoted lines, attribution lines, diffs or signatures. */
 export function ownWords(body, limit = 800) {
   const out = [];
-  for (const line of body.split('\n')) {
+  // "On <date>, <name> wrote:" often wraps; left in, its first line reads as
+  // if the quoted person had written the reply.
+  const unwrapped = body.replace(
+    /^On [^\n>]*\d[^\n]*(?:\n(?!\s*[>\n])[^\n]*){0,2}?\bwrote:[ \t]*$/gm,
+    '',
+  );
+  for (const line of unwrapped.split('\n')) {
     if (/^-- ?$/.test(line)) break;
     if (/^diff --git /.test(line)) break;
     if (/^\s*>/.test(line)) continue;
-    if (/wrote:\s*$/.test(line.trim())) continue;
+    if (/(?:wrote:|[写寫]道\s*[:：])$/.test(line.trim())) continue;
     out.push(line);
   }
   const text = out
@@ -459,7 +510,8 @@ const ABBREVIATIONS = /\b(e\.g|i\.e|etc|vs|cf|al|approx|incl|resp)\./gi;
  * The model is told to end every sentence with its citations, so that is what
  * is checked: each sentence must end "[n, m]." with every n a message that
  * exists. Text after a sentence's citation, or a sentence without one,
- * whatever letter or digit it starts with, is uncited.
+ * whatever letter or digit it starts with, is uncited. A citation inside a
+ * sentence, which the page also turns into a link, must exist too.
  */
 export function checkCitations(summary, messageCount) {
   const text = summary.replace(ABBREVIATIONS, '$1').trim();
@@ -486,6 +538,11 @@ export function checkCitations(summary, messageCount) {
   }
   const rest = text.slice(last).trim();
   if (rest) uncited.push(rest);
+  // `mtopi[27]` in code is not a citation; the page does not link it either.
+  for (const [, list] of text.replace(/`[^`]+`/g, '').matchAll(/\[([\d,\s]+)\]/g))
+    for (const n of list.split(',').map((x) => x.trim()))
+      if (Number(n) >= 1 && Number(n) <= messageCount) cited.push(Number(n));
+      else invalid.push(n);
   return {
     cited: [...new Set(cited)].sort((a, b) => a - b),
     invalid: [...new Set(invalid)],
@@ -493,6 +550,27 @@ export function checkCitations(summary, messageCount) {
     ok: invalid.length === 0 && uncited.length === 0 && cited.length > 0,
   };
 }
+
+/**
+ * Where a summary talks about what it was written from ("the messages do not
+ * record...") or about what is missing from it, which tells a reader nothing
+ * about the extension; '' when it does not.
+ */
+const ABOUT_INPUT = new RegExp(
+  [
+    // The input itself; "asked in the thread" and "the message should say" are fair.
+    String.raw`\b(?:the|these|this|supplied|provided|available|given) (?:(?!commit|log|error|warning)\w+ )?(?:messages|threads|excerpts?|material)\b`,
+    String.raw`\bthread (?:contains?|records?|shows?|does|ends without)\b`,
+    String.raw`\bonly (?:\S+ ){0,3}(?:message|thread)\b`,
+    String.raw`\bI (?:can|cannot|can't|have|was)\b`,
+    // What is missing from it.
+    String.raw`\b(?:not|no \w+(?: \w+)? (?:is|are|was|were)) recorded\b`,
+    String.raw`\bcannot be (?:described|reported|summari[sz]ed)\b`,
+    String.raw`\bno (?:other |further )?review(?:er)? (?:points?|comments?|objections?|repl(?:y|ies)|concerns?|messages?)\b`,
+  ].join('|'),
+  'i',
+);
+export const aboutInput = (summary) => (summary.match(ABOUT_INPUT) ?? [''])[0];
 
 /**
  * The review of a series: replies across every version's thread, each once
@@ -529,12 +607,16 @@ export function seriesFor(groups, id, aliases = []) {
   const escape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const byId = new RegExp(`\\b${id.replace(/[^\w]/g, '')}\\b`, 'i');
   const byAlias = aliases.length ? new RegExp(aliases.map(escape).join('|'), 'i') : null;
+  // Two letters are too common to match in any case: `sourcecfg[i].SM` is not
+  // Sm. Only the series title keeps its capitals; the patch titles do not.
+  const short = id.length <= 2 ? new RegExp(`\\b${id}\\b`) : null;
+  const named = (g) => (short ? short.test(g.title) : names(g, byId));
   const names = (g, re) =>
     re.test(g.title) || g.postings.some((p) => [...p.titles].some((t) => re.test(t)));
   // A hand-written alias names the work itself ("Control Transfer Records" is
   // a perf driver), so the consumer rule applies only to the id search.
   return groups
-    .filter((g) => (byAlias && names(g, byAlias)) || (names(g, byId) && !CONSUMER.test(g.title)))
+    .filter((g) => (byAlias && names(g, byAlias)) || (named(g) && !CONSUMER.test(g.title)))
     .sort((a, b) => b.postings.at(-1).date - a.postings.at(-1).date);
 }
 

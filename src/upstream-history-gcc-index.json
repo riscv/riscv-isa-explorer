@@ -1454,7 +1454,7 @@
    "title": "RISC-V: Add Zvdota and Zvbdota dot-product extension support",
    "versions": 4,
    "lastPosted": "2026-10-29",
-   "merged": false
+   "merged": true
   }
  },
  "Zvdota": {
@@ -1462,7 +1462,7 @@
    "title": "RISC-V: Add Zvdota and Zvbdota dot-product extension support",
    "versions": 4,
    "lastPosted": "2026-10-29",
-   "merged": false
+   "merged": true
   }
  },
  "Zve32f": {

@@ -6,6 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { gitEnv } from '../scripts/kernel-git.mjs';
+import { FAMILIES } from '../scripts/upstream-curated.mjs';
 import {
   TABLE_FILES,
   commitAt,
@@ -529,6 +530,47 @@ test('llvm-git reads pre-2021 experimental names, reverts, backports, and format
   }
 });
 
+test('a family is in LLVM once every member is, and experimental until all are not', () => {
+  const { dir } = fakeLlvm();
+  const file = path.join(dir, 'llvm/lib/Target/RISCV/RISCVFeatures.td');
+  const base = fs.readFileSync(file, 'utf8');
+  const g = (...args) =>
+    execFileSync('git', ['-C', dir, ...args], { env: gitEnv(), encoding: 'utf8' }).trim();
+  const def = (tier) => (id) =>
+    `def FeatureStdExt${id[0].toUpperCase()}${id.slice(1)}\n    : RISCV${tier}Extension<0, 2, "x">;\n`;
+  const write = (subject, supported, experimental) => {
+    fs.writeFileSync(
+      file,
+      base + supported.map(def('')).join('') + experimental.map(def('Experimental')).join(''),
+    );
+    g('commit', '-q', '-am', subject);
+    return g('rev-parse', 'HEAD');
+  };
+  try {
+    const all = FAMILIES.zvdota;
+    write('[RISCV] Add most of Zvdota (#1)', [], all.slice(1));
+    assert.ok(!currentTable(dir).has('zvdota'), 'one member is still missing');
+    const added = write('[RISCV] Add the rest (#2)', [], all);
+    assert.equal(currentTable(dir).get('zvdota'), 'experimental');
+    write('[RISCV] Graduate one (#3)', all.slice(0, 1), all.slice(1));
+    assert.equal(currentTable(dir).get('zvdota'), 'experimental', 'the others still are');
+    const graduated = write('[RISCV] Graduate all (#4)', all, []);
+    assert.equal(currentTable(dir).get('zvdota'), 'supported');
+
+    const commits = tableCommits(dir);
+    assert.deepEqual(
+      commits.flatMap((c) => c.adds.filter((a) => a.id === 'zvdota').map((a) => [c.sha, a.tier])),
+      [[added, 'experimental']],
+    );
+    assert.deepEqual(
+      commits.filter((c) => c.promotes.includes('zvdota')).map((c) => c.sha),
+      [graduated],
+    );
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('committed LLVM data names catalogue extensions, keeps dates in order, agrees with toolchain-support, and matches its index', () => {
   assert.deepEqual(buildIndex(DATA), INDEX);
   assert.ok(Object.keys(DATA.extensions).length >= 160);
@@ -573,7 +615,7 @@ test('committed LLVM data names catalogue extensions, keeps dates in order, agre
 
     if (s.ai) {
       assert.equal(s.ai.model, 'Claude Haiku 5.5');
-      const check = checkCitations(s.ai.summary, s.ai.sources.length);
+      const check = checkCitations(s.ai.summary, Math.max(...s.ai.sources.map((x) => x.n)));
       assert.ok(check.ok, `${id} failed citation gate`);
     }
   }
@@ -629,6 +671,9 @@ test('committed LLVM data names catalogue extensions, keeps dates in order, agre
   assert.equal(DATA.series[DATA.extensions.Zacas.series].release.version, '17');
   assert.equal(DATA.extensions.Zacas.experimental.until.release.version, '20');
   assert.equal(DATA.series[DATA.extensions.B.series].release.version, '19');
+  // LLVM's table lists only the members of these two families.
+  for (const id of ['Zvdota', 'Zvbdota'])
+    assert.equal(DATA.series[DATA.extensions[id]?.series]?.release.version, '23', id);
   assert.ok(!DATA.series.fae40bd5a1d4.adds.includes('B'));
   assert.ok(DATA.series['26bb1b1dab8b'].adds.includes('Zvl65536b'));
   assert.equal(DATA.series[DATA.extensions.V.series].release.version, '11');

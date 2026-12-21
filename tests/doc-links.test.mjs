@@ -15,6 +15,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolve, words } from '../scripts/map-doc-links.mjs';
 
 const ALL = (() => {
   const file = path.join(
@@ -106,6 +107,7 @@ test('a few well-known extensions land on the right chapter', () => {
     Ziccrse: '/rva20-rvi20-rva22/extensions.html',
     Shgatpa: '/rva20-rvi20-rva22/extensions.html',
     Ssstrict: '/rva23/rva23-profiles.html',
+    Sha: '/rva23/rva23-profiles.html',
     Ss1p13: '/priv/priv-preface.html',
   };
   for (const [id, suffix] of Object.entries(expected)) {
@@ -128,4 +130,46 @@ test('unmapped entries keep a real link rather than nothing', () => {
       `${ext.id}: unexpected fallback ${ext.url}`,
     );
   }
+});
+
+test('a word match keeps its case, so SHA-2 does not match Sha and no other link moves', () => {
+  // The matcher used to lowercase every word on a page, so the "SHA" hash in the
+  // vector crypto chapter matched the Sha extension (#800). The fixture is the
+  // v20260120 snapshot trimmed to what the matcher reads: for each catalog id,
+  // the first chapter where each step finds it, spelled exactly and spelled any
+  // other way. The same pages through a case-blind matcher show what changes.
+  const fixture = JSON.parse(
+    fs.readFileSync(
+      path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'doc-link-pages.json'),
+      'utf8',
+    ),
+  );
+  const pages = (wordSet) => ({
+    order: Object.keys(fixture.chapters),
+    index: new Map(
+      Object.entries(fixture.chapters).map(([key, c]) => [
+        key,
+        {
+          file: c.file,
+          anchors: new Set(c.anchors),
+          headings: wordSet(c.headings.join(' ')),
+          body: wordSet(c.body.join(' ')),
+        },
+      ]),
+    ),
+    url: (key) => `https://docs.riscv.org/reference/isa/${key}.html`,
+    profiles: fixture.profiles.map(([url, terms]) => [url, new Set(terms)]),
+  });
+  const exact = pages(words);
+  const caseBlind = pages((text) => {
+    const lower = new Set([...words(text)].map((w) => w.toLowerCase()));
+    return { has: (w) => lower.has(w.toLowerCase()) };
+  });
+  const moved = ALL.map((e) => e.id)
+    .map((id) => [id, resolve(id, caseBlind)?.url, resolve(id, exact)?.url])
+    .filter(([, before, after]) => before !== after)
+    .map(([id, before, after]) => `${id}: ${before} -> ${after}`);
+  assert.deepEqual(moved, [
+    'Sha: https://docs.riscv.org/reference/isa/unpriv/vector-crypto.html -> https://docs.riscv.org/reference/rva23/rva23-profiles.html',
+  ]);
 });
