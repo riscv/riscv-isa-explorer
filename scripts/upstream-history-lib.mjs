@@ -459,7 +459,8 @@ const ABBREVIATIONS = /\b(e\.g|i\.e|etc|vs|cf|al|approx|incl|resp)\./gi;
  * The model is told to end every sentence with its citations, so that is what
  * is checked: each sentence must end "[n, m]." with every n a message that
  * exists. Text after a sentence's citation, or a sentence without one,
- * whatever letter or digit it starts with, is uncited.
+ * whatever letter or digit it starts with, is uncited. A citation inside a
+ * sentence, which the page also turns into a link, must exist too.
  */
 export function checkCitations(summary, messageCount) {
   const text = summary.replace(ABBREVIATIONS, '$1').trim();
@@ -486,6 +487,11 @@ export function checkCitations(summary, messageCount) {
   }
   const rest = text.slice(last).trim();
   if (rest) uncited.push(rest);
+  // `mtopi[27]` in code is not a citation; the page does not link it either.
+  for (const [, list] of text.replace(/`[^`]+`/g, '').matchAll(/\[([\d,\s]+)\]/g))
+    for (const n of list.split(',').map((x) => x.trim()))
+      if (Number(n) >= 1 && Number(n) <= messageCount) cited.push(Number(n));
+      else invalid.push(n);
   return {
     cited: [...new Set(cited)].sort((a, b) => a - b),
     invalid: [...new Set(invalid)],
