@@ -13,6 +13,12 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Sm is highlighted under Volume II** (#745). Sm (Machine ISA) was dimmed
+  under the Vol II filter, so searching `mret` found nothing and `mie` opened
+  Smrnmi; it is now classified with S, U, H and N.
+
 ## [1.21.0] - 2026-12-11
 
 Catalogue: 215 entries, unchanged; nothing is added or removed. Zibi is now
