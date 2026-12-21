@@ -58,6 +58,8 @@ import {
   messagesFor,
   render,
   summarize,
+  TRANSCRIPTS,
+  whyRejected,
 } from '../scripts/summarize_upstream_history.mjs';
 import {
   bundleRelease,
@@ -851,6 +853,29 @@ test('a summary failing the gate is retried once, then dropped', async () => {
     null,
     'nothing to summarise',
   );
+});
+
+test('a retry says what was wrong with the first answer', async () => {
+  const prompts = [];
+  const answers = ['It adds Zawrs [1-2]. Nobody objected.', 'It adds Zawrs here [1, 2].'];
+  const r = await summarize(['Zawrs'], series, messages(2), (user) => {
+    prompts.push(user);
+    return { text: answers[prompts.length - 1] };
+  });
+  assert.equal(r.summary, answers[1]);
+  assert.doesNotMatch(prompts[0], /previous answer/);
+  assert.match(prompts[1], /not a message number: \[1-2\]/);
+  assert.match(prompts[1], /without citations at the end: "Nobody objected\."/);
+  assert.equal(whyRejected(answers[1], 2), '');
+});
+
+test('the weekly workflow keeps what the summaries were written from', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const workflow = fs.readFileSync(
+    path.join(root, '.github/workflows/sync-upstream-history.yml'),
+    'utf8',
+  );
+  assert.ok(workflow.includes(`path: ${path.relative(root, TRANSCRIPTS)}/`));
 });
 
 test('a long discussion is summarised in parts, each citing only its own messages', async () => {

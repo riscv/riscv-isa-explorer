@@ -155,6 +155,18 @@ jobs:
             fi
           fi
 
+      # What the model was shown and answered, so that a summary can be
+      # compared with its messages without fetching them again.
+      - name: Keep what the summaries were written from
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: summary-transcripts
+          path: .cache/upstream-history/summaries/
+          include-hidden-files: true # .cache is one
+          if-no-files-found: ignore
+          retention-days: 30
+
       - name: Summarise the run
         run: |
           {
