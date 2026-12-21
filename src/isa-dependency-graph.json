@@ -4,7 +4,7 @@
   "sources": {
     "udb": {
       "repo": "riscv/riscv-unified-db",
-      "commit": "f17861818f13f91712097fee0f354faaa7b47dd2",
+      "commit": "32b2577c2debf18b03930164aeaef30efbe8b6f9",
       "branch": "main",
       "path": "spec/std/isa/ext"
     },
@@ -343,13 +343,6 @@
       ],
       "params": [
         {
-          "name": "REPORT_VA_IN_VSTVAL_ON_BREAKPOINT",
-          "kind": "equal",
-          "value": true,
-          "src": "udb",
-          "ref": "Shvstvala.yaml requirements … param"
-        },
-        {
           "name": "REPORT_VA_IN_VSTVAL_ON_LOAD_MISALIGNED",
           "kind": "equal",
           "value": true,
@@ -407,13 +400,6 @@
         },
         {
           "name": "REPORT_VA_IN_VSTVAL_ON_INSTRUCTION_PAGE_FAULT",
-          "kind": "equal",
-          "value": true,
-          "src": "udb",
-          "ref": "Shvstvala.yaml requirements … param"
-        },
-        {
-          "name": "REPORT_ENCODING_IN_VSTVAL_ON_VIRTUAL_INSTRUCTION",
           "kind": "equal",
           "value": true,
           "src": "udb",
@@ -833,13 +819,6 @@
     "Sstvala": {
       "requires": [],
       "params": [
-        {
-          "name": "REPORT_VA_IN_STVAL_ON_BREAKPOINT",
-          "kind": "equal",
-          "value": true,
-          "src": "udb",
-          "ref": "Sstvala.yaml requirements … param"
-        },
         {
           "name": "REPORT_VA_IN_STVAL_ON_INSTRUCTION_ACCESS_FAULT",
           "kind": "equal",

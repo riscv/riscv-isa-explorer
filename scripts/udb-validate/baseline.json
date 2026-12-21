@@ -11,8 +11,10 @@
     "rv64i-Ssdtso": ["Ssdtso is not a known extension"],
     "rv32i-Svatag": ["Svatag is not a known extension"],
     "rv64i-Svatag": ["Svatag is not a known extension"],
-    "rv32i-Zvabd": ["0.7.0 is not a known version of extension Zvabd"],
-    "rv64i-Zvabd": ["0.7.0 is not a known version of extension Zvabd"]
+    "rv32i-Sdtrig": ["Parameter is required but missing: 'DBG_SCONTEXT_WIDTH'"],
+    "rv32i-Sdtrig-high": ["Parameter is required but missing: 'DBG_SCONTEXT_WIDTH'"],
+    "rv64i-Sdtrig": ["Parameter is required but missing: 'DBG_SCONTEXT_WIDTH'"],
+    "rv64i-Sdtrig-high": ["Parameter is required but missing: 'DBG_SCONTEXT_WIDTH'"]
   },
   "why": {
     "Smcfiss is not a known extension": "A draft the catalogue lists and riscv-unified-db does not define at the pinned commit. Nothing to export against until UDB adds it.",
@@ -20,6 +22,6 @@
     "Smvatag is not a known extension": "A draft the catalogue lists and riscv-unified-db does not define at the pinned commit.",
     "Ssdtso is not a known extension": "A draft the catalogue lists and riscv-unified-db does not define at the pinned commit.",
     "Svatag is not a known extension": "A draft the catalogue lists and riscv-unified-db does not define at the pinned commit.",
-    "0.7.0 is not a known version of extension Zvabd": "The catalogue carries the draft at 0.7.0, newer than any version riscv-unified-db defines at the pinned commit."
+    "Parameter is required but missing: 'DBG_SCONTEXT_WIDTH'": "UDB defines this parameter only when SCONTEXT_IMPLEMENTED is true, and that one only with Sdtrig and S. Without S neither can exist, but UDB leaves a parameter the file omits open instead of ruling it out, so it asks for the width. The export is right to leave both out."
   }
 }
