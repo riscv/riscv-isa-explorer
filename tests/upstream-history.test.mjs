@@ -572,6 +572,15 @@ test('the series in review for an extension: names it, is not a consumer, latest
     'latest first; KVM use and a different extension left out',
   );
   assert.deepEqual(seriesFor(groups, 'Smnope'), []);
+  const short = groupSeries([
+    post('f', '[PATCH] hw/intc/riscv_aplic: constrain sourcecfg[i].SM values', 'A', '2026-12-17'),
+    post('s', '[PATCH] riscv: Add ISA extension parsing for Sm and Ss', 'B', '2026-10-01'),
+  ]);
+  assert.deepEqual(
+    seriesFor(short, 'Sm').map((g) => g.title),
+    ['riscv: Add ISA extension parsing for Sm and Ss'],
+    'a register field called SM is not Sm',
+  );
   const ctr = groupSeries([
     post(
       'c',

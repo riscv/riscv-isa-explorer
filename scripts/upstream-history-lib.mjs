@@ -529,12 +529,16 @@ export function seriesFor(groups, id, aliases = []) {
   const escape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const byId = new RegExp(`\\b${id.replace(/[^\w]/g, '')}\\b`, 'i');
   const byAlias = aliases.length ? new RegExp(aliases.map(escape).join('|'), 'i') : null;
+  // Two letters are too common to match in any case: `sourcecfg[i].SM` is not
+  // Sm. Only the series title keeps its capitals; the patch titles do not.
+  const short = id.length <= 2 ? new RegExp(`\\b${id}\\b`) : null;
+  const named = (g) => (short ? short.test(g.title) : names(g, byId));
   const names = (g, re) =>
     re.test(g.title) || g.postings.some((p) => [...p.titles].some((t) => re.test(t)));
   // A hand-written alias names the work itself ("Control Transfer Records" is
   // a perf driver), so the consumer rule applies only to the id search.
   return groups
-    .filter((g) => (byAlias && names(g, byAlias)) || (names(g, byId) && !CONSUMER.test(g.title)))
+    .filter((g) => (byAlias && names(g, byAlias)) || (named(g) && !CONSUMER.test(g.title)))
     .sort((a, b) => b.postings.at(-1).date - a.postings.at(-1).date);
 }
 
