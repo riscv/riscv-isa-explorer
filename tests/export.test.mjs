@@ -717,7 +717,7 @@ test("grouped parameter constraints are fixed by their extension (Sstvala's)", (
   const yaml = buildIsaConfigYaml(resolve(['RV64I', 'S', 'U', 'Sv39', 'Sstvala']), ALL, {
     format: 'udb',
   }).yaml;
-  assert.match(yaml, /^ {2}REPORT_VA_IN_STVAL_ON_BREAKPOINT: true {3}# required by Sstvala/m);
+  assert.match(yaml, /^ {2}REPORT_VA_IN_STVAL_ON_LOAD_PAGE_FAULT: true {3}# required by Sstvala/m);
 });
 
 test('the RVA23 UDB export parses as YAML with unique keys', async () => {
