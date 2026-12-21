@@ -402,3 +402,15 @@ test('the combined catalog keeps the RV32 register-pair forms under Zilsd and Zc
     true,
   );
 });
+
+test('the combined catalog lists amocas.b and amocas.h only with both Zabha and Zacas', () => {
+  const amocas = (ids) =>
+    buildCombinedCatalog(['RV64I', 'Zaamo', ...ids], ALL, metadata)
+      .map(({ mnemonic }) => mnemonic)
+      .filter((mnemonic) => mnemonic.startsWith('AMOCAS'));
+  assert.deepEqual(amocas(['Zabha']), []);
+  assert.deepEqual(amocas(['Zacas']), ['AMOCAS.D', 'AMOCAS.Q', 'AMOCAS.W']);
+  const both = ['AMOCAS.B', 'AMOCAS.D', 'AMOCAS.H', 'AMOCAS.Q', 'AMOCAS.W'];
+  assert.deepEqual(amocas(['Zabha', 'Zacas']), both);
+  assert.deepEqual(amocas(['Zacas', 'Zabha']), both);
+});

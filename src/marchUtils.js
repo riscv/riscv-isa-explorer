@@ -119,7 +119,7 @@ export const BASE_ISA_IDS = new Set(Object.keys(BASE_ISA_PREFIX_MAP));
 // Imported, not `export ... from`: a re-export creates no local binding, and
 // isIncompatible()/dependsOnIncompatible() below reference these directly.
 import { SMART_DEPENDENCIES, INCOMPATIBLE_WITH } from './isaGraph.js';
-import { definedByXlen, tagXlen } from './instructionMetadata.js';
+import { definedByXlen, tagRequires, tagXlen } from './instructionMetadata.js';
 
 export { SMART_DEPENDENCIES, INCOMPATIBLE_WITH };
 
@@ -763,6 +763,8 @@ export function buildCombinedCatalog(selectedIds, allExts, instructionMetadata) 
 
     for (const [mnemonic, details] of Object.entries(ext.instructions)) {
       const instrTags = Array.isArray(details?.extension) ? details.extension : [];
+      const requires = tagRequires(instrTags).map((req) => req.toLowerCase());
+      if (requires.some((req) => !selectedIds.some((sel) => sel.toLowerCase() === req))) continue;
 
       if (instructionMetadata && !ext.isSandbox && (selectedXlen === 32 || selectedXlen === 64)) {
         const metadata = instructionMetadata[mnemonic.toLowerCase()];

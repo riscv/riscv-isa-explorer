@@ -13,6 +13,7 @@ import { ArrowUpRight, Terminal } from 'lucide-react';
 import instructionMetadata from './instruction-metadata.json';
 import instructionIntrinsics from './instruction-intrinsics.json';
 import instructionReferences from './instruction-references.json';
+import { tagRequires } from './instructionMetadata.js';
 import {
   assemblyRecord,
   assemblySyntax,
@@ -174,6 +175,7 @@ export default function InstructionUsage({
       syntax,
       example: example && example !== syntax ? example : null,
       xlenOnly,
+      requires: tagRequires(instruction.extension),
       constantTime: meta?.data_independent_timing === true,
       intrinsic: intrinsic && prototype ? { ...intrinsic, prototype } : null,
       explorer: compilerExplorerUrl({ source, march }),
@@ -208,8 +210,13 @@ export default function InstructionUsage({
               e.g. <span className="font-mono">{usage.example}</span>
             </div>
           )}
-          {(usage.xlenOnly || usage.constantTime) && (
+          {(usage.requires.length > 0 || usage.xlenOnly || usage.constantTime) && (
             <div className="mt-1.5 flex flex-wrap gap-1">
+              {usage.requires.length > 0 && (
+                <Fact title="Only exists when all of these extensions are implemented">
+                  needs {usage.requires.join(' and ')}
+                </Fact>
+              )}
               {usage.xlenOnly && (
                 <Fact title={`Only exists when XLEN is ${usage.xlenOnly.slice(2)}`}>
                   {usage.xlenOnly} only

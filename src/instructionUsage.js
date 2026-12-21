@@ -17,7 +17,7 @@
 
 import { impliedVlen, resolveSelection, vlenExtension } from './isaGraph.js';
 import { BASE_ISA_IDS, buildMarchString } from './marchUtils.js';
-import { definedByXlen, tagXlen } from './instructionMetadata.js';
+import { definedByXlen, tagRequires, tagXlen } from './instructionMetadata.js';
 
 /* ── Upstream template fixes ────────────────────────────────────────────── */
 
@@ -297,7 +297,9 @@ export function instructionMarch({
       ? extensionId
       : `RV${preferredXlen(extensionTags, definedBy)}I`;
   const resolve = (ids) => resolveSelection({ selected: [base, ...ids], base }).resolved;
-  let selected = [...new Set([extensionId, ...extra])].filter((id) => id && id !== base);
+  let selected = [...new Set([extensionId, ...tagRequires(extensionTags), ...extra])].filter(
+    (id) => id && id !== base,
+  );
   let resolved = resolve(selected);
   // UDB can name an extension the listed one excludes: fmadd.s is defined by F
   // alone, yet Zfinx provides it and forbids F. Adding F there gave
