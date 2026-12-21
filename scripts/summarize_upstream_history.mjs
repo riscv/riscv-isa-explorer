@@ -51,24 +51,27 @@ const MODEL = process.env.UPSTREAM_MODEL || 'us.anthropic.claude-haiku-5-5';
 const REGION = process.env.AWS_REGION || 'us-east-1';
 // Bumped when the prompt or the message selection changes, so every summary
 // is rewritten once.
-export const PROMPT_VERSION = 1;
+export const PROMPT_VERSION = 2;
 const CHUNK_CHARS = 300_000; // about 75k tokens, under the model's 100k price step
 
 export const systemFor = (project) =>
   `You summarise ${project} patch review threads for a public reference site about RISC-V ISA extensions. Use only what the numbered messages say: no background knowledge, no speculation, and no judgement of people or of how fast anyone worked.`;
 export const SYSTEM = systemFor('Linux kernel');
-// The prompt in use: Linux's unless main() is asked for QEMU's history. Linux's
-// text is unchanged, so its summaries keep their input hashes.
+// The prompt in use: Linux's unless main() is asked for another project's history.
 let system = SYSTEM;
 
 export function instructions(extensions, series, scope = '') {
   return `Extensions: ${extensions.join(', ')}
-${series.commit ? 'Patch series that landed' : series.merged ? 'Patch series merged, not in a Linux release yet' : 'Patch series under review, not merged yet'}: "${series.title}"
+${series.commit ? 'Patch series that landed' : series.merged ? 'Patch series merged, not in a release yet' : 'Patch series under review, not merged yet'}: "${series.title}"
 Versions: ${series.versions.map((v) => `${v.version} ${v.date} (${v.author})`).join('; ')}
 ${scope}
-Below are the numbered messages from the review threads: cover letters and replies, with quoted text and diffs removed. Each begins "[n] date | author | version | subject".
+Below are the numbered messages from the review threads: cover letters and replies, with quoted text and diffs removed. Each begins "[n] date | sender | version | subject". The date is the sender's local one. "(series author)" after a sender marks whoever posted the series.
 
-Write one paragraph of 4 to 6 plain sentences for a reader who knows RISC-V but has not read the threads: what the series does, the main points reviewers raised, how they were settled, and how the series changed across versions. End every sentence with the numbers of the messages it comes from, like [3, 17]. Leave out style nits, rebases, typos and thanks. Answer with the paragraph only.`;
+Write one paragraph of 4 to 6 plain sentences for a reader who knows RISC-V but has not read the threads: what the series does, the main points reviewers raised, how they were settled, and how the series changed across versions. End every sentence with the numbers of the messages it comes from, like [3, 17]. Leave out style nits, rebases, typos and thanks.
+- Say who made a point as the messages show it: what the series author says is not a reviewer's point.
+- Give a reason for a decision only when a message gives that reason for that decision.
+- Write about the series, never about the messages or threads you were given. If they do not cover something, leave it out without saying so.
+Answer with the paragraph only.`;
 }
 
 /** The numbered messages a summary is written from: cover letters and replies, oldest first. */
@@ -100,8 +103,23 @@ export async function messagesFor(series, readThread = thread) {
   return out;
 }
 
+/**
+ * Marks the messages the series' own authors wrote. Phabricator's messages
+ * carry handles ("asb") where the series has names, so there the author is
+ * also whoever wrote the revision's summary.
+ */
+export function markAuthors(series, messages) {
+  const authors = new Set([
+    ...(series.authors ?? []),
+    ...(series.people?.seriesAuthors ?? []),
+    ...series.versions.map((v) => v.author),
+    ...messages.filter((m) => m.messageId?.endsWith('#summary')).map((m) => personName(m.from)),
+  ]);
+  return messages.map((m) => ({ ...m, byAuthor: authors.has(personName(m.from)) }));
+}
+
 export const render = (m) =>
-  `[${m.n}] ${m.date.toISOString().slice(0, 10)} | ${personName(m.from)} | ${m.version} | ${m.subject}\n${m.text}\n`;
+  `[${m.n}] ${m.day ?? m.date.toISOString().slice(0, 10)} | ${personName(m.from)}${m.byAuthor ? ' (series author)' : ''} | ${m.version} | ${m.subject}\n${m.text}\n`;
 
 /** Everything the model is shown, so a summary is rewritten when any of it changes. */
 export function inputHash(extensions, series, messages) {
@@ -277,7 +295,10 @@ export async function main(argv = process.argv.slice(2)) {
       totals.kept += 1;
       continue;
     }
-    const messages = llvm ? await llvmReviewMessages(series) : await messagesFor(series);
+    const messages = markAuthors(
+      series,
+      llvm ? await llvmReviewMessages(series) : await messagesFor(series),
+    );
     const hash = inputHash(ids, series, messages);
     if (!force && series.ai?.inputHash === hash) {
       totals.kept += 1;

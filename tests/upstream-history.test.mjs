@@ -23,6 +23,7 @@ import {
   ownWords,
   parseAtom,
   parseMbox,
+  senderDay,
   part,
   personName,
   coverOf,
@@ -52,7 +53,10 @@ import path from 'node:path';
 import {
   MODEL_NAME,
   inputHash,
+  instructions,
+  markAuthors,
   messagesFor,
+  render,
   summarize,
 } from '../scripts/summarize_upstream_history.mjs';
 import {
@@ -159,6 +163,49 @@ test('an mbox splits into messages with their headers and decoded bodies', () =>
   assert.match(cover.body, /^From the archive$/m, 'mboxrd escaping undone');
   assert.equal(reply.inReplyTo, 'cover@x');
   assert.equal(reply.date.toISOString().slice(0, 10), '2023-12-21');
+});
+
+test("a message is dated by its sender's calendar, not UTC's", () => {
+  const evening = parseMbox(
+    'From mboxrd@z Thu Jan  1 00:00:00 1970\nDate: Tue, 15 Aug 2023 19:26:38 -0600\n\nToday we met.',
+  )[0];
+  assert.equal(evening.date.toISOString().slice(0, 10), '2023-08-16');
+  assert.equal(evening.day, '2023-08-15');
+  assert.equal(senderDay('Wed, 02 Jul 2025 00:10:00 +0800'), '2025-07-02');
+  assert.equal(senderDay('5 June 2024 10:00 GMT'), '2024-06-05', 'no weekday, long month');
+  assert.equal(senderDay(''), null);
+  const line = render({ ...messages(1)[0], day: '2024-04-25' });
+  assert.match(line, /^\[1\] 2024-04-25 \| /, 'the model sees the local date');
+});
+
+test('the model is told which messages the series author wrote', () => {
+  const [reviewer, author] = markAuthors(series, [
+    messages(1)[0],
+    { ...messages(2)[1], from: 'Andrew Jones <a@x>' },
+  ]);
+  assert.match(render(author), /\| Andrew Jones \(series author\) \| v3 \|/);
+  assert.doesNotMatch(render(reviewer), /series author/);
+  // Phabricator: the series has the name, the messages the handle.
+  const phab = markAuthors({ versions: [{ author: 'Alex Bradbury' }] }, [
+    { from: 'asb', messageId: 'D1#summary' },
+    { from: 'reames', messageId: 'D1#1' },
+    { from: 'asb', messageId: 'D1#2' },
+  ]);
+  assert.deepEqual(
+    phab.map((m) => m.byAuthor),
+    [true, false, true],
+  );
+  assert.deepEqual(
+    markAuthors({ authors: ['Jiawei'], versions: [] }, [{ from: 'Jiawei <j@x>' }])[0].byAuthor,
+    true,
+    'a series in review lists its authors directly',
+  );
+});
+
+test('a merged series is not described as waiting for a Linux release in every project', () => {
+  const text = instructions(['Zibi'], { ...series, merged: { commit: 'x' } });
+  assert.match(text, /merged, not in a release yet/);
+  assert.doesNotMatch(text, /Linux/);
 });
 
 const entry = ({ id, subject, author, date, parent = null }) =>

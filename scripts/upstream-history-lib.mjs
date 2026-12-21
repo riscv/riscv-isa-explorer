@@ -63,6 +63,19 @@ export function decodeBody(body, encoding = '') {
   return body;
 }
 
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+/**
+ * The calendar day a Date header gives, in the sender's own time zone:
+ * "Tue, 15 Aug 2023 19:26:38 -0600" is the 15th, though it is the 16th in UTC.
+ * Null when the header has no such date.
+ */
+export function senderDay(header) {
+  const [, day, month, year] = header.match(/\b(\d{1,2}) ([A-Za-z]{3})[a-z]* (\d{4})\b/) ?? [];
+  const index = MONTHS.indexOf(month?.toLowerCase());
+  return index < 0 ? null : `${year}-${String(index + 1).padStart(2, '0')}-${day.padStart(2, '0')}`;
+}
+
 /** The messages of an mboxrd file, as lore serves a thread (t.mbox). */
 export function parseMbox(text) {
   return text
@@ -78,6 +91,7 @@ export function parseMbox(text) {
         from: decodeMime(header('From')),
         subject: decodeMime(header('Subject')),
         date: new Date(header('Date')),
+        day: senderDay(header('Date')),
         messageId: header('Message-ID').replace(/[<>]/g, ''),
         inReplyTo: header('In-Reply-To').replace(/[<>]/g, ''),
         body: decodeBody(body.replace(/^>(>*From )/gm, '$1'), header('Content-Transfer-Encoding')),
