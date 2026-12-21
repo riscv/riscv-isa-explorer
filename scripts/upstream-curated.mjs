@@ -101,3 +101,18 @@ export const SERIES_ALIASES = {
   Smctr: ['Control Transfer Records'],
   Ssctr: ['Control Transfer Records'],
 };
+
+/**
+ * Catalogue entries that are families: GCC's and LLVM's tables list only the
+ * members (GCC lists `zvqwdota8i`, never `zvdota`). A family counts as listed
+ * once every member is, and as experimental while any member is. Members are
+ * those of the Zvdota chapter of the ISA manual, in lower case like the tables.
+ */
+export const FAMILIES = {
+  zvdota: ['zvqwdota8i', 'zvqwdota16i', 'zvfwdota16bf', 'zvfqwdota8f'],
+  zvbdota: ['zvqwbdota8i', 'zvqwbdota16i', 'zvfwbdota16bf', 'zvfqwbdota8f', 'zvfbdota32f'],
+};
+
+/** The families with a member among `ids`. */
+export const familiesOf = (ids) =>
+  Object.keys(FAMILIES).filter((f) => FAMILIES[f].some((m) => ids.includes(m)));

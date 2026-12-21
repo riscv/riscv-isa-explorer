@@ -1546,6 +1546,22 @@
   ],
   "experimentalUntil": null
  },
+ "Zvbdota": {
+  "release": "23",
+  "firstPatch": "2026-05-08",
+  "versions": 1,
+  "replies": 9,
+  "landedWith": [],
+  "experimentalUntil": null
+ },
+ "Zvdota": {
+  "release": "23",
+  "firstPatch": "2026-04-30",
+  "versions": 2,
+  "replies": 20,
+  "landedWith": [],
+  "experimentalUntil": null
+ },
  "Zve32f": {
   "release": "14",
   "firstPatch": "2021-10-27",
