@@ -13,7 +13,7 @@ import React from 'react';
 import { ArrowRight, Binary, ChevronLeft, ChevronRight } from 'lucide-react';
 import { encodingLayout } from './encodingLayout.js';
 
-export default function EncodingDiagram({ encoding, diffMask, variableFields }) {
+export default function EncodingDiagram({ encoding, diffMask }) {
   const scrollRef = React.useRef(null);
   const rafRef = React.useRef(null);
   const dragRef = React.useRef(null);
@@ -23,7 +23,7 @@ export default function EncodingDiagram({ encoding, diffMask, variableFields }) 
     clientWidth: 0,
   });
 
-  const layout = encodingLayout(encoding, variableFields);
+  const layout = encodingLayout(encoding);
   if (!layout) {
     return (
       <div
@@ -155,6 +155,7 @@ export default function EncodingDiagram({ encoding, diffMask, variableFields }) 
               const isGroupEnd = (i + 1) % 4 === 0 && i !== last;
               const value = isVar ? 'x' : bit;
               const { cls: fieldCls, name: fieldName } = fields[i];
+              const cellCls = isVar ? 'enc-var' : fieldCls;
               const isDiff = Array.isArray(diffMask) && diffMask[i + offset] === true;
               return (
                 <div
@@ -162,7 +163,7 @@ export default function EncodingDiagram({ encoding, diffMask, variableFields }) 
                   data-diff={isDiff ? '1' : undefined}
                   className={[
                     'riscv-bit-cell h-7 flex items-center justify-center font-mono font-medium border-r',
-                    fieldCls,
+                    cellCls,
                     i === last ? 'border-r-0' : isGroupEnd ? 'border-r-2' : '',
                     isDiff ? 'riscv-bit-diff' : '',
                   ].join(' ')}

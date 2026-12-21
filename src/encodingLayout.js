@@ -14,8 +14,8 @@ function compressedFields(bits) {
     const bit = 15 - index;
     if (bit < 2) return { name: 'op', cls: 'enc-opcode' };
     return bits[index] === '-'
-      ? { name: 'operand', cls: 'enc-funct7' }
-      : { name: 'fixed', cls: 'enc-funct7' };
+      ? { name: 'operand', cls: 'enc-var' }
+      : { name: 'fixed', cls: 'enc-funct3' };
   });
 }
 
