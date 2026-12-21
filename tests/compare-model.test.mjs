@@ -657,3 +657,11 @@ test('markdown renders requirements as words and absence as a dash', () => {
     .find((l) => l.startsWith('| Zicond |'));
   assert.ok(absent.includes('| — |'), `expected a dash in: ${absent}`);
 });
+
+test('a long description does not set the width of the compare columns', () => {
+  // max-content gave every column its longest cell's width, so two extensions
+  // did not fit side by side (#779). No layout engine here: this pins the rule.
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
+  const rule = css.match(/^\.compare-grid \{([^}]*)\}/m)?.[1];
+  assert.match(rule ?? '', /min-width: min-content;/);
+});
