@@ -32,7 +32,9 @@ import {
   marchToken,
   toolchainTimeline,
 } from '../src/toolchainSupport.js';
-import { NON_MARCH_IDS } from '../src/marchUtils.js';
+import { NON_MARCH_IDS, buildMarchString } from '../src/marchUtils.js';
+import { PROFILES as profiles } from '../src/profiles.js';
+import { resolveSelection } from '../src/isaGraph.js';
 import {
   COMPILER_EXPLORER_COMPILERS,
   COMPILER_EXPLORER_UNSUPPORTED,
@@ -534,6 +536,34 @@ test('marchRequirements: the newest minimum, experimental and missing tokens', (
 
   // A token the data does not know (a sandbox extension) is not guessed at.
   assert.equal(byTool(['RV64I', 'Xmycustom']).llvm.minimum, '14');
+});
+
+test('every profile and RV64I + B gives the same requirements as its emitted -march', () => {
+  const parseMarch = (march) => {
+    const m = String(march || '').match(/^rv(32|64|128)([ie])([a-z]*)(.*)$/);
+    if (!m) return [];
+    const [, xlen, base, letters, rest] = m;
+    return [`rv${xlen}${base}`, ...letters.split(''), ...rest.split('_').filter(Boolean)];
+  };
+  for (const [name, ids] of Object.entries(profiles)) {
+    const base = ids.find((id) => /^RV(32|64|128)[IE]$/.test(id)) ?? null;
+    const { resolved } = resolveSelection({ selected: ids, base });
+    const built = buildMarchString(resolved, extensions);
+    assert.deepEqual(
+      marchRequirements(data, built.tokens),
+      marchRequirements(data, parseMarch(built.march)),
+      `${name} requirements must match ${built.march}`,
+    );
+  }
+  const rv64b = buildMarchString(
+    resolveSelection({ selected: ['RV64I', 'B'], base: 'RV64I' }).resolved,
+    extensions,
+  );
+  assert.equal(rv64b.march, 'rv64i_zba_zbb_zbs');
+  assert.deepEqual(
+    marchRequirements(data, rv64b.tokens),
+    marchRequirements(data, parseMarch(rv64b.march)),
+  );
 });
 
 test('every scanned release carries its date, in order', () => {

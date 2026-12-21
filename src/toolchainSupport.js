@@ -94,11 +94,22 @@ export function extensionSupport(data, id, keys = Object.keys(data?.tools ?? {})
     }));
 }
 
-export function marchRequirements(data, ids, keys = BUILD_TOOLS) {
+/*
+ * What a -march string needs from each build tool:
+ *   { key, name, minimum, experimental: [tokens], missing: [tokens],
+ *     assemblyOnly: [tokens], newest }
+ * `minimum` is the newest "supported since" among its tokens. `experimental`
+ * lists tokens that release takes only behind -menable-experimental-extensions;
+ * `missing` lists tokens no release accepts yet. Tokens the data does not know
+ * at all (a sandbox extension) are left out rather than guessed.
+ */
+export function marchRequirements(data, emittedTokens, keys = BUILD_TOOLS) {
   if (!data?.tools) return [];
   const tokens = [
     ...new Set(
-      Array.from(ids ?? [], marchToken).filter((token) => token && data.extensions?.[token]),
+      Array.from(emittedTokens ?? [], marchToken).filter(
+        (token) => token && data.extensions?.[token],
+      ),
     ),
   ];
   if (!tokens.length) return [];
