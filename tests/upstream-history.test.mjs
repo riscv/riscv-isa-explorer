@@ -696,6 +696,14 @@ test('the citation gate: every sentence cites, every citation exists', () => {
     'a message that does not exist',
   );
   assert.deepEqual(checkCitations('It adds Zawrs [0].', 4).invalid, ['0']);
+  const inside = checkCitations('Kito asked for a change [3], and it landed `x[9]` [1].', 4);
+  assert.deepEqual(inside.cited, [1, 3], 'a citation inside a sentence is a source too');
+  assert.equal(inside.ok, true, 'an index in code is not a citation');
+  assert.deepEqual(
+    checkCitations('Kito asked for a change [9], and it landed [1].', 4).invalid,
+    ['9'],
+    'a citation inside a sentence must exist',
+  );
   assert.equal(checkCitations('[1].', 4).ok, false, 'a bare citation says nothing');
   assert.equal(checkCitations('Yes [1].', 4).ok, false);
   const uncited = checkCitations('It adds Zawrs [1]. Everyone agreed.', 4);
@@ -1343,6 +1351,19 @@ test('every AI summary passes the gate, cites real messages and names no account
       assert.match(src.url, /^https:\/\/lore\.kernel\.org\/all\//, key);
   }
   assert.ok(summaries >= 5, `expected summaries, found ${summaries}`);
+});
+
+test('every message a summary cites is in its sources, for all four projects', () => {
+  for (const project of ['', '-qemu', '-gcc', '-llvm']) {
+    const { series, pending } = read(`../src/upstream-history${project}.json`);
+    for (const [key, { ai }] of [...Object.entries(series), ...Object.entries(pending ?? {})]) {
+      if (!ai) continue;
+      const sources = ai.sources.map((x) => x.n);
+      const check = checkCitations(ai.summary, Math.max(...sources));
+      assert.deepEqual(sources, check.cited, `${project} ${key}`);
+      assert.equal(check.ok, true, `${project} ${key}`);
+    }
+  }
 });
 
 test('every extension in review is one Linux does not support, with its versions in order', () => {
