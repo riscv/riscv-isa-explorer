@@ -12,6 +12,7 @@ import {
   checkCitations,
   reviewReplies,
   versionLabel,
+  aboutInput,
   decodeBody,
   decodeMime,
   dropDisguisedReplies,
@@ -60,6 +61,7 @@ import {
   summarize,
   TRANSCRIPTS,
   whyRejected,
+  worthSummarising,
 } from '../scripts/summarize_upstream_history.mjs';
 import {
   bundleRelease,
@@ -165,6 +167,72 @@ test('an mbox splits into messages with their headers and decoded bodies', () =>
   assert.match(cover.body, /^From the archive$/m, 'mboxrd escaping undone');
   assert.equal(reply.inReplyTo, 'cover@x');
   assert.equal(reply.date.toISOString().slice(0, 10), '2023-12-21');
+});
+
+test('a multipart message is read as its plain text, decoded', () => {
+  const [signed, alternative, flat, bare] = parseMbox(`From mboxrd@z Thu Jan  1 00:00:00 1970
+From: Conor Dooley <conor@example.org>
+Message-ID: <1@x>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+\tprotocol="application/pgp-signature"; boundary="Zd9+b/c"
+
+--Zd9+b/c
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+> a quoted line that was wrapped by the mai=
+ler
+Is this ratif=
+ied?
+
+--Zd9+b/c
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+iHUEABYI
+--Zd9+b/c--
+
+From mboxrd@z Thu Jan  1 00:00:00 1970
+From: Jiawei <j@example.org>
+Message-ID: <2@x>
+Content-Type: multipart/mixed; boundary=outer
+
+--outer
+Content-Type: multipart/alternative; boundary=inner
+
+--inner
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+VGhhbmtzLCBwdXNoZWQu
+--inner
+Content-Type: text/html; charset="UTF-8"
+
+<blockquote>someone else's words</blockquote>
+--inner--
+--outer--
+
+From mboxrd@z Thu Jan  1 00:00:00 1970
+From: a <a@example.org>
+Message-ID: <3@x>
+Content-Type: text/plain
+
+--- a line of dashes stays
+From mboxrd@z Thu Jan  1 00:00:00 1970
+From: b <b@example.org>
+Message-ID: <4@x>
+Content-Type: multipart/mixed; boundary=b
+
+--b
+
+A part without headers is plain text.
+--b--
+`);
+  assert.equal(ownWords(signed.body), 'Is this ratified?');
+  assert.equal(alternative.body.trim(), 'Thanks, pushed.');
+  assert.equal(flat.body.trim(), '--- a line of dashes stays');
+  assert.equal(bare.body.trim(), 'A part without headers is plain text.');
+  assert.equal(bare.from, 'b <b@example.org>');
 });
 
 test("a message is dated by its sender's calendar, not UTC's", () => {
@@ -728,6 +796,86 @@ test('ownWords keeps what the writer added', () => {
   ].join('\n');
   assert.equal(ownWords(body), 'My point about wrs.nto.');
   assert.equal(ownWords('text\n-- \nsignature'), 'text');
+  // Gmail wraps the attribution; its first line named the wrong writer (#838).
+  const wrapped = [
+    'On Wed, Feb 14, 2024 at 2:35 PM Daniel Henrique Barboza',
+    '<dbarboza@example.org> wrote:',
+    '>',
+    '> It relies on another series.',
+    '',
+    'Indeed!',
+  ].join('\n');
+  assert.equal(ownWords(wrapped), 'Indeed!');
+  assert.equal(ownWords('在 2026/6/16 3:30, Robin Dapp 写道:\n> x\nYes.'), 'Yes.');
+  const prose = 'On RV32 this fails in 3 tests.\nI tried what you wrote.';
+  assert.equal(ownWords(prose), prose);
+});
+
+test('a patch without a cover letter is described by its own text', async () => {
+  const mail = (messageId, from, subject, body) => ({
+    messageId,
+    from: `${from} <x@example.org>`,
+    subject,
+    body,
+    date: new Date('2026-12-11T10:00:00Z'),
+  });
+  const about = 'This adds the Sdext extension to the option parser.';
+  const lone = [
+    mail('p@x', 'Kito Cheng', '[PATCH] RISC-V: Add Sdext', about),
+    mail('r@x', 'Kito Cheng', 'Re: [PATCH] RISC-V: Add Sdext', 'Thanks, pushed to trunk'),
+    mail('o@x', 'Someone Else', '[PATCH] another patch in the thread', 'It does other things.'),
+  ];
+  const at = (id) => ({
+    versions: [{ version: 'v1', href: `https://inbox.sourceware.org/gcc-patches/${id}/` }],
+  });
+  const texts = async (id, thread) =>
+    (await messagesFor(at(id), async () => thread)).map((m) => m.text);
+  assert.deepEqual(await texts('p@x', lone), [about, 'Thanks, pushed to trunk']);
+  const covered = [
+    mail('c@x', 'Jiawei', '[PATCH 0/1] RISC-V: Add Sdext', 'The cover letter of the series.'),
+    mail('d@x', 'Jiawei', '[PATCH 1/1] RISC-V: Add Sdext', about),
+  ];
+  assert.deepEqual(await texts('c@x', covered), ['The cover letter of the series.']);
+  covered[0].subject = '[RFC PATCH 0/1] RISC-V: Add Sdext';
+  covered[1].inReplyTo = 'c@x';
+  assert.deepEqual(await texts('c@x', covered), ['The cover letter of the series.']);
+});
+
+test('a summary that talks about its input, or about what is missing, is rejected', async () => {
+  for (const bad of [
+    'The messages do not record how this was settled [1].',
+    'The thread contains no reply to that question [1].',
+    'The only message is a short reply from Kito Cheng [1].',
+    'No reviewer comments, objections or replies followed [1].',
+    'It was posted as v1, and no further version is recorded [1].',
+  ])
+    assert.ok(aboutInput(bad), bad);
+  for (const good of [
+    'Topper asked for the message to state the specific extensions involved [1].',
+    'Later in the thread Samuel Holland asked for a backport [1].',
+    'It saves the thread pointer and drops the error message [1].',
+    'Reviewers agreed that no trap was needed [1].',
+    'Version 2 fixed spelling errors in the commit messages [1].',
+  ])
+    assert.equal(aboutInput(good), '', good);
+  const answers = ['The messages do not say more [1].', 'It adds Zawrs to the kernel. [1]'];
+  const prompts = [];
+  const r = await summarize(['Zawrs'], series, messages(2), (user) => {
+    prompts.push(user);
+    return { text: answers[prompts.length - 1] };
+  });
+  assert.match(prompts[1], /talks about its input or what is missing: "The messages"/);
+  assert.equal(r.summary, 'It adds Zawrs to the kernel [1].', 'the citation joins its sentence');
+});
+
+test('a series nobody described is not sent to the model', () => {
+  assert.equal(worthSummarising([{ text: 'Thanks, pushed :)' }]), false);
+  assert.equal(worthSummarising([{ text: 'word '.repeat(30).trim() }]), true);
+});
+
+test("an initial in a sender's name does not look like the end of a sentence", () => {
+  const m = { ...messages(1)[0], from: 'Maciej W. Rozycki <m@x>' };
+  assert.match(render(m), /\| Maciej W Rozycki \|/);
 });
 
 test('the citation gate: every sentence cites, every citation exists', () => {
