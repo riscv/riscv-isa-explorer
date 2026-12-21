@@ -43,6 +43,7 @@ import {
   DATA_PROVENANCE,
 } from './marchUtils.js';
 import { MarchToolchains } from './ToolchainSupport.jsx';
+import { encodingLayout } from './encodingLayout.js';
 import ExportMenu from './ExportMenu.jsx';
 import {
   DEPENDENCY_GRAPH,
@@ -2367,7 +2368,9 @@ export default function WorkspacePanel({
                             marginBottom: 6,
                           }}
                         >
-                          32-Bit Encoding Breakdown
+                          {encodingLayout(inspectedRowInstruction.encoding)?.width === 16
+                            ? '16-Bit Encoding Breakdown'
+                            : '32-Bit Encoding Breakdown'}
                         </div>
                         <EncodingDiagram encoding={inspectedRowInstruction.encoding} />
                       </div>

@@ -731,3 +731,23 @@ test('the Ask AI launcher follows its feature flag', async () => {
   chip.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   assert.equal(opened.length, 1, 'Enter on the launcher did not open kapa');
 });
+
+test('a compressed instruction renders 16 bit cells and marks variable bits with enc-var', async () => {
+  const { document: d32, errors: e32 } = await mount('https://example.test/?ext=RV32I&insn=ADDI');
+  const addiCells = await waitFor(() => {
+    const list = d32.querySelectorAll('.riscv-bit-cell');
+    return list.length ? list : null;
+  });
+  assert.equal(addiCells.length, 32);
+  assert.equal(d32.querySelectorAll('.riscv-bit-cell.enc-var').length, 22);
+  noErrors(e32);
+
+  const { document, errors } = await mount('https://example.test/?ext=C&insn=C.ADDI');
+  const cells = await waitFor(() => {
+    const list = document.querySelectorAll('.riscv-bit-cell');
+    return list.length ? list : null;
+  });
+  assert.equal(cells.length, 16);
+  assert.equal(document.querySelectorAll('.riscv-bit-cell.enc-var').length, 11);
+  noErrors(errors);
+});
