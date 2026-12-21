@@ -18,6 +18,13 @@ someone silently. Each release below records its catalogue size.
 - **Sm is highlighted under Volume II** (#745). Sm (Machine ISA) was dimmed
   under the Vol II filter, so searching `mret` found nothing and `mie` opened
   Smrnmi; it is now classified with S, U, H and N.
+- **Extensions compare side by side again** (#779). The longest description set
+  the width of every column, so only the first of three extensions was visible
+  at 1440 pixels wide. Three now fit from 1024 pixels up.
+- **AMOCAS.B and AMOCAS.H are listed under Zabha as well as Zacas** (#802).
+  They exist only when both are implemented, which each page now says. The
+  builder and its YAML export list them only when both are selected; Zacas
+  alone used to include them.
 
 ## [1.21.0] - 2026-12-11
 

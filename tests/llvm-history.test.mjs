@@ -573,7 +573,7 @@ test('committed LLVM data names catalogue extensions, keeps dates in order, agre
 
     if (s.ai) {
       assert.equal(s.ai.model, 'Claude Haiku 5.5');
-      const check = checkCitations(s.ai.summary, s.ai.sources.length);
+      const check = checkCitations(s.ai.summary, Math.max(...s.ai.sources.map((x) => x.n)));
       assert.ok(check.ok, `${id} failed citation gate`);
     }
   }
