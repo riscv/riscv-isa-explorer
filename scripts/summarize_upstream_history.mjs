@@ -40,13 +40,16 @@ import {
   personName,
   versionLabel,
 } from './upstream-history-lib.mjs';
-import { DATA, LORE_ARCHIVE, thread, writeData } from './sync_upstream_history.mjs';
+import { CACHE, DATA, LORE_ARCHIVE, thread, writeData } from './sync_upstream_history.mjs';
 import { GCC_DATA, GCC_INDEX } from './sync_gcc_history.mjs';
 import { LLVM_DATA, LLVM_INDEX } from './sync_llvm_history.mjs';
 import { llvmReviewMessages } from './llvm-review.mjs';
 import { QEMU_DATA, QEMU_INDEX } from './sync_qemu_history.mjs';
 
 export const MODEL_NAME = 'Claude Haiku 5.5';
+// What each series' summary was written from, for checking a run afterwards;
+// the weekly workflow uploads it.
+export const TRANSCRIPTS = path.join(CACHE, 'summaries');
 const MODEL = process.env.UPSTREAM_MODEL || 'us.anthropic.claude-haiku-5-5';
 const REGION = process.env.AWS_REGION || 'us-east-1';
 // Bumped when the prompt or the message selection changes, so every summary
@@ -175,6 +178,18 @@ function converse(user) {
   };
 }
 
+/** What the citation check has against an answer, in words; '' when it passes. */
+export function whyRejected(text, messageCount) {
+  const { ok, invalid, uncited } = checkCitations(text, messageCount);
+  if (ok) return '';
+  return [
+    invalid.length && `not a message number: ${invalid.map((n) => `[${n}]`).join(', ')}`,
+    uncited.length && `without citations at the end: ${uncited.map((s) => `"${s}"`).join(', ')}`,
+  ]
+    .filter(Boolean)
+    .join('; ');
+}
+
 /** Every citation in a part's summary names a message of that part, and every sentence cites. */
 function withinChunk(text, chunk) {
   const check = checkCitations(text, chunk.at(-1).n);
@@ -208,9 +223,10 @@ export async function summarize(extensions, series, messages, call = converse) {
     usage.calls += 1;
     return r.text;
   };
+  let problem = '';
   for (let attempt = 0; attempt < 2; attempt += 1) {
     const reminder = attempt
-      ? '\nYour previous answer had a sentence without citations or a citation to a message that does not exist. Every sentence must end with [n] citations to messages below.'
+      ? `\nYour previous answer had a sentence without citations or a citation to a message that does not exist${problem && ` (${problem})`}. Every sentence must end with [n] citations to messages below, each number written out: [3, 4, 5], never [3-5].`
       : '';
     let text;
     let allowed = null;
@@ -256,6 +272,7 @@ export async function summarize(extensions, series, messages, call = converse) {
         usage,
       };
     }
+    problem = whyRejected(text, messages.length);
   }
   return null;
 }
@@ -282,6 +299,7 @@ export async function main(argv = process.argv.slice(2)) {
     if (!members.has(e.series)) members.set(e.series, []);
     members.get(e.series).push(id);
   }
+  const project = qemu ? 'qemu' : gcc ? 'gcc' : llvm ? 'llvm' : 'linux';
   const totals = { written: 0, kept: 0, failed: [], input: 0, output: 0, calls: 0 };
   // Series that landed, then series still in review (keyed by extension).
   const work = [
@@ -311,8 +329,23 @@ export async function main(argv = process.argv.slice(2)) {
       );
       continue;
     }
-    const result = await summarize(ids, series, messages);
+    const asked = [];
+    let last = '';
+    const result = await summarize(ids, series, messages, (user) => {
+      const answer = converse(user);
+      asked.push(`${user}\n\n===== answer =====\n${answer.text}\n`);
+      last = answer.text;
+      return answer;
+    });
+    const name = series.commit?.sha ?? `pending-${ids[0]}`;
+    fs.mkdirSync(TRANSCRIPTS, { recursive: true });
+    fs.writeFileSync(
+      path.join(TRANSCRIPTS, `${project}-${name}.txt`),
+      asked.join('\n===== next request =====\n'),
+    );
     if (!result) {
+      const why = whyRejected(last, messages.length) || 'cites messages its part was not shown';
+      if (asked.length) console.warn(`${ids.join('/')}: summary rejected, ${why}`);
       // Keep nothing rather than an unchecked summary; the dialog shows the facts alone.
       series.ai = null;
       totals.failed.push(ids.join('/'));

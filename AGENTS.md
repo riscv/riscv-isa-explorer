@@ -424,7 +424,9 @@ Then `npm run sync` and `npm run check`.
   authors. `scripts/summarize_upstream_history.mjs` then asks Claude Haiku 5.5
   on Bedrock for one paragraph per series, only when the series' messages
   changed; every sentence must cite numbered messages (`checkCitations`), and a
-  summary that fails twice is dropped, never kept unchecked. The weekly
+  summary that fails twice is dropped, never kept unchecked. What the model was
+  shown and answered is kept per series (`TRANSCRIPTS`) and uploaded with the
+  run as `summary-transcripts`: check summaries against that (#832). The weekly
   workflow signs in through GitHub OIDC to a role that may only call that model
   through the explorer's inference profile; both ARNs are repository secrets.
   The dialog's Ask AI question is about the extension and its family, never the
