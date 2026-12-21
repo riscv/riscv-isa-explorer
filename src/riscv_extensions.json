@@ -86047,7 +86047,7 @@
       "tags": [],
       "desc": "Profile bundle requiring H plus Ssstateen and the Sh* rules on counters, trap values and guest translation.",
       "use": "Bundle of hypervisor augmentation requirements (profiles)",
-      "url": "https://docs.riscv.org/reference/isa/unpriv/vector-crypto.html",
+      "url": "https://docs.riscv.org/reference/rva23/rva23-profiles.html",
       "instructions": {},
       "long_name": "Augmented hypervisor",
       "type": "privileged",

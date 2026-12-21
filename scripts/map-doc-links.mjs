@@ -123,6 +123,14 @@ const OTHER_SPECS = {
   RV128I: `${REF}/isa/v20240411/unpriv/rv128.html`,
 };
 
+/**
+ * The words of a page, case kept. Extension ids are case-sensitive names, and
+ * folding case let "SHA-2" in the vector crypto chapter match Sha (#800).
+ */
+export const words = (s) => new Set(
+  s.replace(/<[^>]+>/g, ' ').match(/\b[A-Za-z][A-Za-z0-9]*\b/g) || [],
+);
+
 const get = async (url) => {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${res.status} ${url}`);
@@ -154,10 +162,6 @@ async function build() {
     ...(await readVolume('unpriv', version)),
     ...(await readVolume('priv', version)),
   ]);
-
-  const words = (s) => new Set(
-    (s.replace(/<[^>]+>/g, ' ').match(/\b[A-Za-z][A-Za-z0-9]*\b/g) || []).map((w) => w.toLowerCase()),
-  );
 
   const index = new Map();
   for (const key of chapters) {
@@ -204,20 +208,17 @@ async function readProfiles() {
   return pages;
 }
 
-const catalog = JSON.parse(fs.readFileSync(CATALOG, 'utf8'));
-const entries = Object.values(catalog).flat().filter(Boolean);
-const { version, index, order, url, profiles } = await build();
-
-const resolve = (id) => {
+/** Where an id links, given the pages build() read; null when nothing matches. */
+export const resolve = (id, { index, order, url, profiles }) => {
   if (EXPLICIT[id]) return { url: url(EXPLICIT[id]), via: 'explicit' };
   if (OTHER_SPECS[id]) return { url: OTHER_SPECS[id], via: 'other-spec' };
   const low = id.toLowerCase();
   if (low.length < 3) return null;    // too short to word-match safely
   for (const [via, test] of [
     ['filename', (v) => v.file === low],
-    ['heading',  (v) => v.headings.has(low)],
+    ['heading',  (v) => v.headings.has(id)],
     ['anchor',   (v) => v.anchors.has(low)],
-    ['body',     (v) => v.body.has(low)],
+    ['body',     (v) => v.body.has(id)],
   ]) {
     const key = order.find((k) => test(index.get(k)));
     if (key) return { url: url(key), via };
@@ -227,29 +228,40 @@ const resolve = (id) => {
   return null;
 };
 
-const stats = {};
-const changes = [];
-let unmapped = 0;
-for (const entry of entries) {
-  const hit = resolve(entry.id);
-  if (!hit) { unmapped++; continue; }
-  stats[hit.via] = (stats[hit.via] ?? 0) + 1;
-  if (entry.url !== hit.url) changes.push(`${entry.id}: ${entry.url} -> ${hit.url}`);
-  entry.url = hit.url;
+async function main() {
+  const catalog = JSON.parse(fs.readFileSync(CATALOG, 'utf8'));
+  const entries = Object.values(catalog).flat().filter(Boolean);
+  const pages = await build();
+  const { version, index } = pages;
+
+  const stats = {};
+  const changes = [];
+  let unmapped = 0;
+  for (const entry of entries) {
+    const hit = resolve(entry.id, pages);
+    if (!hit) { unmapped++; continue; }
+    stats[hit.via] = (stats[hit.via] ?? 0) + 1;
+    if (entry.url !== hit.url) changes.push(`${entry.id}: ${entry.url} -> ${hit.url}`);
+    entry.url = hit.url;
+  }
+
+  console.log(`snapshot read : ${version}  (${index.size} chapters)`);
+  console.log(`mapped        : ${entries.length - unmapped}/${entries.length}`, stats);
+  console.log(`unmapped      : ${unmapped} (keep their existing link)`);
+
+  if (checkOnly) {
+    if (changes.length) {
+      console.error(`\n${changes.length} link(s) differ from the catalog:`);
+      changes.slice(0, 20).forEach((c) => console.error(`  ${c}`));
+      process.exit(1);
+    }
+    console.log('no drift');
+  } else {
+    fs.writeFileSync(CATALOG, JSON.stringify(catalog, null, 2) + '\n');
+    console.log(`\nwrote ${changes.length} link(s) into src/riscv_extensions.json`);
+  }
 }
 
-console.log(`snapshot read : ${version}  (${index.size} chapters)`);
-console.log(`mapped        : ${entries.length - unmapped}/${entries.length}`, stats);
-console.log(`unmapped      : ${unmapped} (keep their existing link)`);
-
-if (checkOnly) {
-  if (changes.length) {
-    console.error(`\n${changes.length} link(s) differ from the catalog:`);
-    changes.slice(0, 20).forEach((c) => console.error(`  ${c}`));
-    process.exit(1);
-  }
-  console.log('no drift');
-} else {
-  fs.writeFileSync(CATALOG, JSON.stringify(catalog, null, 2) + '\n');
-  console.log(`\nwrote ${changes.length} link(s) into src/riscv_extensions.json`);
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main();
 }
