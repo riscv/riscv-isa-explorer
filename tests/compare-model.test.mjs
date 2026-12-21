@@ -255,6 +255,19 @@ test('a missing or unknown kind prefix yields no kind and no throw', () => {
   assert.doesNotThrow(() => parseComparePermalink('e:Zba', undefined));
 });
 
+test('a prefix inherited from Object.prototype is not a kind', () => {
+  // Each is inherited from Object.prototype, so a plain-object lookup returned
+  // a value for it and the link parsed as a comparison of no known kind.
+  for (const prefix of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
+    const bad = `${prefix}:RV32I.SLLI,Zba.ADD.UW`;
+    const parsed = parseComparePermalink(bad, allExts);
+    assert.equal(parsed.kind, null, `expected no kind for ${JSON.stringify(bad)}`);
+    assert.deepEqual(parsed.resolved, []);
+    assert.deepEqual(parsed.dropped, [bad]);
+    assert.equal(buildComparePermalink(prefix, ['Zba']), '');
+  }
+});
+
 test('duplicates collapse without landing in resolved twice, dropped, or overflow', () => {
   const dup = parseComparePermalink('e:Zba,Zba,Zbb', allExts);
   assert.deepEqual(dup.resolved, ['Zba', 'Zbb']);
@@ -643,4 +656,12 @@ test('markdown renders requirements as words and absence as a dash', () => {
     .split('\n')
     .find((l) => l.startsWith('| Zicond |'));
   assert.ok(absent.includes('| — |'), `expected a dash in: ${absent}`);
+});
+
+test('a long description does not set the width of the compare columns', () => {
+  // max-content gave every column its longest cell's width, so two extensions
+  // did not fit side by side (#779). No layout engine here: this pins the rule.
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
+  const rule = css.match(/^\.compare-grid \{([^}]*)\}/m)?.[1];
+  assert.match(rule ?? '', /min-width: min-content;/);
 });

@@ -935,6 +935,8 @@ export default function SandboxPanel({
                     <div className="flex flex-wrap gap-3 mb-3">
                       <div className="flex-1 min-w-[140px]">
                         <label
+                          // A standard extension's id is shown, not typed: nothing to label.
+                          htmlFor={ext.mode === 'addition' ? undefined : 'sandbox-ext-id'}
                           className="block text-[10px] uppercase tracking-wider font-semibold mb-1"
                           style={{ color: 'var(--riscv-text-3)' }}
                         >
@@ -956,6 +958,7 @@ export default function SandboxPanel({
                           </div>
                         ) : (
                           <input
+                            id="sandbox-ext-id"
                             type="text"
                             value={ext.id}
                             onChange={(e) => updateExtField('id', e.target.value)}
@@ -1001,12 +1004,14 @@ export default function SandboxPanel({
                       </div>
                       <div className="flex-1 min-w-[140px]">
                         <label
+                          htmlFor="sandbox-ext-desc"
                           className="block text-[10px] uppercase tracking-wider font-semibold mb-1"
                           style={{ color: 'var(--riscv-text-3)' }}
                         >
                           Description
                         </label>
                         <input
+                          id="sandbox-ext-desc"
                           type="text"
                           value={ext.desc}
                           onChange={(e) => updateExtField('desc', e.target.value)}
@@ -1021,12 +1026,14 @@ export default function SandboxPanel({
                       </div>
                       <div className="w-48">
                         <label
+                          htmlFor="sandbox-ext-opcode"
                           className="block text-[10px] uppercase tracking-wider font-semibold mb-1"
                           style={{ color: 'var(--riscv-text-3)' }}
                         >
                           Opcode Space
                         </label>
                         <select
+                          id="sandbox-ext-opcode"
                           value={ext.opcode}
                           onChange={(e) => updateExtField('opcode', parseInt(e.target.value, 10))}
                           className="w-full h-[34px] px-2 rounded-sm text-[12px] font-mono border"
@@ -1329,12 +1336,14 @@ export default function SandboxPanel({
                           <div className="flex gap-3 flex-1">
                             <div className="flex-1 max-w-[200px]">
                               <label
+                                htmlFor="sandbox-instr-mnemonic"
                                 className="block text-[10px] uppercase tracking-wider font-semibold mb-1"
                                 style={{ color: 'var(--riscv-text-3)' }}
                               >
                                 Mnemonic
                               </label>
                               <input
+                                id="sandbox-instr-mnemonic"
                                 type="text"
                                 value={instr.mnemonic}
                                 onChange={(e) =>
@@ -1351,12 +1360,14 @@ export default function SandboxPanel({
                             </div>
                             <div className="flex-1 max-w-[250px]">
                               <label
+                                htmlFor="sandbox-instr-notes"
                                 className="block text-[10px] uppercase tracking-wider font-semibold mb-1"
                                 style={{ color: 'var(--riscv-text-3)' }}
                               >
                                 Notes
                               </label>
                               <input
+                                id="sandbox-instr-notes"
                                 type="text"
                                 value={instr.notes}
                                 onChange={(e) => updateInstrField('notes', e.target.value)}

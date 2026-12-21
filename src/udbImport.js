@@ -27,9 +27,6 @@ const versionOf = (spec) =>
     .trim();
 // UDB reads a missing minor or patch number as 0, so 2.1 and 2.1.0 are one version.
 const fullVersion = (v) => [...v.split('.'), '0', '0'].slice(0, 3).join('.');
-const plain = (v) =>
-  typeof v === 'bigint' && v <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(v) : v;
-const deep = (v) => (Array.isArray(v) ? v.map(deep) : plain(v));
 
 /**
  * @param {object} doc the parsed configuration
@@ -74,7 +71,7 @@ export function importUdbConfig(doc, catalog) {
   }
 
   const params = doc.params && typeof doc.params === 'object' ? doc.params : {};
-  const mxlen = Number(plain(params.MXLEN));
+  const mxlen = Number(params.MXLEN);
   if (![32, 64, 128].includes(mxlen)) {
     return fail('MXLEN must be set to 32, 64 or 128: UDB requires it, and it decides the base.');
   }
@@ -110,7 +107,8 @@ export function importUdbConfig(doc, catalog) {
   if (!base) {
     errors.push('implemented_extensions has no I or E, so there is no base ISA.');
   }
-  if (!list.some((e) => (typeof e === 'string' ? e : e?.name) === 'Sm')) {
+  // The extension read, not the spelling: "sm" is read as Sm above.
+  if (!ids.includes('Sm')) {
     warnings.push(
       'Sm is not listed. Every hart has M-mode, and UDB defines MXLEN and every M-mode parameter under Sm, so udb validate cfg rejects the file without it.',
     );
@@ -124,7 +122,7 @@ export function importUdbConfig(doc, catalog) {
       continue;
     }
     if (value === null || value === undefined) continue; // a TODO left blank
-    paramChoices[pname] = toStored(deep(value));
+    paramChoices[pname] = toStored(value);
   }
 
   let summary = null;

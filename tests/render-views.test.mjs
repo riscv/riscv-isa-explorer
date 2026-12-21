@@ -262,6 +262,60 @@ test('the Extension Sandbox opens', async () => {
   noErrors(errors);
 });
 
+/*
+ * Each field's name, as a screen reader reads it, from the <label> tied to it.
+ * A visible label that is a <div>, or a <label> tied to nothing, leaves a field
+ * named by its placeholder ("e.g. MYOP", "-----------------000-----1100111"),
+ * and the Sandbox's opcode <select> named by nothing at all.
+ */
+const fieldLabels = (root) =>
+  [...root.querySelectorAll('input, select')].map(
+    (field) => field.labels?.[0]?.textContent.replace(/\s+/g, ' ').trim() ?? null,
+  );
+
+test('the Encoder Validator fields are named by their visible labels', async () => {
+  const { document, errors } = await mount('https://example.test/');
+  byLabel(document, 'Encoding Validator').click();
+  const dialog = await waitFor(() =>
+    document.querySelector('[aria-labelledby="encoder-validator-title"]'),
+  );
+  assert.ok(dialog, 'Encoder Validator dialog missing');
+  assert.deepEqual(fieldLabels(dialog), [
+    'Proposed Mnemonic (optional)',
+    'Encoding (required if no match/mask)',
+    'Match (hex)',
+    'Mask (hex)',
+  ]);
+  noErrors(errors);
+});
+
+test('the Sandbox editor fields are named by their visible labels', async () => {
+  const { document, errors } = await mount('https://example.test/');
+  byLabel(document, 'Extension Sandbox').click();
+  const sandbox = await waitFor(() => document.querySelector('[aria-labelledby="sandbox-title"]'));
+  assert.ok(sandbox, 'Sandbox dialog missing');
+  const click = async (match) => {
+    const target = await waitFor(() =>
+      [...document.querySelectorAll('button')].find((b) => match.test(b.textContent.trim())),
+    );
+    assert.ok(target, `no button matching ${match}`);
+    target.click();
+  };
+  await click(/^\+ Custom Extension/);
+  await click(/^Create Custom Extension/i);
+  await click(/^Add Format$/);
+  await click(/^RR-type/);
+  await waitFor(() => sandbox.querySelector('input[placeholder="XMYOP"]'));
+  assert.deepEqual(fieldLabels(sandbox), [
+    'Extension ID',
+    'Description',
+    'Opcode Space',
+    'Mnemonic',
+    'Notes',
+  ]);
+  noErrors(errors);
+});
+
 test('the About dialog opens', async () => {
   const { document, errors } = await mount('https://example.test/');
   button(document, 'About').click();
@@ -324,6 +378,85 @@ test('the builder catalog updates instructions and clears stale row selection ac
     !studio.textContent.includes('Instruction: C.JAL'),
     'stale C.JAL inspector remained visible after switching to RV64',
   );
+  noErrors(errors);
+});
+
+test('the builder catalog pages through sorted and filtered instructions', async () => {
+  const { window, document, errors } = await mount('https://example.test/?cfg=1;p:RVA23');
+  byLabel(document, 'Open the builder panel')?.click();
+  const pagination = await waitFor(() => byLabel(document, 'Instruction catalog pagination'));
+  assert.ok(pagination, 'catalog pagination did not render');
+  const studio = byLabel(document, 'ISA Configuration Builder Studio');
+  const rows = pagination.previousElementSibling;
+  const range = pagination.querySelector('[role="status"]');
+  const previous = button(pagination, 'Previous');
+  const next = button(pagination, 'Next');
+  const firstRow = rows.firstElementChild.textContent;
+  assert.match(range.textContent, /Showing 1–200 of /);
+  assert.equal(rows.childElementCount, 200);
+  assert.ok(previous.disabled);
+
+  rows.scrollTop = 300;
+  next.click();
+  await waitFor(() => range.textContent.includes('Showing 201–400 of '));
+  assert.match(range.textContent, /Showing 201–400 of /);
+  assert.equal(rows.childElementCount, 200);
+  assert.notEqual(rows.firstElementChild.textContent, firstRow);
+  assert.equal(rows.scrollTop, 0);
+  previous.click();
+  await waitFor(() => previous.disabled);
+  assert.equal(rows.firstElementChild.textContent, firstRow);
+
+  next.click();
+  await waitFor(() => !previous.disabled);
+  button(studio, 'Mnemonic').click();
+  await waitFor(() => previous.disabled);
+  assert.match(range.textContent, /Showing 1–200 of /);
+  assert.notEqual(rows.firstElementChild.textContent, firstRow);
+
+  next.click();
+  await waitFor(() => !previous.disabled);
+  const filter = studio.querySelector('input[placeholder="Filter mnemonic, extension, match..."]');
+  const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+  setValue.call(filter, 'V');
+  filter.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await waitFor(() => previous.disabled);
+  const filteredTotal = Number(range.textContent.split(' of ')[1].replaceAll(',', ''));
+  assert.ok(filteredTotal > 200);
+  assert.match(range.textContent, /Showing 1–200 of /);
+  for (let start = 200; start < filteredTotal; start += 200) {
+    const end = Math.min(start + 200, filteredTotal);
+    const expected = `Showing ${start + 1}–${end} of ${filteredTotal.toLocaleString()}`;
+    next.click();
+    await waitFor(() => range.textContent === expected);
+    assert.equal(range.textContent, expected);
+    assert.equal(rows.childElementCount, end - start);
+  }
+  assert.ok(next.disabled);
+
+  byLabel(studio, 'Clear catalog filter').click();
+  await waitFor(() => previous.disabled);
+  assert.match(range.textContent, /Showing 1–200 of /);
+
+  setValue.call(filter, 'VWMUL.VV');
+  filter.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await waitFor(() => !pagination.isConnected);
+  assert.equal(rows.childElementCount, 1);
+  assert.match(rows.textContent, /VWMUL\.VV/);
+
+  byLabel(studio, 'Clear catalog filter').click();
+  const restored = await waitFor(() => byLabel(studio, 'Instruction catalog pagination'));
+  button(restored, 'Next').click();
+  await waitFor(() => restored.textContent.includes('Showing 201–400 of '));
+  button(studio, 'Decode / Import').click();
+  const marchInput = await waitFor(() =>
+    studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr"]'),
+  );
+  setValue.call(marchInput, 'rv64iv');
+  marchInput.dispatchEvent(new window.Event('input', { bubbles: true }));
+  button(studio, 'Parse').click();
+  await waitFor(() => button(restored, 'Previous').disabled);
+  assert.match(restored.textContent, /Showing 1–200 of /);
   noErrors(errors);
 });
 
@@ -426,6 +559,148 @@ test('each builder tab controls a tabpanel that it labels', async () => {
     assert.equal(panel.getAttribute('aria-labelledby'), tab.id, key);
   }
   noErrors(errors);
+});
+
+test('VLEN appears once under Zvl32b, drives Zvl*b, respects the floor, and undoes cleanly', async () => {
+  const { window, document, errors } = await mount(
+    'https://example.test/?cfg=1;a:RV64I,Zve64x,Zve32x,Zvl64b,Zvl32b',
+  );
+  const setSelectValue = Object.getOwnPropertyDescriptor(
+    window.HTMLSelectElement.prototype,
+    'value',
+  ).set;
+  const pick = (select, value) => {
+    setSelectValue.call(select, value);
+    select.dispatchEvent(new window.Event('change', { bubbles: true }));
+  };
+  byLabel(document, 'Open the builder panel')?.click();
+  const paramsTab = await waitFor(() => document.getElementById('builder-tab-parameters'));
+  paramsTab.click();
+  const row = () => document.getElementById('param-VLEN');
+  const select = () => byLabel(document, 'VLEN value');
+  const hasFloor = (el, min, exts) => {
+    const m = el?.textContent.match(/at least (\d+) \(([^)]+)\)/);
+    if (!m || Number(m[1]) !== min) return false;
+    const got = m[2].split(', ').sort();
+    return got.length === exts.length && [...exts].sort().every((e, i) => got[i] === e);
+  };
+  await waitFor(row);
+
+  assert.equal(
+    Boolean(document.getElementById('vlen-title')),
+    false,
+    'top VLEN picker should be gone',
+  );
+  assert.equal(
+    Boolean(byLabel(document, 'Guaranteed VLEN')),
+    false,
+    'top VLEN button group should be gone',
+  );
+  assert.equal(document.querySelectorAll('#param-VLEN').length, 1);
+  assert.match(row().closest('details').querySelector('summary').textContent, /^Zvl32b\b/);
+  const noteId = select().getAttribute('aria-describedby');
+  assert.ok(noteId, 'VLEN select should describe its effect on Zvl*b and -march');
+  const note = document.getElementById(noteId);
+  assert.ok(note && row().contains(note));
+  assert.match(note.textContent, /no VLEN flag.*Zvl\*b.*-march/);
+  assert.equal(select().value, '');
+  assert.ok(hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+
+  pick(select(), '256');
+  await waitFor(() => hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  assert.equal(select().value, '256');
+  assert.ok(hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  assert.match(document.body.textContent, /VLEN = 256 \(floor 64 → 256 \(Zvl256b\)\)/);
+
+  // Zve64x holds the floor at 64, so asking for 32 leaves both VLEN and Zvl*b at 64.
+  pick(select(), '32');
+  await waitFor(() => hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+  assert.equal(select().value, '64');
+  assert.doesNotMatch(row().textContent, /Zvl256b|Zvl128b/);
+  assert.equal(Boolean(row().querySelector('[role="alert"]')), false);
+  assert.match(
+    document.body.textContent,
+    /floor stays 64: a selected vector extension requires it/,
+  );
+
+  pick(select(), '32');
+  await waitFor(() => select()?.value === '64');
+  assert.equal(Boolean(row().querySelector('[role="alert"]')), false);
+
+  const undo = () => byLabel(document, 'Undo the last change (Ctrl/⌘+Z)');
+  const redo = () => byLabel(document, 'Redo (Shift+Ctrl/⌘+Z)');
+  undo().click();
+  await waitFor(() => select()?.value === '256');
+  assert.ok(hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+
+  undo().click();
+  await waitFor(() => select()?.value === '');
+  assert.ok(hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+
+  redo().click();
+  await waitFor(() => select()?.value === '256');
+  assert.ok(hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+
+  // Clearing VLEN drops the optional Zvl256b while keeping Zve64x's Zvl64b floor.
+  pick(select(), '');
+  await waitFor(() => hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+  assert.equal(select().value, '');
+  assert.doesNotMatch(row().textContent, /Zvl256b|Zvl128b/);
+
+  // Resetting all parameter values also drops Zvl256b/Zvl128b back to Zve64x's floor, and Undo restores both.
+  pick(select(), '256');
+  await waitFor(() => hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  byLabel(document, 'Reset all parameter values').click();
+  const confirmReset = await waitFor(() =>
+    byLabel(document, 'Click again to reset all 1 parameter value (undo brings them back)'),
+  );
+  confirmReset.click();
+  await waitFor(() => select()?.value === '' && hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+  assert.doesNotMatch(row().textContent, /Zvl256b|Zvl128b/);
+  undo().click();
+  await waitFor(() => select()?.value === '256');
+  assert.ok(hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  redo().click();
+  await waitFor(() => select()?.value === '' && hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+  assert.doesNotMatch(row().textContent, /Zvl256b|Zvl128b/);
+  noErrors(errors);
+
+  // Without a vector extension holding a floor, clearing VLEN removes Zvl*b; Undo restores both.
+  const lone = await mount('https://example.test/?cfg=1;a:RV64I,Zvl256b,Zvl128b,Zvl64b,Zvl32b');
+  const loneSetSelect = Object.getOwnPropertyDescriptor(
+    lone.window.HTMLSelectElement.prototype,
+    'value',
+  ).set;
+  const lonePick = (el, value) => {
+    loneSetSelect.call(el, value);
+    el.dispatchEvent(new lone.window.Event('change', { bubbles: true }));
+  };
+  byLabel(lone.document, 'Open the builder panel')?.click();
+  const loneTab = await waitFor(() => lone.document.getElementById('builder-tab-parameters'));
+  loneTab.click();
+  const loneRow = () => lone.document.getElementById('param-VLEN');
+  const loneSelect = () => byLabel(lone.document, 'VLEN value');
+  await waitFor(loneRow);
+  lonePick(loneSelect(), '256');
+  await waitFor(() => loneSelect()?.value === '256');
+  lonePick(loneSelect(), '');
+  await waitFor(() => !loneRow());
+  assert.equal(Boolean(loneRow()), false);
+  byLabel(lone.document, 'Undo the last change (Ctrl/⌘+Z)').click();
+  await waitFor(loneRow);
+  assert.equal(loneSelect().value, '256');
+  assert.ok(hasFloor(loneRow(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  noErrors(lone.errors);
+
+  // With no vector extension at all, neither the old picker nor VLEN renders.
+  const bare = await mount('https://example.test/?cfg=1;a:RV64I');
+  byLabel(bare.document, 'Open the builder panel')?.click();
+  const bareTab = await waitFor(() => bare.document.getElementById('builder-tab-parameters'));
+  bareTab.click();
+  await waitFor(() => bare.document.getElementById('params-title'));
+  assert.equal(Boolean(bare.document.getElementById('vlen-title')), false);
+  assert.equal(Boolean(bare.document.getElementById('param-VLEN')), false);
+  noErrors(bare.errors);
 });
 
 test('the Ask AI launcher follows its feature flag', async () => {

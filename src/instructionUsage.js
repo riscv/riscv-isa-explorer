@@ -17,7 +17,7 @@
 
 import { impliedVlen, resolveSelection, vlenExtension } from './isaGraph.js';
 import { BASE_ISA_IDS, buildMarchString } from './marchUtils.js';
-import { definedByXlen, tagXlen } from './instructionMetadata.js';
+import { definedByXlen, tagRequires, tagXlen } from './instructionMetadata.js';
 
 /* ── Upstream template fixes ────────────────────────────────────────────── */
 
@@ -211,17 +211,43 @@ export function exampleAssembly(mnemonic, udbAssembly, extensionId = null) {
 
 /* ── What the instruction needs ─────────────────────────────────────────── */
 
+/*
+ * The only width whose bases the named extension does not conflict with.
+ * Zcf conflicts with RV64I, RV64E and RV128I in the dependency graph, so
+ * c.flw is RV32 only.
+ */
+const extensionXlen = (node) => {
+  if (!node || typeof node !== 'object') return null;
+  if (node.extension) return extensionXlen(node.extension);
+  if (typeof node.name === 'string') {
+    const allowed = new Set(
+      [...BASE_ISA_IDS]
+        .filter((base) => !resolveSelection({ selected: [node.name], base }).conflicts.length)
+        .map((base) => Number(/^RV(\d+)/.exec(base)[1])),
+    );
+    return allowed.size === 1 ? [...allowed][0] : null;
+  }
+  for (const child of node.allOf ?? []) {
+    const found = extensionXlen(child);
+    if (found) return found;
+  }
+  return null;
+};
+
 /**
  * 'RV32' or 'RV64' when the instruction exists at one width only, else null.
  *
  * UDB decides whenever it has a record: its definedBy says `xlen: 64` for
- * lwu and `xlen: 64` *or* Zilsd on RV32 for ld. riscv-opcodes tags are only
+ * lwu and `xlen: 64` *or* Zilsd on RV32 for ld. Where it names no width, the
+ * extension it names may still have one (Zcf). riscv-opcodes tags are only
  * a fallback for the catalogue's own RV32 duplicates (`ld.rv32`), because
  * they over-claim: slli, rori and rev8 are tagged rv64_* for their 6-bit
  * shamt encoding, yet exist on RV32 too.
  */
 export function xlenRestriction(extensionTags, metadataRecord = null) {
-  const xlen = metadataRecord ? definedByXlen(metadataRecord.defined_by) : tagXlen(extensionTags);
+  const xlen = metadataRecord
+    ? (definedByXlen(metadataRecord.defined_by) ?? extensionXlen(metadataRecord.defined_by))
+    : tagXlen(extensionTags);
   return xlen ? `RV${xlen}` : null;
 }
 
@@ -297,7 +323,9 @@ export function instructionMarch({
       ? extensionId
       : `RV${preferredXlen(extensionTags, definedBy)}I`;
   const resolve = (ids) => resolveSelection({ selected: [base, ...ids], base }).resolved;
-  let selected = [...new Set([extensionId, ...extra])].filter((id) => id && id !== base);
+  let selected = [...new Set([extensionId, ...tagRequires(extensionTags), ...extra])].filter(
+    (id) => id && id !== base,
+  );
   let resolved = resolve(selected);
   // UDB can name an extension the listed one excludes: fmadd.s is defined by F
   // alone, yet Zfinx provides it and forbids F. Adding F there gave

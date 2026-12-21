@@ -45,6 +45,7 @@ import {
   Sunset,
   GitCompare,
   PenLine,
+  GraduationCap,
 } from 'lucide-react';
 import extensions from './riscv_extensions.json';
 import instructionMetadata from './instruction-metadata.json';
@@ -1644,7 +1645,7 @@ const RISCVExplorer = () => {
     const vol2Ids = new Set();
 
     for (const ext of extensions.standard || []) {
-      if (['S', 'U', 'H', 'N'].includes(ext.id)) vol2Ids.add(ext.id);
+      if (['S', 'U', 'H', 'N', 'Sm'].includes(ext.id)) vol2Ids.add(ext.id);
     }
     // Every privileged group is Volume II. Derived from the key prefix rather
     // than listed by name: enumerating them meant a new group could be added to
@@ -2811,6 +2812,17 @@ const RISCVExplorer = () => {
                     <Info size={12} />
                     About
                   </button>
+
+                  {/* The sister site: where to learn RISC-V before (or while)
+                      exploring the ISA. Same origin, so it opens in this tab. */}
+                  <a
+                    href="/learn/"
+                    className="riscv-btn tooltip-wide tooltip-bottom-right ml-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap"
+                    data-tooltip="Learn RISC-V: community-picked courses, books, tools, open cores and boards, with learning paths from first steps to contributing."
+                  >
+                    <GraduationCap size={12} />
+                    Learn RISC-V
+                  </a>
 
                   {/* A preview needs somewhere for the findings to go, and it
                       should be reachable from the caveat rather than buried in
@@ -5194,6 +5206,9 @@ const RISCVExplorer = () => {
             </a>
           </div>
           <div className="flex items-center gap-3">
+            <a href="/learn/" className="hover:underline whitespace-nowrap" style={{ color: 'var(--riscv-violet)' }}>
+              Learn RISC-V
+            </a>
             <a
               href="https://github.com/riscv/riscv-unified-db"
               target="_blank"
@@ -5449,13 +5464,15 @@ const RISCVExplorer = () => {
               <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-3">
                   <div>
-                    <div
-                      className="text-[11px] uppercase tracking-widest font-semibold mb-1.5"
+                    <label
+                      htmlFor="encoder-validator-mnemonic"
+                      className="block text-[11px] uppercase tracking-widest font-semibold mb-1.5"
                       style={{ color: 'var(--riscv-text-3)' }}
                     >
                       Proposed Mnemonic <span style={{ fontWeight: 400 }}>(optional)</span>
-                    </div>
+                    </label>
                     <input
+                      id="encoder-validator-mnemonic"
                       type="text"
                       value={encoderValidatorInput.mnemonic}
                       onChange={(e) =>
@@ -5467,13 +5484,15 @@ const RISCVExplorer = () => {
                   </div>
 
                   <div>
-                    <div
-                      className="text-[11px] uppercase tracking-widest font-semibold mb-1.5"
+                    <label
+                      htmlFor="encoder-validator-encoding"
+                      className="block text-[11px] uppercase tracking-widest font-semibold mb-1.5"
                       style={{ color: 'var(--riscv-text-3)' }}
                     >
                       Encoding <span style={{ fontWeight: 400 }}>(required if no match/mask)</span>
-                    </div>
+                    </label>
                     <input
+                      id="encoder-validator-encoding"
                       type="text"
                       value={encoderValidatorInput.encoding}
                       onChange={(e) =>
@@ -5486,13 +5505,15 @@ const RISCVExplorer = () => {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <div
-                        className="text-[11px] uppercase tracking-widest font-semibold mb-1.5"
+                      <label
+                        htmlFor="encoder-validator-match"
+                        className="block text-[11px] uppercase tracking-widest font-semibold mb-1.5"
                         style={{ color: 'var(--riscv-text-3)' }}
                       >
                         Match (hex)
-                      </div>
+                      </label>
                       <input
+                        id="encoder-validator-match"
                         type="text"
                         value={encoderValidatorInput.match}
                         onChange={(e) =>
@@ -5503,13 +5524,15 @@ const RISCVExplorer = () => {
                       />
                     </div>
                     <div>
-                      <div
-                        className="text-[11px] uppercase tracking-widest font-semibold mb-1.5"
+                      <label
+                        htmlFor="encoder-validator-mask"
+                        className="block text-[11px] uppercase tracking-widest font-semibold mb-1.5"
                         style={{ color: 'var(--riscv-text-3)' }}
                       >
                         Mask (hex)
-                      </div>
+                      </label>
                       <input
+                        id="encoder-validator-mask"
                         type="text"
                         value={encoderValidatorInput.mask}
                         onChange={(e) =>

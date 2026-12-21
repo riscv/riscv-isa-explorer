@@ -313,7 +313,7 @@ const PREFIX_FOR_KIND = { ext: 'e', instr: 'i', profile: 'p' };
  * @returns {string} '' when there is nothing to encode
  */
 export function buildComparePermalink(kind, keys) {
-  const prefix = PREFIX_FOR_KIND[kind];
+  const prefix = Object.hasOwn(PREFIX_FOR_KIND, kind) ? PREFIX_FOR_KIND[kind] : undefined;
   const list = (keys || []).filter(Boolean);
   if (!prefix || list.length === 0) return '';
   return `${prefix}:${list.join(',')}`;
@@ -335,7 +335,8 @@ export function parseComparePermalink(value, allExts) {
   if (!raw) return { kind: null, resolved: [], dropped: [], overflow: [] };
 
   const colon = raw.indexOf(':');
-  const kind = colon > 0 ? KIND_FOR_PREFIX[raw.slice(0, colon).toLowerCase()] : undefined;
+  const prefix = colon > 0 ? raw.slice(0, colon).toLowerCase() : '';
+  const kind = Object.hasOwn(KIND_FOR_PREFIX, prefix) ? KIND_FOR_PREFIX[prefix] : undefined;
   if (!kind) return { kind: null, resolved: [], dropped: [raw], overflow: [] };
 
   const byExtId = new Map(

@@ -12,7 +12,10 @@ import YAML from 'yaml';
 import { execFileSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const udbRoot = path.resolve(process.argv[2] || path.join(root, '..', 'riscv-unified-db'));
+// The first argument that is not a --flag is the UDB checkout; flags such as
+// --check and --revision= may come before or after it.
+const udbArg = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
+const udbRoot = path.resolve(udbArg || path.join(root, '..', 'riscv-unified-db'));
 const checkOnly = process.argv.includes('--check');
 const revisionArg = process.argv.find((arg) => arg.startsWith('--revision='))?.slice(11);
 const instRoot = path.join(udbRoot, 'spec', 'std', 'isa', 'inst');

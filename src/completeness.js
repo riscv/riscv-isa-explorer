@@ -298,9 +298,9 @@ export function compareAgainstUpstream(catalogue, upstream, options = {}) {
 
     /*
      * Before calling it missing, check whether we carry the encoding at all,
-     * just filed elsewhere. AMOCAS.B is the case that forced this: unified-db
-     * attributes it to Zabha (byte and halfword AMOs), this catalogue to Zacas
-     * (compare-and-swap), and both readings are defensible.
+     * just filed elsewhere. The vector instructions are the live case:
+     * unified-db attributes VADD.VV to Zvl32b, this catalogue to V and the
+     * Zve* subsets, and both readings are defensible.
      *
      * That is an attribution difference, not a gap, and it has to be reported
      * separately or 600-odd of them bury the handful of instructions genuinely
@@ -349,7 +349,7 @@ export function compareAgainstUpstream(catalogue, upstream, options = {}) {
    * the build gate, because a missing or disagreeing encoding is unambiguously
    * a gap. Per-extension coverage is NOT a
    * gate: attribution differences are frequently legitimate — unified-db puts
-   * AMOCAS.B under Zabha and this catalogue under Zacas, and both readings are
+   * VADD.VV under Zvl32b and this catalogue under V, and both readings are
    * defensible — so it is a number to watch move, not a threshold to pass.
    */
   const coveredInAttributedExtension =

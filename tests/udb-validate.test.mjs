@@ -1,8 +1,8 @@
 /**
  * The UDB export check (#589): scripts/udb-validate/generate.mjs, fill.mjs,
- * classify.mjs and report.mjs. validate.rb needs Ruby and a UDB checkout and
- * runs in .github/workflows/udb-validate.yml; these cover the Node side, which
- * decides what is checked and what fails.
+ * classify.mjs and report.mjs, which decide what is checked and what fails.
+ * validate.py needs the Python environment of a UDB checkout, so its test runs
+ * only when UDB_PYTHON names one; .github/workflows/udb-validate.yml sets it.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -181,3 +181,79 @@ test('fill.mjs keeps a string enum a string and makes a big integer an integer',
   const high = fillUdbConfig(YAML.parse(yaml), 'h', { strategy: 'high' }).doc;
   assert.equal(typeof high.params.MTVEC_BASE_ALIGNMENT_DIRECT, 'bigint');
 });
+
+test(
+  'validate.py: each kind of failure is reported as the kind it is',
+  { skip: process.env.UDB_PYTHON ? false : 'UDB_PYTHON is not set' },
+  async () => {
+    const { compareWithModel } = await import('../scripts/udb-validate/agree.mjs');
+    const { yaml } = buildIsaConfigYaml(['RV64I', 'C', 'F', 'Zca'], ALL, { format: 'udb' });
+    const { doc } = fillUdbConfig(YAML.parse(yaml), 'base');
+    const without = (name) => doc.implemented_extensions.filter((e) => e.name !== name);
+    const { PHYS_ADDR_WIDTH: _, ...oneMissing } = doc.params;
+    const cases = {
+      valid: {},
+      missing: { params: oneMissing },
+      undefinedParam: { params: { ...doc.params, VLEN: 128 } },
+      unknownParam: { params: { ...doc.params, NOT_A_PARAMETER: 1 } },
+      schema: { params: { ...doc.params, PHYS_ADDR_WIDTH: 'wide' } },
+      paramRule: { params: { ...doc.params, MSTATUS_FS_LEGAL_VALUES: [0] } },
+      extension: { implemented_extensions: without('Zca') },
+      unknownExtension: {
+        implemented_extensions: [...doc.implemented_extensions, { name: 'Xfoo', version: '1.0.0' }],
+      },
+      unknownVersion: {
+        implemented_extensions: [...without('F'), { name: 'F', version: '9.9.0' }],
+      },
+    };
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'udb-validate-'));
+    const configs = {};
+    for (const [name, change] of Object.entries(cases)) {
+      configs[name] = { ...doc, ...change, name };
+      fs.writeFileSync(path.join(dir, `${name}.yaml`), YAML.stringify(configs[name]));
+    }
+    fs.writeFileSync(path.join(dir, 'broken.yaml'), 'name: broken\n');
+    execFileSync(
+      process.env.UDB_PYTHON,
+      [
+        path.join(root, 'scripts/udb-validate/validate.py'),
+        path.join(dir, 'out.json'),
+        ...[...Object.keys(cases), 'broken'].map((name) => path.join(dir, `${name}.yaml`)),
+      ],
+      { stdio: 'pipe' },
+    );
+    const results = JSON.parse(fs.readFileSync(path.join(dir, 'out.json'), 'utf8'));
+    const found = Object.fromEntries(
+      results.map((r) => [
+        r.name,
+        r.reasons.map((reason) => [classifyReason(reason), reason.split('\n')[0]]),
+      ]),
+    );
+    const { broken, ...rest } = Object.fromEntries(results.map((r) => [r.name, r.error]));
+    assert.ok(broken, 'a file UDB cannot load is an error, not a skip');
+    assert.deepEqual(Object.values(rest).filter(Boolean), []);
+    assert.equal(results.find((r) => r.name === 'valid').valid, true);
+    assert.deepEqual(found, {
+      valid: [],
+      missing: [['structural', "Parameter is required but missing: 'PHYS_ADDR_WIDTH'"]],
+      undefinedParam: [
+        ['structural', "Parameter is not defined by this config: 'VLEN'. Failing condition(s):"],
+      ],
+      unknownParam: [['structural', "Parameter has no definition: 'NOT_A_PARAMETER'"]],
+      schema: [['structural', "Parameter value violates the schema: 'PHYS_ADDR_WIDTH' = 'wide'"]],
+      paramRule: [
+        [
+          'value',
+          "Parameter requirements not met: 'MSTATUS_FS_LEGAL_VALUES'. Failing condition(s):",
+        ],
+      ],
+      extension: [['structural', 'Extension requirement is unmet: C@2.0.0. Failing condition(s):']],
+      unknownExtension: [['structural', 'Xfoo is not a known extension']],
+      unknownVersion: [['structural', '9.9.0 is not a known version of extension F']],
+      broken: [],
+    });
+    // The patterns agree.mjs reads: the parameter model finds the same faults.
+    const known = results.filter((r) => r.name !== 'unknownParam');
+    assert.deepEqual(compareWithModel(known, configs), []);
+  },
+);

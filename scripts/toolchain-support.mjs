@@ -51,7 +51,9 @@ export function parseLlvmIsaInfo(text) {
 /* name -> status, from LLVM 19+'s RISCVFeatures.td (both record styles). */
 export function parseLlvmFeatures(text) {
   const result = new Map();
-  const defs = /def\s+FeatureStdExt(\w+)\s*:\s*RISCV(Experimental)?Extension<\s*("([a-z0-9]+)")?/g;
+  // LLVM 19.1.0 spelled it FeaturesStdExtSsqosid (plural Features) before #105476 fixed it.
+  const defs =
+    /def\s+Features?StdExt(\w+)\s*:\s*RISCV(Experimental)?Extension<\s*("([a-z0-9]+)")?/g;
   for (const m of text.matchAll(defs)) {
     result.set(m[4] ?? m[1].toLowerCase(), m[2] ? 'experimental' : 'supported');
   }

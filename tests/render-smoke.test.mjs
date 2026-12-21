@@ -796,6 +796,17 @@ test('the page declares itself a tech preview and offers somewhere to report', (
   assert.match(link.rel, /noopener/, 'external link needs rel=noopener');
 });
 
+test('the header and the footer link to Learn RISC-V', () => {
+  // The sister site on the same origin: where a newcomer learns the ISA this
+  // page catalogues. Same tab, because it is the same site.
+  const doc = dom.window.document;
+  const links = [...doc.querySelectorAll('a[href="/learn/"]')];
+  assert.equal(links.length, 2, 'expected one Learn RISC-V link in the header and one in the footer');
+  assert.ok(links.every((a) => /Learn RISC-V/.test(a.textContent)), 'both links should read Learn RISC-V');
+  assert.ok(doc.querySelector('footer').contains(links[1]), 'the second link belongs to the footer');
+  assert.ok(links.every((a) => !a.target), 'a same-site link opens in the same tab');
+});
+
 /*
  * Desktop Esc closes the details panel from a window capture listener, which runs before
  * every other key handler, so it has to step aside wherever Esc belongs to something else.
@@ -1034,6 +1045,29 @@ test('choosing a volume closes the extension selected before it', async () => {
   assert.equal(volume.getAttribute('aria-pressed'), 'true');
 });
 
+test('under Vol II, searching mret and mie opens Sm', async () => {
+  const { dom: d, errors } = await mountAt('https://example.test/');
+  const volume = [...d.window.document.querySelectorAll('button[aria-pressed]')].find(
+    (button) => button.textContent.trim() === 'Vol II',
+  );
+  assert.ok(volume, 'no Vol II button');
+  volume.click();
+  await waitFor(() => volume.getAttribute('aria-pressed') === 'true');
+  assert.equal(volume.getAttribute('aria-pressed'), 'true');
+
+  pasteSearch(d, 'mret');
+  await waitFor(() => panelExt(d) === 'Sm' && query(d).get('insn') === 'MRET');
+  assert.equal(panelExt(d), 'Sm', 'mret should open Sm');
+  assert.equal(query(d).get('insn'), 'MRET', 'the MRET instruction should be selected');
+
+  pasteSearch(d, 'mie');
+  await waitFor(() => selectedCsr(d) === 'MIE' && !query(d).has('insn'));
+  assert.equal(panelExt(d), 'Sm', 'mie should open Sm');
+  assert.equal(selectedCsr(d), 'MIE', 'the MIE register details should open');
+  assert.equal(query(d).has('insn'), false, 'no instruction should be selected');
+  assert.deepEqual(realErrors(errors), [], 'console errors while searching');
+});
+
 /*
  * Upstream history (#649). The full data is a lazy chunk jsdom does not load,
  * so these cover what the bundle itself carries: the link that opens the
@@ -1064,7 +1098,7 @@ test('a ?history= value that names no project is dropped, even an Object.prototy
   for (const value of ['constructor', 'toString', '__proto__', 'gcc']) {
     const { dom: d, errors } = await mountAt(`https://example.test/?ext=Zawrs&history=${value}`);
     const panel = () => d.window.document.getElementById('detail-panel');
-    await waitFor(() => panel()?.classList.contains('panel-open'));
+    await waitFor(() => panel()?.classList.contains('panel-open') && !query(d).has('history'));
     assert.ok(
       panel()?.classList.contains('panel-open'),
       `${value}: the details panel did not open`,

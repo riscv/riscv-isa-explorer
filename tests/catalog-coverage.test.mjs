@@ -431,6 +431,17 @@ test('an instruction with two owners is attributed to both', () => {
   );
 });
 
+test('amocas.b and amocas.h are listed under both extensions they need', () => {
+  const [zabha, zacas] = ['Zabha', 'Zacas'].map((id) => entries.find((e) => e.id === id));
+  for (const mnemonic of ['AMOCAS.B', 'AMOCAS.H']) {
+    assert.ok(zabha.instructions[mnemonic], `Zabha must list ${mnemonic} (#802)`);
+    assert.deepEqual(zabha.instructions[mnemonic], zacas.instructions[mnemonic], mnemonic);
+  }
+  for (const mnemonic of ['AMOCAS.W', 'AMOCAS.D', 'AMOCAS.Q']) {
+    assert.equal(zabha.instructions[mnemonic], undefined, `${mnemonic} needs only Zacas`);
+  }
+});
+
 test('every profile-optional extension exists in the catalogue', () => {
   // The builder renders these as add-chips by id. An id with no catalogue entry
   // would silently render nothing, so the profile would appear to offer fewer

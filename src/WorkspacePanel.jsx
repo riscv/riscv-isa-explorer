@@ -62,6 +62,8 @@ import { BUILDER_NOTICE, MARCH_NOTE, NOTICE_STORAGE_KEY, REPORT_URL } from './bu
 import ParametersView from './ParametersView.jsx';
 import { builderParamStates } from './paramEditing.js';
 
+const CATALOG_PAGE_SIZE = 200;
+
 /**
  * Sort direction indicator for the catalog table header.
  */
@@ -382,6 +384,7 @@ export default function WorkspacePanel({
   const [copiedMarch, setCopiedMarch] = useState(false);
   const [catalogQuery, setCatalogQuery] = useState('');
   const [catalogSort, setCatalogSort] = useState({ col: 'mnemonic', dir: 1 });
+  const [catalogPage, setCatalogPage] = useState(null);
   const [hoveredRow, setHoveredRow] = useState(null);
   const [selectedRowInstruction, setSelectedRowInstruction] = useState(null);
   const [showExportOptions, setShowExportOptions] = useState(false);
@@ -405,6 +408,7 @@ export default function WorkspacePanel({
   }
 
   const marchInputRef = useRef(null);
+  const catalogRowsRef = useRef(null);
 
   // Close on Escape, innermost layer first. Every open popover has to be
   // unwound before Escape reaches the studio itself — otherwise dismissing a
@@ -576,6 +580,16 @@ export default function WorkspacePanel({
       return 0;
     });
   }, [combinedCatalog, catalogQuery, catalogSort]);
+
+  const catalogPageCount = Math.ceil(filteredCatalog.length / CATALOG_PAGE_SIZE);
+  // Filtering, sorting, or changing the configuration starts a new result list.
+  const currentCatalogPage = catalogPage?.rows === filteredCatalog ? catalogPage.index : 0;
+  const catalogStart = currentCatalogPage * CATALOG_PAGE_SIZE;
+  const catalogEnd = Math.min(catalogStart + CATALOG_PAGE_SIZE, filteredCatalog.length);
+
+  useEffect(() => {
+    if (catalogRowsRef.current) catalogRowsRef.current.scrollTop = 0;
+  }, [currentCatalogPage, filteredCatalog]);
 
   useEffect(() => {
     if (marchTab !== 'encode') return;
@@ -2185,6 +2199,7 @@ export default function WorkspacePanel({
                   {catalogQuery && (
                     <button
                       type="button"
+                      aria-label="Clear catalog filter"
                       onClick={() => setCatalogQuery('')}
                       style={{
                         color: 'var(--riscv-text-3)',
@@ -2249,7 +2264,10 @@ export default function WorkspacePanel({
                   </div>
 
                   {/* Rows */}
-                  <div style={{ maxHeight: 320, overflowY: 'auto', overscrollBehavior: 'contain' }}>
+                  <div
+                    ref={catalogRowsRef}
+                    style={{ maxHeight: 320, overflowY: 'auto', overscrollBehavior: 'contain' }}
+                  >
                     {filteredCatalog.length === 0 ? (
                       <div
                         style={{
@@ -2264,7 +2282,7 @@ export default function WorkspacePanel({
                           : 'No instructions in selected extensions.'}
                       </div>
                     ) : (
-                      filteredCatalog.slice(0, 200).map((row, i) => (
+                      filteredCatalog.slice(catalogStart, catalogEnd).map((row, i) => (
                         <CatalogRow
                           key={row.key}
                           row={row}
@@ -2278,21 +2296,44 @@ export default function WorkspacePanel({
                         />
                       ))
                     )}
-                    {filteredCatalog.length > 200 && (
-                      <div
-                        style={{
-                          padding: '8px 12px',
-                          background: 'var(--riscv-surface-2)',
-                          borderTop: '1px solid var(--riscv-border-2)',
-                          fontSize: 11,
-                          color: 'var(--riscv-text-3)',
-                          textAlign: 'center',
-                        }}
-                      >
-                        Showing first 200 of {filteredCatalog.length.toLocaleString()} instructions.
-                      </div>
-                    )}
                   </div>
+                  {catalogPageCount > 1 && (
+                    <nav
+                      aria-label="Instruction catalog pagination"
+                      className="flex flex-wrap items-center justify-between gap-2 px-3 py-2"
+                      style={{
+                        background: 'var(--riscv-surface-2)',
+                        borderTop: '1px solid var(--riscv-border-2)',
+                        fontSize: 11,
+                        color: 'var(--riscv-text-2)',
+                      }}
+                    >
+                      <button
+                        type="button"
+                        className="riscv-btn px-2 py-1 disabled:cursor-default disabled:opacity-50"
+                        disabled={currentCatalogPage === 0}
+                        onClick={() =>
+                          setCatalogPage({ rows: filteredCatalog, index: currentCatalogPage - 1 })
+                        }
+                      >
+                        Previous
+                      </button>
+                      <span role="status">
+                        Showing {(catalogStart + 1).toLocaleString()}–{catalogEnd.toLocaleString()}{' '}
+                        of {filteredCatalog.length.toLocaleString()}
+                      </span>
+                      <button
+                        type="button"
+                        className="riscv-btn px-2 py-1 disabled:cursor-default disabled:opacity-50"
+                        disabled={currentCatalogPage === catalogPageCount - 1}
+                        onClick={() =>
+                          setCatalogPage({ rows: filteredCatalog, index: currentCatalogPage + 1 })
+                        }
+                      >
+                        Next
+                      </button>
+                    </nav>
+                  )}
                 </div>
 
                 <div

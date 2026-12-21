@@ -19,6 +19,16 @@ For interface changes, please say which themes and widths you checked.
 -->
 
 - [ ] `npm run check` passes (build, lint, sync:check and tests)
+- [ ] The issue this fixes is assigned to me (a pull request for an unassigned issue is closed without review)
+- [ ] A test fails without this change and passes with it: <!-- name it -->
+- [ ] I checked every claim in this description myself
+
+## AI assistance
+
+<!--
+Did an AI tool write or help write this change or this description? Say which
+and how much. Either way, you answer for every line.
+-->
 
 ## If this touches ISA data
 

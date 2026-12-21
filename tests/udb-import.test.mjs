@@ -97,6 +97,28 @@ test('invalid values load and are listed; they do not block', () => {
   assert.deepEqual(r.paramChoices.MSTATUS_FS_LEGAL_VALUES, [0]);
 });
 
+test('an integer below the safe range keeps its exact value, like one above it', () => {
+  // Written as text: YAML.stringify cannot emit these values.
+  const yaml = (value) => `$schema: config_schema.json#
+kind: architecture configuration
+type: fully configured
+name: t
+implemented_extensions:
+  - { name: I, version: '= 2.1.0' }
+  - { name: Sm, version: '= 1.13.0' }
+params:
+  MXLEN: 64
+  ARCH_ID_VALUE: ${value}
+`;
+  assert.deepEqual(read(yaml('-9007199254740993')).paramChoices.ARCH_ID_VALUE, {
+    $int: '-9007199254740993',
+  });
+  assert.deepEqual(read(yaml('9007199254740993')).paramChoices.ARCH_ID_VALUE, {
+    $int: '9007199254740993',
+  });
+  assert.equal(read(yaml('-9007199254740991')).paramChoices.ARCH_ID_VALUE, -9007199254740991);
+});
+
 test('a single number where UDB has a list loads and is listed as invalid', () => {
   const r = importUdbConfig(
     doc({
@@ -133,6 +155,15 @@ test('what the file lacks, misnames or adds is reported', () => {
   assert.ok(r.ids.includes('F'));
 });
 
+test('Sm spelled in another case is read as Sm and not reported missing', () => {
+  for (const sm of [{ name: 'sm' }, 'SM']) {
+    const r = importUdbConfig(doc({ implemented_extensions: [{ name: 'I' }, sm] }), ALL);
+    assert.ok(r.ids.includes('Sm'), `${JSON.stringify(sm)} imports Sm`);
+    assert.doesNotMatch(r.warnings.join('\n'), /Sm is not listed/);
+    assert.match(r.info.join('\n'), /read as Sm/);
+  }
+});
+
 test('a version written without its trailing zeros is the same version', () => {
   const mismatches = (extensions) =>
     importUdbConfig(doc({ implemented_extensions: extensions }), ALL).warnings.filter((w) =>
@@ -161,7 +192,7 @@ test('a value an extension fixes is not stored as a choice', () => {
   const ids = resolve(['RV64I', 'S', 'U', 'Sv39', 'Sstvala']);
   const r = read(buildIsaConfigYaml(ids, ALL, { format: 'udb' }).yaml);
   assert.equal(r.ok, true);
-  assert.ok(!('REPORT_VA_IN_STVAL_ON_BREAKPOINT' in r.paramChoices), 'fixed by Sstvala');
+  assert.ok(!('REPORT_VA_IN_STVAL_ON_LOAD_PAGE_FAULT' in r.paramChoices), 'fixed by Sstvala');
 });
 
 test('the Parameters tab offers the import, and an empty builder shows the tab', () => {

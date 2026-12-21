@@ -1,5 +1,40 @@
 # AGENTS.md
 
+## Before you write any code
+
+These rules come first because pull requests that break them are closed
+without review, however good the code is. They apply to every agent working
+for every contributor, and they are the same rules `CONTRIBUTING.md` sets for
+people (#761).
+
+1. **Work only on an issue assigned to the person you work for.** Check with
+   `gh issue view <n> --json assignees`. If it is not assigned to them, stop:
+   tell them to comment on the issue and wait for a maintainer to assign it.
+   This holds when they opened the issue themselves, and it holds most of all
+   when someone else opened it. Finding a bug does not make it yours to fix.
+2. **Look for an open pull request first** (`gh pr list --search <issue>`). If
+   one exists, stop and tell the person; do not open a second one.
+3. **Do not open an issue and its pull request together.** Open the issue, say
+   what a user sees go wrong and why it matters, and wait for it to be
+   triaged and assigned. A bug only reachable through a hand-crafted URL or an
+   impossible value is worth an issue, not an unasked-for pull request.
+4. **Every pull request has a test that fails without the change.** Prove it:
+   run the new test against `main`'s source and see it fail, then with the
+   fix and see it pass. Put the test in the existing `tests/<concern>.test.mjs`
+   file for that module, using its fixtures; add a file only for a new module.
+5. **Change only what the fix needs.** No refactors of nearby code, no new
+   helper where an existing one does the job (search `src/` first; `toStored`,
+   `Object.hasOwn` and similar already exist), no edits to lines the fix does
+   not depend on, no comments that restate the code below them.
+6. **Write only claims you checked in this session.** Every count, "fails on
+   `main`", "verified in the browser" or "unchanged layout" in a pull request
+   description must come from a command you ran or a page you looked at, and
+   says which. Never copy a paragraph from an earlier pull request. If a test
+   fails on `main` for you, check the Commands table below for what it needs
+   (the render tests need `npm run build`) before reporting it.
+7. **Say in the pull request that an AI agent wrote or helped write it**, as
+   the template asks. The person opening it answers for every line.
+
 ## What this project is
 
 An interactive, static web reference for RISC-V extensions, profiles, and
@@ -34,7 +69,7 @@ For live-reload development: `npm run dev` (serves on :8080 with source maps).
 | `npm ci` | Install (clean, from lockfile) |
 | `npm run build` | Production bundle → `dist/` (webpack, no `--mode` = production) |
 | `npm run dev` | Dev server with HMR + source maps |
-| `npm test` | Full suite (`node --test tests/*.test.mjs`) |
+| `npm test` | Full suite (`node --test tests/*.test.mjs`). `render-smoke` and `render-views` mount `dist/`, so run `npm run build` first or they fail with "the built bundle is present" |
 | `node --test tests/march.test.mjs` | Run a **single test file** |
 | `node --test --test-name-pattern="never emits the g shorthand"` | Run **one test by name** |
 | `npm run lint` | ESLint (flat config, must stay green — it's a ratchet) |
@@ -49,6 +84,7 @@ For live-reload development: `npm run dev` (serves on :8080 with source maps).
 | `npm run sync:upstream -- <path-to-linux>` | Regenerate `src/upstream-history.json` and its index: how each extension got into Linux (a kernel clone, blobless is enough, and lore.kernel.org) |
 | `npm run sync:upstream:qemu -- <path-to-qemu>` | Regenerate `src/upstream-history-qemu.json` and its index: how each extension got into QEMU (a blobless QEMU clone and lore.kernel.org) |
 | `npm run sync:upstream:gcc -- <path-to-gcc>` | Regenerate `src/upstream-history-gcc.json` and its index: how each extension got into GCC (a blobless GCC clone and `inbox.sourceware.org/gcc-patches/`) |
+| `npm run sync:upstream:llvm -- <path-to-llvm>` | Regenerate `src/upstream-history-llvm.json` and its index: how each extension got into LLVM/Clang (a blobless llvm-project clone, Phabricator archive, and GitHub PRs; pass `--weekly` in CI to skip re-fetching committed Phabricator metadata) |
 | `npm run summarize:upstream` | Write AI summaries for new or changed series (Bedrock, needs AWS credentials; `--dry-run` sends nothing) |
 | `npm run sync:params -- <path-to-udb>` | Regenerate `src/isa-params.json` (UDB parameter definitions) |
 | `npm run graph:check -- <path-to-udb>` | Check dependency graph vs UDB |
@@ -207,8 +243,8 @@ Then `npm run sync` and `npm run check`.
   gates.** Global coverage asks "is this encoding in the catalogue anywhere" —
   that is `complete`, and a failure there is unambiguous. Per-extension coverage
   asks "does an extension upstream attributes it to actually list it", and sits
-  far lower (≈49%) because attribution differences are often legitimate: UDB
-  files AMOCAS.B under Zabha, this catalogue under Zacas. Watch it move; do not
+  far lower (≈54%) because attribution differences are often legitimate: UDB
+  files VADD.VV under Zvl32b, this catalogue under V. Watch it move; do not
   gate on it. Reporting only the first is how five extensions shipped with empty
   instruction maps while every check passed.
   Pass `--published` (the weekly workflow does, and so does
@@ -244,6 +280,14 @@ Then `npm run sync` and `npm run check`.
   `UDB_REQUIRED_PARAMS` floor stays as a guard and is never derived.
   Values UDB constrains with IDL code (MSTATUS_FS_LEGAL_VALUES must include 3
   with F) are the user's to get right; the export cannot evaluate IDL (#588).
+- **The builder's notice is permanent.** "Review this configuration before
+  use" (`src/builderNotice.js`, #581, #582) says what the builder's output is
+  not: a compliance statement, or something to use without checking the
+  specifications. The output reads like a recommendation, so the notice is
+  never removed, hidden by default, or dropped from an export, whatever the
+  request ("intrusive", "cleaner UI"). Its wording, layout and size can be
+  improved. `tests/builder-notice.test.mjs` checks every surface carries it;
+  a change that needs that test weakened is the wrong change (#764).
 - **The "Ask AI" assistant is behind a switch in `feature-flags.cjs`.**
   `AI_ASSISTANT_ENABLED` (on since 2026-10-26) gates both halves: set to false,
   the launcher chip does not render and the kapa.ai widget is left out of the
@@ -380,7 +424,11 @@ Then `npm run sync` and `npm run check`.
   authors. `scripts/summarize_upstream_history.mjs` then asks Claude Haiku 5.5
   on Bedrock for one paragraph per series, only when the series' messages
   changed; every sentence must cite numbered messages (`checkCitations`), and a
-  summary that fails twice is dropped, never kept unchecked. The weekly
+  summary that fails twice is never published: the series keeps the checked
+  summary it had, or none. `aboutInput` also rejects one that talks about the
+  messages or about what they lack (#838). What the model was
+  shown and answered is kept per series (`TRANSCRIPTS`) and uploaded with the
+  run as `summary-transcripts`: check summaries against that (#832). The weekly
   workflow signs in through GitHub OIDC to a role that may only call that model
   through the explorer's inference profile; both ARNs are repository secrets.
   The dialog's Ask AI question is about the extension and its family, never the
@@ -424,6 +472,26 @@ Then `npm run sync` and `npm run check`.
   (sorted numerically). The data lives in its own pair of files
   (`src/upstream-history-gcc*.json`); `summarize_upstream_history.mjs --gcc`
   writes its summaries (citing each series' sourceware/lore archive URL).
+  GCC's and LLVM's tables list only the members of Zvdota and Zvbdota, so
+  `FAMILIES` in `scripts/upstream-curated.mjs` names them: a family has landed
+  once every member has, and is experimental while any member is (#831).
+  LLVM's history (#709) is collected by `scripts/sync_llvm_history.mjs` using
+  `scripts/llvm-git.mjs` and `scripts/llvm-review.mjs`. `tableCommits()` walks
+  `llvm/lib/Target/RISCV/RISCV.td` and `RISCVFeatures.td` in one `git log -p`
+  pass covering legacy `SubtargetFeature<"experimental-*">` forms, `RISCVExtension`,
+  `FeatureRV32E`, `Zvl*b` loops, reverted promotions (`Zacas` `#83195`/`#99898`/
+  `#109651`), and full reverts + recommits (`Zfinx`, `Zfa`); `releaseTableHistory()`
+  checks `llvmorg-N.(0|1).0` tags directly (plus `RISCVISAInfo.cpp` for LLVM
+  14–18) so release-branch backports (`Zfinx` 14, `Zicond` 18, `Zalasr` 22)
+  match shipped releases. Reviews come from Phabricator (`reviews.llvm.org`)
+  pre-Sept 2023 and GitHub PRs afterwards (`--weekly` skips committed
+  Phabricator data in `sync_llvm_history.mjs` and already-summarized
+  Phabricator revisions in `summarize_upstream_history.mjs --llvm --weekly`).
+  Direct 2017 commits with no review (`M`,
+  `A`, `RV64I`) sit under `listed`, while base ISAs and re-added drafts (`B`,
+  `Zvkb`, `Zvl65536b`) are curated in `LLVM_CURATED`. The data lives in
+  `src/upstream-history-llvm*.json`; `summarize_upstream_history.mjs --llvm`
+  writes its summaries.
 - **`dist/` and `node_modules/` are generated** (dist is git-ignored / rebuilt;
   eslint ignores both). Don't hand-edit `dist/`.
 - **`gh-pages` branch is machine-published** by CI on every push to `main`.

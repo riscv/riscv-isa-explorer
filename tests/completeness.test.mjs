@@ -211,12 +211,12 @@ test('coverage buckets account for every instruction considered', () => {
 });
 
 test('filed-elsewhere rows are grouped by upstream ownership', () => {
-  const amocas = rowFor('Zacas', 'AMOCAS.B');
+  const vadd = rowFor('V', 'VADD.VV');
   const result = compareAgainstUpstream(catalogue, {
     extensions: [],
-    instructions: [{ ...amocas, mnemonic: 'AMOCAS.B', definedBy: ['Zabha'] }],
+    instructions: [{ ...vadd, mnemonic: 'VADD.VV', definedBy: ['Zvl32b'] }],
   });
-  assert.deepEqual(result.attributionGroups, [{ owners: 'Zabha', count: 1 }]);
+  assert.deepEqual(result.attributionGroups, [{ owners: 'Zvl32b', count: 1 }]);
 });
 
 // ── the ordering variants, against real data ───────────────────────────────
@@ -367,23 +367,23 @@ test('flattenCatalogue skips entries with no encoding rather than throwing', () 
 // ── attribution versus absence ─────────────────────────────────────────────
 
 test('an instruction we file under a different extension is not "missing"', () => {
-  // unified-db attributes AMOCAS.B to Zabha; this catalogue files it under
-  // Zacas. Both readings are defensible, so it is an attribution difference
+  // unified-db attributes VADD.VV to Zvl32b; this catalogue files it under
+  // V. Both readings are defensible, so it is an attribution difference
   // and must not be reported as a gap.
-  const amocas = rowFor('Zacas', 'AMOCAS.B');
-  assert.ok(amocas, 'AMOCAS.B is expected under Zacas');
+  const vadd = rowFor('V', 'VADD.VV');
+  assert.ok(vadd, 'VADD.VV is expected under V');
 
   const result = compareAgainstUpstream(catalogue, {
     extensions: [],
     instructions: [
-      { mnemonic: 'AMOCAS.B', match: amocas.match, mask: amocas.mask, definedBy: ['Zabha'] },
+      { mnemonic: 'VADD.VV', match: vadd.match, mask: vadd.mask, definedBy: ['Zvl32b'] },
     ],
   });
 
   assert.deepEqual(result.missingInstructions, []);
   assert.equal(result.attributedDifferently.length, 1);
-  assert.equal(result.attributedDifferently[0].localExtension, 'Zacas');
-  assert.deepEqual(result.attributedDifferently[0].upstreamOwners, ['Zabha']);
+  assert.equal(result.attributedDifferently[0].localExtension, 'V');
+  assert.deepEqual(result.attributedDifferently[0].upstreamOwners, ['Zvl32b']);
 });
 
 test('attribution fallback still cannot match Zalasr LB.AQ to the base LB', () => {
@@ -504,16 +504,16 @@ test('an instruction counts as ratified if ANY of its owners is', () => {
 });
 
 test('ratified-only attribution drops development co-owners from its metric', () => {
-  const amocas = rowFor('Zacas', 'AMOCAS.B');
+  const vadd = rowFor('V', 'VADD.VV');
   const result = compareAgainstUpstream(
     catalogue,
     {
       extensions: [],
-      instructions: [{ ...amocas, mnemonic: 'AMOCAS.B', definedBy: ['DraftOwner', 'Zabha'] }],
+      instructions: [{ ...vadd, mnemonic: 'VADD.VV', definedBy: ['DraftOwner', 'Zvl32b'] }],
     },
-    { onlyRatified: true, ratifiedExtensions: ['Zabha'] },
+    { onlyRatified: true, ratifiedExtensions: ['Zvl32b'] },
   );
-  assert.deepEqual(result.attributionGroups, [{ owners: 'Zabha', count: 1 }]);
+  assert.deepEqual(result.attributionGroups, [{ owners: 'Zvl32b', count: 1 }]);
 });
 
 test('ratification filtering is case-insensitive and defaults to off', () => {
