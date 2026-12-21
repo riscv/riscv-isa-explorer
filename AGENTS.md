@@ -424,7 +424,9 @@ Then `npm run sync` and `npm run check`.
   authors. `scripts/summarize_upstream_history.mjs` then asks Claude Haiku 5.5
   on Bedrock for one paragraph per series, only when the series' messages
   changed; every sentence must cite numbered messages (`checkCitations`), and a
-  summary that fails twice is dropped, never kept unchecked. What the model was
+  summary that fails twice is never published: the series keeps the checked
+  summary it had, or none. `aboutInput` also rejects one that talks about the
+  messages or about what they lack (#838). What the model was
   shown and answered is kept per series (`TRANSCRIPTS`) and uploaded with the
   run as `summary-transcripts`: check summaries against that (#832). The weekly
   workflow signs in through GitHub OIDC to a role that may only call that model
