@@ -11,7 +11,7 @@ export function instructionSynopsis(description) {
     .replace(/\r/g, '')
     .split(/\n\s*\n/)
     .map((paragraph) => paragraph.trim())
-    .find((paragraph) => paragraph && !/^(?:<%-|\[%|\|===|\[={1,2})/.test(paragraph));
+    .find((paragraph) => paragraph && !/^(?:<%-|\{%|\[%|\|===|\[={1,2})/.test(paragraph));
 
   if (!lead) return '';
 
@@ -20,7 +20,7 @@ export function instructionSynopsis(description) {
       // Correct this confirmed upstream grammar typo in the user-facing synopsis.
       .replace(/^Can causes\b/, 'Can cause')
       .split(/\s+\[(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i)[0]
-      .replace(/<%[\s\S]*?%>/g, ''),
+      .replace(/<%[\s\S]*?%>|\{%[\s\S]*?%\}/g, ''),
   )
     .replace(/\s+/g, ' ')
     .trim();
