@@ -23,6 +23,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATALOGUE_GROUPS } from '../src/evolutionModel.js';
+import { tagRequires } from '../src/instructionMetadata.js';
 
 export const SITE_URL = 'https://tech.riscv.org/isa-explorer/';
 
@@ -135,7 +136,10 @@ function renderPage({ ext, groupLabel, node, requiredBy, metadata, ids, siteUrl 
   if (instructions.length) {
     const rows = instructions
       .map(([mnemonic, enc]) => {
-        const name = instructionName(metadata[mnemonic.toLowerCase()]);
+        const requires = tagRequires(enc.extension);
+        const name =
+          instructionName(metadata[mnemonic.toLowerCase()]) +
+          (requires.length ? ` (needs ${requires.join(' and ')})` : '');
         return (
           `<tr><td><code>${esc(mnemonic)}</code></td><td>${esc(name)}</td>` +
           `<td><code>${esc(enc.encoding)}</code></td>` +

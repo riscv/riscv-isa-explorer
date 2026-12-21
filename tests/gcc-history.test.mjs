@@ -230,7 +230,7 @@ test('committed GCC data names catalogue extensions, keeps dates in order, and m
     if (s.ai) {
       assert.equal(s.ai.model, 'Claude Haiku 5.5');
       assert.ok(s.ai.summary && !/account|arn:aws/i.test(s.ai.summary));
-      const check = checkCitations(s.ai.summary, s.ai.sources.length);
+      const check = checkCitations(s.ai.summary, Math.max(...s.ai.sources.map((x) => x.n)));
       assert.ok(check.ok, `${id} failed citation gate`);
     }
   }

@@ -403,7 +403,7 @@ function main(argv) {
   }
 
   // Global coverage plus local encoding integrity gate. Attribution differences are often legitimate
-  // (unified-db files AMOCAS.B under Zabha, this catalogue under Zacas), so
+  // (unified-db files VADD.VV under Zvl32b, this catalogue under V), so
   // per-extension coverage is a number to watch, not a threshold to pass.
   console.log(
     `\ncomplete: ${result.complete}   ` +

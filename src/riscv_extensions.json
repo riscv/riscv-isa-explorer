@@ -27428,7 +27428,8 @@
       "name": "Zabha",
       "short": "Byte/Halfword AMO",
       "tags": [
-        "rv_zabha"
+        "rv_zabha",
+        "rv_zabha_zacas"
       ],
       "desc": "Byte and halfword widths for the atomic memory operations, useful for subword locks, flags and counters.",
       "use": "Subword AMO support",
@@ -27702,6 +27703,36 @@
             "rv_zabha"
           ],
           "match": "0x2000102f",
+          "mask": "0xf800707f"
+        },
+        "AMOCAS.B": {
+          "encoding": "00101------------000-----0101111",
+          "variable_fields": [
+            "rd",
+            "rs1",
+            "rs2",
+            "aq",
+            "rl"
+          ],
+          "extension": [
+            "rv_zabha_zacas"
+          ],
+          "match": "0x2800002f",
+          "mask": "0xf800707f"
+        },
+        "AMOCAS.H": {
+          "encoding": "00101------------001-----0101111",
+          "variable_fields": [
+            "rd",
+            "rs1",
+            "rs2",
+            "aq",
+            "rl"
+          ],
+          "extension": [
+            "rv_zabha_zacas"
+          ],
+          "match": "0x2800102f",
           "mask": "0xf800707f"
         }
       },
