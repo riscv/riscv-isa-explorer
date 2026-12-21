@@ -33,6 +33,7 @@ import {
   takesImmediate,
   xlenRestriction,
 } from '../src/instructionUsage.js';
+import { definedByXlen, tagXlen } from '../src/instructionMetadata.js';
 import { resolveSelection } from '../src/isaGraph.js';
 import { BASE_ISA_IDS, parseMarchString } from '../src/marchUtils.js';
 
@@ -150,6 +151,25 @@ test('width restrictions follow UDB, with tags only where UDB has no record', ()
   assert.equal(preferredXlen(['rv32_c_f'], metadata['c.flw'].defined_by), 32);
   assert.equal(preferredXlen(['rv64_i'], metadata.slli.defined_by), 64);
   assert.equal(preferredXlen(['rv_i'], null), 64);
+});
+
+test('Zcf instructions take RV32 from the extension, and no other width changes (#766)', () => {
+  // UDB defines c.flw by Zcf alone; the RV32 limit is on Zcf in the graph.
+  const changed = [];
+  for (const ext of extensions) {
+    for (const [mnemonic, instruction] of Object.entries(ext.instructions || {})) {
+      const record = metadata[mnemonic.toLowerCase()];
+      const before = record ? definedByXlen(record.defined_by) : tagXlen(instruction.extension);
+      const after = xlenRestriction(instruction.extension, record);
+      if (after !== (before ? `RV${before}` : null)) changed.push(`${ext.id} ${mnemonic} ${after}`);
+    }
+  }
+  assert.deepEqual(changed, [
+    'Zcf C.FLW RV32',
+    'Zcf C.FLWSP RV32',
+    'Zcf C.FSW RV32',
+    'Zcf C.FSWSP RV32',
+  ]);
 });
 
 test('a width row is written as its base mnemonic and keeps its own width', () => {
