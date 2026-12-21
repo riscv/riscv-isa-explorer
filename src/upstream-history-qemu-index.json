@@ -176,12 +176,11 @@
   ]
  },
  "Sdext": {
-  "pending": {
-   "title": "riscv: add initial sdext support",
-   "versions": 4,
-   "lastPosted": "2026-09-28",
-   "merged": true
-  }
+  "release": "11.2",
+  "firstPatch": "2026-08-31",
+  "versions": 4,
+  "replies": 16,
+  "landedWith": []
  },
  "Sdtrig": {
   "release": "7.1",
@@ -1054,6 +1053,14 @@
    "Zhinx"
   ]
  },
+ "Zibi": {
+  "pending": {
+   "title": "riscv: Add support for Zibi extension",
+   "versions": 1,
+   "lastPosted": "2026-12-17",
+   "merged": false
+  }
+ },
  "Zic64b": {
   "release": "9.0",
   "firstPatch": "2023-10-25",
@@ -1442,12 +1449,12 @@
   "landedWith": []
  },
  "Zvabd": {
-  "pending": {
-   "title": "target/riscv: Add experimental Zvabd extension support",
-   "versions": 4,
-   "lastPosted": "2026-10-15",
-   "merged": true
-  }
+  "release": "11.2",
+  "firstPatch": "2026-08-28",
+  "versions": 4,
+  "replies": 13,
+  "landedWith": [],
+  "experimentalUntil": null
  },
  "Zvbb": {
   "release": "8.2",

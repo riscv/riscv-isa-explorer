@@ -58,7 +58,50 @@
    "adds": [
     "RV64E"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "b05e7775d3471365",
+    "summary": "The series adds initial RV64E and LP64E support to GCC's RISC-V backend, covering parsing of the rv64e base ISA and the lp64e ABI, the __riscv_64e predefined macro, and a new predef-9 test [1, 2]. The series author said it should wait for two outstanding proposals, the LP64E psABI change and the __riscv_64e C API proposal, before merging, and in the later version said the second had been agreed in discussion so the patch could go forward as non-RFC [1, 2]. The author argued that because the RVE ABIs are documented as subject to change, their lack of ratification should not block merging [2]. Jeff Law noted the first version had been posted in October, meeting the stage1 deadline, and approved the patch for the trunk [3]. Patrick O'Neill reported a regression in the predef-13 test, bisected to this commit [4]. The author traced it to the test expecting the 'E' extension to be unratified, when the 'E' extension version 2.0 is now ratified, and said a fix to the test would follow [5]. Kito Cheng pre-approved that fix [6].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2023-10-22",
+      "from": "Tsukasa OI",
+      "url": "https://inbox.sourceware.org/gcc-patches/e302a7008b07633f19c308d495968dba5f00f147.1697946445.git.research_trasio%40irq.a4lg.com/"
+     },
+     {
+      "n": 2,
+      "date": "2023-11-24",
+      "from": "Tsukasa OI",
+      "url": "https://inbox.sourceware.org/gcc-patches/cover.1700821042.git.research_trasio%40irq.a4lg.com/"
+     },
+     {
+      "n": 3,
+      "date": "2023-11-27",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/670bcd74-4779-4706-bdee-3a9984b92cca%40gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2023-11-29",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/51968bc0-36a3-4a99-b7da-a788cfc4764e%40rivosinc.com/"
+     },
+     {
+      "n": 5,
+      "date": "2023-11-29",
+      "from": "Tsukasa OI",
+      "url": "https://inbox.sourceware.org/gcc-patches/eb0c3711-e19a-4382-8b13-634ab1830c5e%40irq.a4lg.com/"
+     },
+     {
+      "n": 6,
+      "date": "2023-11-30",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZBruJ4iSw2Jxnv3uB%2BonEJ14jjVOHZBJGYbiGjZQcV4wg%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "077cdc9dc0ff": {
    "commit": {
@@ -126,7 +169,44 @@
     "Smdbltrp",
     "Ssdbltrp"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "bbd23d235d75c30d",
+    "summary": "The series adds minimal GCC support for the RISC-V double trap extension 1.0, so the compiler recognises the ssdbltrp and smdbltrp extensions at compile time, by adding their definitions to riscv-ext.def [1, 3, 5]. Jeff Law reported that the v1 series failed to build [2], and the author attributed the test failure seen in v2 to a bug and said a v3 would follow [4]. The v2 revision additionally regenerated riscv-ext.opt, added documentation in riscv-ext.texi, and changed the test files to arch-57.c and arch-58.c [3]. The v3 revision posted the fix for the test failure, with the same set of files as v2 [5].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-05-22",
+      "from": "Jerry Zhang Jian",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250522062134.92715-1-jerry.zhangjian%40sifive.com/"
+     },
+     {
+      "n": 2,
+      "date": "2025-05-22",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/ef49aa11-fa29-49a8-b024-469033b641de%40gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2025-05-25",
+      "from": "Jerry Zhang Jian",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250525150523.60935-1-jerry.zhangjian%40sifive.com/"
+     },
+     {
+      "n": 4,
+      "date": "2025-05-27",
+      "from": "Jerry Zhang Jian",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAE5PzYLChQtsaera48dsfS-p9OWES96XPD4FAbC_A%3DJTH8KFBQ%40mail.gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2025-05-28",
+      "from": "Jerry Zhang Jian",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250528021736.46588-1-jerry.zhangjian%40sifive.com/"
+     }
+    ]
+   }
   },
   "07e3ed74a2b6": {
    "commit": {
@@ -177,7 +257,56 @@
    "adds": [
     "Svbare"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "df36ff86248b310a",
+    "summary": "The series adds support for the svbare extension, an extension in the RVA23 profile, so that GCC recognizes it at compile time, touching the extension definitions, option file, documentation and a new test [1]. Jeff Law asked for a ChangeLog entry and a test name change, since arch-59 was already taken, and approved the patch on that condition [2]. The author's v2 added the ChangeLog entries and renamed the test to arch-60.c [3, 4]. Kito Cheng approved v2 and suggested naming the test after the extension, such as arch-svbare.c, to avoid filename conflicts [5], and Jeff Law agreed that numeric suffixes make conflicts likely [7]. The series was pushed to the trunk with the arch-60.c test name as it stood in v2 [8].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-05-29",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250529132752.245251-1-chendongyan%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2025-06-02",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/5e810554-2883-482e-a821-29d46a415ef6%40gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2025-06-03",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250603012002.12274-1-chendongyan%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 4,
+      "date": "2025-06-03",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/5c4d020a-9d20-4710-82f7-2c85d67c642e%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 5,
+      "date": "2025-06-03",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZBQ5xoH%3DCJza9K1SQYvT7G24NwSakL2GnBV_hE0THFMGw%40mail.gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2025-06-03",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/bfce2270-8f9b-408d-a377-2252ec2d4c64%40gmail.com/"
+     },
+     {
+      "n": 8,
+      "date": "2025-06-04",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/07d02863-d71a-43ca-b235-5fa21cc82ee0%40gmail.com/"
+     }
+    ]
+   }
   },
   "0962bff477a3": {
    "commit": {
@@ -230,7 +359,50 @@
     "Zkn",
     "Zks"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "b09ec4de1b7178c8",
+    "summary": "The series adds GCC support for the RISC-V Scalar Cryptography extensions (Zk, Zkn, Zks and their subsets), initially posted as a 21-patch v1 with machine descriptions, builtins and tests, and reduced in v2 to two patches covering only architecture-string handling: option defines and the implied defines of Zk, Zkn and Zks [4, 6]. Kito Cheng asked that the builtins and machine-description changes be dropped from v1 until the intrinsics were defined in the RISC-V C API documentation, so that GCC and LLVM would share one interface [4]. Palmer Dabbelt questioned whether landing the arch-string support alone was useful, since it would only let users pass -march instead of -Wa,-march and would remove a simple way to detect the intrinsics [7]. Kito Cheng replied that the support was worth accepting without builtins, because it adds the -march option and predefined macros such as __riscv_zk* that assembly sources can test [8], and Dabbelt agreed [9]. The v2 changes were made as described in its own version log [6], and Kito Cheng committed the series [10].",
+    "sources": [
+     {
+      "n": 4,
+      "date": "2021-11-02",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CALLt3TiSZcXeQLOQdv6iO0sYejML-YduHXvvohOwiOQV-KqK5w%40mail.gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2021-11-22",
+      "from": "siyu@isrc.iscas.ac.cn",
+      "url": "https://inbox.sourceware.org/gcc-patches/20211122081910.1545117-1-siyu%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 7,
+      "date": "2021-11-24",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-6a34fc59-25eb-4175-9468-9303ffd61543%40palmer-ri-x1c9/"
+     },
+     {
+      "n": 8,
+      "date": "2021-11-24",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZAY%3DcVzw7eaTXozQY19E-rvuXNN8VPZjY5V6adQevtbkA%40mail.gmail.com/"
+     },
+     {
+      "n": 9,
+      "date": "2021-11-24",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-8db88fce-e9b8-4b53-8829-854222be632c%40palmer-ri-x1c9/"
+     },
+     {
+      "n": 10,
+      "date": "2021-12-03",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZBYY98_ZF8szAx_Hkk%3DfnNwPTgAh-%2BWDYKL9CwFM%3DcDbw%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "09baee1ab152": {
    "commit": {
@@ -274,7 +446,20 @@
    "adds": [
     "RV32E"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "e7baf8aab5d1adbf",
+    "summary": "The series adds RV32E support to GCC, enabling -march=rv32e and -mabi=ilp32e, with the ISA parsing, ABI handling, frame and register setup, predefined macros, documentation, a stack-usage test and libgcc save/restore routines all updated to match [1]. Jim Wilson forward-ported the work, which was originally mostly by Kito Cheng and Monk Chiang, and fixed the handling of mask clearing and setting so that multiple -march and -mabi options combine correctly [1]. Testing with binutils and GCC builds and make checks, with and without RV32E enabled, is reported to show no regressions, and the patch was committed [1].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2018-05-18",
+      "from": "Jim Wilson",
+      "url": "https://inbox.sourceware.org/gcc-patches/20180518225441.31684-1-jimw%40sifive.com/"
+     }
+    ]
+   }
   },
   "09cae7507d9e": {
    "commit": {
@@ -324,7 +509,194 @@
     "RV32I",
     "RV64I"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "ace021efb3c44eac",
+    "summary": "The series ports GCC to RISC-V, covering the riscv.c back end, the machine description files, libgcc soft-float and helper routines, libatomic, libsanitizer, and testsuite adjustments [1, 2, 3, 4, 5, 6]. Reviewers asked for documentation and config-list.mk updates, a check that the port builds cleanly with --enable-werror-always, an IEEE 754 tininess clarification (which the author attributed to a specification error and agreed to fix), and a question about roundTiesToAway support, which the author said was not expected to be used from C [7, 8]. Other points raised were the use of the older quote style in diagnostics, a missing TARGET_ATOMIC_ASSIGN_EXPAND_FENV definition that was added after testing exposed failures, the linker path naming scheme (the author moved from per-ABI subdirectories to a flat naming scheme after a reviewer's proposal and the author's agreement) [9, 10, 17, 18, 22, 23, 24], and whether soft-fp routines should be built for types with hardware support, which the author agreed to change [11, 15]. Other reviewer requests included fixes to testsuite target triplets for -m options, unwind info for libgcc, and extensive register and instruction-level feedback from Richard Henderson, to which the author responded by saying the bulk had been addressed in v2 [25, 26, 30, 31, 33, 34]. The libsanitizer patch was dropped because it had not been built in a while and the Linux port was not stable [21]. Documentation was added in a later patch, with reviewers asking for formatting and alphabetization fixes [42, 59], and the series was approved for trunk after a v3 posting that included the previously dropped patch 2/6 [58, 60, 64, 65].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2017-01-12",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/20170112023038.13449-6-palmer%40dabbelt.com/"
+     },
+     {
+      "n": 2,
+      "date": "2017-01-12",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/20170112023038.13449-2-palmer%40dabbelt.com/"
+     },
+     {
+      "n": 3,
+      "date": "2017-01-12",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/20170112023038.13449-3-palmer%40dabbelt.com/"
+     },
+     {
+      "n": 4,
+      "date": "2017-01-12",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/20170112023038.13449-4-palmer%40dabbelt.com/"
+     },
+     {
+      "n": 5,
+      "date": "2017-01-12",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/20170112023038.13449-7-palmer%40dabbelt.com/"
+     },
+     {
+      "n": 6,
+      "date": "2017-01-12",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/20170112023038.13449-5-palmer%40dabbelt.com/"
+     },
+     {
+      "n": 7,
+      "date": "2017-01-12",
+      "from": "Joseph Myers",
+      "url": "https://inbox.sourceware.org/gcc-patches/alpine.DEB.2.20.1701121701510.23850%40digraph.polyomino.org.uk/"
+     },
+     {
+      "n": 8,
+      "date": "2017-01-12",
+      "from": "Andrew Waterman",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2B%2B6G0B%3DjTgKdZrGrPZX3BaMRQ-q1pLBVyT646KjMJnOW9DwTg%40mail.gmail.com/"
+     },
+     {
+      "n": 9,
+      "date": "2017-01-12",
+      "from": "Joseph Myers",
+      "url": "https://inbox.sourceware.org/gcc-patches/alpine.DEB.2.20.1701122128320.12673%40digraph.polyomino.org.uk/"
+     },
+     {
+      "n": 10,
+      "date": "2017-01-12",
+      "from": "Joseph Myers",
+      "url": "https://inbox.sourceware.org/gcc-patches/alpine.DEB.2.20.1701122222480.12673%40digraph.polyomino.org.uk/"
+     },
+     {
+      "n": 11,
+      "date": "2017-01-12",
+      "from": "Joseph Myers",
+      "url": "https://inbox.sourceware.org/gcc-patches/alpine.DEB.2.20.1701122316530.12673%40digraph.polyomino.org.uk/"
+     },
+     {
+      "n": 15,
+      "date": "2017-01-13",
+      "from": "Andrew Waterman",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2B%2B6G0CQ6Z60ub0MxD6q0Ut2cD%2BNcG0UOo4sLBgH%3DDGsCQ0jog%40mail.gmail.com/"
+     },
+     {
+      "n": 17,
+      "date": "2017-01-13",
+      "from": "Andrew Waterman",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2B%2B6G0DNn4HGU6j%3D7yRiW0%3DETMiSRXD12iATDTZTsZ6Ug%3DfP5A%40mail.gmail.com/"
+     },
+     {
+      "n": 18,
+      "date": "2017-01-14",
+      "from": "Karsten Merker",
+      "url": "https://inbox.sourceware.org/gcc-patches/20170114100527.GA8153%40excalibur.cnev.de/"
+     },
+     {
+      "n": 21,
+      "date": "2017-01-17",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-98ae6902-6a29-4be6-a72f-43cefe5ef1ab%40palmer-mbp2014/"
+     },
+     {
+      "n": 22,
+      "date": "2017-01-17",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-1d783077-b4d8-4509-83e0-1cdc53f9fd30%40palmer-mbp2014/"
+     },
+     {
+      "n": 23,
+      "date": "2017-01-17",
+      "from": "Karsten Merker",
+      "url": "https://inbox.sourceware.org/gcc-patches/20170117204823.GB1844%40excalibur.cnev.de/"
+     },
+     {
+      "n": 24,
+      "date": "2017-01-17",
+      "from": "Andrew Waterman",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2B%2B6G0A4d_aUubA%3Drkmh7TOi-RSeeC%2Bv2PdZN26y5aDTti1U7w%40mail.gmail.com/"
+     },
+     {
+      "n": 25,
+      "date": "2017-01-21",
+      "from": "Richard Henderson",
+      "url": "https://inbox.sourceware.org/gcc-patches/a3952d83-a3cf-19e1-2b81-61f29bde1ddd%40redhat.com/"
+     },
+     {
+      "n": 26,
+      "date": "2017-01-21",
+      "from": "Richard Henderson",
+      "url": "https://inbox.sourceware.org/gcc-patches/8ef72eee-42f8-312b-d44f-13cf871ae5a5%40redhat.com/"
+     },
+     {
+      "n": 30,
+      "date": "2017-01-31",
+      "from": "Andrew Waterman",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2B%2B6G0Cwp5ew-kha2-09pmKDEkzVEOfk1nQu1FWgSeFYet%2Byyw%40mail.gmail.com/"
+     },
+     {
+      "n": 31,
+      "date": "2017-01-31",
+      "from": "Andrew Waterman",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2B%2B6G0AW0rMrC7n6oFKKKoQOnFf_oSZGExXkAtQGvhwsigZs7A%40mail.gmail.com/"
+     },
+     {
+      "n": 33,
+      "date": "2017-01-31",
+      "from": "Richard Henderson",
+      "url": "https://inbox.sourceware.org/gcc-patches/dc22a22f-95ba-d75a-0de2-c64842a7246b%40redhat.com/"
+     },
+     {
+      "n": 34,
+      "date": "2017-01-31",
+      "from": "Andrew Waterman",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2B%2B6G0D2ZnJfNVpYAmaTJaPfidV%3D-ZRF%3Dtd3bcYQyMXsJOZhfg%40mail.gmail.com/"
+     },
+     {
+      "n": 42,
+      "date": "2017-02-02",
+      "from": "Joseph Myers",
+      "url": "https://inbox.sourceware.org/gcc-patches/alpine.DEB.2.20.1702021802440.16066%40digraph.polyomino.org.uk/"
+     },
+     {
+      "n": 58,
+      "date": "2017-02-06",
+      "from": "Richard Henderson",
+      "url": "https://inbox.sourceware.org/gcc-patches/b9c3fbd5-878b-eb43-571e-da79fe9bcb76%40redhat.com/"
+     },
+     {
+      "n": 59,
+      "date": "2017-02-06",
+      "from": "Sandra Loosemore",
+      "url": "https://inbox.sourceware.org/gcc-patches/58980B5D.7070408%40codesourcery.com/"
+     },
+     {
+      "n": 60,
+      "date": "2017-02-06",
+      "from": "Jakub Jelinek",
+      "url": "https://inbox.sourceware.org/gcc-patches/20170206082136.GA1849%40tucnak/"
+     },
+     {
+      "n": 64,
+      "date": "2017-02-06",
+      "from": "Jakub Jelinek",
+      "url": "https://inbox.sourceware.org/gcc-patches/20170206191956.GK1849%40tucnak/"
+     },
+     {
+      "n": 65,
+      "date": "2017-02-06",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-eb5af033-14f7-469e-811d-767f48f4c687%40palmer-mbp2014/"
+     }
+    ]
+   }
   },
   "0ac323238e91": {
    "commit": {
@@ -391,7 +763,86 @@
    "adds": [
     "Ztso"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "b265a826016f0e31",
+    "summary": "The series adds Ztso-specific atomic mappings to GCC's RISC-V backend, so that when Ztso is enabled the compiler can emit tighter load, store, fence and LR/SC/AMO sequences than the RVWMO mappings allow, with the sync patterns split into separate RVWMO and Ztso files [1, 8, 10]. Andrea Parri pointed out that the proposed mappings are compatible with the A.6 table but not with A.7 or a subset of A.7 [2], and Palmer Dabbelt asked what A.7-compatible TSO mappings would look like and raised WMO/TSO binary compatibility [3]; Parri answered with an A.6-tso variant that is A.7-compatible and listed the A.7 subset it remains compatible with [4]. Hans Boehm asked that the LR/SC sequence in that table change from lr.aqrl to lr.aq with sc.rl and questioned calling the mapping an ABI, preferring RVWMO as the portable standard [5]. Andrew Waterman noted that Ztso is not required by the RVA profiles, so portable binaries cannot assume it [6], and Parri confirmed the correction to the table [7]. Version 2 changed the mappings to a strengthened form to be compatible with the RVWMO ABI, following the Parri and Boehm discussion [8]. Jeff Law pre-approved the v2 implementation subject to indentation fixes in the new patterns and expanders [9], and Patrick O'Neill replied that the indentation was likely a git format-patch artifact and said the patterns were revised in v3 [12]. Version 3 added the missing Ztso extension version in riscv-common.cc and reformatted the patterns and expanders [10], and Palmer Dabbelt gave it a Reviewed-by after the GCC-side blocker was merged [11].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2023-05-05",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230505171256.1380528-1-patrick%40rivosinc.com/"
+     },
+     {
+      "n": 2,
+      "date": "2023-05-05",
+      "from": "Andrea Parri",
+      "url": "https://inbox.sourceware.org/gcc-patches/ZFVRI4%2FCXK8o4BPY%40andrea/"
+     },
+     {
+      "n": 3,
+      "date": "2023-05-05",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-d4ec6a46-16dd-4c04-9fd4-b9536284c636%40palmer-ri-x1c9a/"
+     },
+     {
+      "n": 4,
+      "date": "2023-05-05",
+      "from": "Andrea Parri",
+      "url": "https://inbox.sourceware.org/gcc-patches/ZFVisZuqGsBgUMZs%40andrea/"
+     },
+     {
+      "n": 5,
+      "date": "2023-05-05",
+      "from": "Hans Boehm",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAMOCf%2BhOHwC2-rwvbzgLk36McK5tVCQXrnCzOEf-2%3D%3Di4-5NFw%40mail.gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2023-05-05",
+      "from": "Andrew Waterman",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2B%2B6G0ByaRj%3DsBJhn9gw_OGLwo9rKj2JJYf41pBpx%2BzU_pcLrw%40mail.gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2023-05-05",
+      "from": "Andrea Parri",
+      "url": "https://inbox.sourceware.org/gcc-patches/ZFV8pNAstwrF2qBb%40andrea/"
+     },
+     {
+      "n": 8,
+      "date": "2023-07-17",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230717212836.23056-1-patrick%40rivosinc.com/"
+     },
+     {
+      "n": 9,
+      "date": "2023-08-01",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/6f0ec7dd-c316-7114-bce2-6cc66206fe1c%40gmail.com/"
+     },
+     {
+      "n": 10,
+      "date": "2023-08-08",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230808215214.19929-1-patrick%40rivosinc.com/"
+     },
+     {
+      "n": 11,
+      "date": "2023-08-08",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-7e874c69-b55f-42b4-a820-1183dad58e11%40palmer-ri-x1c9a/"
+     },
+     {
+      "n": 12,
+      "date": "2023-08-08",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/54988fbb-11de-8641-b898-ca6fa548405c%40rivosinc.com/"
+     }
+    ]
+   }
   },
   "0cbace3b142c": {
    "commit": {
@@ -455,7 +906,38 @@
     "Shvstvala",
     "Shvstvecd"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "2b1679e244065a07",
+    "summary": "The augmented hypervisor series extensions, named 'sha', are a profile-defined extension series covering the full set of features mandated alongside the 'H' extension [1, 3, 4]. Kito Cheng noted that the first version was late and asked for the work to be rewritten using riscv-ext.def [2]. The second version followed that by defining the extensions in riscv-ext.def, riscv-ext.opt and riscv-ext.texi, with its version log saying it updated the implementations [3]. The third version kept the same extension definitions and updated the implementations again, and also fixed the testcase format [4].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-05-13",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250513035521.654554-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2025-05-13",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZCJSoi2LVRqC4uQjSKpmbb6dJechw%3Dh%2B0vR1s_y5bingA%40mail.gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2025-05-13",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250513062729.1162620-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 4,
+      "date": "2025-05-13",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250513072342.1172989-1-jiawei%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "0cd11d301013": {
    "commit": {
@@ -499,7 +981,26 @@
    "adds": [
     "H"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "024081c5e9417672",
+    "summary": "The series makes `h` a single-letter RISC-V extension, where previously it was only the prefix of multi-letter extension names, because a later version of the ISA spec defines `h` as an extension and no extension had been defined with an `h` prefix [1]. It adds `h` to the extension version table and the supported standard extensions list, removes it from the multi-letter subset ranking, and updates parsing to treat `h` as a single letter in both the standard-extension and general parse paths, with a new arch test, a predefined-macro test, and removal of the old `h`-prefix test [1]. The series was committed without further discussion in the thread [2].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2022-10-24",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20221024095530.16284-1-kito.cheng%40sifive.com/"
+     },
+     {
+      "n": 2,
+      "date": "2022-10-26",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZCczZLMpvJh%3DzycyBDxLpC4ZoC0jUbwugtcJwsWPY%3Dipg%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "11c2453a16b7": {
    "commit": {
@@ -568,7 +1069,98 @@
    "adds": [
     "Zacas"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "da4ec1e9109c0609",
+    "summary": "The series adds GCC support for the Zacas extension's amocas.{b|h|w|d} compare-and-swap instructions, with amocas.q deferred to a later patch [1, 8, 15]. Patrick O'Neill posted it as v1 on 2024-07-03, v2 on 2024-07-24 and v3 on 2024-07-29, with Gianluca Guida credited as the original author [1, 8, 15]. In v1 the author struggled to get a TImode compare-and-swap pattern to match, and Jeff Law's suggestions about const_int operands and operand ordering were checked against the generated code [2, 3, 4, 5, 6, 7]. Kito Cheng raised a concern in v2 that Zacas, unlike zaamo and zalrsc, is only enabled when explicitly named in -march, so binutils support should not be checked and skipped per extension [10]. The author agreed and removed the binutils-version check in v3 [11, 15]. Jeff Law asked in v2 that instruction lengths be adjusted when the leading fence is emitted, and v3's changelog records that the lengths were made dynamic [14, 15]. Andrea Parri's testing and approval came in v2 [12], and the v3 changelog records the expected-value operand as a register operand and the lr/sc pattern rename [13, 15].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2024-07-03",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240703181600.268160-1-patrick%40rivosinc.com/"
+     },
+     {
+      "n": 2,
+      "date": "2024-07-03",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/ab88e10b-42fb-472a-9357-144cf2adcb61%40rivosinc.com/"
+     },
+     {
+      "n": 3,
+      "date": "2024-07-06",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/7285cf79-6519-40d1-89f4-81991eb93143%40gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2024-07-08",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/dd16bdd1-9447-407f-b826-bbf95a1dbd95%40rivosinc.com/"
+     },
+     {
+      "n": 5,
+      "date": "2024-07-08",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/cf56ddb2-e91e-4d87-846f-ff40ffb48c3e%40gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2024-07-09",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/3409fbf4-bbd1-424c-9719-ebc430c44309%40rivosinc.com/"
+     },
+     {
+      "n": 7,
+      "date": "2024-07-09",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/3689311d-7541-444d-a24f-1f396408a22c%40gmail.com/"
+     },
+     {
+      "n": 8,
+      "date": "2024-07-24",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240724001544.1359640-1-patrick%40rivosinc.com/"
+     },
+     {
+      "n": 10,
+      "date": "2024-07-24",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZBdN13Aa7wBa0-Kf1zBJ505ifSwoWegqvuKvUZ2KJbwHw%40mail.gmail.com/"
+     },
+     {
+      "n": 11,
+      "date": "2024-07-24",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/47666371-6e75-4954-a273-ad143c32c06f%40rivosinc.com/"
+     },
+     {
+      "n": 12,
+      "date": "2024-07-25",
+      "from": "Andrea Parri",
+      "url": "https://inbox.sourceware.org/gcc-patches/ZqJLzFKnxouVTFZy%40andrea/"
+     },
+     {
+      "n": 13,
+      "date": "2024-07-26",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/42fbc3a0-4ef1-4934-9fe1-85dce2b42043%40gmail.com/"
+     },
+     {
+      "n": 14,
+      "date": "2024-07-26",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/c15bf7cb-3688-4e6b-ba6d-41453f860c63%40gmail.com/"
+     },
+     {
+      "n": 15,
+      "date": "2024-07-29",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240729221346.3306469-1-patrick%40rivosinc.com/"
+     }
+    ]
+   }
   },
   "149e217033f0": {
    "commit": {
@@ -615,7 +1207,80 @@
     "Zbc",
     "Zbs"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "2d815d8f0804247d",
+    "summary": "The series, posted by Kito Cheng as an RFC (v1, 2021-09-23), adds GCC instruction and machine-description patterns for the Zba, Zbb, Zbc and Zbs bit-manipulation extensions, with no intrinsics [1]. Christoph Muellner asked for a separate ISA spec class for the frozen 2021 bit-manipulation specification rather than the existing one [2]; Cheng preferred to wait for the platform/profile spec and keep the class at NONE for now [10], and Muellner agreed that keeping NONE until ratification was also possible [11]. Jim Wilson objected that Zbs assembler support was not yet upstream, noting that other patches had been rejected for the same reason, and suggested PLCT write the missing support [4]; he also observed that the branch offered only the Zba/Zbb/Zbc support already upstream [5]. Muellner reported that Philipp Tomsich had an earlier Zbs patchset he would rebase and post [6], and Wilson later judged that patches from that source were usable [7]. Vineet Gupta asked whether the series would apply to a GCC 11.1 baseline, and Cheng replied that it should apply cleanly to both 11.1 and trunk, providing a backport branch [8, 9]. Cheng then committed the series to trunk after rebasing and regression testing against the latest binutils [13].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2021-09-23",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20210923075731.50125-1-kito.cheng%40sifive.com/"
+     },
+     {
+      "n": 2,
+      "date": "2021-09-27",
+      "from": "Christoph Muellner",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAHYeh%2Bp98ZxetNkAy9z56_pVFtV7ugdEgd%2B6U-gxDdoy0v%3DGbQ%40mail.gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2021-09-28",
+      "from": "Jim Wilson",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAFyWVab10g9b-fMatURxUX6RSK6MMeXo8qwhcsma3HHWUzBk0A%40mail.gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2021-09-28",
+      "from": "Jim Wilson",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAFyWVaYBYA3NzmXRZC8aRFZpZZGoEibS5YKtnkWBg_6cvY9KTQ%40mail.gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2021-09-28",
+      "from": "Christoph Muellner",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAHYeh%2BqHpcUtJx-AGQA9cURHYnmCG%3DiEKEKOX3ZoASy%3DPtypVw%40mail.gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2021-09-28",
+      "from": "Jim Wilson",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAFyWVabP2pHfr2uqOF92Bg-WDiBFBEtCjkX63zO1TrnTeCcuJQ%40mail.gmail.com/"
+     },
+     {
+      "n": 8,
+      "date": "2021-10-13",
+      "from": "Vineet Gupta",
+      "url": "https://inbox.sourceware.org/gcc-patches/95dc1900-febb-9760-c54f-0c24bd2e0b40%40rivosinc.com/"
+     },
+     {
+      "n": 9,
+      "date": "2021-10-18",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZAP-5PjkhBb1LEeyzchtiYCMbR8Gu0HU3PV3iiT9O3x8w%40mail.gmail.com/"
+     },
+     {
+      "n": 10,
+      "date": "2021-10-18",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CALLt3TjnwKfpWYhrqYSVKHC_wXdqv77p5hB4Wn_m7n5OMwErnw%40mail.gmail.com/"
+     },
+     {
+      "n": 11,
+      "date": "2021-10-18",
+      "from": "Christoph Muellner",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAHYeh%2Bqc9HNXvvUqm3jkoJdWBshz%2BPZab5YAqsY_rSXdqo_LXA%40mail.gmail.com/"
+     },
+     {
+      "n": 13,
+      "date": "2021-10-25",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZC2nju_CrjsySUXyxFCB_pfaUAfpKRapRX4j1ALL0VNoQ%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "17c22f466162": {
    "commit": {
@@ -680,7 +1345,74 @@
     "Zcmp",
     "Zcmt"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "7790df29c3fbca7a",
+    "summary": "The series adds GCC support for the RISC-V Zc* code-size extensions (Zca, Zcb, Zcd, Zce, Zcf, Zcmp, Zcmt) and was ultimately landed in its v2 form [9, 11]. In v1, Kito Cheng asked that the Zcmp support be rebased onto recent changes, that the new pass be split into its own patch, that the zcmpe extension be renamed zcmp_rve, that a copyright header be added and magic numbers be replaced with named constants or ROUND_UP [6]. He also asked that testcases containing only inline asm be dropped, since they belong in binutils' testsuite [5], and that a Zce-implies-Zcf dependency be fixed [4]. Fei Gao reported that the Zcmp push/pop instructions were not generated in some cases [2, 3], and Sinan Lin explained that cm.push is suppressed when the stack adjustment is below its minimum of 16, suggesting that this check might be removed [7]. Sinan later noted that some comments were inaccurate and described the popretz optimization [8]. For v2, Jiawei said the Kito comments from v1 were addressed and that the Zcmp work had been optimized with help from Eswin, and the Zcmp patch itself was dropped from the set, leaving three patches [9]. Kito Cheng approved v2 but deferred it until the binutils part had merged [10], and it was later pushed to trunk with small updates such as renames and updated testcases [11].",
+    "sources": [
+     {
+      "n": 2,
+      "date": "2023-04-25",
+      "from": "Fei Gao",
+      "url": "https://inbox.sourceware.org/gcc-patches/2023042517521544840938%40eswincomputing.com/"
+     },
+     {
+      "n": 3,
+      "date": "2023-04-25",
+      "from": "Fei Gao",
+      "url": "https://inbox.sourceware.org/gcc-patches/2023042518114000378158%40eswincomputing.com/"
+     },
+     {
+      "n": 4,
+      "date": "2023-05-04",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZANB1OxVswpn9aFj%2B7AAARUaNuyFnwQXN8j0AUDKmo0%3DA%40mail.gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2023-05-04",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZCk55MU4Ja7mD7hzRYEwAnbSQB0xzvpB0L-%2BJ1xfsOjpg%40mail.gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2023-05-04",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZD_BNz-OqqYvZ%3DeC70TE0d-nf4440B%2BSrfNMKc_iPZwZQ%40mail.gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2023-05-05",
+      "from": "Sinan",
+      "url": "https://inbox.sourceware.org/gcc-patches/991049a4-d55b-4cb6-8d2f-6d9979047517.sinan.lin%40linux.alibaba.com/"
+     },
+     {
+      "n": 8,
+      "date": "2023-05-12",
+      "from": "Sinan",
+      "url": "https://inbox.sourceware.org/gcc-patches/87bb2c5a-934d-4e9e-a9a3-760d4d5bba80.sinan.lin%40linux.alibaba.com/"
+     },
+     {
+      "n": 9,
+      "date": "2023-06-07",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230607125641.727633-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 10,
+      "date": "2023-06-07",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CALLt3Th%2ByDoarQ%3D%3DDo5SdMffn-%2BBJC1cNUohoruFa7BtS2pRpg%40mail.gmail.com/"
+     },
+     {
+      "n": 11,
+      "date": "2023-08-14",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZBqPBQd2MPLY%2BepSYhpRpTEG%2B-k2nfisOXPALfvhye0TA%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "1ddf65c5fc6b": {
    "commit": {
@@ -724,7 +1456,38 @@
    "adds": [
     "Zvfbfmin"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "a1c1bd52bb6a010c",
+    "summary": "The series adds the Zvfbfmin sub-extension, which introduces the BF16 data type, to the GCC -march= option, with dependencies on 'V' or 'Zve32f' handled only for the Embedded Processor scenario and explicit 'V' required for Application Processor use [1]. Palmer Dabbelt gave a Reviewed-by tag on the series [2]. Jeff Law committed the patch to trunk after fixing a whitespace issue in the ChangeLog, and he asked that future contributions state that they were successfully regression tested [4]. The series author acknowledged that request for future patches [5].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2023-12-13",
+      "from": "Xiao Zeng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20231213032451.8054-1-zengxiao%40eswincomputing.com/"
+     },
+     {
+      "n": 2,
+      "date": "2023-12-13",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-cc7c382e-a3c7-4f40-bf1c-147b8e40a8e3%40palmer-ri-x1c9/"
+     },
+     {
+      "n": 4,
+      "date": "2023-12-15",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/eb83b789-8e40-48e1-ad2d-5e76d5b60a41%40gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2023-12-16",
+      "from": "Xiao Zeng",
+      "url": "https://inbox.sourceware.org/gcc-patches/202312161454380046152%40eswincomputing.com/"
+     }
+    ]
+   }
   },
   "23c738bcba78": {
    "commit": {
@@ -785,7 +1548,68 @@
     "Zicbop",
     "Zicboz"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "5636674b9886d821",
+    "summary": "The series adds GCC support for the Zicbom, Zicbop and Zicboz cache-block management and prefetch/zero instructions, with builtins for them and test cases [1, 5, 7]. Kito Cheng asked that the cache operations use unspec_volatile rather than unspec, since they have side effects that the scheduler must not reorder, and v4 made that change [6, 7]. Kito Cheng also suggested renaming the builtins, and after Philipp Tomsich's clarification that \"cbo\" was the naming used by the extensions, the builtins were named with the extension name [2, 3, 4]. v3 changed the builtin names and the prefetch.i instruction format in line with the spec [5]. After the series landed, Simon Cook reported that the cbo builtins were generated as taking no arguments and returning an int, whereas the instructions take an address, and Kito Cheng confirmed that the operations should take an address operand [9, 10].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2022-03-04",
+      "from": "yulong@nj.iscas.ac.cn",
+      "url": "https://inbox.sourceware.org/gcc-patches/20220304024955.25201-1-yulong%40nj.iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2022-03-18",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZB9nwAvBX8n3eh1BNa%3DFnXHxFhvV9%3DaNspJ38SA_qES2A%40mail.gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2022-03-18",
+      "from": "Philipp Tomsich",
+      "url": "https://inbox.sourceware.org/gcc-patches/CABGf_WM-XQyCEg1B%3D6kRMa0Vb%2BrEGKYk%2BgTSxnen-T4uHUjJ8A%40mail.gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2022-03-18",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZCuQCa1zAFj6XoNu%2BjXa-5RAA9xy2F4c%2BBDanD4Aga8yw%40mail.gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2022-05-09",
+      "from": "shiyulong@iscas.ac.cn",
+      "url": "https://inbox.sourceware.org/gcc-patches/20220509022939.21636-1-shiyulong%40iscas.ac.cn/"
+     },
+     {
+      "n": 6,
+      "date": "2022-05-09",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZDmsYEYe-RNEa6-S69bT1CbUTW2VtVzQJ9Ni60dUhLuDA%40mail.gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2022-05-10",
+      "from": "shiyulong@iscas.ac.cn",
+      "url": "https://inbox.sourceware.org/gcc-patches/20220510032526.11560-1-shiyulong%40iscas.ac.cn/"
+     },
+     {
+      "n": 9,
+      "date": "2022-05-26",
+      "from": "Simon Cook",
+      "url": "https://inbox.sourceware.org/gcc-patches/db9b1d79-9d57-1b16-2e89-495681953c60%40embecosm.com/"
+     },
+     {
+      "n": 10,
+      "date": "2022-05-26",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZAmfgedQkeS5M_bjQN5gXEDKyX6XMH21ug4eXAnbnbKng%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "272f920b78f5": {
    "commit": {
@@ -836,7 +1660,38 @@
    "adds": [
     "Zvfhmin"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "5a2aa937f1fe72b6",
+    "summary": "The series adds the Zvfhmin (minimal half-precision vector FP) sub-extension to GCC's RISC-V -march= option, with the FP16 RVV intrinsic API keyed off a new TARGET_ZVFHMIN flag [1]. Kito Cheng's review asked that Zvfhmin's dependency be stated as Zve32f rather than f, since the specification says Zvfhmin depends on Zve32f [3]. The author made that change in v2, which adds the Zve32f dependency note to the commit message [4]. The series was then committed [6].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2023-05-25",
+      "from": "pan2.li@intel.com",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230525124607.787654-1-pan2.li%40intel.com/"
+     },
+     {
+      "n": 3,
+      "date": "2023-05-29",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZAG2pkLOFsTDyMbTXtfEegG%2BEWarn%2BGFoTkYL69aXz6NA%40mail.gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2023-05-29",
+      "from": "pan2.li@intel.com",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230529022403.99048-1-pan2.li%40intel.com/"
+     },
+     {
+      "n": 6,
+      "date": "2023-05-29",
+      "from": "Li, Pan2",
+      "url": "https://inbox.sourceware.org/gcc-patches/MW5PR11MB5908DC6AD66EC0B36E12B70EA94A9%40MW5PR11MB5908.namprd11.prod.outlook.com/"
+     }
+    ]
+   }
   },
   "2a90c41a1310": {
    "commit": {
@@ -887,7 +1742,50 @@
    "adds": [
     "B"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "bc2509d7d50845c8",
+    "summary": "The series adds recognition of the B standard extension as a combination of Zba, Zbb and Zbs, with v1 adding imply rules to the common and canonicalization code [1]. Andrew Pinski noted the work is recorded as PR 106531 [2]. Jeff Law had no major concerns with v1 but asked that committing wait until the proposal moves through RVI [3]. In v2, Edwin Lu added B to riscv_combine_info and updated the testsuite to use b, which he described as the change from the previous version [4]. Jeff Law said both patches were fine and that he would switch his own recently submitted patch to use \"gcb\" to match the zba_zbb_zbs pattern [5]. Vineet Gupta reported that his toolchain no longer bootstrapped because the change requires a capable binutils, and asked whether the approach used for the A extension split could be applied [6].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2024-02-06",
+      "from": "Edwin Lu",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240206173843.4007731-1-ewlu%40rivosinc.com/"
+     },
+     {
+      "n": 2,
+      "date": "2024-02-06",
+      "from": "Andrew Pinski",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2B%3DSn1mXsK9yJdqxf5ynYvYRnwyt7GsJVbz0Hi9jmAApGaigdw%40mail.gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2024-02-13",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/5a80acc9-77ad-4df5-a89f-efe039d0f6bf%40gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2024-07-09",
+      "from": "Edwin Lu",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240709174445.575936-1-ewlu%40rivosinc.com/"
+     },
+     {
+      "n": 5,
+      "date": "2024-07-09",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/fe320a65-e65b-4c29-b224-51a0fb643cb3%40gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2024-07-13",
+      "from": "Vineet Gupta",
+      "url": "https://inbox.sourceware.org/gcc-patches/e6b7db39-7c00-4e58-9d85-0f015af8a676%40rivosinc.com/"
+     }
+    ]
+   }
   },
   "30699b999e94": {
    "commit": {
@@ -956,7 +1854,98 @@
    "adds": [
     "Zfa"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "9e7078fb8ccc79d2",
+    "summary": "The Zfa series adds support for the experimental RISC-V Zfa extension, covering FLI immediate loads for binary16, binary32 and binary64, FROUND/FROUNDN, FMINM/FMAXM and FMOVH/FMOVP, initially with a version 6 posted by Jin Ma [1]. Jeff Law felt the work should wait for GCC 14 [2]. Christoph Müllner rebased and tested the version 6 patch and reported a compiler warning from a missing fallthrough comment, merge conflicts, a failing test case with internal compiler errors, and that the FLI constant should be printed as a hexadecimal floating-point literal rather than as a constant index [3]. Jin Ma agreed to update the patch [4]. Jeff Law asked for formatting fixes, asked whether newer floating-point literal syntax should be used instead of hex constants, and asked that UNSPEC patterns be replaced with standard RTL codes where possible [5]. Kito Cheng pointed to a pending assembler syntax proposal for fli [6]. Version 10 by Jin Ma dropped the FROUND half-precision and built-in questions and kept the FMINM/FMAXM patterns, and Tsukasa OI's competing version 1 patches were marked superseded because Zfa is now its own subextension, as Kito Cheng had requested [7, 8, 14]. Jin Ma and Tsukasa OI then agreed that FLI.H needs Zfh or Zvfh, which Jin Ma accepted as correct [10, 11, 13]. Jeff Law adopted version 10 and pushed it to trunk, with Tsukasa OI's tests added except the one depending on the Zvfh question [15, 16].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2023-03-10",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230310124053.164-1-jinma%40linux.alibaba.com/"
+     },
+     {
+      "n": 2,
+      "date": "2023-03-14",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/e31cb39f-e561-2036-3dde-5c952a7905b0%40gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2023-04-13",
+      "from": "Christoph Müllner",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAEg0e7gd2tuSjtD1m7CEC%2BJfom5ZMLLO5NZ2X%2BqSC9V%3DoahvRw%40mail.gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2023-04-13",
+      "from": "jinma",
+      "url": "https://inbox.sourceware.org/gcc-patches/1470c8c9-b6ad-461b-9d0d-a72064b8e8ff.jinma%40linux.alibaba.com/"
+     },
+     {
+      "n": 5,
+      "date": "2023-04-20",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/f18bfa1e-7d32-e49b-aa86-6d365078264b%40gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2023-05-03",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZALFCh0av%2B46Y6Mg4151qgGVHnOGjhcGCvp8xYas19YZA%40mail.gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2023-08-14",
+      "from": "Tsukasa OI",
+      "url": "https://inbox.sourceware.org/gcc-patches/cover.1691991126.git.research_trasio%40irq.a4lg.com/"
+     },
+     {
+      "n": 8,
+      "date": "2023-08-14",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230814055033.1995-1-jinma%40linux.alibaba.com/"
+     },
+     {
+      "n": 10,
+      "date": "2023-08-14",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230814125110.2200-1-jinma%40linux.alibaba.com/"
+     },
+     {
+      "n": 11,
+      "date": "2023-08-15",
+      "from": "Tsukasa OI",
+      "url": "https://inbox.sourceware.org/gcc-patches/31240b99-99a0-43b6-856c-02d19946fd08%40irq.a4lg.com/"
+     },
+     {
+      "n": 13,
+      "date": "2023-08-15",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/3ee22434-3a2c-404b-8043-33d094dbd6c9.jinma%40linux.alibaba.com/"
+     },
+     {
+      "n": 14,
+      "date": "2023-08-25",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/9701d8c1-a1d1-0aeb-7a3a-eba46af1976c%40gmail.com/"
+     },
+     {
+      "n": 15,
+      "date": "2023-08-25",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/f7058b6f-6fdf-fc0d-b809-6f789b643380%40gmail.com/"
+     },
+     {
+      "n": 16,
+      "date": "2023-08-25",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/dd4c8c27-f9b1-3ee4-c50c-0e88201eac27%40gmail.com/"
+     }
+    ]
+   }
   },
   "35224ead6373": {
    "commit": {
@@ -1008,7 +1997,92 @@
    "adds": [
     "Zfbfmin"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "ed68ff8faaab8529",
+    "summary": "The series adds Zfbfmin, the RISC-V scalar bfloat16 conversion extension, and its BFmode groundwork in GCC [1, 2, 11]. Jeff Law said the RFC could not go into the tree until the spec was frozen [3, 4]. The first RFC was reviewed under the assumption that generic code would handle BF16 conversions through SF, so reviewers asked the author to rely on convert_mode_scalar and avoid backend expanders for truncdfbf2, fix/float and their unsigned variants [3, 8]. Jin Ma's own reading was that the generic code lacked several BF conversions and that a direct BF<->DF libcall path was needed [5, 7], and Jeff Law replied that BF<->DF could take an extra SF step since it was not performance-critical [6]. Reviewers also asked for a {\\m \\M} wrapper around assembly patterns in the new tests to avoid spurious matches [4]. The Zfbfmin-specific instruction patterns were then separated from the BFmode patch in RFC 2/2 [2]. Later, a v1 patch adding SI-to-BF conversion through SF was posted [9], and Jeff Law asked why it used preprocessor conditionals and requested a formatting fix [14]; the author then reported that the soft-float __floatsibf routine now existed, making that patch no longer meaningful [15]. Xiao Zeng's v1 patch added Zfbfmin to -march= with a dependency on Zfhmin, with predefined-macro and arch tests [11], and Jeff Law pushed it to trunk [12].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2023-09-19",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230919084444.2089-1-jinma%40linux.alibaba.com/"
+     },
+     {
+      "n": 2,
+      "date": "2023-09-19",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230919084625.2183-1-jinma%40linux.alibaba.com/"
+     },
+     {
+      "n": 3,
+      "date": "2023-09-29",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/0635e268-2181-437d-a1e9-a8f9c27d90bd%40gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2023-09-29",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a534d195-97a0-454f-8c75-06a8c9a588ec%40gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2023-10-09",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/be4da547-5ef5-4c54-8dc8-26a7ff9b48c5.jinma%40linux.alibaba.com/"
+     },
+     {
+      "n": 6,
+      "date": "2023-10-09",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/06e35f34-2301-4a60-8dae-797925e88c0c%40gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2023-10-25",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/cadd2dcd-efe7-4d6b-bb47-662bb52ca30d.jinma%40linux.alibaba.com/"
+     },
+     {
+      "n": 8,
+      "date": "2023-11-10",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/9fe0b923-eca5-4a4d-91e4-8318b8e2b1cc%40gmail.com/"
+     },
+     {
+      "n": 9,
+      "date": "2023-12-20",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/20231220111748.684-1-jinma%40linux.alibaba.com/"
+     },
+     {
+      "n": 11,
+      "date": "2024-04-12",
+      "from": "Xiao Zeng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240412033239.77071-1-zengxiao%40eswincomputing.com/"
+     },
+     {
+      "n": 12,
+      "date": "2024-05-06",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/03e29164-291c-4e20-b9dd-fa6944fbd8be%40gmail.com/"
+     },
+     {
+      "n": 14,
+      "date": "2024-05-26",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/4cb68e7d-7f98-4d04-aa5c-764f4b115d3b%40gmail.com/"
+     },
+     {
+      "n": 15,
+      "date": "2024-06-05",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/4ec60609-98ee-4ea7-a908-2d82d85a6333.jinma%40linux.alibaba.com/"
+     }
+    ]
+   }
   },
   "37f0e8395c27": {
    "commit": {
@@ -1052,7 +2126,26 @@
    "adds": [
     "Sstvala"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "95cb8b7088cd50d4",
+    "summary": "The Sstvala patch in this series adds support for the Sstvala privileged extension to GCC's RISC-V backend, letting the compiler and users recognise the extension as supported; it is one of seven privileged-extension patches in the series, and the series author posted it in version 1 on 2025-06-05 and pushed it to trunk the same day [1, 2].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-06-05",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250605061951.628775-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2025-06-05",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/668631cb-c4c5-4246-9ceb-4ad46c402abc%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "38dd4e26e07c": {
    "commit": {
@@ -1096,7 +2189,26 @@
    "adds": [
     "Zvfbfwma"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "6d428ed4c202d695",
+    "summary": "The series adds the Zvfbfwma extension to GCC's -march= option, introducing the BF16 data type, with the implied dependencies Zvfbfmin and Zfbfmin, and with the Embedded Processor implication chain (Zve32f) implemented [1]. Kito Cheng approved the approach, agreeing that only the Embedded Processor implications should be implemented because the arch string gives no way to tell the two scenarios apart [2].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2024-05-15",
+      "from": "Xiao Zeng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240515054029.52476-1-zengxiao%40eswincomputing.com/"
+     },
+     {
+      "n": 2,
+      "date": "2024-05-15",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZBbKSOj%3DDjCTTKRO00E9bP0rPrtuYQd3jkAzERtnKUCjQ%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "4053d295fdd8": {
    "commit": {
@@ -1170,7 +2282,44 @@
     "Sstc",
     "Svpbmt"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "2c22e03a86c7803a",
+    "summary": "The series adds stub support in GCC for a set of RISC-V extensions that Binutils already accepts, so that a shared architecture string does not fail to compile in mixed assembler and C/C++ projects, and it excludes Zicntr, Zihpm, Q and Zqinx [1]. Jeff Law reported that v2 broke the arch-24.c and arch-25.c tests and asked for a v3 [4]. The author attributed the failure to a hidden merge problem with partial Zc* support and said the test files had a minor separate issue [5]. A v2 change removed the Zvkn to Zvknha implication, which would have caused a test failure, and added a missing Zfa to F implication [2, 6]. The v3 rebase reduced patch 3/3 to nearly just a test case, after the Zc* and Zfa work had landed upstream [6].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2023-08-12",
+      "from": "Tsukasa OI",
+      "url": "https://inbox.sourceware.org/gcc-patches/cover.1691809036.git.research_trasio%40irq.a4lg.com/"
+     },
+     {
+      "n": 2,
+      "date": "2023-08-14",
+      "from": "Tsukasa OI",
+      "url": "https://inbox.sourceware.org/gcc-patches/cover.1691993380.git.research_trasio%40irq.a4lg.com/"
+     },
+     {
+      "n": 4,
+      "date": "2023-08-29",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/d79a5f82-b62c-8670-e819-f1a1315b26ea%40gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2023-08-29",
+      "from": "Tsukasa OI",
+      "url": "https://inbox.sourceware.org/gcc-patches/2bd00566-3416-4ee9-948a-9bcc501292f4%40irq.a4lg.com/"
+     },
+     {
+      "n": 6,
+      "date": "2023-08-29",
+      "from": "Tsukasa OI",
+      "url": "https://inbox.sourceware.org/gcc-patches/cover.1693280368.git.research_trasio%40irq.a4lg.com/"
+     }
+    ]
+   }
   },
   "5a98afec536c": {
    "commit": {
@@ -1214,7 +2363,26 @@
    "adds": [
     "Zvfh"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "4406b1ba4e5ed1cb",
+    "summary": "The series adds the Zvfh (vector half-precision floating-point) extension to GCC's -march= option, with only the extension's own registration and its TARGET_ZVFH macro, leaving the FP16 RVV intrinsics to depend on that macro [1]. It records that Zvfh depends on Zve32f and Zfhmin, and includes new arch and predef tests [1]. Kito Cheng approved the patch, and Pan Li committed it [2].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2023-05-31",
+      "from": "pan2.li@intel.com",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230531065806.1822850-1-pan2.li%40intel.com/"
+     },
+     {
+      "n": 2,
+      "date": "2023-05-31",
+      "from": "Li, Pan2",
+      "url": "https://inbox.sourceware.org/gcc-patches/MW5PR11MB590800FAC6877A2A762CA61FA9489%40MW5PR11MB5908.namprd11.prod.outlook.com/"
+     }
+    ]
+   }
   },
   "5c18df44fd13": {
    "commit": {
@@ -1271,7 +2439,38 @@
     "Zicclsm",
     "Ziccrse"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "1f06b02fa896286c",
+    "summary": "The series adds parsing-only support to GCC for seven unprivileged RISC-V extensions (Za64rs, Za128rs, Ziccif, Ziccrse, Ziccamoa, Zicclsm and Zic64b), which describe existing memory and reservation-set behaviour rather than new instructions [1, 4]. Kito Cheng asked for documentation of the new extensions in doc/invoke.texi, and version 2 added that documentation along with the other changes [2, 4]. Version 1 had no documentation; version 2 added it to doc/invoke.texi [4]. The series was pushed to trunk as version 2 [5].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2024-02-01",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240201082826.68576-1-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 2,
+      "date": "2024-02-01",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZCSeauqUAepNJivVu6iSo8cACvU9P%3DgoSE6B91annOzRg%40mail.gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2024-02-01",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240201091418.81874-1-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 5,
+      "date": "2024-02-01",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZCU2cn6%3DFASnh%3DKmAVSonSsZKtCa6M2wH%2BF%3D5AXT8RMyw%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "6a2a0ab8b71e": {
    "commit": {
@@ -1315,7 +2514,26 @@
    "adds": [
     "Sscounterenw"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "664cad7cecfa30a8",
+    "summary": "The series adds support for Sscounterenw, one of several privileged RISC-V extensions covered by the same patch set, and it lets the compiler and users recognise that the extension is supported [1]. The Sscounterenw patch went in as part of the v1 submission dated 2025-06-05, and the series author reported pushing the work to trunk [1, 2].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-06-05",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250605061951.628775-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2025-06-05",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/668631cb-c4c5-4246-9ceb-4ad46c402abc%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "730a801f950e": {
    "commit": {
@@ -1360,7 +2578,74 @@
     "Zicntr",
     "Zihpm"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "1cc7805217559609",
+    "summary": "Palmer Dabbelt's v1 patch adds the Zihpm and Zicntr extensions, which were recently frozen in the RISC-V ISA, to the GCC RISC-V list of allowed extensions under SPEC_CLASS_NONE, with the extensions otherwise ignored by the compiler [1]. Christoph Müllner argued that unknown extensions in -march must be reported and that GCC needs to know all extensions, and he supported the patch going in with a test [2]. Dabbelt argued that ignoring known extensions is a different problem from the one he proposed, because ignoring words in the ISA manual is what the patch does [3]. Jeff Law agreed the patch defines the extensions in ISA strings and test macros, which pass them to the assembler without changing code generation [4, 5, 6], and he leaned toward stricter enforcement while accepting this approach [8]. Dabbelt noted that the patch adds no compatibility flags and that the standard practice of tagging spec versions was not what the ISA group wanted [7, 9]. Kito Cheng pushed the patch to trunk in January 2024, noting that most concerns involved the assembler rather than the toolchain driver [10].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2022-11-09",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/20221109030036.19175-1-palmer%40rivosinc.com/"
+     },
+     {
+      "n": 2,
+      "date": "2022-11-18",
+      "from": "Christoph Müllner",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAEg0e7jWrUov3MGVoOf7vZkEas%3DnZeoZkcbFAQ8vyvWE3iVcvA%40mail.gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2022-11-18",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-e5e647a6-0324-4a80-be2f-d8c84a76c267%40palmer-ri-x1c9a/"
+     },
+     {
+      "n": 4,
+      "date": "2022-11-20",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/ed4234e2-3263-2ae2-3f7b-04699e7cbc97%40gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2022-11-21",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZCd74WgLn16KQgx2hiWBZS5x3mDoBywqDb-KTaWLHPEeg%40mail.gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2022-11-22",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/113a2b0a-8b8a-3d6c-60ec-8d57cf7350f4%40gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2022-11-22",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-0ed782b3-d76e-46a4-b513-3db6f8b657d5%40palmer-ri-x1c9/"
+     },
+     {
+      "n": 8,
+      "date": "2022-11-22",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/5bad6dad-f46e-620b-382c-31615b00d1bc%40gmail.com/"
+     },
+     {
+      "n": 9,
+      "date": "2022-11-22",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-ccdb5c02-e118-4ad5-92ba-01195d9c1ba2%40palmer-ri-x1c9/"
+     },
+     {
+      "n": 10,
+      "date": "2024-01-19",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZASeNBCP4KhoYX6Ts9xfbr%3DKw4eZAq6GMLp5DNaPTkcGg%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "77e8e405a770": {
    "commit": {
@@ -1425,7 +2710,68 @@
    "adds": [
     "Zmmul"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "497a6790455e2d55",
+    "summary": "The series adds support for the Zmmul extension, a multiply-only subset of the M extension whose instruction encodings match the corresponding M-extension multiply instructions, and it was committed to GCC once the matching binutils support landed [1, 15]. The first version drew a comment from Kito Cheng that the mulw/mul-style patterns should accept TARGET_ZMMUL as well as TARGET_MUL, and the series treats the multiply patterns that way from v1 onward [1, 2]. Kito Cheng asked for the division-disabling check to be moved into riscv_option_override as a standalone test, so that M and Zmmul are not treated as incompatible; v4 reflects this by prohibiting division only when Zmmul is present without M [6, 8]. Kito Cheng then asked for the condition to be TARGET_ZMMUL && !TARGET_MUL && TARGET_DIV so that rv32im_zmmul stays a valid arch string, and v5 applies that check [9, 11]. Palmer Dabbelt pointed out that the error text for the -mdiv conflict should only fire for an rv32i_zmmul-style configuration rather than rv32im_zmmul, and asked for a scan-assembler-not check for divw/remw in the new tests, which the v5 test files carry [13, 11]. The v5 cover letter drops the earlier sentence about the warning for -mdiv [10].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2022-02-14",
+      "from": "shihua@iscas.ac.cn",
+      "url": "https://inbox.sourceware.org/gcc-patches/20220214022554.1590-1-shihua%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2022-03-01",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZAgUg2FY5tErGbFnFK%2BQB1eJtnZQM%2BRqyj3X2gkzWiQNg%40mail.gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2022-07-11",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZC-%2BZ39G4C%2B3ME4ferBAsEqjJYsjKcsVD%3Dh-511ZBMq-g%40mail.gmail.com/"
+     },
+     {
+      "n": 8,
+      "date": "2022-07-12",
+      "from": "shihua@iscas.ac.cn",
+      "url": "https://inbox.sourceware.org/gcc-patches/20220712091304.435-2-shihua%40iscas.ac.cn/"
+     },
+     {
+      "n": 9,
+      "date": "2022-07-12",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZA%2BNVecwkwuh3GSuq%2B-vpcAj8u9fUXSLSJKu0xXLL%2B%2Bgg%40mail.gmail.com/"
+     },
+     {
+      "n": 10,
+      "date": "2022-07-13",
+      "from": "shihua@iscas.ac.cn",
+      "url": "https://inbox.sourceware.org/gcc-patches/20220713021326.1235-1-shihua%40iscas.ac.cn/"
+     },
+     {
+      "n": 11,
+      "date": "2022-07-13",
+      "from": "shihua@iscas.ac.cn",
+      "url": "https://inbox.sourceware.org/gcc-patches/20220713021326.1235-2-shihua%40iscas.ac.cn/"
+     },
+     {
+      "n": 13,
+      "date": "2022-07-21",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-23933a18-1140-48c0-88b8-32eb5000b77a%40palmer-mbp2014/"
+     },
+     {
+      "n": 15,
+      "date": "2022-09-05",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZAjGhkNfZH-N_O_QJ74%2B8MpWMp8B5vuw-%3DFr873PhpsHg%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "7b2b2e3d660e": {
    "commit": {
@@ -1486,7 +2832,62 @@
    "adds": [
     "Zabha"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "fb5f08089f4032c7",
+    "summary": "The series adds GCC support for the Zabha extension, which provides subword (byte and halfword) atomic operations, and its first version in June 2024 by Patrick O'Neill covered subword atomic op and exchange patterns, with Zabha preferred over LR/SC when available and Zabha made to imply Zaamo [3]. Andrea Parri questioned whether making Zabha select Zaamo was intended, since the Zabha specification says it depends upon Zaamo [4]. O'Neill replied that this was intentional, reasoning that GCC adds the extensions a specified extension depends upon, and he pointed to the existing handling of Zvfh's dependencies as an example [5]. Parri accepted the explanation and gave a Tested-by [6], and Palmer Dabbelt noted that the existing handling of \"depends on\" enables dependent extensions implicitly, as the RISC-V specs intend, and suggested documenting this behaviour [7, 8]. Jeff Law approved the code and the documentation update [9]. The v2 of 2024-07-02 was a rebase onto a testsuite cleanup, which adjusted the LR/SC test expectations so they no longer assume Zabha, and added the Signed-off-by and Tested-by lines [10].",
+    "sources": [
+     {
+      "n": 3,
+      "date": "2024-06-25",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240625220655.2363638-1-patrick%40rivosinc.com/"
+     },
+     {
+      "n": 4,
+      "date": "2024-06-26",
+      "from": "Andrea Parri",
+      "url": "https://inbox.sourceware.org/gcc-patches/Znw44Z15bTzYucUj%40andrea/"
+     },
+     {
+      "n": 5,
+      "date": "2024-06-26",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/e3b87581-af80-43e3-a915-e9a330154a3c%40rivosinc.com/"
+     },
+     {
+      "n": 6,
+      "date": "2024-06-26",
+      "from": "Andrea Parri",
+      "url": "https://inbox.sourceware.org/gcc-patches/ZnxCxdZ5YcfZXa7X%40andrea/"
+     },
+     {
+      "n": 7,
+      "date": "2024-06-26",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-5078aa28-daa0-4723-bc78-92a8b85e032f%40palmer-ri-x1c9/"
+     },
+     {
+      "n": 8,
+      "date": "2024-06-26",
+      "from": "Andrea Parri",
+      "url": "https://inbox.sourceware.org/gcc-patches/ZnxKMDIYmfJzwuHN%40andrea/"
+     },
+     {
+      "n": 9,
+      "date": "2024-07-03",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/fae68675-519f-4d80-b0fb-dfd5d8a2241e%40gmail.com/"
+     },
+     {
+      "n": 10,
+      "date": "2024-07-03",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240703010514.3264266-1-patrick%40rivosinc.com/"
+     }
+    ]
+   }
   },
   "7c521f6751e4": {
    "commit": {
@@ -1551,7 +2952,38 @@
     "Zvksh",
     "Zvkt"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "11b7c175ec4c4717",
+    "summary": "The series adds GCC support for the RISC-V vector crypto extensions, covering Zvbb, Zvbc, Zvkg, Zvkned, Zvknha/Zvknhb, Zvksed, Zvksh and their combined subsets, with feature-test-macro tests for each [5]. The first RFC version, which targeted an earlier, unfrozen specification, drew objections that a delay was needed until after the binutils release, since the encodings had just changed and the extensions were not yet frozen [3, 4]. Palmer Dabbelt also raised the question of how a bare extension such as -march=rv64gc_zvksh should behave, noting that the spec wording on whether it implies a base vector extension was ambiguous and needed to be kept consistent going forward [3]. In v2, the author rebased the series onto the frozen v20230620 specification, noting that binutils support had been merged, and added the remaining extensions and their subsets [5]. Philipp Tomsich applied v2 to master the following day [6].",
+    "sources": [
+     {
+      "n": 3,
+      "date": "2022-12-27",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-dccc9390-54a4-4d1e-9b85-3042dd720a48%40palmer-ri-x1c9a/"
+     },
+     {
+      "n": 4,
+      "date": "2022-12-27",
+      "from": "Philipp Tomsich",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAAeLtUAbiTe2TPwdsit_hbgGrO5kDduje2H5j4yYCkzx1y0AFA%40mail.gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2023-07-03",
+      "from": "Christoph Muellner",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230703110742.3134160-1-christoph.muellner%40vrull.eu/"
+     },
+     {
+      "n": 6,
+      "date": "2023-07-03",
+      "from": "Philipp Tomsich",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAAeLtUCB0ef3GhMPvEjZ9vSgj_3U9C_2C4XVpcJ1v29Rj544Dg%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "7e5f5fd101f8": {
    "commit": {
@@ -1613,7 +3045,62 @@
     "Sspm",
     "Supm"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "411e702ce4c0680f",
+    "summary": "The series adds GCC recognition of the ssnpm, smnpm, smmpm, sspm and supm RISC-V extensions, so the compiler accepts them at compile time, and its first version covered only the first three [1, 4, 6, 7]. Jeff Law said the change was not a bugfix and deferred it to gcc-16 [2]. Kito Cheng asked the author to check the error messages, which the author fixed in v3 [5, 6]. The v4 message says it fixes the code against a specific upstream commit, and the v5 message says it fixes a testsuite error in one test [7, 8]. Kito Cheng pushed v5 to trunk [9].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-03-17",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250317113024.891778-1-chendongyan%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2025-03-17",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/1a27c13b-aa30-4f3d-8d50-89a749bf06b4%40gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2025-04-15",
+      "from": "chendongyan",
+      "url": "https://inbox.sourceware.org/gcc-patches/cf9f72b9-9ae6-4afc-a99e-38d777dc3f61%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 5,
+      "date": "2025-04-30",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZCkNY7pwwsFHDzNOr%3D4Wp%3DHrqMsfg5fXPVoK8bbeMDkrw%40mail.gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2025-04-30",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/88c7edd6-97e3-449c-ba55-3867a538f0be%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 7,
+      "date": "2025-05-12",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250512084921.21217-1-chendongyan%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 8,
+      "date": "2025-05-12",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250512091924.28368-1-chendongyan%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 9,
+      "date": "2025-05-12",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZAwGhkVDrJ%2BkC6L_-MK05t2Jn9_N5m0wkV8RJSy12904g%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "7f1ee8547078": {
    "commit": {
@@ -1729,7 +3216,140 @@
    "adds": [
     "Zicfilp"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "8fa6261d19a3e5bd",
+    "summary": "The series adds RISC-V Zicfiss (shadow stack) and Zicfilp (landing pad) support to GCC, plus `.note.gnu.property` marking and a `-fcf-protection=` option, across five versions from v1 (2024-11-15) to v5 (2025-01-16) [1, 2, 3, 4, 25, 26, 27, 28]. Greg McGary argued that ELF attributes rather than GNU properties should carry the feature bits, and the author replied that a pending psABI proposal favored GNU properties [11, 12, 24]. Kito Cheng approved the later versions, with minor comments on the Zicfilp and Zicfiss patches that were addressed by v4 and v5 [17, 18, 19, 29]. Mark Wielaard reported that v1 broke the RISC-V bootstrap, and Robin Dapp pushed a fix for the unused variable and format error [30, 33, 34]. Jin Ma asked why static functions get landing pad instructions at -O0 but not -O2, and the author said x86 behaves the same way [36, 37, 38].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2024-11-15",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20241115105310.37285-1-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 2,
+      "date": "2024-11-15",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20241115105310.37285-2-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 3,
+      "date": "2024-11-15",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20241115105310.37285-3-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 4,
+      "date": "2024-11-15",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20241115105310.37285-4-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 11,
+      "date": "2025-01-14",
+      "from": "Greg McGary",
+      "url": "https://inbox.sourceware.org/gcc-patches/CACe4iF1rCpkKgXRSfNesixEA2yJGiUrd%2BVBROFn9ngG%2B1yh9fA%40mail.gmail.com/"
+     },
+     {
+      "n": 12,
+      "date": "2025-01-14",
+      "from": "Greg McGary",
+      "url": "https://inbox.sourceware.org/gcc-patches/CACe4iF1a0o-4_o2zMJh0iu3Efob0f%2B5rwExajU5cgds3j7%2B%3DOg%40mail.gmail.com/"
+     },
+     {
+      "n": 17,
+      "date": "2025-01-15",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZBzHy0jDwVahnhKy%3DhiHQ_JruEYwkkesi%3DdYx%2B1SiOj5A%40mail.gmail.com/"
+     },
+     {
+      "n": 18,
+      "date": "2025-01-15",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZDJeYRh%3DEUQko84wRk-e-53dHard9gaPLxcpAc7d8EsAQ%40mail.gmail.com/"
+     },
+     {
+      "n": 19,
+      "date": "2025-01-15",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZC_5AuKzRsrbM9p3M%3DwJEWzqzqUx_0xRo3KR2hwhxTUKQ%40mail.gmail.com/"
+     },
+     {
+      "n": 24,
+      "date": "2025-01-16",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAMpi97z5Rts%2BZ746BZvxWJuX3bDXVvmpSmQmBYtizoaO34DvqQ%40mail.gmail.com/"
+     },
+     {
+      "n": 25,
+      "date": "2025-01-16",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250116081334.95540-1-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 26,
+      "date": "2025-01-16",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250116081334.95540-2-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 27,
+      "date": "2025-01-16",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250116081334.95540-3-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 28,
+      "date": "2025-01-16",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250116081334.95540-4-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 29,
+      "date": "2025-01-16",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZAxYpzArrRQXR8HH%2BJjg6faLc159eWDQktamdwu9npNXQ%40mail.gmail.com/"
+     },
+     {
+      "n": 30,
+      "date": "2025-01-17",
+      "from": "Mark Wielaard",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250117143159.GD29102%40gnu.wildebeest.org/"
+     },
+     {
+      "n": 33,
+      "date": "2025-01-21",
+      "from": "Mark Wielaard",
+      "url": "https://inbox.sourceware.org/gcc-patches/334346a7de28cebd0c836078042da169e9ef8b8f.camel%40klomp.org/"
+     },
+     {
+      "n": 34,
+      "date": "2025-01-21",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/D77X65A48ZQU.2KXW2V5IGJ4EN%40gmail.com/"
+     },
+     {
+      "n": 36,
+      "date": "2025-03-12",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250312094354.334-1-jinma%40linux.alibaba.com/"
+     },
+     {
+      "n": 37,
+      "date": "2025-03-14",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAMpi97wYtJn8kwiv1fGR0Hmbstkk9k5vD%3DmftTQOZSoB%3Dp0xdQ%40mail.gmail.com/"
+     },
+     {
+      "n": 38,
+      "date": "2025-03-14",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/bc01265f-3861-4a24-9fe4-41efe95a3b02.jinma%40linux.alibaba.com/"
+     }
+    ]
+   }
   },
   "82126b26d17e": {
    "commit": {
@@ -1774,7 +3394,32 @@
     "Sdtrig",
     "Ssstrict"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "679bb964d6f0aa16",
+    "summary": "The series adds minimal GCC support so that the sdtrig and ssstrict RISC-V extensions are recognized and processed at compile time, touching the common RISC-V configuration code and adding a target test [1]. No reviewer raised substantive points against it, and it was pushed to trunk on 2025-05-06 with the test renamed to arch-47.c because the earlier number was already taken [2]. The version posted was v1 and was not revised, and the author acknowledged the push [2, 3].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-04-18",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250418084737.653028-1-chendongyan%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2025-05-06",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/b4a9e84b-4b57-4402-a172-42e9fbc79ad3%40gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2025-05-07",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/c662d0fa-ff4c-4333-8ae6-23fea2bd53d7%40isrc.iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "86654b2cc167": {
    "commit": {
@@ -1819,7 +3464,32 @@
     "Svinval",
     "Svnapot"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "679f2ba2b35fa6c9",
+    "summary": "Monk Chiang's single v1 patch recognizes the Svinval and Svnapot extensions in GCC's RISC-V support, adding them to the extension version and flag tables, defining target masks and macros for them, and adding predefined-macro tests [1]. Bernhard Reutner-Fischer's only comment concerned the wording of the commit description, which is a style point and is left out here [2]. Kito Cheng's reply to that comment is likewise left out [3].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2022-10-25",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20221025061733.41146-1-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 2,
+      "date": "2022-10-25",
+      "from": "Bernhard Reutner-Fischer",
+      "url": "https://inbox.sourceware.org/gcc-patches/E630F6FC-8F90-4032-B985-E40D9325A9C9%40gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2022-10-26",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZCdzvWq9DALDbZJh0WWj8GdEUGiH21dx9F_D%3DH6%3DbEzZA%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "8e1f06d1d1c8": {
    "commit": {
@@ -1914,7 +3584,32 @@
    "adds": [
     "Zvkb"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "4f12a6644f773846",
+    "summary": "The series adds the Zvkb crypto vector subset to GCC's RISC-V ISA info by adding its ISA entry in riscv-common.cc and a Mask(ZVKB) option in riscv.opt, and by switching the affected test cases from zvbb to zvkb [1]. Version 2 is a rebase and resend of the v1 patch, which had not reached patchwork, and it carries the same content as v1 [2]. Kito had already reviewed the patch before the resend [2]. The series was committed [3].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2023-11-30",
+      "from": "Feng Wang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20231130061652.1382-1-wangfeng%40eswincomputing.com/"
+     },
+     {
+      "n": 2,
+      "date": "2023-12-04",
+      "from": "Feng Wang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20231204064319.30859-1-wangfeng%40eswincomputing.com/"
+     },
+     {
+      "n": 3,
+      "date": "2023-12-04",
+      "from": "Fei Gao",
+      "url": "https://inbox.sourceware.org/gcc-patches/20231204151147822907205%40eswincomputing.com/"
+     }
+    ]
+   }
   },
   "974b079741f9": {
    "commit": {
@@ -1958,7 +3653,26 @@
    "adds": [
     "Zama16b"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "fd8a568cfc484fa8",
+    "summary": "The series adds minimal GCC support for the zama16b extension, a RISC-V extension named in the RVA23 profile, by registering the extension in the common architecture-string handling and in the option definitions, together with a small new test [1, 2]. Only one version was posted, and it was committed to the trunk after the test was renamed [1, 2].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-04-18",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250418084627.652743-1-chendongyan%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2025-05-07",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/920035dd-f5de-4a54-af1f-ee434848f34c%40gmail.com/"
+     }
+    ]
+   }
   },
   "a1a6b912b5f9": {
    "commit": {
@@ -2009,7 +3723,62 @@
    "adds": [
     "Zawrs"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "4c2e13a728e63015",
+    "summary": "The series adds support for the Zawrs RISC-V ISA extension to GCC, touching the riscv-common and riscv-opts sources, the riscv.opt option file, and a new zawrs.c test, and it depends on a corresponding Binutils patch [1, 2]. The RFC v1 posted in June 2022 said the extension was not frozen or ratified and that the patch was not intended to be merged [1]. The v1 posted in October 2022 kept that statement in its cover text, and the series author later said the extension was frozen but not ratified and offered to send a v2 to fix that wording [2, 3]. Palmer Dabbelt agreed the wording could be fixed at commit time, asked for a NEWS entry, and noted that no build or test results had been posted [4]. The author reported a GCC regression run on rv32 and rv64 toolchains with no regressions, and asked where the NEWS entry should go [5]. Philipp Tomsich pointed to the GCC 13 changes page as the location, and the author posted the NEWS patch [6, 7]. Tomsich then applied the series to master with a corrected commit message, noting that the Zawrs extension had been approved for ratification by the RISC-V board on October 20th [8].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2022-06-01",
+      "from": "Christoph Muellner",
+      "url": "https://inbox.sourceware.org/gcc-patches/20220601153510.3683472-1-cmuellner%40gcc.gnu.org/"
+     },
+     {
+      "n": 2,
+      "date": "2022-10-27",
+      "from": "Christoph Muellner",
+      "url": "https://inbox.sourceware.org/gcc-patches/20221027181125.1658982-1-christoph.muellner%40vrull.eu/"
+     },
+     {
+      "n": 3,
+      "date": "2022-10-27",
+      "from": "Christoph Müllner",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAEg0e7jSsBc_wtmwsNQAg70ts9Oqsj3OFkvtzyDpp7k8x%3DZeVA%40mail.gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2022-10-27",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-e157df19-fe97-45b9-8517-d903923c4325%40palmer-ri-x1c9a/"
+     },
+     {
+      "n": 5,
+      "date": "2022-11-02",
+      "from": "Christoph Müllner",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAEg0e7iE-Jv%2BMHFhPFg6rmj-pRsvBs%2B%3DsC5GPzsE%3DTP7dFrd-g%40mail.gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2022-11-02",
+      "from": "Philipp Tomsich",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAAeLtUDW%3DVAwCT-vEUw_gE5yfSAoa3pb4QK99ate7Wxh7geP6g%40mail.gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2022-11-02",
+      "from": "Christoph Müllner",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAEg0e7iHRDF-_8UXOnGDFk30vBCr595f_%2BFd9%3D6m4HT4ynaZeQ%40mail.gmail.com/"
+     },
+     {
+      "n": 8,
+      "date": "2022-11-02",
+      "from": "Philipp Tomsich",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAAeLtUCeSJQb5Kq89XikPh3eFOpt6bdbhZ5feoroWH7YAkEtSA%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "a3c4f30ecfc4": {
    "commit": {
@@ -2141,7 +3910,32 @@
    "adds": [
     "Zihintntl"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "80b7fbc6e88571af",
+    "summary": "The series adds recognition of the Zihintntl non-temporal locality hint extension to GCC's RISC-V target, covering the implied-extension, version and flag tables and the TARGET_ZIHINTNTL macro, with tests for architecture strings and predefined macros [1]. A second patch in the series would emit the non-temporal locality hint instruction for prefetch.r and prefetch.w through a new 'N' operand code [2]. Kito Cheng replied that the second patch should wait until a corresponding pull request on the RISC-V C API documentation has settled [3].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2023-07-13",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230713053856.101950-1-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 2,
+      "date": "2023-07-13",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230713053856.101950-2-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 3,
+      "date": "2023-07-14",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZBmQ7cGmeO9A2C1OaOzuUAi0eB9ig00X7%3D5R0w%3DczL1xg%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "add31efdc7b0": {
    "commit": {
@@ -2211,7 +4005,44 @@
     "Zksh",
     "Zkt"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "f537147dc8a829e1",
+    "summary": "The series adds GCC support for the RISC-V Scalar Cryptography extensions (Zbkb, Zbkc, Zbkx, Zknd, Zkne, Zknh, Zkr, Zksed, Zksh, Zkt) in its v2 form, limited to architecture-string handling and option defines, with the builtins and machine-description changes deferred until the spec gains the corresponding intrinsics [1]. Palmer Dabbelt argued that holding the merge until GCC acted on these extensions was preferable, worried that accepting them would make it harder for users to detect intrinsic support compared with passing the flags through -Wa [2]. Kito Cheng countered that the patches were worth accepting without builtins, since they enable -march handling and predefined macros such as __riscv_zk* usable from assembly sources [3]. Dabbelt accepted that reasoning [4], and Cheng committed the series [5].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2021-11-22",
+      "from": "siyu@isrc.iscas.ac.cn",
+      "url": "https://inbox.sourceware.org/gcc-patches/20211122081910.1545117-1-siyu%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2021-11-24",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-6a34fc59-25eb-4175-9468-9303ffd61543%40palmer-ri-x1c9/"
+     },
+     {
+      "n": 3,
+      "date": "2021-11-24",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZAY%3DcVzw7eaTXozQY19E-rvuXNN8VPZjY5V6adQevtbkA%40mail.gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2021-11-24",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-8db88fce-e9b8-4b53-8829-854222be632c%40palmer-ri-x1c9/"
+     },
+     {
+      "n": 5,
+      "date": "2021-12-03",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZBYY98_ZF8szAx_Hkk%3DfnNwPTgAh-%2BWDYKL9CwFM%3DcDbw%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "aed2a447c7ff": {
    "commit": {
@@ -2256,7 +4087,26 @@
     "Svade",
     "Svadu"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "813d77bd9d9a1472",
+    "summary": "The series adds GCC recognition of the svadu and svade extensions, with changes to the extension version and flag tables, a new option mask, documentation, and two new test files [1]. Jeff Law pushed the series to the trunk after fixing ChangeLog nits, and no reviewer raised substantive points or requested changes, so the series landed in its first version [2].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-03-24",
+      "from": "Mingzhu Yan",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250324121805.2811467-1-yanmingzhu%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2025-05-06",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/67d1727e-1fa6-4fba-b22c-6b805fe146bc%40gmail.com/"
+     }
+    ]
+   }
   },
   "aee2817ecd26": {
    "commit": {
@@ -2317,7 +4167,98 @@
    "adds": [
     "Zicond"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "2a2bf23e06427aea",
+    "summary": "The series \"Recognize Zicond extension\" by Xiao Zeng adds support for the Zicond conditional-zero/select instructions to GCC's RISC-V backend, split into five patches (v1, 2023-07-19) [1]. Jeff Law asked for patch 2 to use match_dup in place of pointer-equality operand checks, and later committed a version using rtx_equal_p, since pointer equality on REG expressions is fragile after register allocation [2, 7, 9, 21]. He approved patch 1 but held it until the follow-on patches were ready [3]. He asked for patch 3 to be split so the costing change, using COSTS_N_INSNS (1), could go in first, with the conditional-move wiring separate [4, 5]. Richard Sandiford questioned whether match_dup needs pointer equality at all, and the discussion concluded that it does not [20, 23, 24]. Jeff committed the costing change for patch 3 with the cost corrected and extraneous checks removed [22], and later deferred the remaining conditional-move testcases while the costing issues were resolved [25, 26].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2023-07-19",
+      "from": "Xiao Zeng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20230719101156.21771-1-zengxiao%40eswincomputing.com/"
+     },
+     {
+      "n": 2,
+      "date": "2023-07-25",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/7a159fa9-34e3-f8aa-996d-7a50833644e0%40gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2023-07-25",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/79d73699-6f16-347f-a4b2-6790da05ebd2%40gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2023-07-25",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/64d6a716-3b35-addc-7a16-95a4241f62ee%40gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2023-07-25",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/c7d39918-ed70-b95a-bdc9-ab3a3e4660fd%40gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2023-07-26",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/bc9e3593-9f94-4751-78ac-e315ba71144f%40gmail.com/"
+     },
+     {
+      "n": 9,
+      "date": "2023-07-26",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/6ec723a8-3f9a-170a-9d83-1636783e4f74%40gmail.com/"
+     },
+     {
+      "n": 20,
+      "date": "2023-08-01",
+      "from": "Richard Sandiford",
+      "url": "https://inbox.sourceware.org/gcc-patches/mpttttj80yw.fsf%40arm.com/"
+     },
+     {
+      "n": 21,
+      "date": "2023-08-02",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/d6f0d1f8-583e-30e5-9b70-c3f30451512b%40gmail.com/"
+     },
+     {
+      "n": 22,
+      "date": "2023-08-02",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/de511abe-e260-b0f6-dfb6-7a986c095090%40gmail.com/"
+     },
+     {
+      "n": 23,
+      "date": "2023-08-02",
+      "from": "Richard Sandiford",
+      "url": "https://inbox.sourceware.org/gcc-patches/mptmsz992t4.fsf%40arm.com/"
+     },
+     {
+      "n": 24,
+      "date": "2023-08-02",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a80a1ff8-c1a2-ca44-8ef0-12b23a87e6b3%40gmail.com/"
+     },
+     {
+      "n": 25,
+      "date": "2023-08-03",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/84620816-9b2e-d1cc-ff40-f680c52d4ab9%40gmail.com/"
+     },
+     {
+      "n": 26,
+      "date": "2023-08-03",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/8d876721-3e92-ef10-1d81-39660d4f72b0%40gmail.com/"
+     }
+    ]
+   }
   },
   "af139b3fc19f": {
    "commit": {
@@ -2376,7 +4317,110 @@
     "Zaamo",
     "Zalrsc"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "0af6d03a9b2a6c43",
+    "summary": "The series splits the A extension into Zaamo and Zalrsc and makes A imply both, with AMO-op patterns falling back to LR/SC sequences when Zaamo is absent [1, 2, 3]. Jeff Law raised no technical concerns but asked that committing wait until the proposal was accepted [4]. Patrick O'Neill's v2 answer to Kito Cheng's question said Zalrsc alone is always correct while Zaamo alone cannot emulate LR/SC, so GCC emits libatomic calls for LR/SC requirements under Zaamo-only [6, 7], and Andrew Waterman pointed to an old proof that Zaamo is insufficient to emulate CAS [8]. Jeff Law asked that whitespace fixes in target-supports.exp be split out and that sourcebuild.texi be updated, and asked that the function-body tests avoid fixing temporary registers [9, 10]. The v3 revision regex-ified those temporary registers, removed the unintended whitespace changes, and added the sourcebuild.texi documentation [12]. Andrea Parri tested the series and noted that subword atomic clears emit stronger fences than the PSABI suggests [13], which Patrick O'Neill said would be addressed in a follow-up patch [16]. Jeff Law approved v3 for trunk [15] and the series was committed, with a fixup adding -mabi=lp64d for rv32 [18]. Andreas Schwab noted a configure check for assembler support of the new extensions was needed [19], which Patrick O'Neill agreed to address separately [20].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2024-02-08",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240208003030.143593-1-patrick%40rivosinc.com/"
+     },
+     {
+      "n": 2,
+      "date": "2024-02-08",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240208003030.143593-2-patrick%40rivosinc.com/"
+     },
+     {
+      "n": 3,
+      "date": "2024-02-08",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240208003030.143593-3-patrick%40rivosinc.com/"
+     },
+     {
+      "n": 4,
+      "date": "2024-02-13",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/05af3bcb-0a70-42c0-9adc-56a0e3c30cb4%40gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2024-06-04",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZDbF9h9TXjmsSH_jO92kK4J2LVuK9ZesaiRU00TLqW2AA%40mail.gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2024-06-04",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/7854a133-5953-4af0-8224-76624bffa9ba%40rivosinc.com/"
+     },
+     {
+      "n": 8,
+      "date": "2024-06-04",
+      "from": "Andrew Waterman",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2B%2B6G0D5SqLS3eQdFsXLBYLCzj8wUawCCB4ajo%3DZAqCZ3j1XWA%40mail.gmail.com/"
+     },
+     {
+      "n": 9,
+      "date": "2024-06-07",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/1b8c5ee3-3f1b-4925-b421-4bb7033a6151%40gmail.com/"
+     },
+     {
+      "n": 10,
+      "date": "2024-06-07",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/134c07eb-315e-48c9-bcee-07adf7da8cc0%40gmail.com/"
+     },
+     {
+      "n": 12,
+      "date": "2024-06-10",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240610214657.1483844-1-patrick%40rivosinc.com/"
+     },
+     {
+      "n": 13,
+      "date": "2024-06-11",
+      "from": "Andrea Parri",
+      "url": "https://inbox.sourceware.org/gcc-patches/ZmeXGRF%2BzDktFqaY%40andrea/"
+     },
+     {
+      "n": 15,
+      "date": "2024-06-11",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/9f3d8144-552e-49cf-870d-36aa68630ea8%40gmail.com/"
+     },
+     {
+      "n": 16,
+      "date": "2024-06-11",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/6535feb7-0f83-450d-b067-de8764b21fb1%40rivosinc.com/"
+     },
+     {
+      "n": 18,
+      "date": "2024-06-12",
+      "from": "Li, Pan2",
+      "url": "https://inbox.sourceware.org/gcc-patches/MW5PR11MB5908C8929445C36B9E0CA727A9C02%40MW5PR11MB5908.namprd11.prod.outlook.com/"
+     },
+     {
+      "n": 19,
+      "date": "2024-06-12",
+      "from": "Andreas Schwab",
+      "url": "https://inbox.sourceware.org/gcc-patches/mvm4j9yqucx.fsf%40suse.de/"
+     },
+     {
+      "n": 20,
+      "date": "2024-06-12",
+      "from": "Patrick O'Neill",
+      "url": "https://inbox.sourceware.org/gcc-patches/2288a262-42a0-4520-9352-c7baf6e043cf%40rivosinc.com/"
+     }
+    ]
+   }
   },
   "b03be74bad08": {
    "commit": {
@@ -2421,7 +4465,74 @@
     "Zicsr",
     "Zifencei"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "742627a175ec6635",
+    "summary": "The series, committed by Kito Cheng in v1, adds support for the Zicsr and Zifencei extensions to -march and adds version control for ISA standard extensions via a new -misa-spec option, with canonical ordering of extensions handled in its first patch [1, 2, 3, 11]. Jim Wilson pointed out that only fence.i is split off into Zifencei, with plain fence remaining in the base ISA [5]. He also observed that the assembler should receive -misa-spec when it supports the option, so the check needed inverting, which Kito Cheng acknowledged and corrected to ifndef [6, 9]. Wilson noted that the patch that skipped Zifencei handling for older binutils had a mistaken condition, and Cheng accepted that correction [6, 10]. Wilson approved the series with minor fixes and raised the idea of a separate ISA-spec attribute, which Cheng suggested could be discussed later on the psABI side rather than in this series [7, 8].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2020-11-13",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20201113072742.41983-2-kito.cheng%40sifive.com/"
+     },
+     {
+      "n": 2,
+      "date": "2020-11-13",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20201113072742.41983-3-kito.cheng%40sifive.com/"
+     },
+     {
+      "n": 3,
+      "date": "2020-11-13",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20201113072742.41983-4-kito.cheng%40sifive.com/"
+     },
+     {
+      "n": 5,
+      "date": "2020-11-17",
+      "from": "Jim Wilson",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAFyWVaYj1Cc39uF0sDhrV%3DMr83B6WryoaKZ%2BPMzxiOrjd7cdkA%40mail.gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2020-11-17",
+      "from": "Jim Wilson",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAFyWVaYe366gHYNQNY8_mOuA-j5xu%3DkBXO1xa3j1v2%2BbeMv%3Dow%40mail.gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2020-11-17",
+      "from": "Jim Wilson",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAFyWVaZtPFyGvZodgXgFxxXVhVoXpFVkvd2D5p_KNbh1uyzhiA%40mail.gmail.com/"
+     },
+     {
+      "n": 8,
+      "date": "2020-11-18",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZADeMVdn2yFjscRSoGRYOmzxX_R%2BT%3DzDK07EnnN1bEhaw%40mail.gmail.com/"
+     },
+     {
+      "n": 9,
+      "date": "2020-11-18",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZDpb2-q0mzq9SPrZrwjUt3CfjbsE81%3D6e9iQncJiNUQLw%40mail.gmail.com/"
+     },
+     {
+      "n": 10,
+      "date": "2020-11-18",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZAoPQrsSY5gceCz5q6npy5JW6MqzGYo%2BsMs%3DMWSD9eWaw%40mail.gmail.com/"
+     },
+     {
+      "n": 11,
+      "date": "2020-11-18",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CALLt3Tgym2s3p949_zzio6FG%2B6ycGaPt1CWLP-oUGMBhHmZ7Ag%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "bd159a7660bf": {
    "commit": {
@@ -2473,7 +4584,56 @@
     "Zfh",
     "Zfhmin"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "bfbc4c6b2c8332d7",
+    "summary": "This series adds IEEE half-precision support to the RISC-V GCC backend: a `_Float16` type with soft-float handling and C++ name mangling, plus the Zfh and Zfhmin extensions with their conversion, load, store and move instructions [4, 5]. Joseph Myers asked whether the mangling for `_Float16` should be `Dh` or `DF16_` as used on x86, since the C++ ABI lists both without saying which applies, and suggested the RISC-V psABI document the choice [2]. The series author said `DF16_` was intended, explaining the code had come from a downstream port that used `__fp16` and that `_Float16` had since been adopted as the RISC-V official half-precision type [3]. Version 2 describes `_Float16` as the primary half-precision type that is already part of the psABI [4]. In version 2, Maciej Rozycki asked whether downgrading the FMV.X.W and FMV.W.X instructions to their older FMV.S.W and FMV.W.S forms was intentional or an oversight, and the author replied that it was not intentional and would be fixed in a later patch [7, 8]. Version 2 of the Zfh/Zfhmin patch received an approval with no further comments [6].",
+    "sources": [
+     {
+      "n": 2,
+      "date": "2022-07-26",
+      "from": "Joseph Myers",
+      "url": "https://inbox.sourceware.org/gcc-patches/alpine.DEB.2.22.394.2207262138470.480542%40digraph.polyomino.org.uk/"
+     },
+     {
+      "n": 3,
+      "date": "2022-07-27",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CALLt3ThU1oos0rCVUYnAyEVJ4JqCCoa%3DOadTyBr%2BBJe7HjfCjQ%40mail.gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2022-08-10",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20220810154456.101086-1-kito.cheng%40sifive.com/"
+     },
+     {
+      "n": 5,
+      "date": "2022-08-10",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20220810154456.101086-2-kito.cheng%40sifive.com/"
+     },
+     {
+      "n": 6,
+      "date": "2022-08-10",
+      "from": "=?GB2312?B?1tO+09Xc?=",
+      "url": "https://inbox.sourceware.org/gcc-patches/202208110719390106490%40rivai.ai%2B02FE4706D2B5AF05/"
+     },
+     {
+      "n": 7,
+      "date": "2022-12-05",
+      "from": "Maciej W. Rozycki",
+      "url": "https://inbox.sourceware.org/gcc-patches/alpine.DEB.2.20.2212051305120.7841%40tpp.orcam.me.uk/"
+     },
+     {
+      "n": 8,
+      "date": "2022-12-07",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZA-uo03%2Bfk%2BJfX%3DVH_4x2sVcopOt__MysWf7dnR5EVJ_g%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "c2d04dd659c4": {
    "commit": {
@@ -2534,7 +4694,86 @@
    "adds": [
     "Zihintpause"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "b441cb05ca7b0160",
+    "summary": "The series makes `__builtin_riscv_pause` available whether or not Zihintpause is enabled, emitting `pause` when the extension is on and a `.insn` encoding otherwise [1, 16]. Reviewers initially favoured exposing the intrinsic only with the right extensions, and the author offered a Zihintpause-only alternative in case that was chosen [2, 3, 5]. A later meeting concluded the intrinsic should be available regardless of extension set, so the Zihintpause-only patch was dropped [13]. Jeff Law suggested always emitting the `.insn` form, or selecting between `pause` and `.insn` by TARGET_ZIHINTPAUSE, and the committed version follows the latter [13, 16]. Philipp Tomsich and Andrew Waterman both argued that a HINT is architecturally harmless on any implementation, which supported the always-available choice [9, 10]. Palmer Dabbelt agreed that the earlier no-op behaviour made the change acceptable as a bug fix [7]. The documentation fix was committed separately, and a reviewer's query about the term \"hart\" was answered by pointing to its standard RISC-V meaning [17, 18, 19].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2023-08-09",
+      "from": "Tsukasa OI",
+      "url": "https://inbox.sourceware.org/gcc-patches/cover.1691561509.git.research_trasio%40irq.a4lg.com/"
+     },
+     {
+      "n": 2,
+      "date": "2023-08-09",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/76a5e956-b615-000b-9071-96de4eaf0a90%40gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2023-08-09",
+      "from": "Tsukasa OI",
+      "url": "https://inbox.sourceware.org/gcc-patches/2de02da0-70c1-49be-96a6-aed284cfd7f8%40irq.a4lg.com/"
+     },
+     {
+      "n": 5,
+      "date": "2023-08-10",
+      "from": "Tsukasa OI",
+      "url": "https://inbox.sourceware.org/gcc-patches/cover.1691634361.git.research_trasio%40irq.a4lg.com/"
+     },
+     {
+      "n": 7,
+      "date": "2023-08-11",
+      "from": "Palmer Dabbelt",
+      "url": "https://inbox.sourceware.org/gcc-patches/mhng-9c075d3b-15ad-49a2-bb6a-ec117d1aeb67%40palmer-ri-x1c9/"
+     },
+     {
+      "n": 9,
+      "date": "2023-08-13",
+      "from": "Philipp Tomsich",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAAeLtUDEYEpJpJfb%3DTtBaw4k6Y2eFNvb73k8mSFgCRy-Re%2BqCg%40mail.gmail.com/"
+     },
+     {
+      "n": 10,
+      "date": "2023-08-13",
+      "from": "Andrew Waterman",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2B%2B6G0C%2BJE3xpjssj0rsc%2Bdn7h6D4_nJ6tnhBZu5-Sg4%2B3UGgA%40mail.gmail.com/"
+     },
+     {
+      "n": 13,
+      "date": "2023-08-16",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/2a295fee-f337-0985-c93d-9a5f1db68d86%40gmail.com/"
+     },
+     {
+      "n": 16,
+      "date": "2023-08-28",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/807672d3-8514-cd12-df62-b8e754d390c2%40gmail.com/"
+     },
+     {
+      "n": 17,
+      "date": "2023-08-28",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/8f31de67-69d2-d068-28b1-c5f1e3e04ce7%40gmail.com/"
+     },
+     {
+      "n": 18,
+      "date": "2023-08-28",
+      "from": "Hans-Peter Nilsson",
+      "url": "https://inbox.sourceware.org/gcc-patches/alpine.BSF.2.20.16.2308281905320.29732%40arjuna.pair.com/"
+     },
+     {
+      "n": 19,
+      "date": "2023-08-28",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/270bd610-c41f-2f67-34b3-384297a9fcb2%40gmail.com/"
+     }
+    ]
+   }
   },
   "c8f3fdd53871": {
    "commit": {
@@ -2579,7 +4818,80 @@
     "Zcmop",
     "Zimop"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "7cd2c223a5e29150",
+    "summary": "The series adds minimal GCC support for the Zimop extension, with two new test files and a new extension entry in the common RISC-V code and option mask [1]. Jeff Law thought the GCC bits were fine but wanted the matching binutils support installed first, and pointed to Lyut's earlier binutils work, which was marked DO NOT MERGE pending ratification [2]. Jiawei noted that Zimop had since been ratified and found ESWIN's binutils patch, and Jeff preferred that version over Lyut's because it had updated spec version numbers and handled implied extensions, approving the GCC patches once Xiao's binutils changes were pushed [3, 4]. Jiawei asked Nelson for help with push access to the binutils repository, and Nelson committed the Zimop and Zcmop binutils parts to trunk [5, 10]. Nick Clifton asked for the change to be added to the 2.43 branch for a point release, which Jeff did not object to and Nelson backported before Nick made the release [11, 12, 13, 14, 15].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2024-08-02",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20240802153220.3861120-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2024-08-05",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/87ce4e46-b59c-4c7f-9e56-4083a4b5bc02%40gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2024-08-05",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/a9ac4160-194f-49a8-af0b-e427581cb08e%40iscas.ac.cn/"
+     },
+     {
+      "n": 4,
+      "date": "2024-08-05",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/46045c42-1280-404b-9a26-fb7d852af35d%40gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2024-08-05",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/fce3503e-86d4-4ea5-8e65-e52bd6138a68%40iscas.ac.cn/"
+     },
+     {
+      "n": 10,
+      "date": "2024-08-06",
+      "from": "Nelson Chu",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAPpQWtBfg5Ywux3v%2BeUrPqxyqASsFa5K%3D9SjNi-MKFYnEDJcpA%40mail.gmail.com/"
+     },
+     {
+      "n": 11,
+      "date": "2024-08-06",
+      "from": "Nick Clifton",
+      "url": "https://inbox.sourceware.org/gcc-patches/00f4dc84-bab0-40bb-8d4f-eaf445500e1c%40redhat.com/"
+     },
+     {
+      "n": 12,
+      "date": "2024-08-06",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/7f04207c-8ac8-46c2-930a-09cf0cb6b8fb%40gmail.com/"
+     },
+     {
+      "n": 13,
+      "date": "2024-08-06",
+      "from": "Nelson Chu",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAPpQWtBOqZ15sEZD_2BOh7hs5sYBJiOyBD_psEkbuqhpPtMixQ%40mail.gmail.com/"
+     },
+     {
+      "n": 14,
+      "date": "2024-08-07",
+      "from": "Nick Clifton",
+      "url": "https://inbox.sourceware.org/gcc-patches/26f1451a-f68b-4d27-b74e-b7babb235416%40redhat.com/"
+     },
+     {
+      "n": 15,
+      "date": "2024-08-07",
+      "from": "Nelson Chu",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAPpQWtBbK_kQUHxThQV9PLGhY-_pdZ7QVzGxT6x62rg3XHVkpg%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "d4129d831355": {
    "commit": {
@@ -2624,7 +4936,26 @@
     "Smcsrind",
     "Sscsrind"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "5726f56d50fb4a6d",
+    "summary": "The series adds GCC support for the privileged extensions Sm/scsrind and Sscsrind, alongside several others, by registering them in the RISC-V extension tables, documenting them, and adding architecture tests, with the CSR definitions handled in the Binutils part so that the compiler and users can recognise the extensions [1]. The series, of which this patch is the first, was posted as v1 and pushed to trunk [2].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-06-05",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250605061951.628775-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2025-06-05",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/668631cb-c4c5-4246-9ceb-4ad46c402abc%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "d42f7244289a": {
    "commit": {
@@ -2676,7 +5007,38 @@
     "Zclsd",
     "Zilsd"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "1c196a7e33e2a8fc",
+    "summary": "The series adds GCC support for the Zilsd and Zclsd extensions so that the compiler recognises them at compile time, and it was posted by Dongyan Chen as v1 on 2024-12-16 and v2 on 2025-03-17 [1, 4]. Kito Cheng said the file for the extension bitmask should only be touched once the extension is added to linux hwprobe and/or riscv-c-api [2]. Yangyu Chen pointed to the riscv-c-api repository as the place to submit Zilsd and Zclsd for the C-API extension bitmask definitions [3]. In v2, the author removed the addition of the Zilsd extension from riscv-ext-bitmask.def and fixed a Zilsd and Zclsd dependency bug in riscv-common.cc [4].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2024-12-16",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20241216145639.3334807-1-chendongyan%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2024-12-16",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZBmW9K9tajq6Okh%3DgqDhdvj-gEwEUEzCoz5CUXDVv_Ntw%40mail.gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2024-12-16",
+      "from": "Yangyu Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/tencent_0B621C43221B87F8E004A5B42B1CB370D709%40qq.com/"
+     },
+     {
+      "n": 4,
+      "date": "2025-03-17",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250317142318.1359229-1-chendongyan%40isrc.iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "dc76aa0e4d53": {
    "commit": {
@@ -2748,7 +5110,128 @@
    "adds": [
     "Zicfiss"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "8c05d764f67c94f8",
+    "summary": "The Zicfiss series, posted by Monk Chiang as four patches over versions v1 through v5, adds shadow-stack support to GCC's RISC-V backend, covering prologue, epilogue, non-local goto and unwinding handling, plus a Zicfilp landing-pad pass and a `-fcf-protection` option that enables them [1, 2, 4]. Reviewer Greg McGary argued that ELF attributes rather than `.note.gnu.property` should carry the feature bits, and the author replied that a pending psABI proposal favoured GNU properties [11, 12, 24]. Kito Cheng reviewed the series, approving v2 and v3 with minor comments, and approved v5 patch 1 [17, 18, 19, 29]. Jeff Law deferred review to Kito Cheng [5]. Kito Cheng asked that the testcases be adjusted for the `-fcf-protection` change, which the author applied in v2 [6, 10]. Mark Wielaard reported that the RISC-V bootstrap broke on an unused variable and a format error, and Robin Dapp pushed a fix for both [30, 33, 34]. After v5, Jin Ma raised that static functions get an lpad instruction at -O0 but not -O2, and the author replied that x86 behaves the same way [36, 37, 38].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2024-11-15",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20241115105310.37285-1-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 2,
+      "date": "2024-11-15",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20241115105310.37285-2-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 4,
+      "date": "2024-11-15",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20241115105310.37285-4-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 5,
+      "date": "2024-11-19",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/882d712f-3c44-456e-9e9a-b5723e6f6014%40gmail.com/"
+     },
+     {
+      "n": 6,
+      "date": "2024-11-25",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZAXm1JxuVCtMwOUE0wfB1awib%2BDCWUUxuAZhgPx7QJcNw%40mail.gmail.com/"
+     },
+     {
+      "n": 10,
+      "date": "2025-01-13",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250113075645.117224-4-monk.chiang%40sifive.com/"
+     },
+     {
+      "n": 11,
+      "date": "2025-01-14",
+      "from": "Greg McGary",
+      "url": "https://inbox.sourceware.org/gcc-patches/CACe4iF1rCpkKgXRSfNesixEA2yJGiUrd%2BVBROFn9ngG%2B1yh9fA%40mail.gmail.com/"
+     },
+     {
+      "n": 12,
+      "date": "2025-01-14",
+      "from": "Greg McGary",
+      "url": "https://inbox.sourceware.org/gcc-patches/CACe4iF1a0o-4_o2zMJh0iu3Efob0f%2B5rwExajU5cgds3j7%2B%3DOg%40mail.gmail.com/"
+     },
+     {
+      "n": 17,
+      "date": "2025-01-15",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZBzHy0jDwVahnhKy%3DhiHQ_JruEYwkkesi%3DdYx%2B1SiOj5A%40mail.gmail.com/"
+     },
+     {
+      "n": 18,
+      "date": "2025-01-15",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZDJeYRh%3DEUQko84wRk-e-53dHard9gaPLxcpAc7d8EsAQ%40mail.gmail.com/"
+     },
+     {
+      "n": 19,
+      "date": "2025-01-15",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZC_5AuKzRsrbM9p3M%3DwJEWzqzqUx_0xRo3KR2hwhxTUKQ%40mail.gmail.com/"
+     },
+     {
+      "n": 24,
+      "date": "2025-01-16",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAMpi97z5Rts%2BZ746BZvxWJuX3bDXVvmpSmQmBYtizoaO34DvqQ%40mail.gmail.com/"
+     },
+     {
+      "n": 29,
+      "date": "2025-01-16",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZAxYpzArrRQXR8HH%2BJjg6faLc159eWDQktamdwu9npNXQ%40mail.gmail.com/"
+     },
+     {
+      "n": 30,
+      "date": "2025-01-17",
+      "from": "Mark Wielaard",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250117143159.GD29102%40gnu.wildebeest.org/"
+     },
+     {
+      "n": 33,
+      "date": "2025-01-21",
+      "from": "Mark Wielaard",
+      "url": "https://inbox.sourceware.org/gcc-patches/334346a7de28cebd0c836078042da169e9ef8b8f.camel%40klomp.org/"
+     },
+     {
+      "n": 34,
+      "date": "2025-01-21",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/D77X65A48ZQU.2KXW2V5IGJ4EN%40gmail.com/"
+     },
+     {
+      "n": 36,
+      "date": "2025-03-12",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250312094354.334-1-jinma%40linux.alibaba.com/"
+     },
+     {
+      "n": 37,
+      "date": "2025-03-14",
+      "from": "Monk Chiang",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAMpi97wYtJn8kwiv1fGR0Hmbstkk9k5vD%3DmftTQOZSoB%3Dp0xdQ%40mail.gmail.com/"
+     },
+     {
+      "n": 38,
+      "date": "2025-03-14",
+      "from": "Jin Ma",
+      "url": "https://inbox.sourceware.org/gcc-patches/bc01265f-3861-4a24-9fe4-41efe95a3b02.jinma%40linux.alibaba.com/"
+     }
+    ]
+   }
   },
   "e09335728d3f": {
    "commit": {
@@ -2812,7 +5295,38 @@
     "Zhinx",
     "Zhinxmin"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "aac5227788f43a6a",
+    "summary": "The series adds minimal GCC support for the Zfinx, Zhinx and Zhinxmin extensions, letting floating-point operations use general-purpose registers, and it reuses the existing floating-point patterns while banning FPR use when a z*inx extension is the target [1]. In v4 the author rebased the patches onto upstream and added Zhinx and Zhinxmin support, modelled on Zfh and Zfhmin, while earlier versions had introduced Changelog entries, implied-extension updates in riscv-common.cc, and a move to the 20191213 ISA spec with Zfinx implying Zicsr [1]. Kito Cheng pointed out a problem in the register-class restriction in patch 3, which was corrected in his own fix to test for Zfh or Zhinx rather than Zfinx alone, and he then approved the rest [2]. Andreas Schwab reported that the Zhinx/Zhinxmin testcases in patch 4 fail under -flto because a symbol is found twice [4]. Kito Cheng reported that he had verified the series with QEMU and committed it to master [3].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2022-10-20",
+      "from": "jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20221020093235.5071-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2022-10-27",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZDYeKu%3D9OojZyYtYhijmJ1dMie4CY77p8g8oRdWLM-Kmg%40mail.gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2022-10-27",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZCNhUsGF7-BgCYnnbo%3DZqqLZE3wDF8ZEpBqv8L_v8ondw%40mail.gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2022-10-30",
+      "from": "Andreas Schwab",
+      "url": "https://inbox.sourceware.org/gcc-patches/87tu3lh9hy.fsf%40igel.home/"
+     }
+    ]
+   }
   },
   "e4f4b2dc08b6": {
    "commit": {
@@ -2870,7 +5384,44 @@
    "adds": [
     "Svvptc"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "fcf14ea5373dbd1f",
+    "summary": "The Svvptc series adds minimal GCC support for the svvptc extension, so that the compiler recognizes it at compile time, touching the common extension table, the bitmask definitions, riscv.opt, and a new arch test [1, 2, 4]. In v2 the author added a reference to the svvptc specification in the cover note [2]. Kito Cheng asked for the extension to be named with x_riscv_sv_subext instead of x_riscv_ptc_subext, for a blank line to be dropped, and for a line to be removed, with the mask to use riscv_sv_subext [3]. Version 3 reflects these requests, reducing the changes to two lines in riscv-common.cc, one in the bitmask file and two in riscv.opt [4]. Kito Cheng approved v3 and said he would commit it to trunk once local testing passed [5].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2024-11-21",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20241121104057.238191-1-chendongyan%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2024-11-21",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20241121121052.244842-1-chendongyan%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 3,
+      "date": "2024-11-21",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CALLt3TjOVDx_w-zedX6uQ4c2KGYoPG7x8J_q0FtbKAG%3DEq9SeQ%40mail.gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2024-11-22",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20241122051346.11171-1-chendongyan%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 5,
+      "date": "2024-11-22",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZD9gPLtH%3DQW7q%3D_Fx-VaXwb5A1YsnnZGY5C0wSWft5gqA%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "e7da31ba2030": {
    "commit": {
@@ -2931,7 +5482,26 @@
     "Zvl65536b",
     "Zvl8192b"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "c44163f17a1a53eb",
+    "summary": "The series adds basic `-march` option support and a feature test macro for the RISC-V vector extensions, and extends the arch string syntax for them, on the view that the ISA manual change should be made first but that waiting on it would block all vector work [1]. Version 1, posted 2021-12-03, was the only version and was committed on 2022-01-07 with a minor changelog fix [1, 2].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2021-12-03",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20211203155054.52834-1-kito.cheng%40sifive.com/"
+     },
+     {
+      "n": 2,
+      "date": "2022-01-06",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZASnTnQOm0TJD5ObLTuYfKKKiyJbd-B70hBn_2ZtrsAqQ%40mail.gmail.com/"
+     }
+    ]
+   }
   },
   "f8251b4fce20": {
    "commit": {
@@ -2975,7 +5545,32 @@
    "adds": [
     "Shlcofideleg"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "6dc4968f1e87d6df",
+    "summary": "The Shlcofideleg series adds support for the RISC-V Shlcofideleg extension, which allows LCOFI (count-overflow) interrupts to be delegated to VS-mode, and it was posted as a single version, v1, by its author Jiawei [1]. Reviewer Jeff Law approved it, asking that the test name be adjusted and that a misspelled macro name (\"UPPERCAE_NAME\") be corrected, and he pre-approved fixing any other instances of that typo without waiting for an ACK [2]. The author committed the patch with the test update and the typo fix applied [3].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-05-27",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250527073234.843408-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2025-06-02",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/cd10e5a4-ace0-4bb4-957b-cb92f6852dc7%40gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2025-06-04",
+      "from": "jiawei@iscas.ac.cn",
+      "url": "https://inbox.sourceware.org/gcc-patches/277059d1.27d58.19739abbe93.Coremail.jiawei%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "f955831312bb": {
    "commit": {
@@ -4680,12 +7275,28 @@
    "firstPatch": "2026-11-22",
    "lastPosted": "2026-11-22",
    "review": {
-    "replies": 0,
-    "people": 0
+    "replies": 1,
+    "people": 1
    },
    "earlier": [],
-   "merged": null,
-   "ai": null
+   "merged": {
+    "commit": "b52c23b919a0",
+    "applied": "2026-12-11"
+   },
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "4000b65f81012383",
+    "summary": "The series registers version 1.0 of the RISC-V external debug extension Sdext, along with its Zicsr dependency, by adding it to the GCC RISC-V extension definitions, the regenerated option file, the extension documentation and a new architecture test [1].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-11-22",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20261122033557.153193-1-jiawei%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "Smcdeleg": {
    "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
@@ -4712,7 +7323,86 @@
     "commit": "320b40cca27e",
     "applied": "2026-07-19"
    },
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "1174062faae20417",
+    "summary": "The series adds minimal GCC support for nine RISC-V extensions (Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b), covering arch recognition entries and tests, with the Smsdid patch suspended [1, 12]. Jeff Law approved the Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Ssctr, Ssqosid and Svrsw60t59b patches for the trunk, noting that filling in the DESC and URL entries was optional [2, 3, 4, 5, 6, 8, 9, 10]. He held the Smsdid patch because he did not think that extension had reached the frozen state yet [7]. The series author replied that Smmtt had entered the freeze phase but was not officially frozen, and said the Smsdid patch would be suspended [12]. The author also said a new patch would update the URL entries for the currently defined extensions [11].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-07-17",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/452fcc4c-5c32-4015-b0e0-c7077be76e38%40oss.qualcomm.com/"
+     },
+     {
+      "n": 3,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/177b4e5f-63ff-462c-9c6e-dfe1965a581e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 4,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/27cdc45f-5f34-4ef3-a6eb-0bfb2486906e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 5,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/cc09f721-42b7-4282-a850-755f732e07d1%40oss.qualcomm.com/"
+     },
+     {
+      "n": 6,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/6bc1ae3c-d057-4c73-b86a-66b84172add7%40oss.qualcomm.com/"
+     },
+     {
+      "n": 7,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a6f1dc6f-b95d-4b6f-b277-d971f099c395%40oss.qualcomm.com/"
+     },
+     {
+      "n": 8,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/90ce1f1a-6fb9-4ad0-80e1-c3f88dcd2374%40oss.qualcomm.com/"
+     },
+     {
+      "n": 9,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a08cf499-b8ed-4ed2-bf54-a53825bc44cb%40oss.qualcomm.com/"
+     },
+     {
+      "n": 10,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/c901f6a6-2dc2-476a-8549-fbb119a97a0d%40oss.qualcomm.com/"
+     },
+     {
+      "n": 11,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/b6a68e91-c43e-45b6-9769-1c4630fbb633%40iscas.ac.cn/"
+     },
+     {
+      "n": 12,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/5a288a16-adba-47aa-a3dd-a7835961d3c5%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "Smctr": {
    "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
@@ -4739,6 +7429,112 @@
     "commit": "22fe3a35d341",
     "applied": "2026-07-19"
    },
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "7aa98c836a1495f6",
+    "summary": "The series adds minimal GCC support for nine RISC-V extensions (Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b) through recognition entries in the extension table and documentation, with tests for each [1]. Jeff Law approved eight of the nine patches for trunk, noting that filling in the DESC and URL fields was optional and did not need another review [2, 3, 4, 5, 6, 8, 9, 10]. He held back the Smsdid patch because he did not believe that extension had reached the frozen state yet [7]. The series author accepted that point, explaining that Smmtt had entered the freeze phase but not been officially frozen, and suspended the Smsdid patch [12]. The author also said he would add the URLs for the extensions in a separate patch [11].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-07-17",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/452fcc4c-5c32-4015-b0e0-c7077be76e38%40oss.qualcomm.com/"
+     },
+     {
+      "n": 3,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/177b4e5f-63ff-462c-9c6e-dfe1965a581e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 4,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/27cdc45f-5f34-4ef3-a6eb-0bfb2486906e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 5,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/cc09f721-42b7-4282-a850-755f732e07d1%40oss.qualcomm.com/"
+     },
+     {
+      "n": 6,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/6bc1ae3c-d057-4c73-b86a-66b84172add7%40oss.qualcomm.com/"
+     },
+     {
+      "n": 7,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a6f1dc6f-b95d-4b6f-b277-d971f099c395%40oss.qualcomm.com/"
+     },
+     {
+      "n": 8,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/90ce1f1a-6fb9-4ad0-80e1-c3f88dcd2374%40oss.qualcomm.com/"
+     },
+     {
+      "n": 9,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a08cf499-b8ed-4ed2-bf54-a53825bc44cb%40oss.qualcomm.com/"
+     },
+     {
+      "n": 10,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/c901f6a6-2dc2-476a-8549-fbb119a97a0d%40oss.qualcomm.com/"
+     },
+     {
+      "n": 11,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/b6a68e91-c43e-45b6-9769-1c4630fbb633%40iscas.ac.cn/"
+     },
+     {
+      "n": 12,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/5a288a16-adba-47aa-a3dd-a7835961d3c5%40iscas.ac.cn/"
+     }
+    ]
+   }
+  },
+  "Smpmpdeleg": {
+   "title": "RISC-V: Add SPMP extension support",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-11-22",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261122033744.173193-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-11-22",
+   "lastPosted": "2026-11-22",
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "merged": {
+    "commit": "bc9097a6ed8f",
+    "applied": "2026-12-11"
+   },
    "ai": null
   },
   "Smpmpmt": {
@@ -4758,12 +7554,28 @@
    "firstPatch": "2026-11-22",
    "lastPosted": "2026-11-22",
    "review": {
-    "replies": 0,
-    "people": 0
+    "replies": 1,
+    "people": 1
    },
    "earlier": [],
-   "merged": null,
-   "ai": null
+   "merged": {
+    "commit": "c97a217a0501",
+    "applied": "2026-12-11"
+   },
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "4048c108c96e781e",
+    "summary": "The series adds support for the Smpmpmt extension, registering version 1.0 of the PMP-based memory types extension in GCC's RISC-V extension definitions, with matching option and documentation updates and a new architecture test [1].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-11-22",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20261122033711.172998-1-jiawei%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "Ssccfg": {
    "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
@@ -4790,7 +7602,86 @@
     "commit": "d69c9828a50c",
     "applied": "2026-07-19"
    },
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "cbe6ccfe479176b7",
+    "summary": "This series (v1, by Jiawei) adds minimal GCC support for nine RISC-V extensions: Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b, with CSR definitions for some of them left to the Binutils part [1]. Reviewer Jeffrey Law approved eight of the nine patches for trunk, noting that filling in the DESC and URL entries was optional and needed no further review [2, 3, 4, 5, 6, 8, 9, 10]. The Smsdid patch was held back because Law did not think that extension had reached the frozen state yet [7]. The series author replied that he had confused Smmtt's status with Smsdid's, that Smmtt is frozen but not officially so, and that he would suspend the Smsdid patch [12]. He also said he would send a separate patch updating the URL entries for the currently defined extensions [11].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-07-17",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/452fcc4c-5c32-4015-b0e0-c7077be76e38%40oss.qualcomm.com/"
+     },
+     {
+      "n": 3,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/177b4e5f-63ff-462c-9c6e-dfe1965a581e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 4,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/27cdc45f-5f34-4ef3-a6eb-0bfb2486906e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 5,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/cc09f721-42b7-4282-a850-755f732e07d1%40oss.qualcomm.com/"
+     },
+     {
+      "n": 6,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/6bc1ae3c-d057-4c73-b86a-66b84172add7%40oss.qualcomm.com/"
+     },
+     {
+      "n": 7,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a6f1dc6f-b95d-4b6f-b277-d971f099c395%40oss.qualcomm.com/"
+     },
+     {
+      "n": 8,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/90ce1f1a-6fb9-4ad0-80e1-c3f88dcd2374%40oss.qualcomm.com/"
+     },
+     {
+      "n": 9,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a08cf499-b8ed-4ed2-bf54-a53825bc44cb%40oss.qualcomm.com/"
+     },
+     {
+      "n": 10,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/c901f6a6-2dc2-476a-8549-fbb119a97a0d%40oss.qualcomm.com/"
+     },
+     {
+      "n": 11,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/b6a68e91-c43e-45b6-9769-1c4630fbb633%40iscas.ac.cn/"
+     },
+     {
+      "n": 12,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/5a288a16-adba-47aa-a3dd-a7835961d3c5%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "Ssctr": {
    "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
@@ -4817,7 +7708,153 @@
     "commit": "ebe3818ac8e4",
     "applied": "2026-07-19"
    },
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "25d76f930575afb1",
+    "summary": "The series adds minimal GCC support for nine RISC-V extensions (Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b), covering arch recognition entries and tests, with some privilege-extension CSR definitions handled in the Binutils part [1]. Jeff Law approved eight of the nine patches for the trunk, each with the same non-blocking suggestion to fill in the DESC and URL entries, which he said was optional [2, 3, 4, 5, 6, 8, 9, 10]. He held the Smsdid patch, saying he did not think that extension had reached the frozen state yet [7]. The series author replied that Smsdid had entered the freeze phase but was not officially frozen, and suspended that patch [12]. The author also said they would add the URL entries for the existing extensions in a separate patch [11].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-07-17",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/452fcc4c-5c32-4015-b0e0-c7077be76e38%40oss.qualcomm.com/"
+     },
+     {
+      "n": 3,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/177b4e5f-63ff-462c-9c6e-dfe1965a581e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 4,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/27cdc45f-5f34-4ef3-a6eb-0bfb2486906e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 5,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/cc09f721-42b7-4282-a850-755f732e07d1%40oss.qualcomm.com/"
+     },
+     {
+      "n": 6,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/6bc1ae3c-d057-4c73-b86a-66b84172add7%40oss.qualcomm.com/"
+     },
+     {
+      "n": 7,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a6f1dc6f-b95d-4b6f-b277-d971f099c395%40oss.qualcomm.com/"
+     },
+     {
+      "n": 8,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/90ce1f1a-6fb9-4ad0-80e1-c3f88dcd2374%40oss.qualcomm.com/"
+     },
+     {
+      "n": 9,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a08cf499-b8ed-4ed2-bf54-a53825bc44cb%40oss.qualcomm.com/"
+     },
+     {
+      "n": 10,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/c901f6a6-2dc2-476a-8549-fbb119a97a0d%40oss.qualcomm.com/"
+     },
+     {
+      "n": 11,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/b6a68e91-c43e-45b6-9769-1c4630fbb633%40iscas.ac.cn/"
+     },
+     {
+      "n": 12,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/5a288a16-adba-47aa-a3dd-a7835961d3c5%40iscas.ac.cn/"
+     }
+    ]
+   }
+  },
+  "Sspmp": {
+   "title": "RISC-V: Add SPMP extension support",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-11-22",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261122033744.173193-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-11-22",
+   "lastPosted": "2026-11-22",
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "merged": {
+    "commit": "bc9097a6ed8f",
+    "applied": "2026-12-11"
+   },
    "ai": null
+  },
+  "Sspmpen": {
+   "title": "RISC-V: Add SPMP extension support",
+   "authors": [
+    "Jiawei"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-11-22",
+     "author": "Jiawei",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261122033744.173193-1-jiawei@iscas.ac.cn/"
+    }
+   ],
+   "firstPatch": "2026-11-22",
+   "lastPosted": "2026-11-22",
+   "review": {
+    "replies": 1,
+    "people": 1
+   },
+   "earlier": [],
+   "merged": {
+    "commit": "bc9097a6ed8f",
+    "applied": "2026-12-11"
+   },
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "230b1c6624b9961c",
+    "summary": "This series adds support for the Sspmp, Sspmpen and Smpmpdeleg RISC-V extensions, which provide supervisor-mode physical memory protection, registering version 1.0 of each in the GCC RISC-V extension definitions with their documentation and tests [1]. It records the dependencies that Sspmp requires Sscsrind, Sspmpen requires Sspmp, and Smpmpdeleg requires Smcsrind and Sspmp [1]. The series was posted as a single v1 and has no recorded review discussion [1].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-11-22",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20261122033744.173193-1-jiawei%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "Ssqosid": {
    "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
@@ -4844,7 +7881,86 @@
     "commit": "be7a231d52b9",
     "applied": "2026-07-19"
    },
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "487cf4cea3267780",
+    "summary": "The series adds minimal GCC support for nine RISC-V extensions (Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b), covering arch recognition entries and their tests, with the Binutils CSR definitions handled separately [1]. Jeff Law approved eight of the nine patches for trunk, with or without DESC/URL fields filled in, which were optional [2, 3, 4, 5, 6, 8, 9, 10]. He held back the Smsdid patch because he did not think that extension had reached the frozen state yet [7]. The series author said he had confused Smmtt's status with Smsdid's, that Smmtt is frozen but not officially frozen, and that he would suspend that patch [12]. He also said he would add URL entries for the currently defined extensions in a separate patch [11].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-07-17",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/452fcc4c-5c32-4015-b0e0-c7077be76e38%40oss.qualcomm.com/"
+     },
+     {
+      "n": 3,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/177b4e5f-63ff-462c-9c6e-dfe1965a581e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 4,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/27cdc45f-5f34-4ef3-a6eb-0bfb2486906e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 5,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/cc09f721-42b7-4282-a850-755f732e07d1%40oss.qualcomm.com/"
+     },
+     {
+      "n": 6,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/6bc1ae3c-d057-4c73-b86a-66b84172add7%40oss.qualcomm.com/"
+     },
+     {
+      "n": 7,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a6f1dc6f-b95d-4b6f-b277-d971f099c395%40oss.qualcomm.com/"
+     },
+     {
+      "n": 8,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/90ce1f1a-6fb9-4ad0-80e1-c3f88dcd2374%40oss.qualcomm.com/"
+     },
+     {
+      "n": 9,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a08cf499-b8ed-4ed2-bf54-a53825bc44cb%40oss.qualcomm.com/"
+     },
+     {
+      "n": 10,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/c901f6a6-2dc2-476a-8549-fbb119a97a0d%40oss.qualcomm.com/"
+     },
+     {
+      "n": 11,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/b6a68e91-c43e-45b6-9769-1c4630fbb633%40iscas.ac.cn/"
+     },
+     {
+      "n": 12,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/5a288a16-adba-47aa-a3dd-a7835961d3c5%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "Svrsw60t59b": {
    "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
@@ -4880,7 +7996,86 @@
     "commit": "741dd3fa641a",
     "applied": "2026-07-19"
    },
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "67fd3dd84a6d97cf",
+    "summary": "The series adds minimal GCC support for nine RISC-V extensions (Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b), covering arch recognition entries and tests, with some privilege CSR definitions handled in the Binutils part [1]. Jeffrey Law approved eight of the nine patches, noting that adding DESC and URL entries was optional and did not need another review [2, 3, 4, 5, 6, 8, 9, 10]. He held back the Smsdid patch because he did not believe that extension had reached the frozen state yet [7]. The author said the URL entries would be updated in a separate patch [11], and that Smsdid was suspended because the extension it depends on, Smmtt, is in the freeze phase but not officially frozen [12].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-07-17",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/452fcc4c-5c32-4015-b0e0-c7077be76e38%40oss.qualcomm.com/"
+     },
+     {
+      "n": 3,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/177b4e5f-63ff-462c-9c6e-dfe1965a581e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 4,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/27cdc45f-5f34-4ef3-a6eb-0bfb2486906e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 5,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/cc09f721-42b7-4282-a850-755f732e07d1%40oss.qualcomm.com/"
+     },
+     {
+      "n": 6,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/6bc1ae3c-d057-4c73-b86a-66b84172add7%40oss.qualcomm.com/"
+     },
+     {
+      "n": 7,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a6f1dc6f-b95d-4b6f-b277-d971f099c395%40oss.qualcomm.com/"
+     },
+     {
+      "n": 8,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/90ce1f1a-6fb9-4ad0-80e1-c3f88dcd2374%40oss.qualcomm.com/"
+     },
+     {
+      "n": 9,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a08cf499-b8ed-4ed2-bf54-a53825bc44cb%40oss.qualcomm.com/"
+     },
+     {
+      "n": 10,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/c901f6a6-2dc2-476a-8549-fbb119a97a0d%40oss.qualcomm.com/"
+     },
+     {
+      "n": 11,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/b6a68e91-c43e-45b6-9769-1c4630fbb633%40iscas.ac.cn/"
+     },
+     {
+      "n": 12,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/5a288a16-adba-47aa-a3dd-a7835961d3c5%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "Zalasr": {
    "title": "RISC-V: Add support for Zalasr extension",
@@ -4922,12 +8117,74 @@
     "commit": "d58044c97ef8",
     "applied": "2026-04-28"
    },
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "3d4a5e2f4d7bccba",
+    "summary": "The series adds minimal support for the Zalasr load-acquire/store-release extension to GCC's RISC-V backend, covering extension recognition, RVWMO and Ztso sync mappings, and a large set of new and updated tests [1, 5]. Andrea Parri questioned whether the Ztso mappings for acquire loads and release stores should carry the .aq and .rl annotations, noting that the PSABI Table 2 appears to omit them [2]. Edwin Lu's v2 removed the .aq annotation on load-acquire and the .rl annotation on store-release under Ztso to address this [3, 1]. Parri then gave a Reviewed-by on v2 [4]. Jiawei reposted the work in January 2026 as a rebased version of Lu's patch, with extension definitions added to riscv-ext.def, riscv-ext.opt and riscv-ext.texi [5]. Jeffrey Law deferred it to the next development cycle [6], and after Jiawei acknowledged the deferral [7] Law later pushed it to trunk [8, 10].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-04-04",
+      "from": "Edwin Lu",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250404183611.1656361-1-ewlu%40rivosinc.com/"
+     },
+     {
+      "n": 2,
+      "date": "2025-04-04",
+      "from": "Andrea Parri",
+      "url": "https://inbox.sourceware.org/gcc-patches/Z_BIik1AcodGfJCB%40andrea/"
+     },
+     {
+      "n": 3,
+      "date": "2025-04-10",
+      "from": "Edwin Lu",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250410214940.2712673-1-ewlu%40rivosinc.com/"
+     },
+     {
+      "n": 4,
+      "date": "2025-04-11",
+      "from": "Andrea Parri",
+      "url": "https://inbox.sourceware.org/gcc-patches/Z_k_-qKGH5zdmHC0%40andrea/"
+     },
+     {
+      "n": 5,
+      "date": "2026-01-28",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260128075607.343141-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 6,
+      "date": "2026-01-28",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/b3231c6b-9460-4d30-bfcd-0cff0df04366%40gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2026-01-28",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/7bde300a-2037-47bb-b8df-e355bdfbf1c7%40iscas.ac.cn/"
+     },
+     {
+      "n": 8,
+      "date": "2026-04-23",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/aeaee2a1-a2e7-4ad1-93a6-7956bf4fa1c3%40qti.qualcomm.com/"
+     },
+     {
+      "n": 10,
+      "date": "2026-04-28",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/7cc8c81a-c68c-40f5-b819-a7f884e8a71c%40oss.qualcomm.com/"
+     }
+    ]
+   }
   },
   "Zibi": {
    "title": "RISC-V: Add Zibi extension support",
    "authors": [
-    "Jiawei"
+    "Jiawei",
+    "Kito Cheng"
    ],
    "versions": [
     {
@@ -4936,17 +8193,95 @@
      "author": "Jiawei",
      "resends": 0,
      "href": "https://inbox.sourceware.org/gcc-patches/20260604111649.7406-1-jiawei@iscas.ac.cn/"
+    },
+    {
+     "version": "v1",
+     "date": "2026-12-16",
+     "author": "Kito Cheng",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261216070308.3717957-1-kito.cheng@sifive.com/"
+    },
+    {
+     "version": "v2",
+     "date": "2026-12-17",
+     "author": "Kito Cheng",
+     "resends": 0,
+     "href": "https://inbox.sourceware.org/gcc-patches/20261217092940.2696768-1-kito.cheng@sifive.com/"
     }
    ],
    "firstPatch": "2026-06-04",
-   "lastPosted": "2026-06-04",
+   "lastPosted": "2026-12-17",
    "review": {
-    "replies": 2,
+    "replies": 3,
     "people": 1
    },
    "earlier": [],
-   "merged": null,
-   "ai": null
+   "merged": {
+    "commit": "9ad5271bae6d",
+    "applied": "2026-12-18"
+   },
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "bc0777013fb163b5",
+    "summary": "The Zibi series adds GCC support for the ratified Zibi extension, which provides BEQI and BNEI instructions that compare a register with -1 or 1..31 and branch [6, 8]. Jiawei first posted an RFC in June 2026, then stopped pursuing it after finding an existing downstream implementation, and Kito Cheng said he would take in its riscv_emit_int_compare change and credit Jiawei as coauthor [3, 4, 5]. Kito Cheng's v1 in December split the branch pattern into separate EQ/NE and relational patterns, with the Zibi alternative on the EQ/NE one [6]. A Sashiko review found an internal compiler error when Zibi and XCVBI were both enabled, and v2 fixed it [7, 8]. Jeff Law said the series was clean but should wait until after stage 1 had closed, and later accepted it for GCC 17 once Jiawei's June submission was confirmed [9, 11, 12].",
+    "sources": [
+     {
+      "n": 3,
+      "date": "2026-06-04",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/f1d98fda-e244-4060-a054-364f56cafa0c%40iscas.ac.cn/"
+     },
+     {
+      "n": 4,
+      "date": "2026-06-04",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZAAU9aHkordMgV8C5_WS6QR%3DdQkhBD0nrtxCg-AUbviJg%40mail.gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2026-06-04",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/a5af5764-728c-453f-aa92-f8438540b84f%40iscas.ac.cn/"
+     },
+     {
+      "n": 6,
+      "date": "2026-12-16",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20261216070308.3717957-1-kito.cheng%40sifive.com/"
+     },
+     {
+      "n": 7,
+      "date": "2026-12-16",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CA%2ByXCZDCMx-XjAvM_MqoyvmQVdEdrucm-AsJf8ww3uodRk7pkw%40mail.gmail.com/"
+     },
+     {
+      "n": 8,
+      "date": "2026-12-17",
+      "from": "Kito Cheng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20261217092940.2696768-1-kito.cheng%40sifive.com/"
+     },
+     {
+      "n": 9,
+      "date": "2026-12-17",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/2cbb284a-ad13-424b-bdd9-315f6f1b00dc%40oss.qualcomm.com/"
+     },
+     {
+      "n": 11,
+      "date": "2026-12-17",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/18857c54-7ab2-4e2d-9cf3-75de6705009e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 12,
+      "date": "2026-12-17",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/ddf88c24-8bf1-4d15-afe1-d7257557ce59%40oss.qualcomm.com/"
+     }
+    ]
+   }
   },
   "Ziccamoc": {
    "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
@@ -4973,7 +8308,86 @@
     "commit": "bab1ed6f96a9",
     "applied": "2026-07-19"
    },
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "e1965cc259fb686d",
+    "summary": "The series adds minimal GCC support for nine RISC-V extensions (Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b), covering arch recognition entries, the corresponding CSR definitions and version tests [1]. Jeff Law approved eight of the nine patches for the trunk, noting that filling in the DESC and URL fields was suggested but not required [2, 3, 4, 5, 6, 8, 9, 10]. He held back the Smsdid patch because he did not believe that extension had reached the frozen state yet [7]. The series author replied that he would update the URL for the currently defined extensions in a new patch [11], and withdrew the Smsdid patch, explaining that Smmtt was in the freeze phase but not officially frozen [12].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-07-17",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/452fcc4c-5c32-4015-b0e0-c7077be76e38%40oss.qualcomm.com/"
+     },
+     {
+      "n": 3,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/177b4e5f-63ff-462c-9c6e-dfe1965a581e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 4,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/27cdc45f-5f34-4ef3-a6eb-0bfb2486906e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 5,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/cc09f721-42b7-4282-a850-755f732e07d1%40oss.qualcomm.com/"
+     },
+     {
+      "n": 6,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/6bc1ae3c-d057-4c73-b86a-66b84172add7%40oss.qualcomm.com/"
+     },
+     {
+      "n": 7,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a6f1dc6f-b95d-4b6f-b277-d971f099c395%40oss.qualcomm.com/"
+     },
+     {
+      "n": 8,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/90ce1f1a-6fb9-4ad0-80e1-c3f88dcd2374%40oss.qualcomm.com/"
+     },
+     {
+      "n": 9,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a08cf499-b8ed-4ed2-bf54-a53825bc44cb%40oss.qualcomm.com/"
+     },
+     {
+      "n": 10,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/c901f6a6-2dc2-476a-8549-fbb119a97a0d%40oss.qualcomm.com/"
+     },
+     {
+      "n": 11,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/b6a68e91-c43e-45b6-9769-1c4630fbb633%40iscas.ac.cn/"
+     },
+     {
+      "n": 12,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/5a288a16-adba-47aa-a3dd-a7835961d3c5%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "Ziccid": {
    "title": "RISC-V: Add minimal support for Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b extensions",
@@ -5000,7 +8414,86 @@
     "commit": "a3ee6072ca6d",
     "applied": "2026-07-19"
    },
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "75a9aeddbaff807e",
+    "summary": "This series adds minimal support for nine RISC-V extensions (Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Smsdid, Ssctr, Ssqosid and Svrsw60t59b) to GCC, mainly as arch recognition entries, with some privileged CSR definitions handled in the Binutils part [1]. Jeffrey Law approved the Ziccid, Ziccamoc, Ssccfg, Smcdeleg, Smctr, Ssctr, Ssqosid and Svrsw60t59b patches, each with the note that DESC and URL fields could be filled in but were not required [2, 3, 4, 5, 6, 8, 9, 10]. Law held the Smsdid patch because he did not believe that extension had reached the frozen state yet [7]. The series author said he would add URLs for the extensions in a separate patch [11], and then suspended the Smsdid patch after realizing that Smmtt, on which it depends, was in the freeze phase but not yet officially frozen [12].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-07-17",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260717151506.110501-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/452fcc4c-5c32-4015-b0e0-c7077be76e38%40oss.qualcomm.com/"
+     },
+     {
+      "n": 3,
+      "date": "2026-07-18",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/177b4e5f-63ff-462c-9c6e-dfe1965a581e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 4,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/27cdc45f-5f34-4ef3-a6eb-0bfb2486906e%40oss.qualcomm.com/"
+     },
+     {
+      "n": 5,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/cc09f721-42b7-4282-a850-755f732e07d1%40oss.qualcomm.com/"
+     },
+     {
+      "n": 6,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/6bc1ae3c-d057-4c73-b86a-66b84172add7%40oss.qualcomm.com/"
+     },
+     {
+      "n": 7,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a6f1dc6f-b95d-4b6f-b277-d971f099c395%40oss.qualcomm.com/"
+     },
+     {
+      "n": 8,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/90ce1f1a-6fb9-4ad0-80e1-c3f88dcd2374%40oss.qualcomm.com/"
+     },
+     {
+      "n": 9,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a08cf499-b8ed-4ed2-bf54-a53825bc44cb%40oss.qualcomm.com/"
+     },
+     {
+      "n": 10,
+      "date": "2026-07-19",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/c901f6a6-2dc2-476a-8549-fbb119a97a0d%40oss.qualcomm.com/"
+     },
+     {
+      "n": 11,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/b6a68e91-c43e-45b6-9769-1c4630fbb633%40iscas.ac.cn/"
+     },
+     {
+      "n": 12,
+      "date": "2026-07-19",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/5a288a16-adba-47aa-a3dd-a7835961d3c5%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "Zvabd": {
    "title": "RISC-V: Add experimental support for Zvabd extension",
@@ -5048,7 +8541,98 @@
     "commit": "26bb981f58ef",
     "applied": "2026-06-23"
    },
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "764226b343e50fa3",
+    "summary": "The Zvabd series adds experimental GCC support for the RISC-V Vector Absolute Difference extension, covering vabs, vabd/vabdu and the widening absolute-difference accumulate instructions, with auto-vectorization patterns and tests [1, 5, 17]. Jeff Law first held it back until the extension reached the frozen state, and asked for GCC coding-convention fixes and for a define_expand to become a define_insn_and_split, which the author accepted [2, 3, 4]. Robin Dapp asked for the patterns to be split and gated on TARGET_ZVABD, for the widening patterns to move into autovec-opt.md, and for redundant attributes to be dropped, and the author made these changes in v3 [6, 9, 10]. Robin Dapp also asked that the abd expander be dropped because there is no vabd instruction, and the v3 notes say the abd condition block was removed because PR119224 is resolved [8, 10]. The author kept abs as an expand because converting it to define_insn_and_split changed how combine handled the pr117722.c test [10, 12]. Bohan Lei pointed out that the instruction mnemonics had been renamed to vwaba{u}, and the v4 patch updates them to vwabda/vwabdau [13, 17]. Jeff Law and Robin Dapp agreed that the series could go in once binutils support landed, and v4 notes that binutils support has now landed [15, 16, 17].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-09-06",
+      "from": "Zhongyao Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250906150349.3622-1-chenzhongyao.hit%40gmail.com/"
+     },
+     {
+      "n": 2,
+      "date": "2025-09-06",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/d11a6d94-f7ae-4f62-8be3-40e6095d2e83%40gmail.com/"
+     },
+     {
+      "n": 3,
+      "date": "2025-09-06",
+      "from": "zhongyao",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAJ1nKGbbTUnBmVpUp4g4G4xvgcjQEHUefyYwdZC2X01E3NO%3D%3Dw%40mail.gmail.com/"
+     },
+     {
+      "n": 4,
+      "date": "2025-09-06",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/a48eb907-a115-4dd5-ab2c-8f2274dc0ce2%40gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2026-05-20",
+      "from": "Zhongyao Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260520060627.3231-1-chen.zhongyao%40zte.com.cn/"
+     },
+     {
+      "n": 6,
+      "date": "2026-05-20",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DING904IKI6J.XZYHS815IACW%40gmail.com/"
+     },
+     {
+      "n": 8,
+      "date": "2026-05-21",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DIOFJE1HIADZ.PGTT3W15O1T6%40gmail.com/"
+     },
+     {
+      "n": 9,
+      "date": "2026-05-21",
+      "from": "Zhongyao Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAJ1nKGZWHVR9XJFHgG8YJ08abu90B-GkYN8UcJkF5veTf8ukQQ%40mail.gmail.com/"
+     },
+     {
+      "n": 10,
+      "date": "2026-05-22",
+      "from": "Zhongyao Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260522034016.3201-1-chen.zhongyao%40zte.com.cn/"
+     },
+     {
+      "n": 12,
+      "date": "2026-05-23",
+      "from": "Zhongyao Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAJ1nKGZ3-Zm4sCExDmhaqj4M6chu5B5jV3O1DX9e2%3DvNFzBH5g%40mail.gmail.com/"
+     },
+     {
+      "n": 13,
+      "date": "2026-05-26",
+      "from": "Bohan Lei",
+      "url": "https://inbox.sourceware.org/gcc-patches/b56526fe1f6d5a232e4c16b07ee44eb3%40linux.alibaba.com/"
+     },
+     {
+      "n": 15,
+      "date": "2026-05-26",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DISP61JX2LB1.V6Z1ZF7MTQRK%40gmail.com/"
+     },
+     {
+      "n": 16,
+      "date": "2026-05-26",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/6a459533-20d2-40ac-a56f-33d24c3656ed%40oss.qualcomm.com/"
+     },
+     {
+      "n": 17,
+      "date": "2026-06-23",
+      "from": "Zhongyao Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260623105621.3232-1-chen.zhongyao%40zte.com.cn/"
+     }
+    ]
+   }
   },
   "Zvbdota": {
    "title": "RISC-V: Add Zvdota and Zvbdota dot-product extension support",
@@ -5096,7 +8680,122 @@
     "commit": "3eaabb026f6c",
     "applied": "2026-11-18"
    },
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "1728fe969112c7a3",
+    "summary": "The series adds GCC support for the RISC-V Zvdota and Zvbdota dot-product extension families, covering integer, BF16 and FP8 dot products and FP32 batched dot products, with intrinsics following the merged API definitions [12, 26]. Reviewers asked for the patterns to be guarded by their extension predicates and for the FP8 comment to be restored [3, 7], and for the widening overlap to be handled with earlyclobber constraints, which were kept after an earlier change was reversed [4, 8, 14, 18]. Robin Dapp asked for property-based iterator names, static altfmt handling through instruction types rather than operands, and a new type attribute checked in avlprop [5, 9, 10, 14]. Later reviews asked for scheduling-model reservations for the new types, reduction-style RTL, and an argument-count check before computing the ci index [22, 23, 28, 30]. Version 2 used static altfmt patterns, explicit extension guards, dependent constraints, and regression tests [12]; version 3 rebased and restricted ABI-name hashing to the FP8 types [21, 19]; version 4 added scheduling reservations, UNSPEC_REDUC wrapping, and constant-size ci checks [26, 27]. The series was merged to trunk [30].",
+    "sources": [
+     {
+      "n": 3,
+      "date": "2026-06-12",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/bd1e1e57-7f86-4082-9668-89442904d4c1%40oss.qualcomm.com/"
+     },
+     {
+      "n": 4,
+      "date": "2026-06-15",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DJ9V24Y9HEWB.2OHXVSZV93LT7%40gmail.com/"
+     },
+     {
+      "n": 5,
+      "date": "2026-06-15",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DJ9VER5FYB4P.32ZG34M23VJBS%40gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2026-06-16",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/e2c3141a-1250-4983-8234-cdb6dec1adfa%40iscas.ac.cn/"
+     },
+     {
+      "n": 8,
+      "date": "2026-06-16",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/a22adff0-7fe5-4cb3-a2e6-635cdafd626b%40iscas.ac.cn/"
+     },
+     {
+      "n": 9,
+      "date": "2026-06-16",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/825aecda-b743-4ee0-9cf5-31bdb7c2ad1f%40iscas.ac.cn/"
+     },
+     {
+      "n": 10,
+      "date": "2026-07-06",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DJRQ5BAC2KE7.2YW7BFLU715DH%40gmail.com/"
+     },
+     {
+      "n": 12,
+      "date": "2026-10-14",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20261014093604.829234-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 14,
+      "date": "2026-10-27",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DMFXMHQZV6BC.2A0VFVDDMDKJ%40gmail.com/"
+     },
+     {
+      "n": 18,
+      "date": "2026-10-28",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/9a5fe1a5-7f9e-4b33-8d66-fd3b3ad384f7%40iscas.ac.cn/"
+     },
+     {
+      "n": 19,
+      "date": "2026-10-28",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/d22bd37f-e5f4-4fb5-a0c5-6d65cd48f426%40iscas.ac.cn/"
+     },
+     {
+      "n": 21,
+      "date": "2026-10-28",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20261028101739.2481675-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 22,
+      "date": "2026-10-28",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DMGFZ8KEGSR9.YLKE7OPFSGHK%40gmail.com/"
+     },
+     {
+      "n": 23,
+      "date": "2026-10-28",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DMGFZBC3K0BT.LKNJKLE6IIHJ%40gmail.com/"
+     },
+     {
+      "n": 26,
+      "date": "2026-10-29",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20261029050959.64170-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 27,
+      "date": "2026-10-29",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/015128a5-f5b0-450a-846c-1dde0eaaf24b%40iscas.ac.cn/"
+     },
+     {
+      "n": 28,
+      "date": "2026-10-30",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DMIB2H73GLGL.L7E5K5GTTX4M%40gmail.com/"
+     },
+     {
+      "n": 30,
+      "date": "2026-11-18",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/10265d5c-9e6f-44c5-8357-5ced6535eb40%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "Zvdota": {
    "title": "RISC-V: Add Zvdota and Zvbdota dot-product extension support",
@@ -5144,7 +8843,98 @@
     "commit": "3eaabb026f6c",
     "applied": "2026-11-18"
    },
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "c17458525974e745",
+    "summary": "The series adds GCC support for the Zvdota and Zvbdota dot-product extensions, covering integer, BF16 and FP8 dot products and FP32 batched dot products, along with the RVV intrinsics for them [1, 12, 21, 26]. Reviewer Robin Dapp asked that the altfmt handling be static rather than tied to a specific operand, and suggested distinguishing signed and unsigned forms with separate insns [10]. Reviewers asked for earlyclobber constraints to keep destination and source register groups from overlapping, and the series author restored them in v2 after an earlier attempt to remove them [7, 14, 18]. Dapp asked for a new type attribute checked in avlprop rather than a longer list of attributes, and the v2 changes followed that [14, 18]. Dapp also asked that the new types be added to every scheduler model, which v4 did [22, 27]. Dapp questioned whether the batched dot-product patterns correctly modelled a mask turning off accumulator elements, and asked for them to be wrapped in an UNSPEC_REDUC form as existing reductions are [23, 27]. For the ci bounds check, Dapp objected to a v4 change that dropped the vlen argument, and the series author restored the check against the vector bits and checked argument counts before computing the index [28, 30]. Dapp's final review of v4 approved the series once the last patch was fixed [29].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-06-11",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260611075432.745062-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 7,
+      "date": "2026-06-16",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/e2c3141a-1250-4983-8234-cdb6dec1adfa%40iscas.ac.cn/"
+     },
+     {
+      "n": 10,
+      "date": "2026-07-06",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DJRQ5BAC2KE7.2YW7BFLU715DH%40gmail.com/"
+     },
+     {
+      "n": 12,
+      "date": "2026-10-14",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20261014093604.829234-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 14,
+      "date": "2026-10-27",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DMFXMHQZV6BC.2A0VFVDDMDKJ%40gmail.com/"
+     },
+     {
+      "n": 18,
+      "date": "2026-10-28",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/9a5fe1a5-7f9e-4b33-8d66-fd3b3ad384f7%40iscas.ac.cn/"
+     },
+     {
+      "n": 21,
+      "date": "2026-10-28",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20261028101739.2481675-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 22,
+      "date": "2026-10-28",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DMGFZ8KEGSR9.YLKE7OPFSGHK%40gmail.com/"
+     },
+     {
+      "n": 23,
+      "date": "2026-10-28",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DMGFZBC3K0BT.LKNJKLE6IIHJ%40gmail.com/"
+     },
+     {
+      "n": 26,
+      "date": "2026-10-29",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20261029050959.64170-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 27,
+      "date": "2026-10-29",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/015128a5-f5b0-450a-846c-1dde0eaaf24b%40iscas.ac.cn/"
+     },
+     {
+      "n": 28,
+      "date": "2026-10-30",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DMIB2H73GLGL.L7E5K5GTTX4M%40gmail.com/"
+     },
+     {
+      "n": 29,
+      "date": "2026-10-30",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DMIB305L6NF6.4LT9EBZ5B1LE%40gmail.com/"
+     },
+     {
+      "n": 30,
+      "date": "2026-11-18",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/10265d5c-9e6f-44c5-8357-5ced6535eb40%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "Zvfofp8min": {
    "title": "RISC-V: Add Zvfofp8min intrinsic support",
@@ -5193,7 +8983,92 @@
     "commit": "8bef821de3b3",
     "applied": "2026-06-02"
    },
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-21",
+    "inputHash": "f67677cbb62859bf",
+    "summary": "The Zvfofp8min series adds GCC intrinsic support for the RISC-V Zvfofp8min extension, covering FP8 to BF16 and FP32 to FP8 vector conversions plus tracking of the altfmt format bit in the vsetvl pass [1]. Reviewers initially asked for proof of the specification's frozen state and a DCO sign-off, which the author supplied, and Jeff Law then confirmed the policy was satisfied and continued technical review [2, 6, 8]. Jeff Law pushed the ISA extension patch to trunk [17], and the vsetvl altfmt patch was also pushed after a missing include was fixed [15, 19]. In v2, the reviewer suggested selecting the altfmt format through an operand rather than a separate unspec per format, and the author adopted that in v3 [7, 13]. Robin Dapp argued for explicit FP8 vector modes instead of reusing the uint8 representation, and after patchwork discussion the consensus favoured separate modes for future-proofing, since limited FP8 computation instructions are expected later [18, 21, 23, 24].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-02-12",
+      "from": "Lino Hsing-Yu Peng",
+      "url": "https://inbox.sourceware.org/gcc-patches/20260212091326.2240990-1-linopeng%40andestech.com/"
+     },
+     {
+      "n": 2,
+      "date": "2026-05-03",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/2258b140-ba6b-467d-a630-e8321ab67806%40oss.qualcomm.com/"
+     },
+     {
+      "n": 6,
+      "date": "2026-05-11",
+      "from": "Hsing Yu Peng",
+      "url": "https://inbox.sourceware.org/gcc-patches/CAMoSKFqMKPPbHtpoYFYiuW2YnV6Rw-AVy6qu3D_yob6X93nWUg%40mail.gmail.com/"
+     },
+     {
+      "n": 7,
+      "date": "2026-05-11",
+      "from": "钟居哲",
+      "url": "https://inbox.sourceware.org/gcc-patches/a8e079a0f27021e4ef15481b7a79f49e3cf18c75.e362bbf8.6e33.4e77.83ad.0ef6e5635aba%40feishu.cn/"
+     },
+     {
+      "n": 8,
+      "date": "2026-05-11",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/772dab2f-1ca6-47da-80cf-9e3d64eba314%40oss.qualcomm.com/"
+     },
+     {
+      "n": 13,
+      "date": "2026-05-24",
+      "from": "Lino Hsing-Yu Peng",
+      "url": "https://inbox.sourceware.org/gcc-patches/cover.1779639878.git.linopeng%40andestech.com/"
+     },
+     {
+      "n": 15,
+      "date": "2026-05-25",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/62446076-6c90-45c8-8339-4c4b6b308975%40qti.qualcomm.com/"
+     },
+     {
+      "n": 17,
+      "date": "2026-06-02",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/d981f26f-ccab-4b42-86b3-fa86d44bf90c%40oss.qualcomm.com/"
+     },
+     {
+      "n": 18,
+      "date": "2026-06-08",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DJ3YLD2J2ZV3.2IF26AJHEIUCP%40gmail.com/"
+     },
+     {
+      "n": 19,
+      "date": "2026-06-09",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/96ba61aa-1eb5-4bea-b430-acef08eeb669%40oss.qualcomm.com/"
+     },
+     {
+      "n": 21,
+      "date": "2026-06-18",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DJC235EV3MWR.3HMWFPFWHL9KO%40gmail.com/"
+     },
+     {
+      "n": 23,
+      "date": "2026-06-23",
+      "from": "Robin Dapp",
+      "url": "https://inbox.sourceware.org/gcc-patches/DJGNOR3EPKZV.2JH9WJXYRFNIV%40gmail.com/"
+     },
+     {
+      "n": 24,
+      "date": "2026-06-23",
+      "from": "Jeffrey Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/791c58c4-c22b-4462-9067-64e3f359f977%40oss.qualcomm.com/"
+     }
+    ]
+   }
   }
  }
 }

@@ -130,7 +130,7 @@
    "title": "RISC-V: Add Sdext extension support",
    "versions": 1,
    "lastPosted": "2026-11-22",
-   "merged": false
+   "merged": true
   }
  },
  "Sdtrig": {
@@ -342,12 +342,20 @@
    "Supm"
   ]
  },
+ "Smpmpdeleg": {
+  "pending": {
+   "title": "RISC-V: Add SPMP extension support",
+   "versions": 1,
+   "lastPosted": "2026-11-22",
+   "merged": true
+  }
+ },
  "Smpmpmt": {
   "pending": {
    "title": "RISC-V: Add Smpmpmt extension support",
    "versions": 1,
    "lastPosted": "2026-11-22",
-   "merged": false
+   "merged": true
   }
  },
  "Smrnmi": {
@@ -473,6 +481,22 @@
    "Ssnpm",
    "Supm"
   ]
+ },
+ "Sspmp": {
+  "pending": {
+   "title": "RISC-V: Add SPMP extension support",
+   "versions": 1,
+   "lastPosted": "2026-11-22",
+   "merged": true
+  }
+ },
+ "Sspmpen": {
+  "pending": {
+   "title": "RISC-V: Add SPMP extension support",
+   "versions": 1,
+   "lastPosted": "2026-11-22",
+   "merged": true
+  }
  },
  "Ssqosid": {
   "pending": {
@@ -1024,9 +1048,9 @@
  "Zibi": {
   "pending": {
    "title": "RISC-V: Add Zibi extension support",
-   "versions": 1,
-   "lastPosted": "2026-06-04",
-   "merged": false
+   "versions": 3,
+   "lastPosted": "2026-12-17",
+   "merged": true
   }
  },
  "Zic64b": {
