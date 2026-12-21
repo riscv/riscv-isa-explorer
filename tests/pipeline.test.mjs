@@ -130,6 +130,12 @@ test('the syncs that need another checkout refuse to run without it', () => {
   }
 });
 
+test('no instruction description shows template code', () => {
+  for (const [mnemonic, record] of Object.entries(metadata)) {
+    assert.doesNotMatch(instructionSynopsis(record.description), /<%|%>|\{%|%\}|\{\{/, mnemonic);
+  }
+});
+
 test('instructionSynopsis keeps the lead paragraph as plain text', () => {
   assert.equal(instructionSynopsis(undefined), '');
   assert.equal(
@@ -138,6 +144,12 @@ test('instructionSynopsis keeps the lead paragraph as plain text', () => {
   );
   // A lead that is a template or table is skipped for the first prose paragraph.
   assert.equal(instructionSynopsis('<%- if x %>\n\nThe real text.'), 'The real text.');
+  assert.equal(instructionSynopsis('{%- if x -%}\n\nThe real text.'), 'The real text.');
+  // UDB moved from ERB templates to Jinja (#817).
+  assert.equal(
+    instructionSynopsis('Stores 64 bits.\n{%- if extensions.Zilsd -%}\nOr a pair.\n{%- endif -%}'),
+    'Stores 64 bits. Or a pair.',
+  );
   // Admonitions are cut from the lead, and UDB's "Can causes" typo is fixed.
   assert.equal(instructionSynopsis('Can causes a trap. [NOTE] Details.'), 'Can cause a trap.');
 });
