@@ -3419,6 +3419,63 @@
    ],
    "ai": null
   },
+  "7da29bc529d7": {
+   "commit": {
+    "sha": "7da29bc529d7",
+    "subject": "[RISCV][MC] Support experimental Zvdota Family instructions (#195069)",
+    "applied": "2026-06-04",
+    "committer": ""
+   },
+   "release": {
+    "version": "23",
+    "date": "2026-08-25"
+   },
+   "title": "[RISCV][MC] Support experimental Zvdota Family instructions",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Liao Chunyu",
+    "coDevelopedBy": [
+     "Brandon Wu",
+     "Craig Topper"
+    ],
+    "reviewedBy": [
+     "Brandon Wu",
+     "Craig Topper"
+    ],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Liao Chunyu"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-04-30",
+     "author": "Liao Chunyu",
+     "resends": 0,
+     "href": "https://github.com/llvm/llvm-project/pull/195069"
+    },
+    {
+     "version": "v2",
+     "date": "2026-05-06",
+     "author": "Liao Chunyu",
+     "resends": 0,
+     "href": "https://github.com/llvm/llvm-project/pull/195069"
+    }
+   ],
+   "review": {
+    "replies": 20,
+    "people": 4
+   },
+   "earlier": [],
+   "firstPatch": "2026-04-30",
+   "adds": [
+    "Zvdota"
+   ],
+   "ai": null
+  },
   "7ee1c162cc53": {
    "commit": {
     "sha": "7ee1c162cc53",
@@ -5049,6 +5106,54 @@
     "Zvkng",
     "Zvksg",
     "Zvkt"
+   ],
+   "ai": null
+  },
+  "d25ec4b84487": {
+   "commit": {
+    "sha": "d25ec4b84487",
+    "subject": "[llvm][RISCV] Support batched dot product extensions MC layer (#196467)",
+    "applied": "2026-05-27",
+    "committer": ""
+   },
+   "release": {
+    "version": "23",
+    "date": "2026-08-25"
+   },
+   "title": "[llvm][RISCV] Support batched dot product extensions MC layer",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Brandon Wu",
+    "coDevelopedBy": [],
+    "reviewedBy": [
+     "Liao Chunyu",
+     "Craig Topper",
+     "Pengcheng Wang"
+    ],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Brandon Wu"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-05-08",
+     "author": "Brandon Wu",
+     "resends": 0,
+     "href": "https://github.com/llvm/llvm-project/pull/196467"
+    }
+   ],
+   "review": {
+    "replies": 9,
+    "people": 4
+   },
+   "earlier": [],
+   "firstPatch": "2026-05-08",
+   "adds": [
+    "Zvbdota"
    ],
    "ai": null
   },
@@ -7443,6 +7548,20 @@
    "landedWith": [
     "Zvkgs"
    ],
+   "experimental": {
+    "until": null
+   }
+  },
+  "Zvbdota": {
+   "series": "d25ec4b84487",
+   "landedWith": [],
+   "experimental": {
+    "until": null
+   }
+  },
+  "Zvdota": {
+   "series": "7da29bc529d7",
+   "landedWith": [],
    "experimental": {
     "until": null
    }

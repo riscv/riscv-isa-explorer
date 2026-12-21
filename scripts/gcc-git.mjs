@@ -16,6 +16,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { git } from './kernel-git.mjs';
+import { FAMILIES, familiesOf } from './upstream-curated.mjs';
 
 export const TABLE_FILES = [
   'gcc/config/riscv/riscv-ext.def',
@@ -122,6 +123,9 @@ export function tableCommits(repo) {
     ...TABLE_FILES,
   ]);
   const present = new Map();
+  // A family is there as often as its rarest member.
+  const count = (name) =>
+    Math.min(...(FAMILIES[name] ?? [name]).map((member) => present.get(member) ?? 0));
   const arrived = new Set();
   const out = [];
   for (const chunk of log.split(START).slice(1)) {
@@ -129,12 +133,12 @@ export function tableCommits(repo) {
     const diff = rest.pop();
     const message = rest.join(SEP).replace(/\n+$/, '');
     const delta = diffDelta(diff);
-    const touched = [...delta.keys()];
-    const before = new Map(touched.map((name) => [name, present.get(name) ?? 0]));
+    const touched = [...delta.keys(), ...familiesOf([...delta.keys()])];
+    const before = new Map(touched.map((name) => [name, count(name)]));
     for (const [name, d] of delta) present.set(name, (present.get(name) ?? 0) + d);
     const adds = [];
     for (const name of touched) {
-      const now = present.get(name) ?? 0;
+      const now = count(name);
       if (now > 0 && !before.get(name) && !arrived.has(name)) {
         adds.push(name);
         arrived.add(name);
@@ -162,6 +166,8 @@ export function currentTable(repo, rev = 'HEAD') {
   const def = blob(repo, rev, TABLE_FILES[0]);
   if (def) {
     for (const name of tableNames(def)) names.add(name);
+    for (const [family, members] of Object.entries(FAMILIES))
+      if (members.every((m) => names.has(m))) names.add(family);
     return names;
   }
   for (const file of TABLE_FILES.slice(1)) {

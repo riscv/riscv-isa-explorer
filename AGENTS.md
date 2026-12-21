@@ -468,6 +468,9 @@ Then `npm run sync` and `npm run check`.
   (sorted numerically). The data lives in its own pair of files
   (`src/upstream-history-gcc*.json`); `summarize_upstream_history.mjs --gcc`
   writes its summaries (citing each series' sourceware/lore archive URL).
+  GCC's and LLVM's tables list only the members of Zvdota and Zvbdota, so
+  `FAMILIES` in `scripts/upstream-curated.mjs` names them: a family has landed
+  once every member has, and is experimental while any member is (#831).
   LLVM's history (#709) is collected by `scripts/sync_llvm_history.mjs` using
   `scripts/llvm-git.mjs` and `scripts/llvm-review.mjs`. `tableCommits()` walks
   `llvm/lib/Target/RISCV/RISCV.td` and `RISCVFeatures.td` in one `git log -p`

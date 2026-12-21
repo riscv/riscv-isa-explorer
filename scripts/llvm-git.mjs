@@ -25,6 +25,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { git } from './kernel-git.mjs';
+import { FAMILIES, familiesOf } from './upstream-curated.mjs';
 
 export const TABLE_FILES = [
   'llvm/lib/Target/RISCV/RISCVFeatures.td',
@@ -43,6 +44,10 @@ const DEF_LEGACY =
 const RV32E_LEGACY = /def\s+FeatureRV32E\s*:[\s\S]*?SubtargetFeature<\s*"([a-z0-9_]+)"/gi;
 const ZVL_LOOP =
   /foreach\s+i\s*=\s*\{\s*(\d+)\s*-\s*(\d+)\s*\}\s*in\s*\{\s*defvar\s+I\s*=\s*!shl\(1,\s*i\);\s*def\s+FeatureStdExtZvl#I#b([\s\S]*?)\}/;
+
+/** A family's tier from its members': none while one is missing. */
+const familyTier = (tiers) =>
+  tiers.every(Boolean) ? (tiers.includes('experimental') ? 'experimental' : 'supported') : null;
 
 /** Parses extension entries (`id -> 'supported' | 'experimental'`) from TableGen source. */
 export function parseTdExtensions(text) {
@@ -64,6 +69,10 @@ export function parseTdExtensions(text) {
     for (let i = Number(loop[1]); i <= Number(loop[2]); i += 1) {
       map.set(`zvl${2 ** i}b`, tier);
     }
+  }
+  for (const [family, members] of Object.entries(FAMILIES)) {
+    const tier = familyTier(members.map((m) => map.get(m)));
+    if (tier) map.set(family, tier);
   }
   return map;
 }
@@ -223,13 +232,18 @@ export function tableCommits(repo) {
   ]);
   const present = new Map();
   const arrived = new Set();
-  const total = (id) => TIERS.reduce((n, t) => n + Math.max(0, present.get(`${t}:${id}`) ?? 0), 0);
+  const total = (id) =>
+    FAMILIES[id]
+      ? Math.min(...FAMILIES[id].map(total))
+      : TIERS.reduce((n, t) => n + Math.max(0, present.get(`${t}:${id}`) ?? 0), 0);
   const tierOf = (id) =>
-    (present.get(`supported:${id}`) ?? 0) > 0
-      ? 'supported'
-      : (present.get(`experimental:${id}`) ?? 0) > 0
-        ? 'experimental'
-        : null;
+    FAMILIES[id]
+      ? familyTier(FAMILIES[id].map(tierOf))
+      : (present.get(`supported:${id}`) ?? 0) > 0
+        ? 'supported'
+        : (present.get(`experimental:${id}`) ?? 0) > 0
+          ? 'experimental'
+          : null;
 
   const out = [];
   for (const chunk of log.split(START).slice(1)) {
@@ -257,7 +271,8 @@ export function tableCommits(repo) {
     }
     flush();
 
-    const touched = new Set([...delta.keys()].map((k) => k.split(':')[1]));
+    const named = [...delta.keys()].map((k) => k.split(':')[1]);
+    const touched = new Set([...named, ...familiesOf(named)]);
     const beforeTotal = new Map([...touched].map((id) => [id, total(id)]));
     const beforeTier = new Map([...touched].map((id) => [id, tierOf(id)]));
     for (const [k, d] of delta) present.set(k, (present.get(k) ?? 0) + d);

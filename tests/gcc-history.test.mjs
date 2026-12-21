@@ -14,6 +14,7 @@ import {
   tableNames,
 } from '../scripts/gcc-git.mjs';
 import { gitEnv } from '../scripts/kernel-git.mjs';
+import { FAMILIES } from '../scripts/upstream-curated.mjs';
 import {
   GCC_ARCHIVE,
   GCC_CURATED,
@@ -201,6 +202,37 @@ test('gcc-git reads table history, ignores renames/moves, and resolves N.1.0 rel
   }
 });
 
+test('a family is in GCC once every member is, dated by the last one', () => {
+  const { dir } = fakeGcc();
+  const g = (...args) =>
+    execFileSync('git', ['-C', dir, ...args], { env: gitEnv(), encoding: 'utf8' }).trim();
+  const add = (names) => {
+    fs.appendFileSync(
+      path.join(dir, 'gcc/config/riscv/riscv-ext.def'),
+      names.map((n) => `\nDEFINE_RISCV_EXT(\n  /* NAME.  */ ${n},\n  0)\n`).join(''),
+    );
+    g('commit', '-q', '-am', `RISC-V: Add ${names.join(', ')}`);
+    return g('rev-parse', 'HEAD');
+  };
+  try {
+    const [last, ...others] = FAMILIES.zvdota;
+    add(others);
+    assert.ok(!currentTable(dir).has('zvdota'), 'one member is still missing');
+    assert.ok(!tableCommits(dir).some((c) => c.adds.includes('zvdota')));
+    const sha = add([last]);
+    assert.ok(currentTable(dir).has('zvdota'));
+    assert.ok(!currentTable(dir).has('zvbdota'), 'the other family has no member here');
+    assert.deepEqual(
+      tableCommits(dir)
+        .filter((c) => c.adds.includes('zvdota'))
+        .map((c) => c.sha),
+      [sha],
+    );
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('committed GCC data names catalogue extensions, keeps dates in order, and matches its index', () => {
   assert.deepEqual(buildIndex(DATA), INDEX);
   assert.ok(Object.keys(DATA.extensions).length >= 140);
@@ -267,6 +299,13 @@ test('committed GCC data names catalogue extensions, keeps dates in order, and m
     commit: '8bef821de3b3',
     applied: '2026-06-02',
   });
+  // GCC's table lists only the members of these two families.
+  for (const id of ['Zvdota', 'Zvbdota'])
+    assert.equal(
+      DATA.pending[id]?.merged?.commit ?? DATA.extensions[id]?.series,
+      '3eaabb026f6c',
+      `${id} landed with its members`,
+    );
   assert.deepEqual(
     seriesFor(
       [
