@@ -179,6 +179,23 @@ test('the details panel and expanded view say how a highlighted profile includes
   }
   assert.deepEqual(shown, expected, 'details panel');
 
+  const sm = await mount('https://example.test/?profile=RVA23&ext=Sm');
+  const smDetail = await waitFor(() => sm.document.querySelector('#detail-panel'));
+  const smRow = [...smDetail.querySelectorAll('div')].find((d) =>
+    /^Implied in RVA23 by /.test(d.textContent.trim()),
+  );
+  assert.ok(smRow, 'Sm status row missing');
+  const sentence = [...smRow.childNodes].filter(
+    (n) =>
+      !(n.nodeType === 1 && n.classList.contains('rounded-full')) &&
+      !(n.nodeType === 3 && !n.textContent.trim()),
+  );
+  assert.equal(sentence.length, 1, 'Sm status sentence is split into several children');
+  assert.equal(sentence[0].nodeType, 1, 'Sm status sentence is not an element');
+  assert.match(sentence[0].textContent, /^Implied in RVA23 by /);
+  assert.equal(sentence[0].textContent.trim(), smRow.textContent.trim());
+  noErrors(sm.errors);
+
   const { document, errors } = await mount('https://example.test/?profile=RVA23&ext=Zca');
   const chip = await waitFor(() => button(document.querySelector('#detail-panel'), 'C.ADDI'));
   assert.ok(chip, 'C.ADDI chip missing');

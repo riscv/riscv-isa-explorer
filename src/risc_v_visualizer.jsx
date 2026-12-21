@@ -5108,22 +5108,27 @@ const RISCVExplorer = () => {
                         >
                           {selectedIsRequired ? (
                             <>
-                              <div className="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse" />
-                              {selectedRequirement.requirement === 'mandatory' ? (
-                                <>
-                                  Mandatory in <strong>{activeProfile}</strong>
-                                </>
-                              ) : (
-                                <>
-                                  Implied in <strong>{activeProfile}</strong> by{' '}
-                                  {selectedRequirement.impliedBy.join(', ')}
-                                </>
-                              )}
+                              <div className="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse shrink-0" />
+                              <div>
+                                {selectedRequirement.requirement === 'mandatory' ? (
+                                  <>
+                                    Mandatory in <strong>{activeProfile}</strong>
+                                  </>
+                                ) : (
+                                  <>
+                                    Implied in <strong>{activeProfile}</strong> by{' '}
+                                    {selectedRequirement.impliedBy.join(', ')}
+                                  </>
+                                )}
+                              </div>
                             </>
                           ) : (
                             <>
-                              <div className="w-1.5 h-1.5 rounded-full bg-slate-600" />
-                              {selectedRequirement ? 'Optional' : 'Not required'} in {activeProfile}
+                              <div className="w-1.5 h-1.5 rounded-full bg-slate-600 shrink-0" />
+                              <div>
+                                {selectedRequirement ? 'Optional' : 'Not required'} in{' '}
+                                {activeProfile}
+                              </div>
                             </>
                           )}
                         </div>
@@ -6336,7 +6341,7 @@ const RISCVExplorer = () => {
                   >
                     {selectedIsRequired ? (
                       <>
-                        <div className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" />
+                        <div className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse shrink-0" />
                         <div>
                           {selectedRequirement.requirement === 'mandatory' ? (
                             <>
@@ -6353,7 +6358,7 @@ const RISCVExplorer = () => {
                     ) : (
                       <>
                         <div
-                          className="w-2 h-2 rounded-full"
+                          className="w-2 h-2 rounded-full shrink-0"
                           style={{ background: 'var(--riscv-muted)' }}
                         />
                         <div>
