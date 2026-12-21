@@ -192,7 +192,7 @@ test('a value an extension fixes is not stored as a choice', () => {
   const ids = resolve(['RV64I', 'S', 'U', 'Sv39', 'Sstvala']);
   const r = read(buildIsaConfigYaml(ids, ALL, { format: 'udb' }).yaml);
   assert.equal(r.ok, true);
-  assert.ok(!('REPORT_VA_IN_STVAL_ON_BREAKPOINT' in r.paramChoices), 'fixed by Sstvala');
+  assert.ok(!('REPORT_VA_IN_STVAL_ON_LOAD_PAGE_FAULT' in r.paramChoices), 'fixed by Sstvala');
 });
 
 test('the Parameters tab offers the import, and an empty builder shows the tab', () => {
