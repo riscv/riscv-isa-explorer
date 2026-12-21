@@ -80909,6 +80909,21 @@
       "version": "1.0.0"
     },
     {
+      "id": "Smidctrl",
+      "name": "Smidctrl",
+      "short": "Machine Interrupt Domain Control",
+      "tags": [],
+      "desc": "Lets M-mode software configure and operate a hart-local APLIC domain on systems with ACLIC.",
+      "use": "Set interrupt priorities for a hart-local APLIC domain",
+      "instructions": {},
+      "long_name": "Interrupt domain control interface at Machine level",
+      "type": "privileged",
+      "url": "https://github.com/riscv/riscv-fast-interrupt/releases/download/v0.21/aclic-v0.21.pdf",
+      "behavior": "The `Smidctrl` extension defines the Machine-level hart interface for configuring\nand operating a hart-local Advanced Platform-Level Interrupt Controller (APLIC)\ndomain in Advanced Core-Local Interrupt Controller (ACLIC) systems, building on\n`Smcsrind` and `Smaia`.\n\nIt reuses the AIA IMSIC indirect",
+      "version": "0.8.0",
+      "state": "development"
+    },
+    {
       "id": "Smclic",
       "name": "Smclic",
       "short": "Machine CLIC",

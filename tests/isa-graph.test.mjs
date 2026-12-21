@@ -61,6 +61,12 @@ const cite = (ext, ref = 'test fixture') => ({ ext, src: 'udb', ref });
 // The shipped graph
 // ---------------------------------------------------------------------------
 
+test('Smidctrl cites UDB for both machine interrupt dependencies', () => {
+  const requires = DEPENDENCY_GRAPH.nodes.Smidctrl?.requires;
+  const ref = 'Smidctrl.yaml requirements.extension';
+  assert.deepEqual(requires, [cite('Smaia', ref), cite('Smcsrind', ref)]);
+});
+
 test('every edge source is declared in the graph provenance block', () => {
   // An edge carrying src: "clang" while `sources` lists only udb and isa-manual
   // leaves a reader unable to tell what that edge rests on — and the three do
