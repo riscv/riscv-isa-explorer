@@ -394,13 +394,12 @@ of the workflow takes a file or selection too, but its inputs appear in a
 public log, so do not use it for an unreleased core.
 
 ```sh
-# in a riscv-unified-db checkout, with its toolchain set up
-./bin/udb validate cfg path/to/your-config.yaml
+# in a riscv-unified-db checkout, with uv installed
+uv run --no-dev riscv-udb validate cfg -c path/to/your-config.yaml
 ```
 
-Or with Docker and nothing else installed:
 [`scripts/udb-validate/README.md`](scripts/udb-validate/README.md) has the
-container and the commands, which are the ones CI uses.
+commands CI uses to check many configurations at once.
 
 ## Deployment
 

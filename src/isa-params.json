@@ -4,7 +4,7 @@
   "sources": {
     "udb": {
       "repo": "riscv/riscv-unified-db",
-      "commit": "f17861818f13f91712097fee0f354faaa7b47dd2",
+      "commit": "32b2577c2debf18b03930164aeaef30efbe8b6f9",
       "branch": "main",
       "path": "spec/std/isa/param"
     }
@@ -2204,10 +2204,10 @@
     "MCID_WIDTH": {
       "name": "MCID_WIDTH",
       "long_name": null,
-      "description": "Number of bits used for the Monitoring Counter ID field (MCID). Default is 12.",
+      "description": "Number of bits used for the Monitoring Counter ID field (MCID). Default is 12. A value of 0 means the MCID field is read-only zero.",
       "schema": {
         "type": "integer",
-        "minimum": 1,
+        "minimum": 0,
         "maximum": 12
       },
       "definedBy": {
@@ -4520,10 +4520,10 @@
     "RCID_WIDTH": {
       "name": "RCID_WIDTH",
       "long_name": null,
-      "description": "Number of bits used for the Resource Control ID field (RCID). Default is 12.",
+      "description": "Number of bits used for the Resource Control ID field (RCID). Default is 12. A value of 0 means the RCID field is read-only zero.",
       "schema": {
         "type": "integer",
-        "minimum": 1,
+        "minimum": 0,
         "maximum": 12
       },
       "definedBy": {
@@ -4665,20 +4665,6 @@
         }
       },
       "src": "REPORT_ENCODING_IN_VSTVAL_ON_ILLEGAL_INSTRUCTION.yaml"
-    },
-    "REPORT_ENCODING_IN_VSTVAL_ON_VIRTUAL_INSTRUCTION": {
-      "name": "REPORT_ENCODING_IN_VSTVAL_ON_VIRTUAL_INSTRUCTION",
-      "long_name": null,
-      "description": "When true, `vstval` is written with the encoding of an instruction that causes an `VirualInstruction` exception. When false `vstval` is written with 0 when an `VirtualInstruction` exception occurs.",
-      "schema": {
-        "type": "boolean"
-      },
-      "definedBy": {
-        "extension": {
-          "name": "H"
-        }
-      },
-      "src": "REPORT_ENCODING_IN_VSTVAL_ON_VIRTUAL_INSTRUCTION.yaml"
     },
     "REPORT_GPA_IN_HTVAL_ON_GUEST_PAGE_FAULT": {
       "name": "REPORT_GPA_IN_HTVAL_ON_GUEST_PAGE_FAULT",

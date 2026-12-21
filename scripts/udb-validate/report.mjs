@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Report the results of validate.rb (#589).
+ * Report the results of validate.py (#589).
  *
  *   node scripts/udb-validate/report.mjs <results.json> [--baseline <file>]
  *        [--summary <file>] [--strict]
@@ -93,13 +93,15 @@ if (configsDir) {
     const text = fs.readFileSync(path.join(configsDir, file), 'utf8');
     configs[file.slice(0, -5)] = YAML.parse(text, { intAsBigInt: true });
   }
-  const disagreements = compareWithModel(results, configs);
+  // A failure the baseline accepts is UDB's fault, not the model's.
+  const accepted = (d) => (baseline[d.name] ?? []).some((r) => d.udb && r.includes(`'${d.param}'`));
+  const disagreements = compareWithModel(results, configs).filter((d) => !accepted(d));
   md.push(
     '### Parameter model against UDB',
     '',
     disagreements.length
       ? `${disagreements.length} disagreement(s) between the builder's parameter model and UDB:`
-      : `The builder's parameter model agrees with UDB on all ${results.length} configurations.`,
+      : `The builder's parameter model agrees with UDB on all ${results.length} configurations, apart from what the baseline accepts.`,
     '',
   );
   if (disagreements.length) {
