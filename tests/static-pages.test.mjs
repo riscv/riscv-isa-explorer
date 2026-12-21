@@ -51,6 +51,13 @@ test('instruction counts on a page match the catalogue', () => {
   }
 });
 
+test('an instruction that needs two extensions says so on both pages', () => {
+  for (const id of ['Zabha', 'Zacas']) {
+    const html = byPath.get(pagePathFor(id));
+    assert.match(html, /AMOCAS\.B<\/code><\/td><td>[^<]*\(needs Zabha and Zacas\)/, id);
+  }
+});
+
 test('catalogue text is escaped, not injected as markup', () => {
   const [group] = Object.keys(inputs.catalog);
   const hostile = {

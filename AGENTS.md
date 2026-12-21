@@ -243,8 +243,8 @@ Then `npm run sync` and `npm run check`.
   gates.** Global coverage asks "is this encoding in the catalogue anywhere" —
   that is `complete`, and a failure there is unambiguous. Per-extension coverage
   asks "does an extension upstream attributes it to actually list it", and sits
-  far lower (≈49%) because attribution differences are often legitimate: UDB
-  files AMOCAS.B under Zabha, this catalogue under Zacas. Watch it move; do not
+  far lower (≈54%) because attribution differences are often legitimate: UDB
+  files VADD.VV under Zvl32b, this catalogue under V. Watch it move; do not
   gate on it. Reporting only the first is how five extensions shipped with empty
   instruction maps while every check passed.
   Pass `--published` (the weekly workflow does, and so does

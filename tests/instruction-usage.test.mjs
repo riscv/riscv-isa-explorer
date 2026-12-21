@@ -64,6 +64,19 @@ const marchOf = (key, extra = []) => {
   });
 };
 
+test('amocas.b compiles with Zabha and Zacas, whichever one it is opened under', () => {
+  const { instruction } = instructions.get('amocas.b');
+  for (const extensionId of ['Zabha', 'Zacas']) {
+    const march = instructionMarch({
+      extensionId,
+      extensionTags: instruction.extension,
+      definedBy: metadata['amocas.b'].defined_by,
+      catalogIds,
+    });
+    assert.match(march, /_zabha_zacas$/, extensionId);
+  }
+});
+
 test('syntax is written the way the specification writes it', () => {
   assert.equal(assemblySyntax('VAADD.VV', 'vd, vs2, vs1, vm'), 'vaadd.vv vd, vs2, vs1[, v0.t]');
   assert.equal(assemblySyntax('lw', 'xd, imm(xs1)'), 'lw rd, imm(rs1)');
