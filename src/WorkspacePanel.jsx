@@ -1160,6 +1160,7 @@ export default function WorkspacePanel({
               onImport={onImportConfig}
               onSetVlen={onSetVlen}
               onAskContext={onAskContext}
+              profile={{ seedProfile, customFromProfile, baselineLocked }}
             />
           </div>
         ) : /* --- EMPTY STATE WORKBENCH --- */
