@@ -2458,8 +2458,9 @@ function MarchParseNotes({ result }) {
           style={{
             borderRadius: 8,
             padding: '10px 12px',
-            background: 'rgba(32,217,160,0.06)',
-            border: '1px solid rgba(32,217,160,0.2)',
+            background: 'var(--riscv-surface)',
+            border: '1px solid var(--riscv-border)',
+            borderLeft: '3px solid var(--riscv-success)',
           }}
         >
           <p
@@ -2468,7 +2469,7 @@ function MarchParseNotes({ result }) {
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.06em',
-              color: '#20d9a0',
+              color: 'var(--riscv-success)',
               marginBottom: 7,
             }}
           >
@@ -2483,9 +2484,9 @@ function MarchParseNotes({ result }) {
                   borderRadius: 4,
                   fontFamily: 'JetBrains Mono, monospace',
                   fontSize: 11,
-                  background: 'rgba(32,217,160,0.1)',
-                  border: '1px solid rgba(32,217,160,0.25)',
-                  color: '#a7f3d0',
+                  background: 'var(--riscv-surface-2)',
+                  border: '1px solid var(--riscv-border)',
+                  color: 'var(--riscv-text)',
                 }}
               >
                 {id}
@@ -2506,8 +2507,9 @@ function MarchParseNotes({ result }) {
           style={{
             borderRadius: 8,
             padding: '10px 12px',
-            background: 'rgba(245,197,66,0.05)',
-            border: '1px solid rgba(245,197,66,0.15)',
+            background: 'var(--riscv-surface)',
+            border: '1px solid var(--riscv-border)',
+            borderLeft: '3px solid var(--riscv-warn)',
           }}
         >
           <p
@@ -2516,7 +2518,7 @@ function MarchParseNotes({ result }) {
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.06em',
-              color: '#f59e0b',
+              color: 'var(--riscv-warn)',
               marginBottom: 6,
             }}
           >
@@ -2531,9 +2533,9 @@ function MarchParseNotes({ result }) {
                   borderRadius: 4,
                   fontFamily: 'monospace',
                   fontSize: 11,
-                  background: 'rgba(245,197,66,0.08)',
-                  border: '1px solid rgba(245,197,66,0.2)',
-                  color: '#fde68a',
+                  background: 'var(--riscv-surface-2)',
+                  border: '1px solid var(--riscv-border)',
+                  color: 'var(--riscv-text)',
                 }}
               >
                 {t}
@@ -2548,8 +2550,9 @@ function MarchParseNotes({ result }) {
           style={{
             borderRadius: 8,
             padding: '10px 12px',
-            background: 'rgba(255,160,122,0.06)',
-            border: '1px solid rgba(255,160,122,0.15)',
+            background: 'var(--riscv-surface)',
+            border: '1px solid var(--riscv-border)',
+            borderLeft: '3px solid var(--riscv-accent-7)',
           }}
         >
           <p
@@ -2561,7 +2564,7 @@ function MarchParseNotes({ result }) {
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.06em',
-              color: '#ffa07a',
+              color: 'var(--riscv-accent-7)',
               marginBottom: 8,
               marginTop: 0,
             }}
