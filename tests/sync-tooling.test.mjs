@@ -12,9 +12,8 @@
  * them rather than imported. That is the honest surface: it tests the thing
  * that actually runs.
  *
- * Nothing here writes. The instruction sync is exercised through --dry-run, and
- * one test asserts --dry-run really does leave the catalogue alone — a guard on
- * the guard, since every other test in this file depends on it.
+ * These tests leave the committed catalogue alone. The instruction sync runs
+ * with --dry-run, and one test checks that it really leaves the file untouched.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,6 +21,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { tmpdir } from 'node:os';
 import { isBuiltin } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -161,6 +161,25 @@ test('the UDB sync captures the extension version, when a UDB checkout is availa
     /Version pass: \d+ extension\(s\) gained a version/,
     `the sync should report a version pass:\n${stdout}`,
   );
+});
+
+test('Smidctrl in the interrupt catalogue survives a repeat sync at the UDB pin', (t) => {
+  const { s_interrupt } = JSON.parse(fs.readFileSync(CATALOG, 'utf8'));
+  const entry = s_interrupt.find((ext) => ext.id === 'Smidctrl');
+  assert.ok(entry, 'Smidctrl is missing from the interrupt catalogue');
+
+  const reason = udbNotAtPin();
+  if (reason) return t.skip(reason);
+
+  const workspace = fs.mkdtempSync(path.join(tmpdir(), 'smidctrl-sync-'));
+  t.after(() => fs.rmSync(workspace, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(workspace, 'src'));
+  const file = path.join(workspace, 'src', 'riscv_extensions.json');
+  fs.writeFileSync(file, JSON.stringify({ s_interrupt: [entry] }));
+  execFileSync(process.execPath, [path.join(root, 'scripts', 'sync_udb_extensions.cjs'), UDB], {
+    cwd: workspace,
+  });
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')).s_interrupt, [entry]);
 });
 
 test('--dry-run leaves the UDB sync catalogue alone', () => {

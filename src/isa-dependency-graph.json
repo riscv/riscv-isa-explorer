@@ -524,6 +524,20 @@
       "requires": [],
       "verified": "udb"
     },
+    "Smidctrl": {
+      "requires": [
+        {
+          "ext": "Smaia",
+          "src": "udb",
+          "ref": "Smidctrl.yaml requirements.extension"
+        },
+        {
+          "ext": "Smcsrind",
+          "src": "udb",
+          "ref": "Smidctrl.yaml requirements.extension"
+        }
+      ]
+    },
     "Smmpm": {
       "requires": [
         {

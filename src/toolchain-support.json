@@ -851,6 +851,7 @@
         ]
       }
     },
+    "smidctrl": {},
     "smmpm": {
       "llvm": {
         "supported": "20",
