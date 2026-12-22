@@ -603,3 +603,55 @@ test('every workflow takes its Node version from .nvmrc, and engines allows it',
   });
   assert.ok(allowed, `.nvmrc says Node ${major}, which engines.node "${range}" does not allow`);
 });
+
+test('Renovate opens its update pull requests every other week, before 06:00 UTC on a Monday', () => {
+  // Renovate's cron cannot say "every other Monday", so the schedule names the
+  // first and third Monday of each month. Day of month and day of week must
+  // both match, as Renovate documents for cron.
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'renovate.json'), 'utf8'));
+  assert.equal(config.timezone, 'UTC');
+  const values = (field, min, max) =>
+    field === '*'
+      ? null
+      : field.split(',').flatMap((part) => {
+          const m = part.match(/^(\d+)(?:-(\d+))?$/);
+          assert.ok(m, `unsupported cron field "${field}"`);
+          const [from, to] = [Number(m[1]), Number(m[2] ?? m[1])];
+          assert.ok(
+            min <= from && from <= to && to <= max,
+            `cron field "${field}" is out of range`,
+          );
+          return Array.from({ length: to - from + 1 }, (_, i) => from + i);
+        });
+  const entries = config.schedule.map((entry) => {
+    const fields = entry.split(' ');
+    assert.equal(fields.length, 5, `"${entry}" is not a five-field cron schedule`);
+    assert.equal(fields[0], '*', `"${entry}": Renovate requires * for minutes`);
+    const [hours, days, months, weekdays] = [
+      values(fields[1], 0, 23),
+      values(fields[2], 1, 31),
+      values(fields[3], 1, 12),
+      values(fields[4], 0, 6),
+    ];
+    assert.ok(
+      hours?.every((h) => h < 6),
+      `"${entry}" runs at 06:00 or later`,
+    );
+    return (date) =>
+      (!days || days.includes(date.getUTCDate())) &&
+      (!months || months.includes(date.getUTCMonth() + 1)) &&
+      (!weekdays || weekdays.includes(date.getUTCDay()));
+  });
+  const runDays = [];
+  for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2029, 0, 1); t += 86_400_000) {
+    const date = new Date(t);
+    if (entries.some((matches) => matches(date))) runDays.push(date);
+  }
+  assert.ok(runDays.length > 0, 'the schedule never runs');
+  for (const date of runDays)
+    assert.equal(date.getUTCDay(), 1, `${date.toISOString()} is not a Monday`);
+  for (let i = 1; i < runDays.length; i++) {
+    const gap = (runDays[i] - runDays[i - 1]) / 86_400_000;
+    assert.ok(gap === 14 || gap === 21, `${gap} days between runs at ${runDays[i].toISOString()}`);
+  }
+});
