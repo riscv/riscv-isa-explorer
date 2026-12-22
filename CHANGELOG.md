@@ -38,6 +38,13 @@ someone silently. Each release below records its catalogue size.
   RVA23 highlighted it said "Not required" for Zca and Zvl128b, which RVA23
   implies. The panel and the expanded view now say Mandatory, Implied (and by
   what) or Optional.
+- **Zvdot4a is renamed Zvdot4a8i**, the id its specification and UDB use
+  (#805). This is a rename, not a removal: the catalogue stays at 215 entries.
+  Under the old id the UDB sync never matched it, so it had no state or
+  version; it now has UDB's (development, 0.1.0) and requires Zve32x. Exports
+  and `-march` strings now write `zvdot4a8i`. `?ext=Zvdot4a` links, shared
+  configurations and saved Builder state that name Zvdot4a open it as
+  Zvdot4a8i.
 
 ## [1.21.0] - 2026-12-11
 

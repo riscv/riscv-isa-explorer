@@ -71674,14 +71674,16 @@
       "instructions": {}
     },
     {
-      "id": "Zvdot4a",
-      "name": "Zvdot4a",
+      "id": "Zvdot4a8i",
+      "name": "Zvdot4a8i",
       "short": "Vector 4-way Dot-Acc",
       "tags": [],
       "desc": "Four-way dot product of the packed 8-bit integers inside each 32-bit vector element, accumulated in place.",
       "use": "4-way dot-product accumulate",
       "url": "https://github.com/riscv/riscv-isa-manual/blob/df736009d09ccf8f7dfebf8eabefa7de9261efdf/src/unpriv/vector-dot.adoc?plain=1#L28",
-      "instructions": {}
+      "instructions": {},
+      "version": "0.1.0",
+      "state": "development"
     }
   ],
   "z_security": [

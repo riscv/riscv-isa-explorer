@@ -34,6 +34,8 @@
  * localStorage.
  */
 
+import { currentExtensionId } from './permalinks.js';
+
 export const PROFILE_PARAM = 'profile';
 export const CONFIG_PARAM = 'cfg';
 
@@ -229,7 +231,7 @@ export const sanitizeBuilderState = (
     typeof name === 'string' && Object.hasOwn(profiles, name) ? name : null;
 
   const workspaceIds = Array.isArray(parsed.workspaceIds)
-    ? parsed.workspaceIds.filter((id) => catalogIds.has(id))
+    ? parsed.workspaceIds.map(currentExtensionId).filter((id) => catalogIds.has(id))
     : [];
 
   const paramChoices =

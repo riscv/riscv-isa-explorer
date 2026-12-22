@@ -2563,7 +2563,11 @@
       }
     },
     "zvbdota": {},
-    "zvdot4a": {},
+    "zvdot4a8i": {
+      "llvm": {
+        "experimental": "23"
+      }
+    },
     "zvdota": {},
     "zve32f": {
       "llvm": {

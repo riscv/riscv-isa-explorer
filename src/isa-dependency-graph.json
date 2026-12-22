@@ -1904,9 +1904,14 @@
       "requires": [],
       "verified": "none"
     },
-    "Zvdot4a": {
-      "requires": [],
-      "verified": "none"
+    "Zvdot4a8i": {
+      "requires": [
+        {
+          "ext": "Zve32x",
+          "src": "udb",
+          "ref": "Zvdot4a8i.yaml requirements.extension"
+        }
+      ]
     },
     "Zvdota": {
       "requires": [],

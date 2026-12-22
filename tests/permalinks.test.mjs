@@ -39,6 +39,16 @@ test('every extension link opens that extension', () => {
   assert.ok(pool.length > 200, `expected the catalogue, found ${pool.length} extensions`);
 });
 
+test('a link written before Zvdot4a was renamed opens Zvdot4a8i (#805)', () => {
+  const renamed = pool.find((ext) => ext.id === 'Zvdot4a8i');
+  assert.ok(renamed, 'the catalogue has no Zvdot4a8i');
+  for (const old of ['Zvdot4a', 'zvdot4a', ' ZVDOT4A ']) {
+    const params = new URLSearchParams(`?${EXTENSION_PARAM}=${encodeURIComponent(old)}`);
+    assert.equal(findExtensionById(pool, params.get(EXTENSION_PARAM)), renamed, `?ext=${old}`);
+  }
+  assert.equal(findExtensionById(pool, 'Zvdota')?.id, 'Zvdota', 'Zvdota is not renamed');
+});
+
 test('no extension lists two instructions that would share one link', () => {
   for (const ext of pool) {
     const seen = new Map();
