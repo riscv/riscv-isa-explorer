@@ -365,8 +365,20 @@ test('a whole-configuration move (restore, import) survives in the stored histor
   const move = {
     kind: 'config',
     label: 'restore',
-    before: { ids: ['RV64I'], values: {} },
-    after: { ids: ['RV64I', 'M'], values: { PHYS_ADDR_WIDTH: 40 } },
+    before: {
+      ids: ['RV64I'],
+      values: {},
+      seedProfile: 'RVA23',
+      customFromProfile: null,
+      baselineLocked: true,
+    },
+    after: {
+      ids: ['RV64I', 'M'],
+      values: { PHYS_ADDR_WIDTH: 40 },
+      seedProfile: null,
+      customFromProfile: null,
+      baselineLocked: true,
+    },
   };
   saveHistory(pushMove({ past: [], future: [] }, move), store);
   assert.deepEqual(loadHistory(store).past, [move]);
