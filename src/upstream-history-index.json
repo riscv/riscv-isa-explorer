@@ -90,6 +90,14 @@
    "note": "Linux parses Q in ISA strings, but has no quad-precision support code: the FP context it saves is 64-bit."
   }
  },
+ "RERI": {
+  "pending": {
+   "title": "EDAC: Add RISC-V RERI error bank driver",
+   "versions": 1,
+   "lastPosted": "2026-12-14",
+   "merged": false
+  }
+ },
  "RV32I": {
   "release": "4.18",
   "firstPatch": "2018-06-21",
@@ -142,7 +150,7 @@
   "release": "7.3",
   "firstPatch": "2024-02-17",
   "versions": 9,
-  "replies": 122,
+  "replies": 136,
   "landedWith": [
    "Ssccfg"
   ]
@@ -151,14 +159,14 @@
   "release": "7.3",
   "firstPatch": "2024-02-17",
   "versions": 9,
-  "replies": 122,
+  "replies": 136,
   "landedWith": []
  },
  "Smcsrind": {
   "release": "7.3",
   "firstPatch": "2024-02-17",
   "versions": 9,
-  "replies": 122,
+  "replies": 136,
   "landedWith": [
    "Sscsrind"
   ]
@@ -211,7 +219,7 @@
   "release": "7.3",
   "firstPatch": "2024-02-17",
   "versions": 9,
-  "replies": 122,
+  "replies": 136,
   "landedWith": [
    "Smcdeleg"
   ]
@@ -227,7 +235,7 @@
   "release": "7.3",
   "firstPatch": "2024-02-17",
   "versions": 9,
-  "replies": 122,
+  "replies": 136,
   "landedWith": [
    "Smcsrind"
   ]
@@ -636,12 +644,11 @@
   ]
  },
  "Zic64b": {
-  "pending": {
-   "title": "riscv: cpufeature: Add Zic64b ISA extension support",
-   "versions": 1,
-   "lastPosted": "2026-05-28",
-   "merged": true
-  }
+  "release": "7.4",
+  "firstPatch": "2026-05-11",
+  "versions": 7,
+  "replies": 58,
+  "landedWith": []
  },
  "Zicbom": {
   "release": "6.0",
