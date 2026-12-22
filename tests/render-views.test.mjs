@@ -158,6 +158,59 @@ test('picking an instruction shows its details, references and encoding, and Clo
   noErrors(errors);
 });
 
+const profileStatus = (root) =>
+  [...root.querySelectorAll('div')]
+    .map((d) => d.textContent.trim())
+    .find((t) => /^(Not required|Required|Mandatory|Implied|Optional) in /.test(t));
+
+test('the details panel and expanded view say how a highlighted profile includes the extension', async () => {
+  const expected = {
+    Zba: 'Mandatory in RVA23',
+    Zca: 'Implied in RVA23 by C, Zcb, Zcmop',
+    Zfh: 'Optional in RVA23',
+    Zfinx: 'Not required in RVA23',
+  };
+  const shown = {};
+  for (const id of Object.keys(expected)) {
+    const { document, errors } = await mount(`https://example.test/?profile=RVA23&ext=${id}`);
+    const detail = await waitFor(() => document.querySelector('#detail-panel'));
+    shown[id] = profileStatus(detail);
+    noErrors(errors);
+  }
+  assert.deepEqual(shown, expected, 'details panel');
+
+  const sm = await mount('https://example.test/?profile=RVA23&ext=Sm');
+  const smDetail = await waitFor(() => sm.document.querySelector('#detail-panel'));
+  const smRow = [...smDetail.querySelectorAll('div')].find((d) =>
+    /^Implied in RVA23 by /.test(d.textContent.trim()),
+  );
+  assert.ok(smRow, 'Sm status row missing');
+  const sentence = [...smRow.childNodes].filter(
+    (n) =>
+      !(n.nodeType === 1 && n.classList.contains('rounded-full')) &&
+      !(n.nodeType === 3 && !n.textContent.trim()),
+  );
+  assert.equal(sentence.length, 1, 'Sm status sentence is split into several children');
+  assert.equal(sentence[0].nodeType, 1, 'Sm status sentence is not an element');
+  assert.match(sentence[0].textContent, /^Implied in RVA23 by /);
+  assert.equal(sentence[0].textContent.trim(), smRow.textContent.trim());
+  noErrors(sm.errors);
+
+  const { document, errors } = await mount('https://example.test/?profile=RVA23&ext=Zca');
+  const chip = await waitFor(() => button(document.querySelector('#detail-panel'), 'C.ADDI'));
+  assert.ok(chip, 'C.ADDI chip missing');
+  chip.click();
+  const expand = await waitFor(() => byLabel(document, 'Expand instruction details to full view'));
+  assert.ok(expand, 'Expand button missing');
+  expand.click();
+  const dialog = await waitFor(() =>
+    document.querySelector('[aria-labelledby="instr-expand-title"]'),
+  );
+  assert.ok(dialog, 'expanded view did not open');
+  assert.equal(profileStatus(dialog), 'Implied in RVA23 by C, Zcb, Zcmop', 'expanded view for Zca');
+  noErrors(errors);
+});
+
 test('an RV32 width row is written with its base mnemonic', async () => {
   // Zilsd lists only LD.RV32 and SD.RV32; the syntax is UDB's ld.
   const { document, errors } = await mount('https://example.test/?ext=Zilsd');
