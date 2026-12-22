@@ -324,12 +324,9 @@ test('every CSR UDB marks as *XLEN carries length MXLEN in the catalog', (t) => 
 const SCRIPT = join(here, '..', 'scripts', 'sync_udb_extensions.cjs');
 
 /**
- * Build a throwaway workspace + UDB checkout carrying a single extension with
- * one CSR, run the UDB sync against them, and return { stdout, testcsr } where
- * testcsr is the CSR entry from the resulting catalog. Cleans up both temp
- * trees. Never touches the real catalog or the real riscv-unified-db checkout.
+ * Run the sync on a temporary catalog and UDB checkout with one extension.
  */
-function runSyncOnFixture(catalogFields, udbCsrYaml, catalogLength = '32') {
+function runSyncOnFixture(catalogFields, udbCsrYaml, catalogLength = '32', additionalCsrs = {}) {
   const ws = mkdtempSync(join(os.tmpdir(), 'csr-sync-ws-'));
   const udb = mkdtempSync(join(os.tmpdir(), 'csr-sync-udb-'));
   try {
@@ -350,7 +347,9 @@ function runSyncOnFixture(catalogFields, udbCsrYaml, catalogLength = '32') {
     mkdirSync(csrDir, { recursive: true });
     // One ext file so the sync's "directory holds YAML" floor passes.
     writeFileSync(join(extDir, 'TestExt.yaml'), 'name: TestExt\n');
-    writeFileSync(join(csrDir, 'testcsr.yaml'), udbCsrYaml);
+    for (const [name, contents] of Object.entries({ testcsr: udbCsrYaml, ...additionalCsrs })) {
+      writeFileSync(join(csrDir, `${name}.yaml`), contents);
+    }
 
     let stdout;
     try {
@@ -363,7 +362,8 @@ function runSyncOnFixture(catalogFields, udbCsrYaml, catalogLength = '32') {
       throw new Error(`sync exited non-zero:\n${err.stdout ?? ''}${err.stderr ?? ''}`);
     }
     const result = JSON.parse(readFileSync(join(ws, 'src', 'riscv_extensions.json'), 'utf8'));
-    return { stdout, testcsr: result.base[0].csrs.testcsr };
+    const { csrs } = result.base[0];
+    return { stdout, csrs, testcsr: csrs.testcsr };
   } finally {
     rmSync(ws, { recursive: true, force: true });
     rmSync(udb, { recursive: true, force: true });
@@ -373,6 +373,7 @@ function runSyncOnFixture(catalogFields, udbCsrYaml, catalogLength = '32') {
 // FOO occupies bits 7-5 upstream; matches buildCsrFields' extraction exactly.
 const UDB_TESTCSR = [
   'name: testcsr',
+  'definedBy: TestExt',
   'long_name: Test CSR',
   'address: 0x001',
   'priv_mode: U',
@@ -386,6 +387,21 @@ const UDB_TESTCSR = [
 ].join('\n');
 
 const FOO_UPSTREAM = { bits: '7-5', type: 'RW', reset: '0' };
+
+test('sync adds missing CSRs to an extension with curated CSR entries', () => {
+  const upstreamCsr = UDB_TESTCSR.replace('long_name: Test CSR', 'long_name: Upstream CSR');
+  const extraCsr = UDB_TESTCSR.replace('name: testcsr', 'name: extracsr')
+    .replace('long_name: Test CSR', 'long_name: Extra CSR')
+    .replace('address: 0x001', 'address: 0x002');
+  const { csrs, testcsr } = runSyncOnFixture({ FOO: FOO_UPSTREAM }, upstreamCsr, '32', {
+    extracsr: extraCsr,
+  });
+
+  assert.deepEqual(Object.keys(csrs).sort(), ['extracsr', 'testcsr']);
+  assert.equal(testcsr.desc, 'Test CSR');
+  assert.equal(csrs.extracsr.address, '0x2');
+  assert.deepEqual(csrs.extracsr.fields.FOO, FOO_UPSTREAM);
+});
 
 test('sync corrects a catalog field whose bit range diverged from UDB', () => {
   // Catalog carries a stale placement (8-6) for a field UDB puts at 7-5. The old
