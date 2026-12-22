@@ -136,7 +136,11 @@ Each of these exists because it was once broken:
 - Keep at most one open pull request on a `good first issue` at a time. Those
   issues are there to bring new people in; once yours merges, pick the next.
 - When two pull requests make the same change, the earlier one is kept.
-- An assignment with no activity for 14 days is released for someone else.
+- An assignment with no activity for 30 days is released for someone else.
+  Activity means a comment on the issue or an update to your open pull request
+  that links it. Seven days before, the issue gets a comment naming the date.
+  An open pull request that links the issue keeps it yours while it waits for
+  review. A daily workflow applies this (`scripts/release-stale-claims.mjs`).
 
 ## Pull requests
 

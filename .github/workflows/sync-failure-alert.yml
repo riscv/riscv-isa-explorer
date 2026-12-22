@@ -22,6 +22,7 @@ on:
       - Check outbound links
       - Sync upstream history
       - UDB Export Check
+      - Release stale claims
     types: [completed]
 
 permissions:
