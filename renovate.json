@@ -2,7 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", ":dependencyDashboard", "helpers:pinGitHubActionDigests"],
   "timezone": "UTC",
-  "schedule": ["before 6am on monday"],
+  "schedule": ["* 0-5 1-7 * 1", "* 0-5 15-21 * 1"],
   "prConcurrentLimit": 2,
   "minimumReleaseAge": "3 days",
   "commitBody": "Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
