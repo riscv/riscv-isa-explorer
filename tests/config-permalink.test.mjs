@@ -121,6 +121,18 @@ test('unknown extensions in a link are dropped, not passed to -march', () => {
   assert.deepEqual(back.workspaceIds, ['RV64I', 'M']);
 });
 
+test('a share link naming Zvdot4a keeps it as Zvdot4a8i (#805)', () => {
+  const back = sanitizeBuilderState(decodeBuilderConfig('1;a:RV64I,V,Zvdot4a', PROFILES), CHECKS);
+  assert.deepEqual(back.workspaceIds, ['RV64I', 'V', 'Zvdot4a8i']);
+});
+
+test('saved builder state naming Zvdot4a keeps it as Zvdot4a8i (#805)', () => {
+  // What localStorage held before the rename, read back as the page does.
+  const saved = JSON.parse('{"workspaceIds":["RV64I","V","Zvdot4a"],"builderMode":true}');
+  const back = sanitizeBuilderState(saved, CHECKS);
+  assert.deepEqual(back.workspaceIds, ['RV64I', 'V', 'Zvdot4a8i']);
+});
+
 test('a link claiming a held profile floor it does not satisfy is released (#214)', () => {
   const removed = PROFILES.RVA23[0];
   // A hand-edited link: p: says compliant, r: removes a mandatory extension.

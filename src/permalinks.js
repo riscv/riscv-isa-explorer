@@ -15,11 +15,19 @@ export const normalizeMnemonicKey = (value) =>
     .toUpperCase()
     .split(/\s+/)[0];
 
+/**
+ * Catalogue ids that were renamed, keyed by the old id in lower case. Links,
+ * share links and saved builder state written before a rename still name the
+ * old id, and would otherwise lose that extension without a word (#805).
+ */
+const RENAMED_EXTENSION_IDS = new Map([['zvdot4a', 'Zvdot4a8i']]);
+
+/** The catalogue id for `id` today: its new id if it was renamed, else `id`. */
+export const currentExtensionId = (id) => RENAMED_EXTENSION_IDS.get(String(id).toLowerCase()) ?? id;
+
 /** Case-insensitive: people type ?ext=zba as readily as ?ext=Zba. */
 export function findExtensionById(pool, id) {
-  const wanted = String(id ?? '')
-    .trim()
-    .toLowerCase();
+  const wanted = currentExtensionId(String(id ?? '').trim()).toLowerCase();
   if (!wanted) return null;
   return pool.find((ext) => ext.id.toLowerCase() === wanted) ?? null;
 }

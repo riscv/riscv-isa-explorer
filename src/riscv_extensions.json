@@ -71674,14 +71674,117 @@
       "instructions": {}
     },
     {
-      "id": "Zvdot4a",
-      "name": "Zvdot4a",
+      "id": "Zvdot4a8i",
+      "name": "Zvdot4a8i",
       "short": "Vector 4-way Dot-Acc",
-      "tags": [],
+      "tags": [
+        "rv_zvdot4a"
+      ],
       "desc": "Four-way dot product of the packed 8-bit integers inside each 32-bit vector element, accumulated in place.",
       "use": "4-way dot-product accumulate",
       "url": "https://github.com/riscv/riscv-isa-manual/blob/df736009d09ccf8f7dfebf8eabefa7de9261efdf/src/unpriv/vector-dot.adoc?plain=1#L28",
-      "instructions": {}
+      "instructions": {
+        "VDOT4A.VV": {
+          "encoding": "101100-----------010-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "vs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xb0002057",
+          "mask": "0xfc00707f"
+        },
+        "VDOT4A.VX": {
+          "encoding": "101100-----------110-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "rs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xb0006057",
+          "mask": "0xfc00707f"
+        },
+        "VDOT4ASU.VV": {
+          "encoding": "101010-----------010-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "vs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xa8002057",
+          "mask": "0xfc00707f"
+        },
+        "VDOT4ASU.VX": {
+          "encoding": "101010-----------110-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "rs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xa8006057",
+          "mask": "0xfc00707f"
+        },
+        "VDOT4AU.VV": {
+          "encoding": "101000-----------010-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "vs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xa0002057",
+          "mask": "0xfc00707f"
+        },
+        "VDOT4AU.VX": {
+          "encoding": "101000-----------110-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "rs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xa0006057",
+          "mask": "0xfc00707f"
+        },
+        "VDOT4AUS.VX": {
+          "encoding": "101110-----------110-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "rs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xb8006057",
+          "mask": "0xfc00707f"
+        }
+      },
+      "version": "0.1.0",
+      "state": "development"
     }
   ],
   "z_security": [

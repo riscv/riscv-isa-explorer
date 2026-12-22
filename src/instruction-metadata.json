@@ -8648,6 +8648,97 @@
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/V/vdivu.vx.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
+  "vdot4a.vv": {
+    "long_name": "Vector 4-element signed-signed dot-product accumulate (vector-vector)",
+    "description": "Computes the dot product of four signed 8-bit elements from `vs2` and four\nsigned 8-bit elements from `vs1` (both packed within the same 32-bit element\ngroup), sums the four products, and accumulates the signed 32-bit result into\nthe corresponding 32-bit element of `vd`.\n\nNo saturation is performed; given the 8-bit source width and 32-bit\naccumulation width, overflow is presumed infrequent.",
+    "defined_by": {
+      "extension": {
+        "name": "Zvdot4a8i"
+      }
+    },
+    "assembly": "vd, vs2, vs1, vm",
+    "data_independent_timing": true,
+    "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zvdot4a8i/vdot4a.vv.yaml",
+    "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
+  },
+  "vdot4a.vx": {
+    "long_name": "Vector 4-element signed-signed dot-product accumulate (vector-scalar)",
+    "description": "Computes the dot product of four signed 8-bit elements from `vs2` and four\nsigned 8-bit elements packed/replicated from the scalar `xs1`, sums the four\nproducts, and accumulates the signed 32-bit result into the corresponding\n32-bit element of `vd`.",
+    "defined_by": {
+      "extension": {
+        "name": "Zvdot4a8i"
+      }
+    },
+    "assembly": "vd, vs2, xs1, vm",
+    "data_independent_timing": true,
+    "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zvdot4a8i/vdot4a.vx.yaml",
+    "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
+  },
+  "vdot4asu.vv": {
+    "long_name": "Vector 4-element signed-unsigned dot-product accumulate (vector-vector)",
+    "description": "Computes the dot product of four signed 8-bit elements from `vs2` and four\nunsigned 8-bit elements from `vs1`, sums the four products, and accumulates\nthe signed 32-bit result into the corresponding 32-bit element of `vd`.",
+    "defined_by": {
+      "extension": {
+        "name": "Zvdot4a8i"
+      }
+    },
+    "assembly": "vd, vs2, vs1, vm",
+    "data_independent_timing": true,
+    "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zvdot4a8i/vdot4asu.vv.yaml",
+    "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
+  },
+  "vdot4asu.vx": {
+    "long_name": "Vector 4-element signed-unsigned dot-product accumulate (vector-scalar)",
+    "description": "Computes the dot product of four signed 8-bit elements from `vs2` and four\nunsigned 8-bit elements packed/replicated from the scalar `xs1`, sums the\nfour products, and accumulates the signed 32-bit result into the\ncorresponding 32-bit element of `vd`.",
+    "defined_by": {
+      "extension": {
+        "name": "Zvdot4a8i"
+      }
+    },
+    "assembly": "vd, vs2, xs1, vm",
+    "data_independent_timing": true,
+    "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zvdot4a8i/vdot4asu.vx.yaml",
+    "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
+  },
+  "vdot4au.vv": {
+    "long_name": "Vector 4-element unsigned-unsigned dot-product accumulate (vector-vector)",
+    "description": "Computes the dot product of four unsigned 8-bit elements from `vs2` and four\nunsigned 8-bit elements from `vs1`, sums the four products, and accumulates\nthe unsigned 32-bit result into the corresponding 32-bit element of `vd`.",
+    "defined_by": {
+      "extension": {
+        "name": "Zvdot4a8i"
+      }
+    },
+    "assembly": "vd, vs2, vs1, vm",
+    "data_independent_timing": true,
+    "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zvdot4a8i/vdot4au.vv.yaml",
+    "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
+  },
+  "vdot4au.vx": {
+    "long_name": "Vector 4-element unsigned-unsigned dot-product accumulate (vector-scalar)",
+    "description": "Computes the dot product of four unsigned 8-bit elements from `vs2` and four\nunsigned 8-bit elements packed/replicated from the scalar `xs1`, sums the\nfour products, and accumulates the unsigned 32-bit result into the\ncorresponding 32-bit element of `vd`.",
+    "defined_by": {
+      "extension": {
+        "name": "Zvdot4a8i"
+      }
+    },
+    "assembly": "vd, vs2, xs1, vm",
+    "data_independent_timing": true,
+    "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zvdot4a8i/vdot4au.vx.yaml",
+    "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
+  },
+  "vdot4aus.vx": {
+    "long_name": "Vector 4-element unsigned-signed dot-product accumulate (vector-scalar)",
+    "description": "Computes the dot product of four unsigned 8-bit elements from `vs2` and four\nsigned 8-bit elements packed/replicated from the scalar `xs1`, sums the\nfour products, and accumulates the signed 32-bit result into the\ncorresponding 32-bit element of `vd`.\n\nThis vector-scalar variant exists to save encoding space: the\nunsigned-vs2/signed-vs1 vector-vector combination is not separately\nencoded, since operand order can simply be swapped to use\n`vdot4asu.vv` instead. That swap isn't possible for the vector-scalar\nform, since the scalar operand's signedness is fixed to `xs1`'s position,\nso this variant is provided explicitly.",
+    "defined_by": {
+      "extension": {
+        "name": "Zvdot4a8i"
+      }
+    },
+    "assembly": "vd, vs2, xs1, vm",
+    "data_independent_timing": true,
+    "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zvdot4a8i/vdot4aus.vx.yaml",
+    "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
+  },
   "vfadd.vf": {
     "long_name": "Vector floating-point add scalar",
     "description": "Performs floating-point addition on elements from vs2 and scalar from rs1, according to mask vm, and stores results in vd. Element width is determined by SEW setting. Follows IEEE-754 floating-point standards. Supports vector masking and follows vector tail policy.",

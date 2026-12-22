@@ -44,6 +44,14 @@ someone silently. Each release below records its catalogue size.
   `riscv-unified-db`'s `cfgs/`) to fail to import. They now import alongside
   strings and `{ name, version }` objects; a list of any other length is
   skipped with a warning.
+- **Zvdot4a is renamed Zvdot4a8i and lists its seven instructions** (#805).
+  Zvdot4a8i is the id its specification and UDB use. This is a rename, not a
+  removal, so the number of entries does not change. Under the old id the UDB
+  sync never matched it, so it had no state, version or instructions; it now
+  has UDB's (development, 0.1.0), requires Zve32x, and lists VDOT4A.VV/.VX,
+  VDOT4AU.VV/.VX, VDOT4ASU.VV/.VX and VDOT4AUS.VX. Exports and `-march`
+  strings now write `zvdot4a8i`. `?ext=Zvdot4a` links, shared configurations
+  and saved Builder state that name Zvdot4a open it as Zvdot4a8i.
 
 ## [1.21.0] - 2026-12-11
 

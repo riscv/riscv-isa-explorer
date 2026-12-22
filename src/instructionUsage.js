@@ -454,6 +454,7 @@ export const COMPILER_EXPLORER_UNSUPPORTED = new Set([
   'zicfilp',
   'zicfiss',
   'zvabd',
+  'zvdot4a8i',
   'zvfofp8min',
 ]);
 
