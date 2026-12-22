@@ -1,0 +1,52 @@
+name: Release stale claims
+
+# Releases issue assignments with no activity for 30 days, after a warning
+# 7 days before (#850). The rule and its limits are in
+# scripts/release-stale-claims.mjs and CONTRIBUTING.md; this only runs it.
+# Run it by hand without "apply" to see what it would do.
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Comment and unassign (otherwise only report)
+        type: boolean
+        default: false
+
+# Reads issues, comments on them and changes their assignees. It never pushes.
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: release-stale-claims
+  cancel-in-progress: false
+
+jobs:
+  claims:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout the explorer repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+
+      # No dependencies: the script uses only Node's own fetch.
+      - name: Release stale claims
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
+        run: |
+          if [ "${APPLY}" = "true" ]; then
+            node scripts/release-stale-claims.mjs --apply | tee report.txt
+          else
+            node scripts/release-stale-claims.mjs | tee report.txt
+          fi
+          { echo '## Issue claims'; echo; echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
