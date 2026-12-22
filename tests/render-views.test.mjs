@@ -513,6 +513,107 @@ test('the builder catalog pages through sorted and filtered instructions', async
   noErrors(errors);
 });
 
+test('a -march string pasted on the empty builder shows the Decode notes (#798)', async () => {
+  // The start page parsed the string but only the Decode tab rendered the
+  // result, so a string it could not read and a dropped extension said nothing.
+  const { window, document, errors } = await mount('https://example.test/');
+  byLabel(document, 'ISA Configuration Builder mode').click();
+  (await waitFor(() => byLabel(document, 'Open the builder panel'))).click();
+  const studio = await waitFor(() => byLabel(document, 'ISA Configuration Builder Studio'));
+  assert.ok(studio, 'builder dialog did not open');
+  const input = studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr_zifencei"]');
+  const box = input.parentElement.parentElement;
+  // The live regions are there before the first Parse, so a note added to them is announced.
+  const alert = box.querySelector('[role="alert"]');
+  assert.ok(alert, 'no alert region before Parse');
+  assert.equal(alert.textContent, '');
+  assert.ok(box.querySelector('[role="status"]'), 'no status region before Parse');
+  const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+  const type = (march) => {
+    setValue.call(input, march);
+    input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  };
+
+  type('-march=rv64imac_zicsr');
+  button(studio, 'Parse').click();
+  await waitFor(() => alert.textContent);
+  assert.match(alert.textContent, /Expected string to start with "rv"/);
+
+  type('rv64imac_zicsr_zbbb');
+  await waitFor(() => !alert.textContent);
+  assert.equal(alert.textContent, '', 'the alert stayed after the string changed');
+  button(studio, 'Parse').click();
+  const status = await waitFor(() =>
+    [...studio.querySelectorAll('[role="status"]')].find((s) =>
+      s.textContent.includes('Not in catalog'),
+    ),
+  );
+  assert.ok(status, 'no status note for the dropped extension');
+  assert.match(status.textContent, /Not in catalog \(1\)zbbb/);
+  // The loaded string opens the Decode tab, whose input points at the notes it now shows.
+  const decodeInput = studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr"]');
+  const notes = document.getElementById(decodeInput.getAttribute('aria-describedby'));
+  assert.equal(notes?.parentElement, status, 'the Decode input does not describe the notes');
+  assert.ok(
+    await waitFor(() => document.activeElement === decodeInput),
+    'Decode input not focused',
+  );
+
+  // Clearing the builder brings the start page back without the loaded string's notes.
+  button(studio, 'Clear all').click();
+  const emptyInput = await waitFor(() =>
+    studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr_zifencei"]'),
+  );
+  assert.ok(emptyInput, 'the start page did not come back');
+  const emptyBox = emptyInput.parentElement.parentElement;
+  for (const role of ['status', 'alert']) {
+    assert.equal(emptyBox.querySelector(`[role="${role}"]`)?.textContent, '', `stale ${role} note`);
+  }
+
+  // The Decode tab was already open, and a new paste still moves focus to its input.
+  setValue.call(emptyInput, 'rv64imac');
+  emptyInput.dispatchEvent(new window.Event('input', { bubbles: true }));
+  button(studio, 'Parse').click();
+  const focused = await waitFor(
+    () =>
+      document.activeElement?.placeholder === 'e.g. rv64gc_zba_zbb_zicsr' && document.activeElement,
+  );
+  assert.ok(focused, 'focus did not move to the Decode input');
+
+  // Clearing again and parsing the same string, unedited, moves focus once more.
+  // Let the last focus timer run first, and click the way a pointer does, so
+  // focus starts on the button rather than the input.
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  const clear = button(studio, 'Clear all');
+  clear.focus();
+  clear.click();
+  const againInput = await waitFor(() =>
+    studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr_zifencei"]'),
+  );
+  assert.equal(againInput.value, 'rv64imac');
+  const parse = button(studio, 'Parse');
+  parse.focus();
+  parse.click();
+  assert.ok(
+    await waitFor(
+      () =>
+        document.activeElement?.placeholder === 'e.g. rv64gc_zba_zbb_zicsr' &&
+        document.activeElement,
+    ),
+    'focus did not move to the Decode input after the same string was parsed again',
+  );
+
+  // A profile picked after Clear all does not bring back the pasted string's notes.
+  button(studio, 'Clear all').click();
+  const profile = await waitFor(() =>
+    [...studio.querySelectorAll('button')].find((b) => b.textContent.startsWith('RVA22')),
+  );
+  profile.click();
+  await waitFor(() => studio.querySelector('input[placeholder="e.g. rv64gc_zba_zbb_zicsr"]'));
+  assert.equal(document.getElementById('march-parse-notes'), null, 'stale notes after a profile');
+  noErrors(errors);
+});
+
 test('Locked RVA23 pins conditional Zcd, Ssccfg/Smcdeleg remove together, and Zve32x respects Zvl128b', async () => {
   const { document, errors } = await mount('https://example.test/');
   byLabel(document, 'ISA Configuration Builder mode').click();
@@ -614,6 +715,148 @@ test('each builder tab controls a tabpanel that it labels', async () => {
   noErrors(errors);
 });
 
+test('VLEN appears once under Zvl32b, drives Zvl*b, respects the floor, and undoes cleanly', async () => {
+  const { window, document, errors } = await mount(
+    'https://example.test/?cfg=1;a:RV64I,Zve64x,Zve32x,Zvl64b,Zvl32b',
+  );
+  const setSelectValue = Object.getOwnPropertyDescriptor(
+    window.HTMLSelectElement.prototype,
+    'value',
+  ).set;
+  const pick = (select, value) => {
+    setSelectValue.call(select, value);
+    select.dispatchEvent(new window.Event('change', { bubbles: true }));
+  };
+  byLabel(document, 'Open the builder panel')?.click();
+  const paramsTab = await waitFor(() => document.getElementById('builder-tab-parameters'));
+  paramsTab.click();
+  const row = () => document.getElementById('param-VLEN');
+  const select = () => byLabel(document, 'VLEN value');
+  const hasFloor = (el, min, exts) => {
+    const m = el?.textContent.match(/at least (\d+) \(([^)]+)\)/);
+    if (!m || Number(m[1]) !== min) return false;
+    const got = m[2].split(', ').sort();
+    return got.length === exts.length && [...exts].sort().every((e, i) => got[i] === e);
+  };
+  await waitFor(row);
+
+  assert.equal(
+    Boolean(document.getElementById('vlen-title')),
+    false,
+    'top VLEN picker should be gone',
+  );
+  assert.equal(
+    Boolean(byLabel(document, 'Guaranteed VLEN')),
+    false,
+    'top VLEN button group should be gone',
+  );
+  assert.equal(document.querySelectorAll('#param-VLEN').length, 1);
+  assert.match(row().closest('details').querySelector('summary').textContent, /^Zvl32b\b/);
+  const noteId = select().getAttribute('aria-describedby');
+  assert.ok(noteId, 'VLEN select should describe its effect on Zvl*b and -march');
+  const note = document.getElementById(noteId);
+  assert.ok(note && row().contains(note));
+  assert.match(note.textContent, /no VLEN flag.*Zvl\*b.*-march/);
+  assert.equal(select().value, '');
+  assert.ok(hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+
+  pick(select(), '256');
+  await waitFor(() => hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  assert.equal(select().value, '256');
+  assert.ok(hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  assert.match(document.body.textContent, /VLEN = 256 \(floor 64 → 256 \(Zvl256b\)\)/);
+
+  // Zve64x holds the floor at 64, so asking for 32 leaves both VLEN and Zvl*b at 64.
+  pick(select(), '32');
+  await waitFor(() => hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+  assert.equal(select().value, '64');
+  assert.doesNotMatch(row().textContent, /Zvl256b|Zvl128b/);
+  assert.equal(Boolean(row().querySelector('[role="alert"]')), false);
+  assert.match(
+    document.body.textContent,
+    /floor stays 64: a selected vector extension requires it/,
+  );
+
+  pick(select(), '32');
+  await waitFor(() => select()?.value === '64');
+  assert.equal(Boolean(row().querySelector('[role="alert"]')), false);
+
+  const undo = () => byLabel(document, 'Undo the last change (Ctrl/⌘+Z)');
+  const redo = () => byLabel(document, 'Redo (Shift+Ctrl/⌘+Z)');
+  undo().click();
+  await waitFor(() => select()?.value === '256');
+  assert.ok(hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+
+  undo().click();
+  await waitFor(() => select()?.value === '');
+  assert.ok(hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+
+  redo().click();
+  await waitFor(() => select()?.value === '256');
+  assert.ok(hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+
+  // Clearing VLEN drops the optional Zvl256b while keeping Zve64x's Zvl64b floor.
+  pick(select(), '');
+  await waitFor(() => hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+  assert.equal(select().value, '');
+  assert.doesNotMatch(row().textContent, /Zvl256b|Zvl128b/);
+
+  // Resetting all parameter values also drops Zvl256b/Zvl128b back to Zve64x's floor, and Undo restores both.
+  pick(select(), '256');
+  await waitFor(() => hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  byLabel(document, 'Reset all parameter values').click();
+  const confirmReset = await waitFor(() =>
+    byLabel(document, 'Click again to reset all 1 parameter value (undo brings them back)'),
+  );
+  confirmReset.click();
+  await waitFor(() => select()?.value === '' && hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+  assert.doesNotMatch(row().textContent, /Zvl256b|Zvl128b/);
+  undo().click();
+  await waitFor(() => select()?.value === '256');
+  assert.ok(hasFloor(row(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  redo().click();
+  await waitFor(() => select()?.value === '' && hasFloor(row(), 64, ['Zvl64b', 'Zvl32b']));
+  assert.doesNotMatch(row().textContent, /Zvl256b|Zvl128b/);
+  noErrors(errors);
+
+  // Without a vector extension holding a floor, clearing VLEN removes Zvl*b; Undo restores both.
+  const lone = await mount('https://example.test/?cfg=1;a:RV64I,Zvl256b,Zvl128b,Zvl64b,Zvl32b');
+  const loneSetSelect = Object.getOwnPropertyDescriptor(
+    lone.window.HTMLSelectElement.prototype,
+    'value',
+  ).set;
+  const lonePick = (el, value) => {
+    loneSetSelect.call(el, value);
+    el.dispatchEvent(new lone.window.Event('change', { bubbles: true }));
+  };
+  byLabel(lone.document, 'Open the builder panel')?.click();
+  const loneTab = await waitFor(() => lone.document.getElementById('builder-tab-parameters'));
+  loneTab.click();
+  const loneRow = () => lone.document.getElementById('param-VLEN');
+  const loneSelect = () => byLabel(lone.document, 'VLEN value');
+  await waitFor(loneRow);
+  lonePick(loneSelect(), '256');
+  await waitFor(() => loneSelect()?.value === '256');
+  lonePick(loneSelect(), '');
+  await waitFor(() => !loneRow());
+  assert.equal(Boolean(loneRow()), false);
+  byLabel(lone.document, 'Undo the last change (Ctrl/⌘+Z)').click();
+  await waitFor(loneRow);
+  assert.equal(loneSelect().value, '256');
+  assert.ok(hasFloor(loneRow(), 256, ['Zvl256b', 'Zvl128b', 'Zvl64b', 'Zvl32b']));
+  noErrors(lone.errors);
+
+  // With no vector extension at all, neither the old picker nor VLEN renders.
+  const bare = await mount('https://example.test/?cfg=1;a:RV64I');
+  byLabel(bare.document, 'Open the builder panel')?.click();
+  const bareTab = await waitFor(() => bare.document.getElementById('builder-tab-parameters'));
+  bareTab.click();
+  await waitFor(() => bare.document.getElementById('params-title'));
+  assert.equal(Boolean(bare.document.getElementById('vlen-title')), false);
+  assert.equal(Boolean(bare.document.getElementById('param-VLEN')), false);
+  noErrors(bare.errors);
+});
+
 test('the Ask AI launcher follows its feature flag', async () => {
   const { window, document } = await mount('https://example.test/');
   const flags = await import('../feature-flags.cjs');
@@ -641,4 +884,24 @@ test('the Ask AI launcher follows its feature flag', async () => {
   assert.ok(chip.querySelector('svg.ask-ai-btn__icon'), 'launcher glyph missing');
   chip.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   assert.equal(opened.length, 1, 'Enter on the launcher did not open kapa');
+});
+
+test('a compressed instruction renders 16 bit cells and marks variable bits with enc-var', async () => {
+  const { document: d32, errors: e32 } = await mount('https://example.test/?ext=RV32I&insn=ADDI');
+  const addiCells = await waitFor(() => {
+    const list = d32.querySelectorAll('.riscv-bit-cell');
+    return list.length ? list : null;
+  });
+  assert.equal(addiCells.length, 32);
+  assert.equal(d32.querySelectorAll('.riscv-bit-cell.enc-var').length, 22);
+  noErrors(e32);
+
+  const { document, errors } = await mount('https://example.test/?ext=C&insn=C.ADDI');
+  const cells = await waitFor(() => {
+    const list = document.querySelectorAll('.riscv-bit-cell');
+    return list.length ? list : null;
+  });
+  assert.equal(cells.length, 16);
+  assert.equal(document.querySelectorAll('.riscv-bit-cell.enc-var').length, 11);
+  noErrors(errors);
 });

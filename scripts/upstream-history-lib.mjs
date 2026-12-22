@@ -76,17 +76,48 @@ export function senderDay(header) {
   return index < 0 ? null : `${year}-${String(index + 1).padStart(2, '0')}-${day.padStart(2, '0')}`;
 }
 
+/** A message's headers, by name, and what follows them. */
+function splitHead(raw) {
+  const cut = raw.search(/\r?\n\r?\n/);
+  const head = (cut < 0 ? raw : raw.slice(0, cut)).replace(/\r?\n[ \t]+/g, ' ');
+  return {
+    header: (name) =>
+      (head.match(new RegExp(`^${name}:[ \\t]*(.*)$`, 'mi')) ?? [])[1]?.trim() ?? '',
+    rest: cut < 0 ? '' : raw.slice(cut).replace(/^\r?\n\r?\n/, ''),
+  };
+}
+
+/**
+ * The text of a message or of one of its parts. A multipart message is its
+ * first part with plain text: the others are an HTML copy, which repeats what
+ * the message quotes without marking it, or a signature. Null when there is
+ * no plain text.
+ */
+function plainText(header, body) {
+  const type = header('Content-Type');
+  const boundary = /^multipart\//i.test(type) && type.match(/\bboundary="?([^";]+)"?/i)?.[1];
+  if (!boundary)
+    return !type || /^text\/plain\b/i.test(type)
+      ? decodeBody(body, header('Content-Transfer-Encoding'))
+      : null;
+  for (const raw of `\n${body}`.split(`\n--${boundary}`).slice(1)) {
+    if (raw.startsWith('--')) break; // the closing boundary
+    // A part without headers of its own starts with the empty line after them.
+    const part = splitHead(raw.replace(/^[ \t]*\r?\n/, '').replace(/^(?=\r?\n)/, 'X:\n'));
+    const text = plainText(part.header, part.rest);
+    if (text !== null) return text;
+  }
+  return null;
+}
+
 /** The messages of an mboxrd file, as lore serves a thread (t.mbox). */
 export function parseMbox(text) {
   return text
     .split(/^From mboxrd@z .*$/m)
     .filter((m) => m.trim())
     .map((raw) => {
-      const cut = raw.search(/\r?\n\r?\n/);
-      const head = (cut < 0 ? raw : raw.slice(0, cut)).replace(/\r?\n[ \t]+/g, ' ');
-      const header = (name) =>
-        (head.match(new RegExp(`^${name}:[ \\t]*(.*)$`, 'mi')) ?? [])[1]?.trim() ?? '';
-      const body = cut < 0 ? '' : raw.slice(cut).replace(/^\r?\n\r?\n/, '');
+      const { header, rest } = splitHead(raw.replace(/^\r?\n/, ''));
+      const body = rest.replace(/^>(>*From )/gm, '$1');
       return {
         from: decodeMime(header('From')),
         subject: decodeMime(header('Subject')),
@@ -94,7 +125,7 @@ export function parseMbox(text) {
         day: senderDay(header('Date')),
         messageId: header('Message-ID').replace(/[<>]/g, ''),
         inReplyTo: header('In-Reply-To').replace(/[<>]/g, ''),
-        body: decodeBody(body.replace(/^>(>*From )/gm, '$1'), header('Content-Transfer-Encoding')),
+        body: plainText(header, body) ?? decodeBody(body, header('Content-Transfer-Encoding')),
       };
     });
 }
@@ -450,11 +481,17 @@ export function span(from, to) {
 /** What a reply's writer added: no quoted lines, attribution lines, diffs or signatures. */
 export function ownWords(body, limit = 800) {
   const out = [];
-  for (const line of body.split('\n')) {
+  // "On <date>, <name> wrote:" often wraps; left in, its first line reads as
+  // if the quoted person had written the reply.
+  const unwrapped = body.replace(
+    /^On [^\n>]*\d[^\n]*(?:\n(?!\s*[>\n])[^\n]*){0,2}?\bwrote:[ \t]*$/gm,
+    '',
+  );
+  for (const line of unwrapped.split('\n')) {
     if (/^-- ?$/.test(line)) break;
     if (/^diff --git /.test(line)) break;
     if (/^\s*>/.test(line)) continue;
-    if (/wrote:\s*$/.test(line.trim())) continue;
+    if (/(?:wrote:|[写寫]道\s*[:：])$/.test(line.trim())) continue;
     out.push(line);
   }
   const text = out
@@ -513,6 +550,27 @@ export function checkCitations(summary, messageCount) {
     ok: invalid.length === 0 && uncited.length === 0 && cited.length > 0,
   };
 }
+
+/**
+ * Where a summary talks about what it was written from ("the messages do not
+ * record...") or about what is missing from it, which tells a reader nothing
+ * about the extension; '' when it does not.
+ */
+const ABOUT_INPUT = new RegExp(
+  [
+    // The input itself; "asked in the thread" and "the message should say" are fair.
+    String.raw`\b(?:the|these|this|supplied|provided|available|given) (?:(?!commit|log|error|warning)\w+ )?(?:messages|threads|excerpts?|material)\b`,
+    String.raw`\bthread (?:contains?|records?|shows?|does|ends without)\b`,
+    String.raw`\bonly (?:\S+ ){0,3}(?:message|thread)\b`,
+    String.raw`\bI (?:can|cannot|can't|have|was)\b`,
+    // What is missing from it.
+    String.raw`\b(?:not|no \w+(?: \w+)? (?:is|are|was|were)) recorded\b`,
+    String.raw`\bcannot be (?:described|reported|summari[sz]ed)\b`,
+    String.raw`\bno (?:other |further )?review(?:er)? (?:points?|comments?|objections?|repl(?:y|ies)|concerns?|messages?)\b`,
+  ].join('|'),
+  'i',
+);
+export const aboutInput = (summary) => (summary.match(ABOUT_INPUT) ?? [''])[0];
 
 /**
  * The review of a series: replies across every version's thread, each once

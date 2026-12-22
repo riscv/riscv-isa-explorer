@@ -118,11 +118,12 @@ function BooleanEditor({ value, onSet, label }) {
   );
 }
 
-function EnumEditor({ value, options, onSet, label }) {
+function EnumEditor({ value, options, onSet, label, describedBy }) {
   const current = value === undefined || value === null ? '' : String(fromStored(value));
   return (
     <select
       aria-label={label}
+      aria-describedby={describedBy}
       value={current}
       onChange={(e) => {
         if (e.target.value === '') return onSet(null);
@@ -280,7 +281,7 @@ function BitmapEditor({ value, editor, onSet, label }) {
   );
 }
 
-function ParamEditor({ p, stored, onSet }) {
+function ParamEditor({ p, stored, onSet, describedBy }) {
   const definition = parameterDefinition(p.name);
   const editor = editorFor(definition?.schema);
   const label = `${p.name} value`;
@@ -300,7 +301,15 @@ function ParamEditor({ p, stored, onSet }) {
     case 'boolean':
       return <BooleanEditor value={stored} onSet={onSet} label={label} />;
     case 'enum':
-      return <EnumEditor value={stored} options={editor.options} onSet={onSet} label={label} />;
+      return (
+        <EnumEditor
+          value={stored}
+          options={editor.options}
+          onSet={onSet}
+          label={label}
+          describedBy={describedBy}
+        />
+      );
     case 'enum-list':
       return <EnumListEditor value={stored} options={editor.options} onSet={onSet} label={label} />;
     case 'bitmap':
@@ -379,10 +388,11 @@ function stateLine(p) {
   return null;
 }
 
-function ParamRow({ p, stored, onSetParam, selected, onSelect, current }) {
+function ParamRow({ p, stored, onSetParam, selected, onSelect, current, note }) {
   const definition = parameterDefinition(p.name);
   const state = stateLine(p);
   const invalid = p.errors.length > 0;
+  const noteId = note ? `param-${p.name}-note` : undefined;
   return (
     <div
       id={`param-${p.name}`}
@@ -470,8 +480,21 @@ function ParamRow({ p, stored, onSetParam, selected, onSelect, current }) {
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-          <ParamEditor p={p} stored={stored} onSet={(v) => onSetParam(p.name, v)} />
+          <ParamEditor
+            p={p}
+            stored={stored}
+            onSet={(v) => onSetParam(p.name, v)}
+            describedBy={noteId}
+          />
         </div>
+        {note && (
+          <p
+            id={noteId}
+            style={{ margin: 0, fontSize: 11, color: 'var(--riscv-text-2)', maxWidth: 420 }}
+          >
+            {note}
+          </p>
+        )}
         {p.errors.map((e) => (
           <div
             key={e}
@@ -502,82 +525,10 @@ function download(filename, text, type) {
 }
 
 const VLEN_CHOICES = [32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536];
-
-/**
- * The guaranteed vector length (#606), moved here from the Configuration
- * view's Implementation Parameters card so parameters live in one place. It
- * changes extensions, not a value: VLEN has no -march flag, so the floor is a
- * Zvl*b extension, and the -march string follows.
- */
-// The log's target for a VLEN change: the VLEN section, not a parameter row.
+// Kept for reading older sessionStorage log entries that targeted the removed picker.
 const VLEN_TARGET = '#vlen';
-
-function VlenPicker({ ids, onSetVlen, current }) {
-  const vlen = impliedVlen(ids);
-  return (
-    <section
-      aria-labelledby="vlen-title"
-      data-last-set={current ? 'true' : undefined}
-      style={{
-        position: 'relative',
-        marginBottom: 16,
-        padding: '10px 12px',
-        borderRadius: 10,
-        border: '1px solid var(--riscv-border)',
-        background: 'var(--riscv-surface)',
-      }}
-    >
-      {current && (
-        <>
-          <span className="param-current-bar" aria-hidden="true" />
-          <span className="sr-only">Last change.</span>
-        </>
-      )}
-      <h3 id="vlen-title" style={{ margin: '0 0 6px', fontSize: 13, color: 'var(--riscv-text)' }}>
-        Vector length (VLEN):{' '}
-        {vlen ? (
-          <span style={{ color: 'var(--riscv-text)' }}>at least {vlen} bits</span>
-        ) : (
-          <span style={{ fontWeight: 500, color: 'var(--riscv-text-2)' }}>
-            not constrained; no vector extension selected
-          </span>
-        )}
-      </h3>
-      <div
-        role="group"
-        aria-label="Guaranteed VLEN"
-        style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}
-      >
-        {VLEN_CHOICES.map((bits) => {
-          const active = vlen === bits;
-          return (
-            <button
-              key={bits}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onSetVlen(active ? null : bits)}
-              title={
-                active
-                  ? `VLEN is at least ${bits}. Click to clear it (removes ${vlenExtension(bits)}).`
-                  : `Set VLEN to at least ${bits}${vlen && bits < vlen ? `, lowering it from ${vlen}` : ''}`
-              }
-              style={toggle(active)}
-            >
-              {bits}
-            </button>
-          );
-        })}
-      </div>
-      <p style={{ margin: '6px 0 0', fontSize: 11.5, color: 'var(--riscv-text-2)', maxWidth: 820 }}>
-        There is no VLEN flag: vector length is expressed by the Zvl*b extensions, so this changes
-        the configuration and its -march string. Click a value to set the floor, or the selected one
-        to clear it. A vector extension may hold the floor higher (Zve64x requires Zvl64b), in which
-        case the higher value stands. The VLEN parameter below is the implementation&apos;s actual
-        length, at least this floor.
-      </p>
-    </section>
-  );
-}
+const VLEN_NOTE =
+  'There is no VLEN flag: this updates the Zvl*b extensions and the -march string, keeping any higher floor a selected vector extension requires.';
 
 /** Extensions that demand values no setting can satisfy at once. */
 function ConflictNotice({ ids }) {
@@ -1256,11 +1207,19 @@ export default function ParametersView({
   const stillApplies = (move, direction) => {
     const expect = direction === 'undo' ? 'after' : 'before';
     if (move.kind === 'param') return sameStored(values?.[move.name], move[expect]);
-    if (move.kind === 'vlen') return (impliedVlen(ids) ?? null) === move[expect];
+    if (move.kind === 'vlen') {
+      const floorMatches = (impliedVlen(ids) ?? null) === move[expect];
+      if (!('beforeValue' in move && 'afterValue' in move)) return floorMatches;
+      const expectValue = direction === 'undo' ? move.afterValue : move.beforeValue;
+      return floorMatches && sameStored(values?.VLEN, expectValue);
+    }
     if (move.kind === 'reset') {
-      return Object.keys(move.before).every((n) =>
+      const paramsMatch = Object.keys(move.before).every((n) =>
         direction === 'undo' ? values?.[n] === undefined : sameStored(values?.[n], move.before[n]),
       );
+      if (!paramsMatch || !('beforeVlen' in move && 'afterVlen' in move)) return paramsMatch;
+      const expectVlen = direction === 'undo' ? move.afterVlen : move.beforeVlen;
+      return (impliedVlen(ids) ?? null) === expectVlen;
     }
     if (move.kind === 'config') {
       const side = move[expect];
@@ -1272,7 +1231,9 @@ export default function ParametersView({
     move.kind === 'param'
       ? move.name
       : move.kind === 'vlen'
-        ? 'the VLEN floor'
+        ? 'beforeValue' in move && 'afterValue' in move
+          ? 'VLEN'
+          : 'the VLEN floor'
         : move.kind === 'reset'
           ? 'the reset'
           : 'the configuration';
@@ -1290,20 +1251,41 @@ export default function ParametersView({
     const value = direction === 'undo' ? move.before : move.after;
     if (move.kind === 'reset') {
       const names = Object.keys(move.before);
+      const hasVlen = 'beforeVlen' in move && 'afterVlen' in move;
+      const prevVlen = direction === 'undo' ? move.afterVlen : move.beforeVlen;
+      const nextVlen = direction === 'undo' ? move.beforeVlen : move.afterVlen;
+      const floorNote =
+        hasVlen && nextVlen !== prevVlen ? ` (${vlenText(prevVlen, nextVlen)})` : '';
       log([
         {
           t: now(),
           kind: direction,
-          text: `reset: ${direction === 'undo' ? 'restored' : 'cleared'} ${plural(names.length, 'value')}`,
+          text: `reset: ${direction === 'undo' ? 'restored' : 'cleared'} ${plural(names.length, 'value')}${floorNote}`,
         },
       ]);
       for (const name of names) onSetParam(name, direction === 'undo' ? move.before[name] : null);
+      if (hasVlen && nextVlen !== prevVlen) onSetVlen(nextVlen);
     } else if (move.kind === 'vlen') {
       const from = direction === 'undo' ? move.after : move.before;
+      const hasValue = 'beforeValue' in move && 'afterValue' in move;
+      const prevValue = direction === 'undo' ? move.afterValue : move.beforeValue;
+      const nextValue = direction === 'undo' ? move.beforeValue : move.afterValue;
+      const entry =
+        hasValue && !sameStored(prevValue, nextValue)
+          ? valueEntry('VLEN', prevValue, nextValue)
+          : null;
       log([
-        { t: now(), kind: direction, target: VLEN_TARGET, text: `vlen ${vlenText(from, value)}` },
+        {
+          t: now(),
+          kind: direction,
+          ...(hasValue ? { name: 'VLEN' } : { target: VLEN_TARGET }),
+          text: entry
+            ? `${entry.kind} ${entry.text}${value !== from ? ` (${vlenText(from, value)})` : ''}`
+            : `vlen ${vlenText(from, value)}`,
+        },
       ]);
-      onSetVlen(value);
+      if (value !== from) onSetVlen(value);
+      if (hasValue && !sameStored(prevValue, nextValue)) onSetParam('VLEN', nextValue ?? null);
     } else if (move.kind === 'config') {
       log([
         {
@@ -1335,6 +1317,10 @@ export default function ParametersView({
   // way a selected extension or instruction sets it elsewhere in the app.
   const [selected, setSelected] = useState(null);
   const setParam = (name, value) => {
+    if (name === 'VLEN' && onSetVlen) {
+      setVlen(value);
+      return;
+    }
     keep(name);
     setSelected(name);
     const before = values?.[name];
@@ -1355,30 +1341,66 @@ export default function ParametersView({
     const before = { ...(values ?? {}) };
     const names = Object.keys(before);
     if (!names.length) return;
-    log([{ t: now(), kind: 'reset', text: `cleared ${plural(names.length, 'value')}` }]);
-    record(pushMove(historyRef.current, { kind: 'reset', before }));
+    const clearVlen = Boolean(onSetVlen && Object.hasOwn(before, 'VLEN'));
+    const from = clearVlen ? (impliedVlen(ids) ?? null) : null;
+    const to = clearVlen ? predictVlen(null) : null;
+    const floorNote = clearVlen && to !== from ? ` (${vlenText(from, to)})` : '';
+    log([
+      { t: now(), kind: 'reset', text: `cleared ${plural(names.length, 'value')}${floorNote}` },
+    ]);
+    record(
+      pushMove(historyRef.current, {
+        kind: 'reset',
+        before,
+        ...(clearVlen ? { beforeVlen: from, afterVlen: to } : {}),
+      }),
+    );
     for (const name of names) onSetParam(name, null);
+    if (clearVlen && to !== from) onSetVlen(to);
   };
   const setVlen = (bits) => {
+    keep('VLEN');
+    setSelected('VLEN');
     const from = impliedVlen(ids) ?? null;
     const to = predictVlen(bits);
-    if (to === from) {
-      log([
-        {
-          t: now(),
-          kind: 'vlen',
-          target: VLEN_TARGET,
-          text:
-            bits !== null && from !== null && bits < from
-              ? `floor stays ${from}: a selected vector extension requires it`
-              : `floor stays ${from ?? 'none'}`,
-        },
-      ]);
+    const before = values?.VLEN ?? null;
+    const after = bits === null ? null : to;
+    if (to === from && sameStored(before, after)) {
+      if (bits !== null && from !== null && bits < from) {
+        log([
+          {
+            t: now(),
+            kind: 'vlen',
+            name: 'VLEN',
+            text: `floor stays ${from}: a selected vector extension requires it`,
+          },
+        ]);
+      }
       return;
     }
-    log([{ t: now(), kind: 'vlen', target: VLEN_TARGET, text: vlenText(from, to) }]);
-    record(pushMove(historyRef.current, { kind: 'vlen', before: from, after: to }));
-    onSetVlen(to);
+    const entry = sameStored(before, after) ? null : valueEntry('VLEN', before, after);
+    const clamped = bits !== null && to !== null && bits < to;
+    const floorNote = clamped
+      ? `floor stays ${to}: a selected vector extension requires it`
+      : to !== from
+        ? vlenText(from, to)
+        : '';
+    log([
+      entry
+        ? { ...entry, text: floorNote ? `${entry.text} (${floorNote})` : entry.text }
+        : { t: now(), kind: 'vlen', name: 'VLEN', text: floorNote },
+    ]);
+    record(
+      pushMove(historyRef.current, {
+        kind: 'vlen',
+        before: from,
+        after: to,
+        beforeValue: before,
+        afterValue: after,
+      }),
+    );
+    if (!sameStored(before, after)) onSetParam('VLEN', after);
+    if (to !== from) onSetVlen(to);
   };
   // Ctrl/⌘+Z and Shift+Ctrl/⌘+Z, except while typing, where the field's own
   // undo belongs to the field.
@@ -1412,9 +1434,7 @@ export default function ParametersView({
   // parameter's row, shown even if the current filter or search hides it.
   const jumpTo = (target) => {
     if (target === VLEN_TARGET) {
-      document
-        .getElementById('vlen-title')
-        ?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      jumpTo('VLEN');
       return;
     }
     if (!result?.params.some((p) => p.name === target && p.scope !== false)) return;
@@ -1503,8 +1523,8 @@ export default function ParametersView({
   const lastSetName = useMemo(() => {
     for (let i = entries.length - 1; i >= 0; i--) {
       const e = entries[i];
-      // A VLEN change has no parameter name; it targets the VLEN section.
-      const target = e.target ?? e.name;
+      // Map older #vlen log entries to the single VLEN parameter row.
+      const target = e.target === VLEN_TARGET ? 'VLEN' : (e.target ?? e.name);
       if (target && e.kind !== 'error' && e.kind !== 'ok') return target;
     }
     return null;
@@ -1659,9 +1679,6 @@ export default function ParametersView({
         </p>
         {importer}
         <ConflictNotice ids={ids} />
-        {onSetVlen && (
-          <VlenPicker ids={ids} onSetVlen={setVlen} current={lastSetName === VLEN_TARGET} />
-        )}
         <div
           style={{
             display: 'flex',
@@ -1742,6 +1759,7 @@ export default function ParametersView({
                 selected={selected === p.name}
                 onSelect={setSelected}
                 current={lastSetName === p.name}
+                note={p.name === 'VLEN' && p.kind !== 'fixed' && onSetVlen ? VLEN_NOTE : undefined}
               />
             ))}
           </details>
