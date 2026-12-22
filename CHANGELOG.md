@@ -52,6 +52,9 @@ someone silently. Each release below records its catalogue size.
   VDOT4AU.VV/.VX, VDOT4ASU.VV/.VX and VDOT4AUS.VX. Exports and `-march`
   strings now write `zvdot4a8i`. `?ext=Zvdot4a` links, shared configurations
   and saved Builder state that name Zvdot4a open it as Zvdot4a8i.
+- **The `-march` decoder notes are readable in light theme** (#843). Their
+  headings and chips kept the dark theme's pale green, yellow and orange on a
+  white background. They now use each theme's own colours.
 
 ## [1.21.0] - 2026-12-11
 
