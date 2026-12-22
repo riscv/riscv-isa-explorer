@@ -604,6 +604,13 @@ export default function WorkspacePanel({
     const result = parseMarchString(marchInput, allExts);
     const loaded = result.resolvedIds.length > 0 && onLoadIds(result.resolvedIds);
     setParseResult({ ...result, loaded });
+    // A string pasted on the empty builder fills it and replaces the start page, so
+    // open the Decode tab, where its notes show, and focus its input even when
+    // that tab was already selected.
+    if (loaded && workspaceIds.size === 0) {
+      setMarchTab('decode');
+      setTimeout(() => marchInputRef.current?.focus(), 80);
+    }
   }
 
   function handleCopyMarch() {
@@ -1248,6 +1255,7 @@ export default function WorkspacePanel({
                       key={name}
                       type="button"
                       onClick={() => {
+                        setParseResult(null);
                         onLoadIds(list, name);
                       }}
                       style={{
@@ -1335,7 +1343,10 @@ export default function WorkspacePanel({
                   <input
                     type="text"
                     value={marchInput}
-                    onChange={(e) => setMarchInput(e.target.value)}
+                    onChange={(e) => {
+                      setMarchInput(e.target.value);
+                      setParseResult(null);
+                    }}
                     onKeyDown={(e) => e.key === 'Enter' && handleParse()}
                     placeholder="e.g. rv64gc_zba_zbb_zicsr_zifencei"
                     style={{
@@ -1370,6 +1381,8 @@ export default function WorkspacePanel({
                     Parse <ArrowRight size={13} />
                   </button>
                 </div>
+                {/* A loaded string's notes belong to the Decode tab, not the emptied builder. */}
+                <MarchParseNotes result={parseResult?.loaded ? null : parseResult} />
               </div>
             </div>
           </div>
@@ -1925,11 +1938,12 @@ export default function WorkspacePanel({
 
                 {/* Decode View */}
                 {marchTab === 'decode' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <div style={{ display: 'flex', gap: 8 }}>
                       <input
                         ref={marchInputRef}
                         type="text"
+                        aria-describedby={MARCH_NOTES_ID}
                         value={marchInput}
                         onChange={(e) => {
                           setMarchInput(e.target.value);
@@ -1970,141 +1984,7 @@ export default function WorkspacePanel({
                       </button>
                     </div>
 
-                    {parseResult && (
-                      <div
-                        style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 4 }}
-                      >
-                        {parseResult.loaded && (
-                          <div
-                            style={{
-                              borderRadius: 8,
-                              padding: '10px 12px',
-                              background: 'rgba(32,217,160,0.06)',
-                              border: '1px solid rgba(32,217,160,0.2)',
-                            }}
-                          >
-                            <p
-                              style={{
-                                fontSize: 11,
-                                fontWeight: 700,
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.06em',
-                                color: '#20d9a0',
-                                marginBottom: 7,
-                              }}
-                            >
-                              ✓ Resolved {parseResult.resolvedIds.length} extensions — loaded to
-                              builder
-                            </p>
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-                              {parseResult.resolvedIds.map((id) => (
-                                <span
-                                  key={id}
-                                  style={{
-                                    padding: '2px 7px',
-                                    borderRadius: 4,
-                                    fontFamily: 'JetBrains Mono, monospace',
-                                    fontSize: 11,
-                                    background: 'rgba(32,217,160,0.1)',
-                                    border: '1px solid rgba(32,217,160,0.25)',
-                                    color: '#a7f3d0',
-                                  }}
-                                >
-                                  {id}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-
-                        {parseResult.gExpanded && (
-                          <InfoPill icon={<Zap size={12} />}>
-                            "g" expanded →{' '}
-                            {['I', 'M', 'A', 'F', 'D', 'Zicsr', 'Zifencei'].join(' · ')}
-                          </InfoPill>
-                        )}
-
-                        {parseResult.unknownTokens && parseResult.unknownTokens.length > 0 && (
-                          <div
-                            style={{
-                              borderRadius: 8,
-                              padding: '10px 12px',
-                              background: 'rgba(245,197,66,0.05)',
-                              border: '1px solid rgba(245,197,66,0.15)',
-                            }}
-                          >
-                            <p
-                              style={{
-                                fontSize: 11,
-                                fontWeight: 700,
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.06em',
-                                color: '#f59e0b',
-                                marginBottom: 6,
-                              }}
-                            >
-                              Not in catalog ({parseResult.unknownTokens.length})
-                            </p>
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-                              {parseResult.unknownTokens.map((t) => (
-                                <span
-                                  key={t}
-                                  style={{
-                                    padding: '2px 6px',
-                                    borderRadius: 4,
-                                    fontFamily: 'monospace',
-                                    fontSize: 11,
-                                    background: 'rgba(245,197,66,0.08)',
-                                    border: '1px solid rgba(245,197,66,0.2)',
-                                    color: '#fde68a',
-                                  }}
-                                >
-                                  {t}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-
-                        {parseResult.warnings && parseResult.warnings.length > 0 && (
-                          <div
-                            style={{
-                              borderRadius: 8,
-                              padding: '10px 12px',
-                              background: 'rgba(255,160,122,0.06)',
-                              border: '1px solid rgba(255,160,122,0.15)',
-                            }}
-                          >
-                            <p
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: 6,
-                                fontSize: 11,
-                                fontWeight: 700,
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.06em',
-                                color: '#ffa07a',
-                                marginBottom: 8,
-                                marginTop: 0,
-                              }}
-                            >
-                              <Info size={13} /> Decoder Notes
-                            </p>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                              {parseResult.warnings.map((warn, i) => (
-                                <div
-                                  key={i}
-                                  style={{ fontSize: 11.5, color: 'var(--riscv-text-2)' }}
-                                >
-                                  • {warn}
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    )}
+                    <MarchParseNotes result={parseResult} />
                   </div>
                 )}
               </StudioCard>
@@ -2556,6 +2436,153 @@ function StudioCard({ title, badge, count, icon, children }) {
       </div>
       <div style={{ padding: '14px 16px' }}>{children}</div>
     </div>
+  );
+}
+
+const MARCH_NOTES_ID = 'march-parse-notes';
+
+// The Decode tab and the empty builder's paste box show a parse result here, so
+// both give the same notes. Screen readers only announce a change to a live
+// region that already exists, so both regions stay mounted and only their
+// contents change.
+function MarchParseNotes({ result }) {
+  const unreadable = result?.resolvedIds.length === 0;
+  const notes = result && (
+    <div
+      id={MARCH_NOTES_ID}
+      style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 14 }}
+    >
+      {result.loaded && (
+        <div
+          style={{
+            borderRadius: 8,
+            padding: '10px 12px',
+            background: 'rgba(32,217,160,0.06)',
+            border: '1px solid rgba(32,217,160,0.2)',
+          }}
+        >
+          <p
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '0.06em',
+              color: '#20d9a0',
+              marginBottom: 7,
+            }}
+          >
+            ✓ Resolved {result.resolvedIds.length} extensions — loaded to builder
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
+            {result.resolvedIds.map((id) => (
+              <span
+                key={id}
+                style={{
+                  padding: '2px 7px',
+                  borderRadius: 4,
+                  fontFamily: 'JetBrains Mono, monospace',
+                  fontSize: 11,
+                  background: 'rgba(32,217,160,0.1)',
+                  border: '1px solid rgba(32,217,160,0.25)',
+                  color: '#a7f3d0',
+                }}
+              >
+                {id}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {result.gExpanded && (
+        <InfoPill icon={<Zap size={12} />}>
+          "g" expanded → {['I', 'M', 'A', 'F', 'D', 'Zicsr', 'Zifencei'].join(' · ')}
+        </InfoPill>
+      )}
+
+      {result.unknownTokens && result.unknownTokens.length > 0 && (
+        <div
+          style={{
+            borderRadius: 8,
+            padding: '10px 12px',
+            background: 'rgba(245,197,66,0.05)',
+            border: '1px solid rgba(245,197,66,0.15)',
+          }}
+        >
+          <p
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '0.06em',
+              color: '#f59e0b',
+              marginBottom: 6,
+            }}
+          >
+            Not in catalog ({result.unknownTokens.length})
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
+            {result.unknownTokens.map((t) => (
+              <span
+                key={t}
+                style={{
+                  padding: '2px 6px',
+                  borderRadius: 4,
+                  fontFamily: 'monospace',
+                  fontSize: 11,
+                  background: 'rgba(245,197,66,0.08)',
+                  border: '1px solid rgba(245,197,66,0.2)',
+                  color: '#fde68a',
+                }}
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {result.warnings && result.warnings.length > 0 && (
+        <div
+          style={{
+            borderRadius: 8,
+            padding: '10px 12px',
+            background: 'rgba(255,160,122,0.06)',
+            border: '1px solid rgba(255,160,122,0.15)',
+          }}
+        >
+          <p
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+              fontSize: 11,
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '0.06em',
+              color: '#ffa07a',
+              marginBottom: 8,
+              marginTop: 0,
+            }}
+          >
+            <Info size={13} /> Decoder Notes
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            {result.warnings.map((warn, i) => (
+              <div key={i} style={{ fontSize: 11.5, color: 'var(--riscv-text-2)' }}>
+                • {warn}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+  return (
+    <>
+      <div role="status">{!unreadable && notes}</div>
+      <div role="alert">{unreadable && notes}</div>
+    </>
   );
 }
 
