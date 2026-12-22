@@ -905,3 +905,118 @@ test('a compressed instruction renders 16 bit cells and marks variable bits with
   assert.equal(document.querySelectorAll('.riscv-bit-cell.enc-var').length, 11);
   noErrors(errors);
 });
+
+test('undoing a UDB import restores the profile, lock, and custom-from-profile state, and redo clears them', async () => {
+  const rv32Yaml = [
+    'kind: architecture configuration',
+    'type: fully configured',
+    'name: RV32I example',
+    'implemented_extensions:',
+    '  - name: I',
+    '    version: "2.1.0"',
+    '  - name: Sm',
+    '    version: "1.13.0"',
+    'params:',
+    '  MXLEN: 32',
+  ].join('\n');
+
+  const importRv32 = async (win, doc, studio) => {
+    doc.getElementById('builder-tab-parameters').click();
+    const textarea = await waitFor(() => byLabel(studio, 'UDB config text'));
+    const setTextarea = Object.getOwnPropertyDescriptor(
+      win.HTMLTextAreaElement.prototype,
+      'value',
+    ).set;
+    setTextarea.call(textarea, rv32Yaml);
+    textarea.dispatchEvent(new win.Event('input', { bubbles: true }));
+    button(studio, 'Check').click();
+    const loadBtn = await waitFor(() => button(studio, 'Load into builder'));
+    loadBtn.click();
+    const replaceBtn = await waitFor(() => button(studio, 'Replace'));
+    replaceBtn.click();
+    await waitFor(() => button(studio, 'Profile: Custom Base'));
+  };
+
+  // 1. Locked RVA23 -> import -> Undo restores Profile: RVA23 + Locked (Zihintpause unremovable) -> Redo clears.
+  const locked = await mount('https://example.test/?cfg=1;p:RVA23');
+  byLabel(locked.document, 'Open the builder panel')?.click();
+  const lockedStudio = await waitFor(() =>
+    byLabel(locked.document, 'ISA Configuration Builder Studio'),
+  );
+  await waitFor(() => button(lockedStudio, 'Profile: RVA23'));
+  assert.equal(Boolean(byLabel(lockedStudio, 'Remove Zihintpause')), false);
+
+  await importRv32(locked.window, locked.document, lockedStudio);
+  byLabel(locked.document, 'Undo the last change (Ctrl/⌘+Z)').click();
+  await waitFor(() => lockedStudio.textContent.includes('back to the previous configuration'));
+  assert.ok(button(lockedStudio, 'Profile: RVA23'), 'Undo should restore Profile: RVA23');
+  locked.document.getElementById('builder-tab-configuration').click();
+  const relock = await waitFor(() => button(lockedStudio, 'Locked'));
+  assert.ok(relock, 'Locked baseline toggle should appear');
+  assert.equal(relock.getAttribute('aria-pressed'), 'true');
+  assert.equal(
+    Boolean(byLabel(lockedStudio, 'Remove Zihintpause')),
+    false,
+    'Zihintpause must remain locked after undoing UDB import',
+  );
+
+  locked.document.getElementById('builder-tab-parameters').click();
+  await waitFor(() => byLabel(locked.document, 'Redo (Shift+Ctrl/⌘+Z)')).then((btn) => btn.click());
+  await waitFor(() => button(lockedStudio, 'Profile: Custom Base'));
+  assert.equal(Boolean(button(lockedStudio, 'Profile: RVA23')), false);
+  noErrors(locked.errors);
+
+  // 2. Released RVA23 -> import -> Undo restores Profile: RVA23 + Released (not re-locked) -> Redo clears.
+  const released = await mount('https://example.test/?cfg=1;p:RVA23;u');
+  byLabel(released.document, 'Open the builder panel')?.click();
+  const releasedStudio = await waitFor(() =>
+    byLabel(released.document, 'ISA Configuration Builder Studio'),
+  );
+  const releasedBtn = await waitFor(() => button(releasedStudio, 'Released'));
+  assert.equal(releasedBtn.getAttribute('aria-pressed'), 'false');
+
+  await importRv32(released.window, released.document, releasedStudio);
+  byLabel(released.document, 'Undo the last change (Ctrl/⌘+Z)').click();
+  await waitFor(() => button(releasedStudio, 'Profile: RVA23'));
+  released.document.getElementById('builder-tab-configuration').click();
+  const restoredReleased = await waitFor(() => button(releasedStudio, 'Released'));
+  assert.equal(restoredReleased.getAttribute('aria-pressed'), 'false');
+  assert.ok(byLabel(releasedStudio, 'Remove Zihintpause'));
+
+  released.document.getElementById('builder-tab-parameters').click();
+  await waitFor(() => byLabel(released.document, 'Redo (Shift+Ctrl/⌘+Z)')).then((btn) =>
+    btn.click(),
+  );
+  await waitFor(() => button(releasedStudio, 'Profile: Custom Base'));
+  noErrors(released.errors);
+
+  // 3. Custom (from RVA23) -> import -> Undo restores Custom (from RVA23) and keeps Zihintpause removed -> Redo clears.
+  const custom = await mount('https://example.test/?cfg=1;p:RVA23;u');
+  byLabel(custom.document, 'Open the builder panel')?.click();
+  const customStudio = await waitFor(() =>
+    byLabel(custom.document, 'ISA Configuration Builder Studio'),
+  );
+  const rmZihint = await waitFor(() => byLabel(customStudio, 'Remove Zihintpause'));
+  rmZihint.click();
+  await waitFor(() => button(customStudio, 'Custom (from RVA23)'));
+
+  await importRv32(custom.window, custom.document, customStudio);
+  assert.equal(Boolean(button(customStudio, 'Custom (from RVA23)')), false);
+
+  byLabel(custom.document, 'Undo the last change (Ctrl/⌘+Z)').click();
+  await waitFor(() => button(customStudio, 'Custom (from RVA23)'));
+  custom.document.getElementById('builder-tab-configuration').click();
+  await waitFor(
+    () =>
+      custom.document.getElementById('builder-tab-configuration')?.getAttribute('aria-selected') ===
+      'true',
+  );
+  assert.match(customStudio.textContent, /This configuration has diverged from RVA23/);
+  assert.equal(Boolean(byLabel(customStudio, 'Remove Zihintpause')), false);
+
+  custom.document.getElementById('builder-tab-parameters').click();
+  await waitFor(() => byLabel(custom.document, 'Redo (Shift+Ctrl/⌘+Z)')).then((btn) => btn.click());
+  await waitFor(() => button(customStudio, 'Profile: Custom Base'));
+  assert.equal(Boolean(button(customStudio, 'Custom (from RVA23)')), false);
+  noErrors(custom.errors);
+});

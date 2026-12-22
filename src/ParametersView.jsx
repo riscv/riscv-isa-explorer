@@ -1147,6 +1147,7 @@ export default function ParametersView({
   onImport,
   onSetVlen,
   onAskContext,
+  profile,
 }) {
   // Opens on All: every parameter stays on screen, and the ones you set are
   // tinted, so the list shows what has been done rather than hiding it.
@@ -1204,6 +1205,16 @@ export default function ParametersView({
   // did not produce. A move that no longer applies is dropped, and said so.
   const sameStored = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
   const sameIds = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+  const currentProfile = {
+    seedProfile: profile?.seedProfile ?? null,
+    customFromProfile: profile?.customFromProfile ?? null,
+    baselineLocked: profile?.baselineLocked ?? true,
+  };
+  const sameProfile = (side) =>
+    !('seedProfile' in side) ||
+    (currentProfile.seedProfile === (side.seedProfile ?? null) &&
+      currentProfile.customFromProfile === (side.customFromProfile ?? null) &&
+      currentProfile.baselineLocked === (side.baselineLocked ?? true));
   const stillApplies = (move, direction) => {
     const expect = direction === 'undo' ? 'after' : 'before';
     if (move.kind === 'param') return sameStored(values?.[move.name], move[expect]);
@@ -1223,7 +1234,7 @@ export default function ParametersView({
     }
     if (move.kind === 'config') {
       const side = move[expect];
-      return sameIds(ids, side.ids) && sameStored(values ?? {}, side.values);
+      return sameProfile(side) && sameIds(ids, side.ids) && sameStored(values ?? {}, side.values);
     }
     return false;
   };
@@ -1294,7 +1305,14 @@ export default function ParametersView({
           text: `${move.label}: ${direction === 'undo' ? 'back to the previous' : 'again the'} configuration (${plural(value.ids.length, 'extension')}, ${plural(Object.keys(value.values).length, 'value')})`,
         },
       ]);
-      onImport({ ids: value.ids, paramChoices: value.values, source: 'history' });
+      onImport({
+        ids: value.ids,
+        paramChoices: value.values,
+        seedProfile: value.seedProfile ?? null,
+        customFromProfile: value.customFromProfile ?? null,
+        baselineLocked: value.baselineLocked ?? true,
+        source: 'history',
+      });
     } else {
       const entry = valueEntry(move.name, values?.[move.name], value);
       log([{ ...entry, kind: direction, text: `${entry.kind} ${entry.text}` }]);
@@ -1451,15 +1469,20 @@ export default function ParametersView({
   // A configuration replaced as a whole (restore, UDB import) is one move
   // undo can reverse: nothing that was there before is lost.
   const replaceConfig = (label, next, source) => {
+    const clearedProfile = {
+      seedProfile: null,
+      customFromProfile: null,
+      baselineLocked: true,
+    };
     record(
       pushMove(historyRef.current, {
         kind: 'config',
         label,
-        before: { ids: [...ids], values: { ...(values ?? {}) } },
-        after: { ids: [...next.ids], values: { ...next.values } },
+        before: { ids: [...ids], values: { ...(values ?? {}) }, ...currentProfile },
+        after: { ids: [...next.ids], values: { ...next.values }, ...clearedProfile },
       }),
     );
-    onImport({ ids: next.ids, paramChoices: next.values, source });
+    onImport({ ids: next.ids, paramChoices: next.values, ...clearedProfile, source });
   };
 
   // Backup and restore: the configuration, its values and the log, as JSON.

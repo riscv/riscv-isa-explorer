@@ -38,6 +38,12 @@ someone silently. Each release below records its catalogue size.
   RVA23 highlighted it said "Not required" for Zca and Zvl128b, which RVA23
   implies. The panel and the expanded view now say Mandatory, Implied (and by
   what) or Optional.
+- **The UDB import accepts `[name, version]` extension entries** (#797).
+  Two-item `implemented_extensions` lists such as `[M, "2.0"]` were ignored
+  silently, causing configurations that use them (including six in
+  `riscv-unified-db`'s `cfgs/`) to fail to import. They now import alongside
+  strings and `{ name, version }` objects; a list of any other length is
+  skipped with a warning.
 - **Zvdot4a is renamed Zvdot4a8i and lists its seven instructions** (#805).
   Zvdot4a8i is the id its specification and UDB use. This is a rename, not a
   removal, so the number of entries does not change. Under the old id the UDB

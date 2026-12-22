@@ -6415,14 +6415,25 @@ const RISCVExplorer = () => {
             onAddId={(id) => addWorkspaceIdsSmart(id, 'toggle')}
             onAddIds={(ids) => addWorkspaceIdsSmart(ids)}
             onAskContext={setParamAskContext}
-            onImportConfig={({ ids, paramChoices: imported, source }) => {
+            onImportConfig={({
+              ids,
+              paramChoices: imported,
+              seedProfile: nextSeed = null,
+              customFromProfile: nextCustom = null,
+              baselineLocked: nextLocked = true,
+              source,
+            }) => {
               // A UDB config replaces the configuration and its values (#604),
               // the same way loading a profile replaces the selection.
-              setWorkspaceIds(new Set());
-              addWorkspaceIdsSmart(ids);
-              setSeedProfile(null);
-              setCustomFromProfile(null);
-              setBaselineLocked(true);
+              if (source === 'history') {
+                setWorkspaceIds(new Set(ids));
+              } else {
+                setWorkspaceIds(new Set());
+                addWorkspaceIdsSmart(ids);
+              }
+              setSeedProfile(nextSeed ?? null);
+              setCustomFromProfile(nextCustom ?? null);
+              setBaselineLocked(typeof nextLocked === 'boolean' ? nextLocked : true);
               setParamChoices(imported);
               // An undo or redo of a whole configuration is shown in the
               // Parameters tab's log; a toast on top of it would be noise.
