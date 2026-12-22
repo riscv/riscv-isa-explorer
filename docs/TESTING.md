@@ -52,7 +52,7 @@ a row here and a test behind it.
 | `src/` loads as ES modules, with no MODULE_TYPELESS_PACKAGE_JSON warning | `src/package.json` | `module-type` |
 | Scripts and tests find their own files with `fileURLToPath`, so a checkout under a path with a space, or on Windows, works | `scripts/`, `tests/` | `file-paths` |
 | Printable pocket guide (HTML on every build, PDF in the deploy job) | `scripts/pocket-guide.mjs`, `scripts/pocket-guide-pdf.mjs` | `pocket-guide` |
-| Scheduled workflows (bot identity, build before test, failure alert), action references pinned to commit SHAs, CI's steps matching `npm run check`, and every workflow's Node version read from `.nvmrc`, which `engines` allows | `.github/workflows/` | `sync-tooling` |
+| Scheduled workflows (bot identity, build before test, failure alert), action references pinned to commit SHAs, CI's steps matching `npm run check`, every workflow's Node version read from `.nvmrc`, which `engines` allows, and Renovate's every-other-week schedule | `.github/workflows/`, `renovate.json` | `sync-tooling` |
 
 Test names are files in `tests/`, without `.test.mjs`.
 
