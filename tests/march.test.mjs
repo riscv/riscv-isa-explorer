@@ -414,3 +414,50 @@ test('the combined catalog lists amocas.b and amocas.h only with both Zabha and 
   assert.deepEqual(amocas(['Zabha', 'Zacas']), both);
   assert.deepEqual(amocas(['Zacas', 'Zabha']), both);
 });
+
+test('the combined catalog and YAML export list what a selected sub-extension brings (#849)', () => {
+  const count = (...ids) => buildCombinedCatalog(ids, ALL, metadata).length;
+  assert.equal(count('RV32I'), 41);
+  assert.equal(count('RV64I'), 53);
+
+  const added = { Zmmul: 5, Zaamo: 18, Zalrsc: 4, Zca: 33, Zve64d: 627, Zkn: 32 };
+  for (const [id, expected] of Object.entries(added)) {
+    const instructions = buildCombinedCatalog(['RV64I', id], ALL, metadata);
+    assert.equal(instructions.length, 53 + expected, `RV64I + ${id}`);
+
+    const fromId = instructions.filter((r) => r.sources.some(({ extId }) => extId === id));
+    assert.equal(fromId.length, expected, `${id} is the source of what it adds`);
+
+    const { yaml } = buildIsaConfigYaml(['RV64I', id], ALL, {
+      includeInstructions: true,
+      instructionMetadata: metadata,
+    });
+    assert.ok(yaml.includes(`Catalog (${53 + expected} instructions)`), `${id}: YAML count`);
+    for (const { mnemonic } of fromId) {
+      assert.ok(yaml.includes(`  - mnemonic: ${mnemonic}\n`), `${id}: ${mnemonic} in the YAML`);
+    }
+  }
+});
+
+test('the combined catalog lists an instruction once with every selected source', () => {
+  for (const ids of [
+    ['RV64I', 'M', 'Zmmul'],
+    ['RV64I', 'Zmmul', 'M'],
+  ]) {
+    const mul = buildCombinedCatalog(ids, ALL, metadata).filter((r) => r.mnemonic === 'MUL');
+    assert.equal(mul.length, 1);
+    assert.deepEqual(
+      mul[0].sources.map(({ extId }) => extId),
+      ['M', 'Zmmul'],
+    );
+  }
+});
+
+test('a base ISA alone does not list the Zicsr instructions nested in it', () => {
+  const csr = (ids) =>
+    buildCombinedCatalog(ids, ALL, metadata).filter((r) => r.mnemonic.startsWith('CSRR'));
+  for (const base of ['RV32I', 'RV32E', 'RV64I', 'RV64E']) {
+    assert.equal(csr([base]).length, 0, base);
+    assert.equal(csr([base, 'Zicsr']).length, 6, `${base} + Zicsr`);
+  }
+});
