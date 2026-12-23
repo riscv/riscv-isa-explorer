@@ -47,3 +47,31 @@ test('32-bit encodings retain the original R-type grouping', () => {
     ['funct7', 'rs2', 'rs1', 'funct3', 'rd', 'opcode'],
   );
 });
+
+test('compressed encodings use UDB field names and group split bit ranges', () => {
+  const layout = encodingLayout('----------------000-----------10', [
+    { name: 'shamt', location: '12|6-2' },
+    { name: 'xd', location: '11-7' },
+  ]);
+  assert.equal(layout.width, 16);
+  // Bit 12 (index 3) and bits 6-2 (indices 9-13) belong to shamt with the same class.
+  const bit12 = layout.fields[15 - 12];
+  const bit6 = layout.fields[15 - 6];
+  const bit2 = layout.fields[15 - 2];
+  assert.equal(bit12.name, 'shamt');
+  assert.equal(bit6.name, 'shamt');
+  assert.equal(bit2.name, 'shamt');
+  assert.equal(bit12.cls, bit6.cls);
+  assert.equal(bit6.cls, bit2.cls);
+
+  // Bits 11-7 (indices 4-8) belong to xd with a distinct class.
+  const bit11 = layout.fields[15 - 11];
+  assert.equal(bit11.name, 'xd');
+  assert.notEqual(bit11.cls, bit12.cls);
+
+  // Legend labels the split field with its bit positions in text.
+  assert.ok(
+    layout.legend.some((f) => f.name === 'shamt (12|6-2)' && f.cls === bit12.cls),
+    `expected split shamt label in legend: ${JSON.stringify(layout.legend)}`,
+  );
+});

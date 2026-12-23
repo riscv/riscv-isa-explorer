@@ -57,10 +57,28 @@ const revision = revisionArg
   ? revisionArg
   : execFileSync('git', ['-C', udbRoot, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const metadata = {};
+function extractCompressedFields(encoding) {
+  if (!encoding || typeof encoding !== 'object') return null;
+  const variant =
+    encoding.match?.length === 16
+      ? encoding
+      : encoding.RV64?.match?.length === 16
+        ? encoding.RV64
+        : encoding.RV32?.match?.length === 16
+          ? encoding.RV32
+          : null;
+  if (!variant || !Array.isArray(variant.variables) || !variant.variables.length) return null;
+  return variant.variables.map((v) => ({
+    name: String(v.name),
+    location: String(v.location),
+  }));
+}
+
 for (const name of [...catalogNames].sort((a, b) => a.localeCompare(b))) {
   const source = byName.get(name);
   if (!source) continue;
   const { instruction } = source;
+  const encodingFields = extractCompressedFields(instruction.encoding);
   metadata[name] = {
     long_name: instruction.long_name || '',
     description: typeof instruction.description === 'string' ? instruction.description.trim() : '',
@@ -68,6 +86,7 @@ for (const name of [...catalogNames].sort((a, b) => a.localeCompare(b))) {
     // Operand template exactly as UDB writes it (`xd, imm(xs1)`); the UI
     // renames UDB's xd/xs1 to the spec's rd/rs1 at display time.
     assembly: typeof instruction.assembly === 'string' ? instruction.assembly.trim() : '',
+    ...(encodingFields ? { encoding_fields: encodingFields } : {}),
     // Only `true` is a claim (the Zkt/Zvkt lists). `false` and absent both
     // mean "not guaranteed", so absent is not written.
     ...(instruction.data_independent_timing === true ? { data_independent_timing: true } : {}),

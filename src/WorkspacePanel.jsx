@@ -2253,7 +2253,13 @@ export default function WorkspacePanel({
                             ? '16-Bit Encoding Breakdown'
                             : '32-Bit Encoding Breakdown'}
                         </div>
-                        <EncodingDiagram encoding={inspectedRowInstruction.encoding} />
+                        <EncodingDiagram
+                          encoding={inspectedRowInstruction.encoding}
+                          encodingFields={
+                            instructionMetadata[inspectedRowInstruction.name?.toLowerCase()]
+                              ?.encoding_fields
+                          }
+                        />
                       </div>
                     )}
 
