@@ -27,7 +27,6 @@ someone silently. Each release below records its catalogue size.
 - **Sm is highlighted under Volume II** (#745). Sm (Machine ISA) was dimmed
   under the Vol II filter, so searching `mret` found nothing and `mie` opened
   Smrnmi; it is now classified with S, U, H and N.
-<<<<<<< HEAD
 - **Extensions compare side by side again** (#779). The longest description set
   the width of every column, so only the first of three extensions was visible
   at 1440 pixels wide. Three now fit from 1024 pixels up.
@@ -61,7 +60,9 @@ someone silently. Each release below records its catalogue size.
   added no instructions, or only some, to the instruction list and the YAML
   export, because they are tagged for the parent extension. An instruction that
   several selected extensions list appears once and names each of them.
-- **Builder toolchain support no longer shows "null+" on empty selections** (#714). The builder's `Accepted by` row now reads the tokens emitted by `buildMarchString()` directly instead of re-parsing `-march`, and `marchTokens()` is removed.
+- **The builder's Accepted by row no longer shows "null+"** (#714). It read
+  the toolchain requirements back from the `-march` string, which failed on
+  some selections. It now takes the tokens the builder emits.
 
 ## [1.21.0] - 2026-12-11
 

@@ -415,7 +415,8 @@ export function parseMarchString(marchStr, allExts) {
   // s can also be the misa letter: the riscv-config export writes RV64IMACSUSvnapot.
   // So unless the rest is a known name, an s is a single letter when only S, U, H, N
   // and V come before a z or x name, a known s name or the end.
-  const isKnownName = (name) => lookup.has(name) || lookup.has(name.replace(/\d+(p\d+)?$/, ''));
+  const isKnownName = (name) =>
+    lookup.has(name) || lookup.has(name.replace(/\d+(p\d+)?$/, ''));
   const isMisaS = (rest) => {
     if (isKnownName(rest)) return false;
     const [, next] = rest.match(/^s[uhnv]*(.*)$/) ?? [];
@@ -500,10 +501,7 @@ export function parseMarchString(marchStr, allExts) {
       const version = versionMatch[2];
       const isBitwidthOrUmbrella =
         UMBRELLA_PREFIX_IDS.has(stripped) ||
-        (!version.includes('p') &&
-          [32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536].includes(
-            parseInt(version, 10),
-          ));
+        (!version.includes('p') && [32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536].includes(parseInt(version, 10)));
 
       if (!isBitwidthOrUmbrella && lookup.has(stripped)) {
         const resolved = lookup.get(stripped);
@@ -534,7 +532,7 @@ export function parseMarchString(marchStr, allExts) {
  *
  * @param {string[]} selectedIds
  * @param {Array}    _allExts
- * @returns {{ march: string|null, excluded: {id,reason}[], warnings: string[] }}
+ * @returns {{ march: string|null, tokens: string[], excluded: {id,reason}[], warnings: string[] }}
  */
 export function buildMarchString(selectedIds, _allExts) {
   const out = { march: null, tokens: [], excluded: [], warnings: [] };
@@ -568,7 +566,9 @@ export function buildMarchString(selectedIds, _allExts) {
   // D implies F and both belong in the string. Only these three shorthands
   // absorb their members.
   const absorbed = absorbedByShorthand(selectedIds); // member -> shorthand covering it
-  const hasVectorProvider = selectedIds.some((id) => id === 'V' || /^Zve(?:32|64)[xfd]$/.test(id));
+  const hasVectorProvider = selectedIds.some(
+    (id) => id === 'V' || /^Zve(?:32|64)[xfd]$/.test(id),
+  );
 
   for (const id of selectedIds) {
     if (BASE_ISA_IDS.has(id)) continue;
