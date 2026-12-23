@@ -655,3 +655,18 @@ test('Renovate opens its update pull requests every other week, before 06:00 UTC
     assert.ok(gap === 14 || gap === 21, `${gap} days between runs at ${runDays[i].toISOString()}`);
   }
 });
+
+test('Renovate holds webpack below 5.114, which builds a blank page (#854)', () => {
+  // 5.114.0 and 5.114.1 build without an error, but nothing renders in #root and
+  // the render tests fail. Drop the rule, and this test, once a release passes them.
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'renovate.json'), 'utf8'));
+  const hold = config.packageRules.find(
+    (rule) => rule.matchPackageNames?.includes('webpack') && rule.allowedVersions,
+  );
+  assert.ok(hold, 'renovate.json must hold webpack');
+  assert.equal(hold.allowedVersions, '<5.114.0');
+  assert.match(hold.description, /#854/);
+  const lock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8'));
+  const [major, minor] = lock.packages['node_modules/webpack'].version.split('.').map(Number);
+  assert.ok(major === 5 && minor < 114, `the lock has webpack ${major}.${minor}`);
+});
