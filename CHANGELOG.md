@@ -63,6 +63,10 @@ someone silently. Each release below records its catalogue size.
 - **The builder's Accepted by row no longer shows "null+"** (#714). It read
   the toolchain requirements back from the `-march` string, which failed on
   some selections. It now takes the tokens the builder emits.
+- **A locked profile keeps its base ISA** (#790). With RVA23 locked, adding
+  RV32I replaced RV64I and the header still said RVA23. The swap is now refused
+  until the profile is released, and re-locking leaves the profile released when
+  its base cannot be restored.
 
 ## [1.21.0] - 2026-12-11
 

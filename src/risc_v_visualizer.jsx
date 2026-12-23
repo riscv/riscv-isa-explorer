@@ -1423,6 +1423,15 @@ const RISCVExplorer = () => {
 
           // 1. Mutually Exclusive Base ISAs
           if (BASE_ISA_IDS.has(id)) {
+            const lockedBase = [...BASE_ISA_IDS].find(
+              (baseId) => baseId !== id && next.has(baseId) && currentLocked.has(baseId),
+            );
+            if (lockedBase) {
+              showToast(
+                `Cannot replace ${lockedBase}: required by ${currentLocked.get(lockedBase).join(', ')}`,
+              );
+              continue;
+            }
             for (const baseId of BASE_ISA_IDS) {
               if (baseId !== id && next.has(baseId)) {
                 // Note: Base ISAs aren't typically locked by other extensions in our SMART_DEPENDENCIES,
@@ -6403,7 +6412,7 @@ const RISCVExplorer = () => {
                   const mandatory = PROFILES[seedProfile] || [];
                   const missing = mandatory.filter((id) => !workspaceIds.has(id));
                   if (missing.length > 0) {
-                    addWorkspaceIdsSmart(missing);
+                    if (!addWorkspaceIdsSmart([...workspaceIds, ...missing], 'replace')) return;
                     showToast(
                       `Re-locked ${seedProfile}: restored ${missing.join(', ')} to the mandatory set.`,
                     );

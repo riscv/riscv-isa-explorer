@@ -1020,3 +1020,108 @@ test('undoing a UDB import restores the profile, lock, and custom-from-profile s
   assert.equal(Boolean(button(customStudio, 'Custom (from RVA23)')), false);
   noErrors(custom.errors);
 });
+
+const savedBuilder = (window) =>
+  JSON.parse(window.localStorage.getItem('riscv-landscape-builder-state'));
+
+const startFromRva23 = async () => {
+  const view = await mount('https://example.test/');
+  const { window, document } = view;
+  byLabel(document, 'ISA Configuration Builder mode').click();
+  const menu = await waitFor(() =>
+    document.querySelector('[data-tooltip="Start the configuration from a supported profile"]'),
+  );
+  menu.click();
+  const rva23 = await waitFor(() =>
+    [...document.querySelectorAll('.builder-menu button')].find((b) =>
+      /^RVA23\d+ extensions$/.test(b.textContent.trim()),
+    ),
+  );
+  rva23.click();
+  await waitFor(() => savedBuilder(window)?.seedProfile === 'RVA23');
+  return view;
+};
+
+const openStudio = async (document) => {
+  byLabel(document, 'Open the builder panel').click();
+  return waitFor(() => byLabel(document, 'ISA Configuration Builder Studio'));
+};
+
+const addRv32iFromGrid = (document) =>
+  byLabel(document, 'Add RV32I to ISA Configuration Builder').click();
+
+const assertSwapBlocked = async ({ window, document }, before) => {
+  await waitFor(() => /Cannot replace/.test(document.body.textContent));
+  const after = savedBuilder(window);
+  assert.ok(after.workspaceIds.includes('RV64I'), 'RV64I was removed');
+  assert.ok(!after.workspaceIds.includes('RV32I'), 'RV32I was added');
+  assert.equal(after.workspaceIds.length, before.workspaceIds.length);
+  assert.equal(after.seedProfile, 'RVA23');
+  assert.equal(after.baselineLocked, true);
+  assert.match(document.body.textContent, /Cannot replace RV64I: required by RVA23/);
+};
+
+const releaseAndSwapToRv32i = async ({ window, document }) => {
+  const studio = await openStudio(document);
+  (await waitFor(() => button(studio, 'Locked'))).click();
+  await waitFor(() => button(studio, 'Released'));
+  addRv32iFromGrid(document);
+  await waitFor(() => savedBuilder(window).workspaceIds.includes('RV32I'));
+  return studio;
+};
+
+test('a locked profile refuses a base swap from the grid (#790)', async () => {
+  const view = await startFromRva23();
+  const before = savedBuilder(view.window);
+  addRv32iFromGrid(view.document);
+  await assertSwapBlocked(view, before);
+  noErrors(view.errors);
+});
+
+test('a locked profile refuses a base swap from the builder search (#790)', async () => {
+  const view = await startFromRva23();
+  const { window, document } = view;
+  const before = savedBuilder(window);
+  const studio = await openStudio(document);
+  const input = await waitFor(() =>
+    studio.querySelector('input[placeholder="Search 220+ extensions..."]'),
+  );
+  const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+  setValue.call(input, 'RV32I');
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  const result = await waitFor(() =>
+    [...studio.querySelectorAll('button')].find(
+      (b) => b.querySelector('span')?.textContent.trim() === 'RV32I',
+    ),
+  );
+  assert.ok(result, 'RV32I missing from the search results');
+  result.click();
+  await assertSwapBlocked(view, before);
+  noErrors(view.errors);
+});
+
+test('releasing the profile allows the base swap again (#790)', async () => {
+  const view = await startFromRva23();
+  await releaseAndSwapToRv32i(view);
+  const after = savedBuilder(view.window);
+  assert.ok(after.workspaceIds.includes('RV32I'), 'RV32I was not added');
+  assert.ok(!after.workspaceIds.includes('RV64I'), 'RV64I was not removed');
+  assert.equal(after.baselineLocked, false);
+  noErrors(view.errors);
+});
+
+test('re-locking stays released when the base cannot be restored (#790)', async () => {
+  const view = await startFromRva23();
+  const { window, document } = view;
+  const studio = await releaseAndSwapToRv32i(view);
+  button(studio, 'Released').click();
+  await waitFor(() => /Architecturally Invalid|Re-locked/.test(document.body.textContent));
+  const after = savedBuilder(window);
+  assert.equal(after.baselineLocked, false);
+  assert.ok(after.workspaceIds.includes('RV32I'), 'RV32I was replaced');
+  assert.ok(!after.workspaceIds.includes('RV64I'), 'RV64I was added');
+  assert.equal(button(studio, 'Locked'), undefined, 'the header shows the profile as locked');
+  assert.equal(button(studio, 'Released').getAttribute('aria-pressed'), 'false');
+  assert.doesNotMatch(document.body.textContent, /Re-locked RVA23/);
+  noErrors(view.errors);
+});
