@@ -6236,6 +6236,517 @@
             }
           },
           "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/vstvec.yaml"
+        },
+        "hgeie": {
+          "address": "0x607",
+          "priv_mode": "S",
+          "length": "MXLEN",
+          "desc": "Hypervisor Guest External Interrupt Enable Register",
+          "fields": {
+            "GEI_ENABLE": {
+              "bits": {
+                "rv32": "31-1",
+                "rv64": "63-1"
+              },
+              "type": "dynamic",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/H/hgeie.yaml"
+        },
+        "hgeip": {
+          "address": "0xe12",
+          "priv_mode": "S",
+          "length": "MXLEN",
+          "desc": "Hypervisor Guest External Interrupt Pending Register",
+          "fields": {
+            "GEI_PENDING": {
+              "bits": {
+                "rv32": "31-1",
+                "rv64": "63-1"
+              },
+              "type": "RO-H",
+              "reset": "0"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/H/hgeip.yaml"
+        },
+        "hideleg": {
+          "address": "0x603",
+          "priv_mode": "S",
+          "length": "MXLEN",
+          "desc": "Hypervisor Interrupt Delegation Register",
+          "fields": {
+            "SSI": {
+              "bits": "1",
+              "type": "RO",
+              "reset": "0"
+            },
+            "VSSI": {
+              "bits": "2",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "STI": {
+              "bits": "5",
+              "type": "RO",
+              "reset": "0"
+            },
+            "VSTI": {
+              "bits": "6",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "SEI": {
+              "bits": "9",
+              "type": "RO",
+              "reset": "0"
+            },
+            "VSEI": {
+              "bits": "10",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "SGEI": {
+              "bits": "12",
+              "type": "RO",
+              "reset": "0"
+            },
+            "LCOFI": {
+              "bits": "13",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/H/hideleg.yaml"
+        },
+        "hie": {
+          "address": "0x604",
+          "priv_mode": "S",
+          "length": "MXLEN",
+          "desc": "Hypervisor Interrupt Enable Register",
+          "fields": {
+            "SGEIE": {
+              "bits": "12",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "VSEIE": {
+              "bits": "10",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "VSTIE": {
+              "bits": "6",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "VSSIE": {
+              "bits": "2",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/H/hie.yaml"
+        },
+        "hip": {
+          "address": "0x644",
+          "priv_mode": "S",
+          "length": "MXLEN",
+          "desc": "Hypervisor Interrupt Pending Register",
+          "fields": {
+            "SGEIP": {
+              "bits": "12",
+              "type": "RO-H",
+              "reset": "0"
+            },
+            "VSEIP": {
+              "bits": "10",
+              "type": "RO-H",
+              "reset": "0"
+            },
+            "VSTIP": {
+              "bits": "6",
+              "type": "RO-H",
+              "reset": "0"
+            },
+            "VSSIP": {
+              "bits": "2",
+              "type": "RO-H",
+              "reset": "0"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/H/hip.yaml"
+        },
+        "hvip": {
+          "address": "0x645",
+          "priv_mode": "S",
+          "length": "MXLEN",
+          "desc": "Hypervisor Virtual Interrupt Pending Register",
+          "fields": {
+            "VSEIP": {
+              "bits": "10",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "VSTIP": {
+              "bits": "6",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "VSSIP": {
+              "bits": "2",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/H/hvip.yaml"
+        },
+        "vsctrctl": {
+          "address": "0x24e",
+          "priv_mode": "VS",
+          "length": 64,
+          "desc": "Virtual Supervisor Control Transfer Records Control Register",
+          "fields": {
+            "U": {
+              "bits": "0",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "S": {
+              "bits": "1",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "RASEMU": {
+              "bits": "7",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "STE": {
+              "bits": "8",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "BPFRZ": {
+              "bits": "11",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "LCOFIFRZ": {
+              "bits": "12",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EXCINH": {
+              "bits": "33",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "INTRINH": {
+              "bits": "34",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "TRETINH": {
+              "bits": "35",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "NTBREN": {
+              "bits": "36",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "TKBRINH": {
+              "bits": "37",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "INDCALLINH": {
+              "bits": "40",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "DIRCALLINH": {
+              "bits": "41",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "INDJMPINH": {
+              "bits": "42",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "DIRJMPINH": {
+              "bits": "43",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "CORSWAPINH": {
+              "bits": "44",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "RETINH": {
+              "bits": "45",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "INDLJMPINH": {
+              "bits": "46",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "DIRLJMPINH": {
+              "bits": "47",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "CUSTOM": {
+              "bits": "63-60",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smctr/vsctrctl.yaml"
+        },
+        "vsie": {
+          "address": "0x204",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Interrupt Enable",
+          "fields": {
+            "SSIE": {
+              "bits": "1",
+              "type": "RW-H",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "STIE": {
+              "bits": "5",
+              "type": "RW-H",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "SEIE": {
+              "bits": "9",
+              "type": "RW-H",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "LCOFIE": {
+              "bits": "13",
+              "type": "RW-H",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/H/vsie.yaml"
+        },
+        "vsip": {
+          "address": "0x244",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Interrupt Pending",
+          "fields": {
+            "SSIP": {
+              "bits": "1",
+              "type": "RW-H",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "STIP": {
+              "bits": "5",
+              "type": "RW-H",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "SEIP": {
+              "bits": "9",
+              "type": "RW-H",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "LCOFIP": {
+              "bits": "13",
+              "type": "RW-H",
+              "reset": "UNDEFINED_LEGAL",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/H/vsip.yaml"
+        },
+        "vsireg": {
+          "address": "0x251",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Alias",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsireg.yaml"
+        },
+        "vsireg2": {
+          "address": "0x252",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Alias 2",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsireg2.yaml"
+        },
+        "vsireg3": {
+          "address": "0x253",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Alias 3",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsireg3.yaml"
+        },
+        "vsireg4": {
+          "address": "0x255",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Alias 4",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsireg4.yaml"
+        },
+        "vsireg5": {
+          "address": "0x256",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Alias 5",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsireg5.yaml"
+        },
+        "vsireg6": {
+          "address": "0x257",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Alias 6",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsireg6.yaml"
+        },
+        "vsiselect": {
+          "address": "0x250",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Select",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsiselect.yaml"
+        },
+        "vsscratch": {
+          "address": "0x240",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Scratch Register",
+          "fields": {
+            "SCRATCH": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/H/vsscratch.yaml"
+        },
+        "vstimecmp": {
+          "address": "0x24d",
+          "priv_mode": "VS",
+          "length": 64,
+          "desc": "Virtual supervisor timer compare",
+          "fields": {
+            "TIME": {
+              "bits": "63-0",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Sstc/vstimecmp.yaml"
+        },
+        "vstimecmph": {
+          "address": "0x25d",
+          "priv_mode": "VS",
+          "length": 32,
+          "desc": "Virtual supervisor timer compare high",
+          "fields": {
+            "TIME": {
+              "bits": "31-0",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Sstc/vstimecmph.yaml"
         }
       },
       "state": "ratified",
@@ -71674,14 +72185,117 @@
       "instructions": {}
     },
     {
-      "id": "Zvdot4a",
-      "name": "Zvdot4a",
+      "id": "Zvdot4a8i",
+      "name": "Zvdot4a8i",
       "short": "Vector 4-way Dot-Acc",
-      "tags": [],
+      "tags": [
+        "rv_zvdot4a"
+      ],
       "desc": "Four-way dot product of the packed 8-bit integers inside each 32-bit vector element, accumulated in place.",
       "use": "4-way dot-product accumulate",
       "url": "https://github.com/riscv/riscv-isa-manual/blob/df736009d09ccf8f7dfebf8eabefa7de9261efdf/src/unpriv/vector-dot.adoc?plain=1#L28",
-      "instructions": {}
+      "instructions": {
+        "VDOT4A.VV": {
+          "encoding": "101100-----------010-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "vs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xb0002057",
+          "mask": "0xfc00707f"
+        },
+        "VDOT4A.VX": {
+          "encoding": "101100-----------110-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "rs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xb0006057",
+          "mask": "0xfc00707f"
+        },
+        "VDOT4ASU.VV": {
+          "encoding": "101010-----------010-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "vs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xa8002057",
+          "mask": "0xfc00707f"
+        },
+        "VDOT4ASU.VX": {
+          "encoding": "101010-----------110-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "rs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xa8006057",
+          "mask": "0xfc00707f"
+        },
+        "VDOT4AU.VV": {
+          "encoding": "101000-----------010-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "vs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xa0002057",
+          "mask": "0xfc00707f"
+        },
+        "VDOT4AU.VX": {
+          "encoding": "101000-----------110-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "rs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xa0006057",
+          "mask": "0xfc00707f"
+        },
+        "VDOT4AUS.VX": {
+          "encoding": "101110-----------110-----1010111",
+          "variable_fields": [
+            "vm",
+            "vs2",
+            "rs1",
+            "vd"
+          ],
+          "extension": [
+            "rv_zvdot4a"
+          ],
+          "match": "0xb8006057",
+          "mask": "0xfc00707f"
+        }
+      },
+      "version": "0.1.0",
+      "state": "development"
     }
   ],
   "z_security": [
@@ -74370,6 +74984,25 @@
           "desc": "Most significant 32 bits of Machine Security Configuration",
           "fields": {},
           "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/mseccfgh.yaml"
+        },
+        "seed": {
+          "address": "0x15",
+          "priv_mode": "U",
+          "length": 32,
+          "desc": "Seed for cryptographic random bit generators",
+          "fields": {
+            "OPST": {
+              "bits": "31-30",
+              "type": "RW-H",
+              "reset": "0"
+            },
+            "ENTROPY": {
+              "bits": "15-0",
+              "type": "RW-H",
+              "reset": "0"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zkr/seed.yaml"
         }
       },
       "state": "ratified",
@@ -81143,6 +81776,62 @@
             }
           },
           "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/menvcfgh.yaml"
+        },
+        "stimecmp": {
+          "address": "0x14d",
+          "priv_mode": "S",
+          "length": 64,
+          "desc": "Supervisor timer compare",
+          "fields": {
+            "TIME": {
+              "bits": "63-0",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Sstc/stimecmp.yaml"
+        },
+        "stimecmph": {
+          "address": "0x15d",
+          "priv_mode": "S",
+          "length": 32,
+          "desc": "Supervisor timer compare high",
+          "fields": {
+            "TIME": {
+              "bits": "31-0",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Sstc/stimecmph.yaml"
+        },
+        "vstimecmp": {
+          "address": "0x24d",
+          "priv_mode": "VS",
+          "length": 64,
+          "desc": "Virtual supervisor timer compare",
+          "fields": {
+            "TIME": {
+              "bits": "63-0",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Sstc/vstimecmp.yaml"
+        },
+        "vstimecmph": {
+          "address": "0x25d",
+          "priv_mode": "VS",
+          "length": 32,
+          "desc": "Virtual supervisor timer compare high",
+          "fields": {
+            "TIME": {
+              "bits": "31-0",
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Sstc/vstimecmph.yaml"
         }
       },
       "version": "1.0.0"
@@ -81314,6 +82003,2152 @@
             }
           },
           "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Sscofpmf/scountovf.yaml"
+        },
+        "mhpmevent10h": {
+          "address": "0x72a",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 10 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent10h.yaml"
+        },
+        "mhpmevent11h": {
+          "address": "0x72b",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 11 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent11h.yaml"
+        },
+        "mhpmevent12h": {
+          "address": "0x72c",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 12 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent12h.yaml"
+        },
+        "mhpmevent13h": {
+          "address": "0x72d",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 13 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent13h.yaml"
+        },
+        "mhpmevent14h": {
+          "address": "0x72e",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 14 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent14h.yaml"
+        },
+        "mhpmevent15h": {
+          "address": "0x72f",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 15 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent15h.yaml"
+        },
+        "mhpmevent16h": {
+          "address": "0x730",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 16 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent16h.yaml"
+        },
+        "mhpmevent17h": {
+          "address": "0x731",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 17 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent17h.yaml"
+        },
+        "mhpmevent18h": {
+          "address": "0x732",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 18 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent18h.yaml"
+        },
+        "mhpmevent19h": {
+          "address": "0x733",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 19 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent19h.yaml"
+        },
+        "mhpmevent20h": {
+          "address": "0x734",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 20 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent20h.yaml"
+        },
+        "mhpmevent21h": {
+          "address": "0x735",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 21 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent21h.yaml"
+        },
+        "mhpmevent22h": {
+          "address": "0x736",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 22 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent22h.yaml"
+        },
+        "mhpmevent23h": {
+          "address": "0x737",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 23 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent23h.yaml"
+        },
+        "mhpmevent24h": {
+          "address": "0x738",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 24 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent24h.yaml"
+        },
+        "mhpmevent25h": {
+          "address": "0x739",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 25 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent25h.yaml"
+        },
+        "mhpmevent26h": {
+          "address": "0x73a",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 26 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent26h.yaml"
+        },
+        "mhpmevent27h": {
+          "address": "0x73b",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 27 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent27h.yaml"
+        },
+        "mhpmevent28h": {
+          "address": "0x73c",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 28 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent28h.yaml"
+        },
+        "mhpmevent29h": {
+          "address": "0x73d",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 29 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent29h.yaml"
+        },
+        "mhpmevent30h": {
+          "address": "0x73e",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 30 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent30h.yaml"
+        },
+        "mhpmevent31h": {
+          "address": "0x73f",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 31 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent31h.yaml"
+        },
+        "mhpmevent3h": {
+          "address": "0x723",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 3 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent3h.yaml"
+        },
+        "mhpmevent4h": {
+          "address": "0x724",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 4 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent4h.yaml"
+        },
+        "mhpmevent5h": {
+          "address": "0x725",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 5 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent5h.yaml"
+        },
+        "mhpmevent6h": {
+          "address": "0x726",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 6 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent6h.yaml"
+        },
+        "mhpmevent7h": {
+          "address": "0x727",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 7 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent7h.yaml"
+        },
+        "mhpmevent8h": {
+          "address": "0x728",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 8 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent8h.yaml"
+        },
+        "mhpmevent9h": {
+          "address": "0x729",
+          "priv_mode": "M",
+          "length": 32,
+          "desc": "Machine Hardware Performance Counter 9 Control, High half",
+          "fields": {
+            "OF": {
+              "bits": "31",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "MINH": {
+              "bits": "30",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "SINH": {
+              "bits": "29",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "UINH": {
+              "bits": "28",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VSINH": {
+              "bits": "27",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "VUINH": {
+              "bits": "26",
+              "type": "dynamic",
+              "reset": "dynamic",
+              "defined_by": {
+                "extension": {
+                  "name": "Sscofpmf"
+                }
+              }
+            },
+            "EVENT": {
+              "bits": "25-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Zihpm/mhpmevent9h.yaml"
         }
       },
       "version": "1.0.0"
@@ -82776,6 +85611,44 @@
             }
           },
           "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/tselect.yaml"
+        },
+        "tcontrol": {
+          "address": "0x7a5",
+          "priv_mode": "M",
+          "length": "MXLEN",
+          "desc": "Trigger Control",
+          "fields": {
+            "MPTE": {
+              "bits": "7",
+              "type": "RW-H",
+              "reset": "0"
+            },
+            "MTE": {
+              "bits": "3",
+              "type": "RW-H",
+              "reset": "0"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/tcontrol.yaml"
+        },
+        "tinfo": {
+          "address": "0x7a4",
+          "priv_mode": "M",
+          "length": "MXLEN",
+          "desc": "Trigger Info",
+          "fields": {
+            "VERSION": {
+              "bits": "31-24",
+              "type": "RO",
+              "reset": "dynamic"
+            },
+            "TYPES": {
+              "bits": "15-0",
+              "type": "RO",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/tinfo.yaml"
         }
       },
       "version": "1.0.0"
@@ -83581,6 +86454,244 @@
             }
           },
           "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/mstateen0h.yaml"
+        },
+        "sireg": {
+          "address": "0x151",
+          "priv_mode": "S",
+          "length": "MXLEN",
+          "desc": "Supervisor Indirect Register Alias",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/sireg.yaml"
+        },
+        "sireg2": {
+          "address": "0x152",
+          "priv_mode": "S",
+          "length": "MXLEN",
+          "desc": "Supervisor Indirect Register Alias 2",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/sireg2.yaml"
+        },
+        "sireg3": {
+          "address": "0x153",
+          "priv_mode": "S",
+          "length": "MXLEN",
+          "desc": "Supervisor Indirect Register Alias 3",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/sireg3.yaml"
+        },
+        "sireg4": {
+          "address": "0x155",
+          "priv_mode": "S",
+          "length": "MXLEN",
+          "desc": "Supervisor Indirect Register Alias 4",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/sireg4.yaml"
+        },
+        "sireg5": {
+          "address": "0x156",
+          "priv_mode": "S",
+          "length": "MXLEN",
+          "desc": "Supervisor Indirect Register Alias 5",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/sireg5.yaml"
+        },
+        "sireg6": {
+          "address": "0x157",
+          "priv_mode": "S",
+          "length": "MXLEN",
+          "desc": "Supervisor Indirect Register Alias 6",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/sireg6.yaml"
+        },
+        "siselect": {
+          "address": "0x150",
+          "priv_mode": "S",
+          "length": "MXLEN",
+          "desc": "Supervisor Indirect Register Select",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/siselect.yaml"
+        },
+        "vsireg": {
+          "address": "0x251",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Alias",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsireg.yaml"
+        },
+        "vsireg2": {
+          "address": "0x252",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Alias 2",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsireg2.yaml"
+        },
+        "vsireg3": {
+          "address": "0x253",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Alias 3",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsireg3.yaml"
+        },
+        "vsireg4": {
+          "address": "0x255",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Alias 4",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsireg4.yaml"
+        },
+        "vsireg5": {
+          "address": "0x256",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Alias 5",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsireg5.yaml"
+        },
+        "vsireg6": {
+          "address": "0x257",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Alias 6",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsireg6.yaml"
+        },
+        "vsiselect": {
+          "address": "0x250",
+          "priv_mode": "VS",
+          "length": "MXLEN",
+          "desc": "Virtual Supervisor Indirect Register Select",
+          "fields": {
+            "VALUE": {
+              "bits": {
+                "rv32": "31-0",
+                "rv64": "63-0"
+              },
+              "type": "RW",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smcsrind/vsiselect.yaml"
         }
       },
       "version": "1.0.0"
@@ -84062,6 +87173,39 @@
             }
           },
           "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smctr/vsctrctl.yaml"
+        },
+        "sctrdepth": {
+          "address": "0x15f",
+          "priv_mode": "S",
+          "length": 32,
+          "desc": "Supervisor Control Transfer Records Depth",
+          "fields": {
+            "DEPTH": {
+              "bits": "2-0",
+              "type": "dynamic",
+              "reset": "dynamic"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smctr/sctrdepth.yaml"
+        },
+        "sctrstatus": {
+          "address": "0x14f",
+          "priv_mode": "S",
+          "length": 32,
+          "desc": "Supervisor Control Transfer Records Status",
+          "fields": {
+            "WRPTR": {
+              "bits": "7-0",
+              "type": "RW-H",
+              "reset": "UNDEFINED_LEGAL"
+            },
+            "FROZEN": {
+              "bits": "31",
+              "type": "RW-H",
+              "reset": "UNDEFINED_LEGAL"
+            }
+          },
+          "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/csr/Smctr/sctrstatus.yaml"
         }
       },
       "version": "1.0.0"

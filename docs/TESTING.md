@@ -46,6 +46,7 @@ a row here and a test behind it.
 | Weekly UDB sync | `scripts/sync_udb_extensions.cjs` | `sync-tooling`, `csr-fields`, `catalog-coverage` |
 | The UDB sync takes each extension's version, state and ratification date from UDB on every run, deferring to the ISA manual's ratified list; the catalogue agrees with UDB at the pinned commit | `scripts/udb-status.cjs` | `udb-status` |
 | Opcodes drift report | `scripts/check-opcodes-drift.mjs` | `opcodes-drift` |
+| Releasing issue assignments with no activity for 30 days (daily, `release-stale-claims.yml`) | `scripts/release-stale-claims.mjs` | `release-stale-claims` |
 | Documentation links | `scripts/map-doc-links.mjs` | `doc-links` |
 | Every outbound link (collected from the data and the source; checked weekly by `check-outbound-links.yml`) | `scripts/check-outbound-links.mjs` | `outbound-links` |
 | Crawler pages and sitemap | `scripts/static-pages.mjs` | `static-pages` |

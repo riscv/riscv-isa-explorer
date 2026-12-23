@@ -173,3 +173,27 @@ test('the components read the per-theme tokens, not fixed colours', () => {
     /data-color-scheme-selector="\[data-theme='dark'\], \[data-theme='dusk'\]"/,
   );
 });
+
+test('the -march decoder notes read the per-theme tokens and stay readable (#843)', () => {
+  // They had dark-theme colours written in, and in light theme the headings
+  // and chips were pale green, yellow and orange on white.
+  const panel = src('src/WorkspacePanel.jsx');
+  const notes = panel.slice(
+    panel.indexOf('function MarchParseNotes('),
+    panel.indexOf('function InfoPill('),
+  );
+  assert.ok(notes.length > 0, 'MarchParseNotes is in WorkspacePanel.jsx');
+  assert.doesNotMatch(notes, /#[0-9a-f]{3,8}\b|rgba?\(/i, 'no fixed colours');
+  const used = [...new Set(notes.match(/--riscv-(success|warn|accent-7)\b/g))].sort();
+  assert.deepEqual(used, ['--riscv-accent-7', '--riscv-success', '--riscv-warn']);
+  for (const theme of THEMES) {
+    const t = tokens(theme);
+    const surface = rgb(t['--riscv-surface']);
+    for (const name of used) {
+      const v = contrast(rgb(t[name]), surface);
+      assert.ok(v >= 4.5, `${theme}: ${name} on the notes' surface ${v.toFixed(2)}`);
+    }
+    const chip = contrast(rgb(t['--riscv-text']), rgb(t['--riscv-surface-2']));
+    assert.ok(chip >= 4.5, `${theme}: chip text ${chip.toFixed(2)}`);
+  }
+});

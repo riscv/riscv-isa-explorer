@@ -208,3 +208,30 @@ test('the catalogue agrees with UDB on version and state, except where the manua
   }
   assert.deepEqual(stale, [], 'run npm run sync:udb at the pinned commit');
 });
+
+test('Zvdot4a8i is listed under the id UDB gives it, with UDB state and version (#805)', (t) => {
+  // Listed as Zvdot4a, the sync found no UDB file for it and left it with
+  // neither, and the check above skipped it for the same reason.
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const read = (f) => JSON.parse(fs.readFileSync(path.join(root, 'src', f), 'utf8'));
+  const entries = Object.values(read('riscv_extensions.json')).flat().filter(Boolean);
+  const entry = entries.find((e) => e.id === 'Zvdot4a8i');
+  assert.ok(entry, 'the catalogue has no Zvdot4a8i');
+  assert.ok(!entries.some((e) => e.id === 'Zvdot4a'), 'Zvdot4a is still listed');
+  assert.ok(entry.state && entry.version, 'Zvdot4a8i has no state or version');
+
+  const udb = path.resolve(process.env.UDB_DIR || path.join(root, '..', 'riscv-unified-db'));
+  const file = path.join(udb, 'spec', 'std', 'isa', 'ext', 'Zvdot4a8i.yaml');
+  const pin = read('isa-dependency-graph.json').sources?.udb?.commit;
+  let head = null;
+  try {
+    head = execFileSync('git', ['-C', udb, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  } catch {
+    // not a git checkout: nothing to compare the pin with
+  }
+  if (!fs.existsSync(file) || head !== pin) {
+    return t.skip(`no riscv-unified-db checkout at the pinned commit ${pin}`);
+  }
+  const { version, state } = pickVersion(YAML.parse(fs.readFileSync(file, 'utf8')).versions);
+  assert.deepEqual({ version: entry.version, state: entry.state }, { version, state });
+});

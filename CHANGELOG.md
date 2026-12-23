@@ -38,6 +38,28 @@ someone silently. Each release below records its catalogue size.
   RVA23 highlighted it said "Not required" for Zca and Zvl128b, which RVA23
   implies. The panel and the expanded view now say Mandatory, Implied (and by
   what) or Optional.
+- **The UDB import accepts `[name, version]` extension entries** (#797).
+  Two-item `implemented_extensions` lists such as `[M, "2.0"]` were ignored
+  silently, causing configurations that use them (including six in
+  `riscv-unified-db`'s `cfgs/`) to fail to import. They now import alongside
+  strings and `{ name, version }` objects; a list of any other length is
+  skipped with a warning.
+- **Zvdot4a is renamed Zvdot4a8i and lists its seven instructions** (#805).
+  Zvdot4a8i is the id its specification and UDB use. This is a rename, not a
+  removal, so the number of entries does not change. Under the old id the UDB
+  sync never matched it, so it had no state, version or instructions; it now
+  has UDB's (development, 0.1.0), requires Zve32x, and lists VDOT4A.VV/.VX,
+  VDOT4AU.VV/.VX, VDOT4ASU.VV/.VX and VDOT4AUS.VX. Exports and `-march`
+  strings now write `zvdot4a8i`. `?ext=Zvdot4a` links, shared configurations
+  and saved Builder state that name Zvdot4a open it as Zvdot4a8i.
+- **The `-march` decoder notes are readable in light theme** (#843). Their
+  headings and chips kept the dark theme's pale green, yellow and orange on a
+  white background. They now use each theme's own colours.
+- **The builder lists the instructions of a sub-extension selected on its own**
+  (#849). Adding Zmmul, Zaamo, Zca, Zve64d, Zkn or another subset to a base
+  added no instructions, or only some, to the instruction list and the YAML
+  export, because they are tagged for the parent extension. An instruction that
+  several selected extensions list appears once and names each of them.
 
 ## [1.21.0] - 2026-12-11
 

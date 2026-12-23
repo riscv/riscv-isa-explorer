@@ -16903,5 +16903,103 @@
     "match": "0xcdc04073",
     "mask": "0xfff07fff",
     "alias_of": "MOP.R.28"
+  },
+  "vdot4a_vv": {
+    "encoding": "101100-----------010-----1010111",
+    "variable_fields": [
+      "vm",
+      "vs2",
+      "vs1",
+      "vd"
+    ],
+    "extension": [
+      "rv_zvdot4a"
+    ],
+    "match": "0xb0002057",
+    "mask": "0xfc00707f"
+  },
+  "vdot4a_vx": {
+    "encoding": "101100-----------110-----1010111",
+    "variable_fields": [
+      "vm",
+      "vs2",
+      "rs1",
+      "vd"
+    ],
+    "extension": [
+      "rv_zvdot4a"
+    ],
+    "match": "0xb0006057",
+    "mask": "0xfc00707f"
+  },
+  "vdot4asu_vv": {
+    "encoding": "101010-----------010-----1010111",
+    "variable_fields": [
+      "vm",
+      "vs2",
+      "vs1",
+      "vd"
+    ],
+    "extension": [
+      "rv_zvdot4a"
+    ],
+    "match": "0xa8002057",
+    "mask": "0xfc00707f"
+  },
+  "vdot4asu_vx": {
+    "encoding": "101010-----------110-----1010111",
+    "variable_fields": [
+      "vm",
+      "vs2",
+      "rs1",
+      "vd"
+    ],
+    "extension": [
+      "rv_zvdot4a"
+    ],
+    "match": "0xa8006057",
+    "mask": "0xfc00707f"
+  },
+  "vdot4au_vv": {
+    "encoding": "101000-----------010-----1010111",
+    "variable_fields": [
+      "vm",
+      "vs2",
+      "vs1",
+      "vd"
+    ],
+    "extension": [
+      "rv_zvdot4a"
+    ],
+    "match": "0xa0002057",
+    "mask": "0xfc00707f"
+  },
+  "vdot4au_vx": {
+    "encoding": "101000-----------110-----1010111",
+    "variable_fields": [
+      "vm",
+      "vs2",
+      "rs1",
+      "vd"
+    ],
+    "extension": [
+      "rv_zvdot4a"
+    ],
+    "match": "0xa0006057",
+    "mask": "0xfc00707f"
+  },
+  "vdot4aus_vx": {
+    "encoding": "101110-----------110-----1010111",
+    "variable_fields": [
+      "vm",
+      "vs2",
+      "rs1",
+      "vd"
+    ],
+    "extension": [
+      "rv_zvdot4a"
+    ],
+    "match": "0xb8006057",
+    "mask": "0xfc00707f"
   }
 }

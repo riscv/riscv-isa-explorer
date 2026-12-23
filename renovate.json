@@ -33,6 +33,11 @@
       "dependencyDashboardApproval": true
     },
     {
+      "description": "Hold webpack below 5.114. With 5.114.0 and 5.114.1 the build succeeds but the page renders nothing, and the render tests fail (#854). Remove this rule once a webpack release passes them.",
+      "matchPackageNames": ["webpack"],
+      "allowedVersions": "<5.114.0"
+    },
+    {
       "description": "Hold ESLint at 9. eslint-plugin-react 7.37.5, the latest release, supports eslint up to ^9.7, and the lint config depends on its rules (react-in-jsx-scope, no-unstable-nested-components). Remove this rule once eslint-plugin-react supports eslint 10.",
       "matchPackageNames": ["eslint", "@eslint/js"],
       "allowedVersions": "<10"
