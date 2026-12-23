@@ -4916,7 +4916,7 @@ const RISCVExplorer = () => {
                                 <EncodingDiagram
                                   encoding={selectedInstruction.encoding}
                                   encodingFields={
-                                    instructionMetadata[selectedInstruction.name?.toLowerCase()]
+                                    instructionMetadata[selectedInstruction.mnemonic?.toLowerCase()]
                                       ?.encoding_fields
                                   }
                                 />
@@ -6054,7 +6054,7 @@ const RISCVExplorer = () => {
                     <EncodingDiagram
                       encoding={selectedInstruction.encoding}
                       encodingFields={
-                        instructionMetadata[selectedInstruction.name?.toLowerCase()]
+                        instructionMetadata[selectedInstruction.mnemonic?.toLowerCase()]
                           ?.encoding_fields
                       }
                     />

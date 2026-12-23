@@ -75,3 +75,41 @@ test('compressed encodings use UDB field names and group split bit ranges', () =
     `expected split shamt label in legend: ${JSON.stringify(layout.legend)}`,
   );
 });
+
+test('every instruction with encoding_fields covers exactly its variable bits with no overlaps', () => {
+  const metadata = JSON.parse(
+    fs.readFileSync(new URL('../src/instruction-metadata.json', import.meta.url), 'utf8'),
+  );
+  const instrDict = JSON.parse(
+    fs.readFileSync(new URL('../src/instr_dict.json', import.meta.url), 'utf8'),
+  );
+  for (const [name, entry] of Object.entries(metadata)) {
+    if (!entry.encoding_fields) continue;
+    const dictKey = name.replace(/\./g, '_');
+    const dictEntry = instrDict[dictKey];
+    assert.ok(dictEntry, `missing instr_dict.json entry for ${name}`);
+    const bits = dictEntry.encoding.slice(16);
+    const expectedVarBits = new Set();
+    for (let i = 0; i < 16; i += 1) {
+      if (bits[i] === '-') expectedVarBits.add(15 - i);
+    }
+    const covered = new Set();
+    for (const field of entry.encoding_fields) {
+      for (const part of field.location.split('|')) {
+        const [hiStr, loStr] = part.split('-');
+        const hi = Number(hiStr);
+        const lo = loStr === undefined ? hi : Number(loStr);
+        for (let b = Math.min(hi, lo); b <= Math.max(hi, lo); b += 1) {
+          assert.ok(!covered.has(b), `${name}: bit ${b} covered by multiple fields`);
+          assert.ok(expectedVarBits.has(b), `${name}: bit ${b} is not a variable '-' bit`);
+          covered.add(b);
+        }
+      }
+    }
+    assert.deepEqual(
+      [...covered].sort((a, b) => a - b),
+      [...expectedVarBits].sort((a, b) => a - b),
+      `${name}: encoding_fields must cover all variable bits`,
+    );
+  }
+});

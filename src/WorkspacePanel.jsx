@@ -2256,7 +2256,7 @@ export default function WorkspacePanel({
                         <EncodingDiagram
                           encoding={inspectedRowInstruction.encoding}
                           encodingFields={
-                            instructionMetadata[inspectedRowInstruction.name?.toLowerCase()]
+                            instructionMetadata[inspectedRowInstruction.mnemonic?.toLowerCase()]
                               ?.encoding_fields
                           }
                         />
