@@ -60,6 +60,9 @@ someone silently. Each release below records its catalogue size.
   added no instructions, or only some, to the instruction list and the YAML
   export, because they are tagged for the parent extension. An instruction that
   several selected extensions list appears once and names each of them.
+- **The builder's Accepted by row no longer shows "null+"** (#714). It read
+  the toolchain requirements back from the `-march` string, which failed on
+  some selections. It now takes the tokens the builder emits.
 
 ## [1.21.0] - 2026-12-11
 

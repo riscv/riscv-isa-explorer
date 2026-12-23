@@ -95,19 +95,6 @@ export function extensionSupport(data, id, keys = Object.keys(data?.tools ?? {})
 }
 
 /*
- * The tokens of a -march string: the base with its width (rv64i), the other
- * single letters, then the rest.
- */
-export function marchTokens(march) {
-  const m = String(march || '')
-    .toLowerCase()
-    .match(/^rv(32|64|128)([ie])([a-z]*)(.*)$/);
-  if (!m) return [];
-  const [, xlen, base, letters, rest] = m;
-  return [`rv${xlen}${base}`, ...letters.split(''), ...rest.split('_').filter(Boolean)];
-}
-
-/*
  * What a -march string needs from each build tool:
  *   { key, name, minimum, experimental: [tokens], missing: [tokens],
  *     assemblyOnly: [tokens], newest }
@@ -116,9 +103,16 @@ export function marchTokens(march) {
  * `missing` lists tokens no release accepts yet. Tokens the data does not know
  * at all (a sandbox extension) are left out rather than guessed.
  */
-export function marchRequirements(data, march, keys = BUILD_TOOLS) {
+export function marchRequirements(data, emittedTokens, keys = BUILD_TOOLS) {
   if (!data?.tools) return [];
-  const tokens = marchTokens(march).filter((token) => data.extensions?.[token]);
+  const tokens = [
+    ...new Set(
+      Array.from(emittedTokens ?? [], marchToken).filter(
+        (token) => token && data.extensions?.[token],
+      ),
+    ),
+  ];
+  if (!tokens.length) return [];
   return keys
     .filter((key) => data.tools[key])
     .map((key) => {
