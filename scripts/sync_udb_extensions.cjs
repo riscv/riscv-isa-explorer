@@ -300,10 +300,7 @@ function findCsrs(extId) {
   if (fs.existsSync(subdir) && fs.statSync(subdir).isDirectory()) {
     for (const f of fs.readdirSync(subdir).filter((f) => f.endsWith('.yaml'))) {
       try {
-        // Real parser, not the minimal one: buildCsrEntry now reads `fields:`,
-        // which the minimal parser cannot see. A minimal parse here would give
-        // these CSRs no fields, and pass 2's guard would then skip the whole
-        // extension (it already "has csrs"), leaving them permanently field-less.
+        // The full YAML parser reads the field definitions used by buildCsrEntry.
         const csr = YAML.parse(fs.readFileSync(path.join(subdir, f), 'utf8'));
         if (csr && csr.name) csrs[csr.name] = buildCsrEntry(csr);
       } catch (err) {
@@ -723,12 +720,13 @@ for (const [id, found] of csrIndex) {
   const loc = entryIndex.get(id);
   if (!loc) continue;
   const entry = loc.entries[loc.index];
-  // Fill gaps only. An entry that already carries CSRs was curated or synced
-  // earlier, and replacing it silently would discard that work.
-  if (entry.csrs && Object.keys(entry.csrs).length) continue;
-  const names = Object.keys(found);
+  // Keep the curated entries and add the registers now available from UDB.
+  const csrs = entry.csrs ?? {};
+  const names = Object.keys(found)
+    .filter((name) => !Object.hasOwn(csrs, name))
+    .sort();
   if (!names.length) continue;
-  entry.csrs = Object.fromEntries(names.sort().map((n) => [n, found[n]]));
+  entry.csrs = { ...csrs, ...Object.fromEntries(names.map((name) => [name, found[name]])) };
   extsGainedCsrs++;
   csrsAdded += names.length;
   updated++;
@@ -742,18 +740,8 @@ console.log('Version pass: ' + versionsWritten + ' extension(s) gained a version
 
 // ---- Pass 3: bit-field backfill (issue #243) ----
 //
-// The passes above populate `csrs` only for extensions that had none — the
-// coverage pass explicitly skips any extension that already carries CSRs
-// (guard at "Fill gaps only" above), and that guard is intentionally left
-// intact: it exists to avoid discarding curated/synced CSR entries.
-//
-// But every extension in the committed catalog ALREADY carries its CSRs from
-// earlier runs, so with the guard in place nothing above would ever add the new
-// `fields` map to them. This pass closes that gap: for each CSR, it sets ONLY
-// `entry.fields`, looked up by CSR name from the index built above. The four
-// existing keys (address, priv_mode, length, desc) are never touched, so they
-// stay byte-identical in the diff.
-//
+// The coverage pass keeps existing CSR entries. This pass refreshes their
+// UDB-derived fields and source links and normalizes their addresses and widths.
 // Field data is machine-extracted from UDB end to end — unlike `csrs`, which may
 // hold a hand-curated entry, `fields` has no curation path, so there is nothing
 // to protect from being overwritten. Rather than write once and never touch
