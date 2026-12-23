@@ -704,8 +704,13 @@ export function buildMarchString(selectedIds, _allExts) {
  *   carries an `extension` tag (e.g. "rv_zicsr").
  *   This algorithm statically resolves the "True Owner" of every tag across
  *   the entire catalog (e.g. rv_zicsr belongs to Zicsr, rv_i belongs to the
- *   selected base ISA). An instruction is ONLY included if its True Owner
- *   was explicitly selected, and it is strictly attributed to that True Owner.
+ *   selected base ISA). An instruction nested in a base ISA is only included
+ *   if its True Owner was explicitly selected, and is attributed to that owner.
+ *
+ *   Any other selected extension brings in every instruction it lists, because
+ *   subsets such as Zmmul or Zca list instructions tagged for their parent
+ *   (rv_m, rv_c). The sources are the True Owner, if selected, then each
+ *   selected extension that lists the instruction.
  *
  * DEDUPLICATION KEY: uppercase(mnemonic) + "||" + normalized encoding
  *
@@ -795,11 +800,16 @@ export function buildCombinedCatalog(selectedIds, allExts, instructionMetadata) 
       // If we somehow couldn't resolve a true owner, fallback to the extension it was nested inside
       if (!trueOwner) trueOwner = ext;
 
-      // CRITICAL: If the True Owner wasn't explicitly selected by the user, EXCLUDE IT.
-      // This prevents "ghost" Zicsr instructions from appearing when only RV32I is selected.
-      if (!selectedIds.some((sel) => sel.toLowerCase() === trueOwner.id.toLowerCase())) {
-        continue;
-      }
+      // A base ISA nests instructions it does not define, so it only counts as a
+      // source of its own. This prevents "ghost" Zicsr instructions from
+      // appearing when only RV32I is selected.
+      const ownerSelected = selectedIds.some(
+        (sel) => sel.toLowerCase() === trueOwner.id.toLowerCase(),
+      );
+      const sourceExts = ownerSelected ? [trueOwner] : [];
+      if (!BASE_ISA_IDS.has(ext.id) && ext.id !== trueOwner.id) sourceExts.push(ext);
+      if (sourceExts.length === 0) continue;
+      const sources = sourceExts.map(({ id: extId, name }) => ({ extId, extName: name || extId }));
 
       const upperMnem = mnemonic.toUpperCase();
       const normEncoding = (details?.encoding || '').replace(/\s+/g, '');
@@ -807,8 +817,8 @@ export function buildCombinedCatalog(selectedIds, allExts, instructionMetadata) 
 
       if (byKey.has(dedupKey)) {
         const entry = byKey.get(dedupKey);
-        if (!entry.sources.some((s) => s.extId === trueOwner.id)) {
-          entry.sources.push({ extId: trueOwner.id, extName: trueOwner.name || trueOwner.id });
+        for (const source of sources) {
+          if (!entry.sources.some((s) => s.extId === source.extId)) entry.sources.push(source);
         }
       } else {
         byKey.set(dedupKey, {
@@ -818,8 +828,8 @@ export function buildCombinedCatalog(selectedIds, allExts, instructionMetadata) 
           variable_fields: Array.isArray(details?.variable_fields) ? details.variable_fields : [],
           match: details?.match || '',
           mask: details?.mask || '',
-          sources: [{ extId: trueOwner.id, extName: trueOwner.name || trueOwner.id }],
-          primaryExtId: trueOwner.id,
+          sources,
+          primaryExtId: sources[0].extId,
         });
       }
     }
