@@ -165,6 +165,24 @@ test('no unratified draft instructions are published', () => {
   );
 });
 
+test('mnemonics no ratified extension defines are not listed', () => {
+  // None of these is in riscv-opcodes, UDB or the ISA manual's instruction
+  // listings (#781, #782, #783). CSRRAND decodes as `csrrs rd, seed, x0`, the
+  // read-only seed access the manual says raises an illegal-instruction
+  // exception; FMV.X.Q and FMV.Q.X are "not provided in RV32 or RV64"; URET
+  // belonged to the withdrawn N extension.
+  const undefinedMnemonics = ['CSRRAND', 'CSRRAND64', 'FMV.X.Q', 'FMV.Q.X', 'URET', 'HRET'];
+  const listed = entries.flatMap((e) =>
+    undefinedMnemonics.filter((m) => m in (e.instructions || {})).map((m) => `${e.id}.${m}`),
+  );
+  assert.deepEqual(listed, []);
+
+  // Zkr is the seed CSR and nothing else, so the CSR is what must remain.
+  const zkr = entries.find((e) => e.id === 'Zkr');
+  assert.equal(instructionCount(zkr), 0);
+  assert.equal(zkr.csrs.seed.address, '0x15');
+});
+
 test('Zbb matches the ratified instruction set', () => {
   // The concrete symptom of the above: Zbb read 28 instructions instead of 24.
   const zbb = entries.find((e) => e.id === 'Zbb');
