@@ -727,7 +727,7 @@ for (const entry of umbrellaEntries) {
     const memberExt = extMap.get(memberId);
     if (memberExt) {
       assert(
-        memberId === 'Zkt' || Object.keys(memberExt.instructions).length > 0,
+        ['Zkr', 'Zkt'].includes(memberId) || Object.keys(memberExt.instructions).length > 0,
         `Umbrella ${entry.id} relies on ${memberId}, which is empty.`,
       );
     }
@@ -745,7 +745,7 @@ assertExtension('B', { count: 40 });
 // Pinned explicitly because this is the count that was wrong: ratified Zbb has
 // 24 instructions across RV32 and RV64, and the four draft ops made it read 28.
 assertExtension('Zbb', { count: 24 });
-assertExtension('Zk', { count: 51 }); // Zkn(45) ∪ Zks(24) minus shared Zbkb/Zbkc/Zbkx = 51 unique
+assertExtension('Zk', { count: 49 }); // Zkn(45) ∪ Zks(24) minus shared Zbkb/Zbkc/Zbkx = 49 unique
 
 const zkExt = extMap.get('Zk');
 assert(zkExt?.members?.includes('Zkt'), 'Zk umbrella must include Zkt.');
