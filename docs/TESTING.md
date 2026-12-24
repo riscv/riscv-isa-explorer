@@ -47,6 +47,7 @@ a row here and a test behind it.
 | The UDB sync takes each extension's version, state and ratification date from UDB on every run, deferring to the ISA manual's ratified list; the catalogue agrees with UDB at the pinned commit | `scripts/udb-status.cjs` | `udb-status` |
 | Opcodes drift report | `scripts/check-opcodes-drift.mjs` | `opcodes-drift` |
 | Releasing issue assignments with no activity for 30 days (daily, `release-stale-claims.yml`) | `scripts/release-stale-claims.mjs` | `release-stale-claims` |
+| The fast test run (`npm run test:fast`, every test that needs no build) | `scripts/test-fast.mjs` | `test-fast` |
 | Documentation links | `scripts/map-doc-links.mjs` | `doc-links` |
 | Every outbound link (collected from the data and the source; checked weekly by `check-outbound-links.yml`) | `scripts/check-outbound-links.mjs` | `outbound-links` |
 | Crawler pages and sitemap | `scripts/static-pages.mjs` | `static-pages` |
@@ -80,6 +81,7 @@ after a sync of instruction metadata or intrinsics.
 
 ```bash
 npm run check                      # build, lint, sync:check and tests, as CI and the hook run them
+npm run test:fast                  # every test except the two render tests, no build needed (about 4 s)
 node --test tests/render-views.test.mjs
 UDB_DIR=../riscv-unified-db npm test   # include the UDB checks
 ```
