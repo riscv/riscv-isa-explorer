@@ -4990,16 +4990,6 @@
           "match": "0x68304073",
           "mask": "0xfff0707f"
         },
-        "HRET": {
-          "encoding": "00100000001000000000000001110011",
-          "variable_fields": [],
-          "extension": [
-            "rv_h"
-          ],
-          "match": "0x20200073",
-          "mask": "0xffffffff",
-          "deprecated": true
-        },
         "HSV.B": {
           "encoding": "0110001----------100000001110011",
           "variable_fields": [
@@ -7296,30 +7286,6 @@
           "match": "0x16000053",
           "mask": "0xfe00007f"
         },
-        "FMV.Q.X": {
-          "encoding": "111100110000-----000-----1010011",
-          "variable_fields": [
-            "rd",
-            "rs1"
-          ],
-          "extension": [
-            "rv_q"
-          ],
-          "match": "0xf3000053",
-          "mask": "0xfff0707f"
-        },
-        "FMV.X.Q": {
-          "encoding": "111000110000-----000-----1010011",
-          "variable_fields": [
-            "rd",
-            "rs1"
-          ],
-          "extension": [
-            "rv_q"
-          ],
-          "match": "0xe3000053",
-          "mask": "0xfff0707f"
-        },
         "FNMADD.Q": {
           "encoding": "-----11------------------1001111",
           "variable_fields": [
@@ -8459,23 +8425,11 @@
       "id": "U",
       "name": "U",
       "short": "User ISA",
-      "tags": [
-        "rv_u"
-      ],
+      "tags": [],
       "desc": "Least privileged execution level, where application code runs isolated from the kernel and the platform.",
       "use": "User privilege level (Volume II)",
       "discontinued": 0,
-      "instructions": {
-        "URET": {
-          "encoding": "00000000001000000000000001110011",
-          "variable_fields": [],
-          "extension": [
-            "rv_u"
-          ],
-          "match": "0x200073",
-          "mask": "0xffffffff"
-        }
-      },
+      "instructions": {},
       "url": "https://docs.riscv.org/reference/isa/priv/machine.html",
       "csrs": {
         "mcounteren": {
@@ -73610,28 +73564,6 @@
           "match": "0x10101013",
           "mask": "0xfff0707f"
         },
-        "CSRRAND64": {
-          "encoding": "00000001010100000010-----1110011",
-          "variable_fields": [
-            "rd"
-          ],
-          "extension": [
-            "rv64_zkr"
-          ],
-          "match": "0x1502073",
-          "mask": "0xfffff07f"
-        },
-        "CSRRAND": {
-          "encoding": "00000001010100000010-----1110011",
-          "variable_fields": [
-            "rd"
-          ],
-          "extension": [
-            "rv_zkr"
-          ],
-          "match": "0x1502073",
-          "mask": "0xfffff07f"
-        },
         "SM4ED": {
           "encoding": "--11000----------000-----0110011",
           "variable_fields": [
@@ -74872,37 +74804,11 @@
       "id": "Zkr",
       "name": "Zkr",
       "short": "Entropy Source",
-      "tags": [
-        "rv64_zkr",
-        "rv_zkr"
-      ],
+      "tags": [],
       "desc": "Defines the seed CSR, which returns physical entropy for seeding cryptographic random bit generators.",
       "use": "True random source interface",
       "url": "https://docs.riscv.org/reference/isa/unpriv/scalar-crypto.html",
-      "instructions": {
-        "CSRRAND64": {
-          "encoding": "00000001010100000010-----1110011",
-          "variable_fields": [
-            "rd"
-          ],
-          "extension": [
-            "rv64_zkr"
-          ],
-          "match": "0x1502073",
-          "mask": "0xfffff07f"
-        },
-        "CSRRAND": {
-          "encoding": "00000001010100000010-----1110011",
-          "variable_fields": [
-            "rd"
-          ],
-          "extension": [
-            "rv_zkr"
-          ],
-          "match": "0x1502073",
-          "mask": "0xfffff07f"
-        }
-      },
+      "instructions": {},
       "csrs": {
         "mseccfg": {
           "address": "0x747",
