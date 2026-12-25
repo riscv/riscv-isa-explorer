@@ -9,22 +9,47 @@ const ranges32 = [
   ['opcode', 6, 0, 'enc-opcode'],
 ];
 
-function compressedFields(bits) {
+const VAR_CLASSES = ['enc-rd', 'enc-rs1', 'enc-rs2', 'enc-funct7', 'enc-var'];
+
+function parseLocationBits(location) {
+  const bits = new Set();
+  for (const part of String(location).split('|')) {
+    const [hiStr, loStr] = part.split('-');
+    const hi = Number(hiStr);
+    const lo = loStr === undefined ? hi : Number(loStr);
+    if (!Number.isInteger(hi) || !Number.isInteger(lo)) continue;
+    for (let b = Math.min(hi, lo); b <= Math.max(hi, lo); b += 1) bits.add(b);
+  }
+  return bits;
+}
+
+function compressedFields(bits, fieldsMeta) {
+  const bitToField = new Map();
+  if (Array.isArray(fieldsMeta)) {
+    fieldsMeta.forEach((field, idx) => {
+      const cls = VAR_CLASSES[idx % VAR_CLASSES.length];
+      const split = String(field.location).includes('|');
+      const label = split ? `${field.name} (${field.location})` : field.name;
+      for (const b of parseLocationBits(field.location)) {
+        bitToField.set(b, { name: field.name, label, cls });
+      }
+    });
+  }
+
   return Array.from({ length: 16 }, (_, index) => {
     const bit = 15 - index;
-    if (bit < 2) return { name: 'op', cls: 'enc-opcode' };
-    return bits[index] === '-'
-      ? { name: 'operand', cls: 'enc-var' }
-      : { name: 'fixed', cls: 'enc-funct3' };
+    if (bit < 2) return { name: 'op', label: 'op', cls: 'enc-opcode' };
+    if (bits[index] !== '-') return { name: 'fixed', label: 'fixed', cls: 'enc-funct3' };
+    return bitToField.get(bit) || { name: 'operand', label: 'operand', cls: 'enc-var' };
   });
 }
 
 const legendFor = (fields) => [
-  ...new Map(fields.map(({ name, cls }) => [name, { name, cls }])).values(),
+  ...new Map(fields.map(({ name, label, cls }) => [name, { name: label || name, cls }])).values(),
 ];
 
 /** Return the diagram layout; compressed encodings are stored left-padded to 32 bits. */
-export function encodingLayout(encoding) {
+export function encodingLayout(encoding, fieldsMeta) {
   const normalized = String(encoding ?? '').replace(/\s+/g, '');
   if (normalized.length !== 32) return null;
 
@@ -47,7 +72,7 @@ export function encodingLayout(encoding) {
   }
 
   const bits = normalized.slice(16);
-  const fields = compressedFields(bits);
+  const fields = compressedFields(bits, fieldsMeta);
   return {
     width: 16,
     offset: 16,

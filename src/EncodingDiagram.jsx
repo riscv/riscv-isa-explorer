@@ -13,7 +13,7 @@ import React from 'react';
 import { ArrowRight, Binary, ChevronLeft, ChevronRight } from 'lucide-react';
 import { encodingLayout } from './encodingLayout.js';
 
-export default function EncodingDiagram({ encoding, diffMask }) {
+export default function EncodingDiagram({ encoding, encodingFields, diffMask }) {
   const scrollRef = React.useRef(null);
   const rafRef = React.useRef(null);
   const dragRef = React.useRef(null);
@@ -23,7 +23,7 @@ export default function EncodingDiagram({ encoding, diffMask }) {
     clientWidth: 0,
   });
 
-  const layout = encodingLayout(encoding);
+  const layout = encodingLayout(encoding, encodingFields);
   if (!layout) {
     return (
       <div

@@ -902,8 +902,24 @@ test('a compressed instruction renders 16 bit cells and marks variable bits with
     return list.length ? list : null;
   });
   assert.equal(cells.length, 16);
-  assert.equal(document.querySelectorAll('.riscv-bit-cell.enc-var').length, 11);
+  assert.equal(
+    [...cells].filter(
+      (c) => !c.classList.contains('enc-funct3') && !c.classList.contains('enc-opcode'),
+    ).length,
+    11,
+  );
   noErrors(errors);
+
+  const { document: dSlli, errors: eSlli } = await mount('https://example.test/?ext=C&insn=C.SLLI');
+  await waitFor(() => {
+    const list = dSlli.querySelectorAll('.riscv-bit-cell');
+    return list.length ? list : null;
+  });
+  assert.ok(
+    dSlli.body.textContent.includes('shamt (12|6-2)'),
+    'C.SLLI diagram legend should label split shamt (12|6-2)',
+  );
+  noErrors(eSlli);
 });
 
 test('undoing a UDB import restores the profile, lock, and custom-from-profile state, and redo clears them', async () => {
