@@ -688,7 +688,23 @@ if (checkOnly) {
     const choices = (node?.requiresOneOf ?? [])
       .map((c) => `one-of(${c.options.slice().sort().join('|')})`)
       .sort();
-    return [...hard, ...choices].join(',');
+    const conditional = (node?.requiresWhen ?? [])
+      .map((edge) => ({
+        ext: edge.ext,
+        present: [...new Set(edge.when?.present ?? [])].sort(),
+        absent: [...new Set(edge.when?.absent ?? [])].sort(),
+        xlenNot: [...new Set(edge.when?.xlenNot ?? [])].sort((a, b) => a - b),
+      }))
+      .filter(
+        (edge, i, edges) =>
+          edges.findIndex((candidate) => JSON.stringify(candidate) === JSON.stringify(edge)) === i,
+      )
+      .sort((a, b) => {
+        const left = JSON.stringify(a);
+        const right = JSON.stringify(b);
+        return left < right ? -1 : left > right ? 1 : 0;
+      });
+    return JSON.stringify({ hard, choices, conditional });
   };
   const drift = [];
   for (const id of [...new Set([...Object.keys(nodes), ...Object.keys(committed)])].sort()) {

@@ -17,6 +17,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -98,6 +99,63 @@ test('the UDB-derived files regenerate byte for byte from the pinned commit', (t
   } finally {
     fs.writeFileSync(file, before);
   }
+});
+
+test('the graph check detects conditional dependency drift', (t) => {
+  if (!haveUdb) return t.skip('no riscv-unified-db checkout (CI clones one at the pinned commit)');
+  const revision = spawnSync('git', ['-C', UDB, 'rev-parse', 'HEAD'], {
+    encoding: 'utf8',
+  });
+  const head = revision.stdout?.trim() ?? '';
+  if (revision.status !== 0 || !/^[0-9a-f]{40}$/.test(head)) {
+    return t.skip('cannot verify the UDB revision: git rev-parse HEAD did not return a valid SHA');
+  }
+  if (head !== graph.sources.udb.commit) {
+    return t.skip(`UDB checkout is at ${head}, not the pinned ${graph.sources.udb.commit}`);
+  }
+
+  const fixtureRoot = fs.mkdtempSync(path.join(tmpdir(), 'udb-conditional-drift-'));
+  t.after(() => fs.rmSync(fixtureRoot, { recursive: true, force: true }));
+  const fixtureUdb = path.join(fixtureRoot, 'udb');
+  const fixtureExtDir = path.join(fixtureUdb, 'spec', 'std', 'isa', 'ext');
+  fs.mkdirSync(path.dirname(fixtureExtDir), { recursive: true });
+  fs.cpSync(path.join(UDB, 'spec', 'std', 'isa', 'ext'), fixtureExtDir, { recursive: true });
+
+  const checkFixture = () => node('seed-dependency-graph.mjs', ['--check', '--udb', fixtureUdb]);
+  const unchanged = checkFixture();
+  assert.equal(unchanged.status, 0, unchanged.stdout + unchanged.stderr);
+
+  const cYaml = path.join(fixtureExtDir, 'C.yaml');
+  const original = fs.readFileSync(cYaml, 'utf8').replace(/\r\n/g, '\n');
+  const negative = '      - not:\n          extension:\n            name: D\n';
+  const positive = '      - extension:\n          name: Zcd\n';
+  assert.equal(original.split(negative).length - 1, 1, 'C.yaml has one D condition');
+  assert.equal(original.split(positive).length - 1, 1, 'C.yaml has one Zcd target');
+
+  const reordered = original.replace(negative + positive, positive + negative);
+  assert.notEqual(reordered, original, 'the C condition members were reordered');
+  fs.writeFileSync(cYaml, reordered);
+
+  const reorderedCheck = checkFixture();
+  assert.equal(reorderedCheck.status, 0, reorderedCheck.stdout + reorderedCheck.stderr);
+
+  fs.writeFileSync(cYaml, original.replace(negative, negative + negative));
+  const duplicatedMember = checkFixture();
+  assert.equal(duplicatedMember.status, 0, duplicatedMember.stdout + duplicatedMember.stderr);
+
+  const duplicateEdge = original.replace(
+    '\ndescription:',
+    '\n  if:\n    extension:\n      name: D\n  then:\n    extension:\n      name: Zcd\n\ndescription:',
+  );
+  assert.notEqual(duplicateEdge, original, 'the duplicate conditional edge was added');
+  fs.writeFileSync(cYaml, duplicateEdge);
+  const duplicated = checkFixture();
+  assert.equal(duplicated.status, 0, duplicated.stdout + duplicated.stderr);
+
+  fs.writeFileSync(cYaml, original.replace('name: Zcd', 'name: Zcf'));
+  const changed = checkFixture();
+  assert.equal(changed.status, 1, changed.stdout + changed.stderr);
+  assert.match(changed.stderr, /\bC: committed \[/, changed.stderr);
 });
 
 test('the ISA manual snapshot regenerates byte for byte from its pinned commit', (t) => {
