@@ -532,10 +532,10 @@ export function parseMarchString(marchStr, allExts) {
  *
  * @param {string[]} selectedIds
  * @param {Array}    _allExts
- * @returns {{ march: string|null, excluded: {id,reason}[], warnings: string[] }}
+ * @returns {{ march: string|null, tokens: string[], excluded: {id,reason}[], warnings: string[] }}
  */
 export function buildMarchString(selectedIds, _allExts) {
-  const out = { march: null, excluded: [], warnings: [] };
+  const out = { march: null, tokens: [], excluded: [], warnings: [] };
 
   if (!selectedIds || selectedIds.length === 0) {
     out.warnings.push('No extensions selected.');
@@ -690,6 +690,7 @@ export function buildMarchString(selectedIds, _allExts) {
   const singleStr = uniqSingles.join('');
   const multiStr = uniqMultis.length > 0 ? '_' + uniqMultis.join('_') : '';
 
+  out.tokens = [prefix, ...uniqSingles, ...uniqMultis];
   out.march = `${prefix}${singleStr}${multiStr}`;
   return out;
 }

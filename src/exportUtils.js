@@ -641,12 +641,17 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
       if (scope === true) required.add(name);
       else if (scope === null) gated.push(name);
     }
+    const stateByName = new Map(
+      builderParamStates(selectedIds, paramChoices).params.map((p) => [p.name, p]),
+    );
     const fallbackHint = new Map(UDB_REQUIRED_PARAMS);
     const hintFor = (name) => {
       const def = parameterDefinition(name);
       const hint = def ? schemaSummary(def.schema) : fallbackHint.get(name);
       const label = def?.long_name ? `${def.long_name}; ` : '';
-      return `${label}${hint ?? ''}`.replace(/\s+/g, ' ').trim();
+      const rule = stateByName.get(name)?.rule || def?.requirements?.reason;
+      const ruleNote = rule ? `; rule: ${rule}` : '';
+      return `${label}${hint ?? ''}${ruleNote}`.replace(/\s+/g, ' ').trim();
     };
 
     u.push(``);
@@ -661,7 +666,16 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
       alreadyEmitted.add(name);
       // A value the user set in the Parameters tab replaces the TODO (#600).
       if (Object.prototype.hasOwnProperty.call(paramChoices, name)) {
-        u.push(`  ${name}: ${yamlValue(paramChoices[name])}   # your value; ${hintFor(name)}`);
+        const errors = stateByName.get(name)?.errors;
+        if (errors?.length) {
+          const reason = errors.join('; ');
+          warnings.push(`${name}: ${reason}`);
+          u.push(
+            `  ${name}: ${yamlValue(paramChoices[name])}   # INVALID (${reason}); your value; ${hintFor(name)}`,
+          );
+        } else {
+          u.push(`  ${name}: ${yamlValue(paramChoices[name])}   # your value; ${hintFor(name)}`);
+        }
       } else {
         u.push(`  ${name}:   # ${hintFor(name)}`);
       }

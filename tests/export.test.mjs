@@ -454,6 +454,34 @@ test('UDB param hints come from the real schema, not from prose we wrote', () =>
   assert.match(line, /integer, 1 to 64/, `hint should come from UDB's schema, got: ${line}`);
 });
 
+test('UDB export states parameter rules and flags violating values without choosing one', () => {
+  const unset = buildIsaConfigYaml(resolve(['RV64I', 'F']), ALL, { format: 'udb' });
+  const unsetLine = unset.yaml
+    .split('\n')
+    .find((l) => l.trim().startsWith('MSTATUS_FS_LEGAL_VALUES:'));
+  assert.ok(unsetLine, 'MSTATUS_FS_LEGAL_VALUES must be emitted for RV64I + F');
+  assert.match(unsetLine, /^\s*MSTATUS_FS_LEGAL_VALUES:\s+#/, 'must not choose a value');
+  assert.match(
+    unsetLine,
+    /Dirty state must be supported/,
+    `hint should state the rule, got: ${unsetLine}`,
+  );
+
+  const bad = buildIsaConfigYaml(resolve(['RV64I', 'F']), ALL, {
+    format: 'udb',
+    paramChoices: { MSTATUS_FS_LEGAL_VALUES: [0, 1] },
+  });
+  const badLine = bad.yaml
+    .split('\n')
+    .find((l) => l.trim().startsWith('MSTATUS_FS_LEGAL_VALUES:'));
+  assert.ok(badLine, 'MSTATUS_FS_LEGAL_VALUES must be emitted when set');
+  assert.match(badLine, /INVALID/, `breaking value should be flagged, got: ${badLine}`);
+  assert.ok(
+    bad.warnings.some((w) => w.includes('MSTATUS_FS_LEGAL_VALUES')),
+    'breaking value should also emit a warning',
+  );
+});
+
 test('every comment line in a UDB export is a single line', () => {
   // long_name and description are folded scalars upstream and land inside `#`
   // comments here. An embedded newline does not wrap the comment, it ends it,
