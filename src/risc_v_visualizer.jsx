@@ -1530,6 +1530,15 @@ const RISCVExplorer = () => {
 
           // 1. Mutually Exclusive Base ISAs
           if (BASE_ISA_IDS.has(id)) {
+            const lockedBase = [...BASE_ISA_IDS].find(
+              (baseId) => baseId !== id && next.has(baseId) && currentLocked.has(baseId),
+            );
+            if (lockedBase) {
+              showToast(
+                `Cannot replace ${lockedBase}: required by ${currentLocked.get(lockedBase).join(', ')}`,
+              );
+              continue;
+            }
             for (const baseId of BASE_ISA_IDS) {
               if (baseId !== id && next.has(baseId)) {
                 // Note: Base ISAs aren't typically locked by other extensions in our SMART_DEPENDENCIES,
@@ -5020,7 +5029,13 @@ const RISCVExplorer = () => {
 
                             <DetailSection id="insn-encoding" icon={Binary} title="Encoding">
                               <div>
-                                <EncodingDiagram encoding={selectedInstruction.encoding} />
+                                <EncodingDiagram
+                                  encoding={selectedInstruction.encoding}
+                                  encodingFields={
+                                    instructionMetadata[selectedInstruction.mnemonic?.toLowerCase()]
+                                      ?.encoding_fields
+                                  }
+                                />
                                 <div className="mt-1 text-[11px] text-slate-500">
                                   Fixed bits are <span className="font-mono">0/1</span>, variable
                                   bits are <span className="font-mono">x</span>.
@@ -6152,7 +6167,13 @@ const RISCVExplorer = () => {
                       border: '1px solid var(--riscv-border-2)',
                     }}
                   >
-                    <EncodingDiagram encoding={selectedInstruction.encoding} />
+                    <EncodingDiagram
+                      encoding={selectedInstruction.encoding}
+                      encodingFields={
+                        instructionMetadata[selectedInstruction.mnemonic?.toLowerCase()]
+                          ?.encoding_fields
+                      }
+                    />
                     <div className="mt-2 text-[11px]" style={{ color: 'var(--riscv-text-3)' }}>
                       Fixed bits are <span className="font-mono">0/1</span>, variable bits are{' '}
                       <span className="font-mono">x</span>.
@@ -6510,7 +6531,7 @@ const RISCVExplorer = () => {
                   const mandatory = PROFILES[seedProfile] || [];
                   const missing = mandatory.filter((id) => !workspaceIds.has(id));
                   if (missing.length > 0) {
-                    addWorkspaceIdsSmart(missing);
+                    if (!addWorkspaceIdsSmart([...workspaceIds, ...missing], 'replace')) return;
                     showToast(
                       `Re-locked ${seedProfile}: restored ${missing.join(', ')} to the mandatory set.`,
                     );
