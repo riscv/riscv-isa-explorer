@@ -15,6 +15,12 @@ someone silently. Each release below records its catalogue size.
 
 ### Added
 
+- **Pull requests with unsigned commits are labelled and told how to fix
+  them** (#884). `main` only accepts verified commits, and nothing said why
+  the merge was blocked. A bot now adds the `unsigned-commits` label and one
+  comment, kept up to date, listing each unverified commit, why GitHub did not
+  verify it and how to sign it. `CONTRIBUTING.md` documents the requirement.
+
 - **Compressed encodings show their UDB field names** (#787). The 16-bit
   diagram labelled every variable bit `operand`; it now names each field from
   riscv-unified-db, and a field split across the word is labelled with its bit

@@ -38,6 +38,40 @@ git rebase --signoff origin/main   # a whole branch
 git push --force-with-lease
 ```
 
+## Signed commits
+
+`main` only accepts commits that GitHub shows as **Verified**, so every commit
+in a pull request must also carry a signature. This is not the same as the
+sign-off above: signing off certifies that you have the right to contribute the
+change, and a signature proves the commit really comes from you. Both are
+required.
+
+If you already push over SSH, the same key can sign:
+
+```bash
+git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/id_ed25519.pub
+git config --global commit.gpgsign true
+```
+
+Then add that public key to GitHub a second time, as a **Signing Key**
+(*Settings → SSH and GPG keys → New SSH key → Key type: Signing Key*). A GPG key
+works too; see GitHub's guide to
+[signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits).
+The email in your commits must be a verified email on your GitHub account.
+
+A pull request with an unverified commit gets the `unsigned-commits` label and
+a comment listing the commits and why each one is not verified. To fix them,
+re-sign the branch; this also keeps your sign-off:
+
+```bash
+git fetch https://github.com/riscv/riscv-isa-explorer main
+git rebase --force-rebase --signoff --gpg-sign FETCH_HEAD
+git push --force-with-lease
+```
+
+The label comes off on its own once every commit is verified.
+
 ## Getting set up
 
 Node.js and npm are the only requirements.
