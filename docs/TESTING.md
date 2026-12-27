@@ -47,6 +47,7 @@ a row here and a test behind it.
 | The UDB sync takes each extension's version, state and ratification date from UDB on every run, deferring to the ISA manual's ratified list; the catalogue agrees with UDB at the pinned commit | `scripts/udb-status.cjs` | `udb-status` |
 | Opcodes drift report | `scripts/check-opcodes-drift.mjs` | `opcodes-drift` |
 | Releasing issue assignments with no activity for 30 days (daily, `release-stale-claims.yml`) | `scripts/release-stale-claims.mjs` | `release-stale-claims` |
+| Labelling pull requests with unsigned commits and explaining how to sign (`unsigned-commits.yml`) | `scripts/unsigned-commits.mjs` | `unsigned-commits` |
 | The fast test run (`npm run test:fast`, every test that needs no build) | `scripts/test-fast.mjs` | `test-fast` |
 | Documentation links | `scripts/map-doc-links.mjs` | `doc-links` |
 | Every outbound link (collected from the data and the source; checked weekly by `check-outbound-links.yml`) | `scripts/check-outbound-links.mjs` | `outbound-links` |

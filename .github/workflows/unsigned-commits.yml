@@ -1,0 +1,56 @@
+name: Unsigned commits
+
+# Labels a pull request whose commits lack a verified signature and explains,
+# in one comment it keeps up to date, how to sign them. `main` only accepts
+# verified commits, and nothing else tells a contributor why the merge is
+# blocked. The rule and the comment are in scripts/unsigned-commits.mjs.
+#
+# pull_request_target, not pull_request: a pull request from a fork gets a
+# read-only token under pull_request and could not be labelled or commented on.
+# pull_request_target runs the workflow as it is on main, with a token that can
+# write. That is only safe because nothing here checks out or runs code from the
+# pull request: the checkout below is the base branch, and the script reads
+# commit metadata through the API. Do not add a step that checks out the head.
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number (empty checks every open one)
+        required: false
+        type: string
+
+# Reads commits, writes labels and comments. It never pushes.
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: unsigned-commits-${{ github.event.pull_request.number || inputs.pr || 'all' }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout the base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+
+      # No dependencies: the script uses only Node's own fetch.
+      - name: Label and explain unverified commits
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+        run: node scripts/unsigned-commits.mjs --apply
