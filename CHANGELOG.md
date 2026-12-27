@@ -13,6 +13,13 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+### Added
+
+- **Compressed encodings show their UDB field names** (#787). The 16-bit
+  diagram labelled every variable bit `operand`; it now names each field from
+  riscv-unified-db, and a field split across the word is labelled with its bit
+  range, such as `shamt (12|6-2)` in `C.SLLI`.
+
 ### Changed
 
 - **A single `VLEN` dropdown under `Zvl32b` replaces the top vector length
