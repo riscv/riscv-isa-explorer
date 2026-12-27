@@ -70,6 +70,7 @@ For live-reload development: `npm run dev` (serves on :8080 with source maps).
 | `npm run build` | Production bundle → `dist/` (webpack, no `--mode` = production) |
 | `npm run dev` | Dev server with HMR + source maps |
 | `npm test` | Full suite (`node --test tests/*.test.mjs`). `render-smoke` and `render-views` mount `dist/`, so run `npm run build` first or they fail with "the built bundle is present" |
+| `npm run test:fast` | Every test except the ones that mount `dist/` (`render-smoke`, `render-views`): no build, about 4 s. For iterating; run `npm run check` before a push |
 | `node --test tests/march.test.mjs` | Run a **single test file** |
 | `node --test --test-name-pattern="never emits the g shorthand"` | Run **one test by name** |
 | `npm run lint` | ESLint (flat config, must stay green — it's a ratchet) |

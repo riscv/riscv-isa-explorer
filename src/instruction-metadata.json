@@ -1167,6 +1167,16 @@
       }
     },
     "assembly": "xd, xs2",
+    "encoding_fields": [
+      {
+        "name": "xs2",
+        "location": "6-2"
+      },
+      {
+        "name": "xd",
+        "location": "11-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.add.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -1180,6 +1190,16 @@
       }
     },
     "assembly": "xd, imm",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "12|6-2"
+      },
+      {
+        "name": "xd",
+        "location": "11-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.addi.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -1193,6 +1213,12 @@
       }
     },
     "assembly": "sp, imm",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "12|4-3|5|2|6"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.addi16sp.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1205,6 +1231,16 @@
       }
     },
     "assembly": "xd, sp, imm",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "10-7|12-11|5|6"
+      },
+      {
+        "name": "xd",
+        "location": "4-2"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.addi4spn.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1224,6 +1260,16 @@
       ]
     },
     "assembly": "xd, imm",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "12|6-2"
+      },
+      {
+        "name": "xd",
+        "location": "11-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.addiw.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -1244,6 +1290,16 @@
       ]
     },
     "assembly": "xd, xs2",
+    "encoding_fields": [
+      {
+        "name": "xs2",
+        "location": "4-2"
+      },
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.addw.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -1257,6 +1313,16 @@
       }
     },
     "assembly": "xd, xs2",
+    "encoding_fields": [
+      {
+        "name": "xs2",
+        "location": "4-2"
+      },
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.and.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -1270,6 +1336,16 @@
       }
     },
     "assembly": "xd, imm",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "12|6-2"
+      },
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.andi.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -1283,6 +1359,16 @@
       }
     },
     "assembly": "xs1, imm",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "12|6-5|2|11-10|4-3"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.beqz.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1295,6 +1381,16 @@
       }
     },
     "assembly": "xs1, imm",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "12|6-5|2|11-10|4-3"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.bnez.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1319,6 +1415,20 @@
       }
     },
     "assembly": "fd, imm(xs1)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "6-5|12-10"
+      },
+      {
+        "name": "fd",
+        "location": "4-2"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcd/c.fld.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1331,6 +1441,16 @@
       }
     },
     "assembly": "fd, imm(sp)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "4-2|12|6-5"
+      },
+      {
+        "name": "fd",
+        "location": "11-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcd/c.fldsp.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1343,6 +1463,20 @@
       }
     },
     "assembly": "fd, imm(xs1)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "5|12-10|6"
+      },
+      {
+        "name": "fd",
+        "location": "4-2"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcf/c.flw.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1355,6 +1489,16 @@
       }
     },
     "assembly": "fd, imm(sp)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "3-2|12|6-4"
+      },
+      {
+        "name": "fd",
+        "location": "11-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcf/c.flwsp.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1367,6 +1511,20 @@
       }
     },
     "assembly": "fs2, imm(xs1)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "6-5|12-10"
+      },
+      {
+        "name": "fs2",
+        "location": "4-2"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcd/c.fsd.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1379,6 +1537,16 @@
       }
     },
     "assembly": "fs2, imm(sp)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "9-7|12-10"
+      },
+      {
+        "name": "fs2",
+        "location": "6-2"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcd/c.fsdsp.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1391,6 +1559,20 @@
       }
     },
     "assembly": "fs2, imm(xs1)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "5|12-10|6"
+      },
+      {
+        "name": "fs2",
+        "location": "4-2"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcf/c.fsw.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1403,6 +1585,16 @@
       }
     },
     "assembly": "fs2, imm(sp)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "8-7|12-9"
+      },
+      {
+        "name": "fs2",
+        "location": "6-2"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcf/c.fswsp.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1415,6 +1607,12 @@
       }
     },
     "assembly": "imm",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "12|8|10-9|6|7|2|11|5-3"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.j.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1434,6 +1632,12 @@
       ]
     },
     "assembly": "imm",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "12|8|10-9|6|7|2|11|5-3"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.jal.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1446,6 +1650,12 @@
       }
     },
     "assembly": "xs1",
+    "encoding_fields": [
+      {
+        "name": "xs1",
+        "location": "11-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.jalr.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1458,6 +1668,12 @@
       }
     },
     "assembly": "xs1",
+    "encoding_fields": [
+      {
+        "name": "xs1",
+        "location": "11-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.jr.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1470,6 +1686,20 @@
       }
     },
     "assembly": "xd, imm(xs1)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "5|6"
+      },
+      {
+        "name": "xd",
+        "location": "4-2"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcb/c.lbu.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1498,6 +1728,20 @@
       ]
     },
     "assembly": "xd, imm(xs1)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "6-5|12-10"
+      },
+      {
+        "name": "xd",
+        "location": "4-2"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.ld.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1533,6 +1777,16 @@
       ]
     },
     "assembly": "xd, imm(sp)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "4-2|12|6-5"
+      },
+      {
+        "name": "xd",
+        "location": "11-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.ldsp.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1545,6 +1799,20 @@
       }
     },
     "assembly": "xd, imm(xs1)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "5"
+      },
+      {
+        "name": "xd",
+        "location": "4-2"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcb/c.lh.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1557,6 +1825,20 @@
       }
     },
     "assembly": "xd, imm(xs1)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "5"
+      },
+      {
+        "name": "xd",
+        "location": "4-2"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcb/c.lhu.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1569,6 +1851,16 @@
       }
     },
     "assembly": "xd, imm",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "12|6-2"
+      },
+      {
+        "name": "xd",
+        "location": "11-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.li.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1581,6 +1873,16 @@
       }
     },
     "assembly": "xd, imm",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "12|6-2"
+      },
+      {
+        "name": "xd",
+        "location": "11-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.lui.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -1594,6 +1896,20 @@
       }
     },
     "assembly": "xd, imm(xs1)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "5|12-10|6"
+      },
+      {
+        "name": "xd",
+        "location": "4-2"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.lw.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1606,6 +1922,16 @@
       }
     },
     "assembly": "xd, imm(sp)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "3-2|12|6-4"
+      },
+      {
+        "name": "xd",
+        "location": "11-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.lwsp.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1721,6 +2047,16 @@
       }
     },
     "assembly": "xd, xs2",
+    "encoding_fields": [
+      {
+        "name": "xd",
+        "location": "9-7"
+      },
+      {
+        "name": "xs2",
+        "location": "4-2"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcb/c.mul.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -1734,6 +2070,16 @@
       }
     },
     "assembly": "xd, xs2",
+    "encoding_fields": [
+      {
+        "name": "xd",
+        "location": "11-7"
+      },
+      {
+        "name": "xs2",
+        "location": "6-2"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.mv.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -1747,6 +2093,12 @@
       }
     },
     "assembly": "imm",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "12|6-2"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.nop.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -1760,6 +2112,12 @@
       }
     },
     "assembly": "xd",
+    "encoding_fields": [
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcb/c.not.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -1849,6 +2207,16 @@
       }
     },
     "assembly": "xd, xs2",
+    "encoding_fields": [
+      {
+        "name": "xs2",
+        "location": "4-2"
+      },
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.or.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -1862,6 +2230,20 @@
       }
     },
     "assembly": "xs2, imm(xs1)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "5|6"
+      },
+      {
+        "name": "xs2",
+        "location": "4-2"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcb/c.sb.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1890,6 +2272,20 @@
       ]
     },
     "assembly": "xs2, imm(xs1)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "6-5|12-10"
+      },
+      {
+        "name": "xs2",
+        "location": "4-2"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.sd.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1918,6 +2314,16 @@
       ]
     },
     "assembly": "xs2, imm(sp)",
+    "encoding_fields": [
+      {
+        "name": "xs2",
+        "location": "6-2"
+      },
+      {
+        "name": "imm",
+        "location": "9-7|12-10"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.sdsp.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1937,6 +2343,12 @@
       }
     },
     "assembly": "xd",
+    "encoding_fields": [
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcb/c.sext.b.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1956,6 +2368,12 @@
       }
     },
     "assembly": "xd",
+    "encoding_fields": [
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcb/c.sext.h.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1968,6 +2386,20 @@
       }
     },
     "assembly": "xs2, imm(xs1)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "5"
+      },
+      {
+        "name": "xs2",
+        "location": "4-2"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcb/c.sh.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -1980,6 +2412,16 @@
       }
     },
     "assembly": "xd, shamt",
+    "encoding_fields": [
+      {
+        "name": "shamt",
+        "location": "12|6-2"
+      },
+      {
+        "name": "xd",
+        "location": "11-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.slli.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -1993,6 +2435,16 @@
       }
     },
     "assembly": "xd, shamt",
+    "encoding_fields": [
+      {
+        "name": "shamt",
+        "location": "12|6-2"
+      },
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.srai.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -2006,6 +2458,16 @@
       }
     },
     "assembly": "xd, shamt",
+    "encoding_fields": [
+      {
+        "name": "shamt",
+        "location": "12|6-2"
+      },
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.srli.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -2057,6 +2519,16 @@
       }
     },
     "assembly": "xd, xs2",
+    "encoding_fields": [
+      {
+        "name": "xs2",
+        "location": "4-2"
+      },
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.sub.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -2077,6 +2549,16 @@
       ]
     },
     "assembly": "xd, xs2",
+    "encoding_fields": [
+      {
+        "name": "xs2",
+        "location": "4-2"
+      },
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.subw.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -2090,6 +2572,20 @@
       }
     },
     "assembly": "xs2, imm(xs1)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "5|12-10|6"
+      },
+      {
+        "name": "xs2",
+        "location": "4-2"
+      },
+      {
+        "name": "xs1",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.sw.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -2102,6 +2598,16 @@
       }
     },
     "assembly": "xs2, imm(sp)",
+    "encoding_fields": [
+      {
+        "name": "imm",
+        "location": "8-7|12-9"
+      },
+      {
+        "name": "xs2",
+        "location": "6-2"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.swsp.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -2114,6 +2620,16 @@
       }
     },
     "assembly": "xd, xs2",
+    "encoding_fields": [
+      {
+        "name": "xs2",
+        "location": "4-2"
+      },
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/C/c.xor.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -2127,6 +2643,12 @@
       }
     },
     "assembly": "xd",
+    "encoding_fields": [
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "data_independent_timing": true,
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcb/c.zext.b.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
@@ -2147,6 +2669,12 @@
       }
     },
     "assembly": "xd",
+    "encoding_fields": [
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcb/c.zext.h.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -2173,6 +2701,12 @@
       ]
     },
     "assembly": "xd",
+    "encoding_fields": [
+      {
+        "name": "xd",
+        "location": "9-7"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcb/c.zext.w.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -2302,6 +2836,12 @@
       }
     },
     "assembly": "index",
+    "encoding_fields": [
+      {
+        "name": "index",
+        "location": "9-2"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcmt/cm.jalt.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -2314,6 +2854,12 @@
       }
     },
     "assembly": "index",
+    "encoding_fields": [
+      {
+        "name": "index",
+        "location": "6-2"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcmt/cm.jt.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -2326,6 +2872,16 @@
       }
     },
     "assembly": "r1s, r2s",
+    "encoding_fields": [
+      {
+        "name": "r1s",
+        "location": "9-7"
+      },
+      {
+        "name": "r2s",
+        "location": "4-2"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcmp/cm.mva01s.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -2338,6 +2894,16 @@
       }
     },
     "assembly": "r1s, r2s",
+    "encoding_fields": [
+      {
+        "name": "r1s",
+        "location": "9-7"
+      },
+      {
+        "name": "r2s",
+        "location": "4-2"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcmp/cm.mvsa01.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -2350,6 +2916,16 @@
       }
     },
     "assembly": "{reg_list}, stack_adj",
+    "encoding_fields": [
+      {
+        "name": "rlist",
+        "location": "7-4"
+      },
+      {
+        "name": "spimm",
+        "location": "3-2"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcmp/cm.pop.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -2362,6 +2938,16 @@
       }
     },
     "assembly": "{reg_list}, stack_adj",
+    "encoding_fields": [
+      {
+        "name": "rlist",
+        "location": "7-4"
+      },
+      {
+        "name": "spimm",
+        "location": "3-2"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcmp/cm.popret.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -2374,6 +2960,16 @@
       }
     },
     "assembly": "{reg_list}, stack_adj",
+    "encoding_fields": [
+      {
+        "name": "rlist",
+        "location": "7-4"
+      },
+      {
+        "name": "spimm",
+        "location": "3-2"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcmp/cm.popretz.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
@@ -2386,6 +2982,16 @@
       }
     },
     "assembly": "{reg_list}, -stack_adj",
+    "encoding_fields": [
+      {
+        "name": "rlist",
+        "location": "7-4"
+      },
+      {
+        "name": "spimm",
+        "location": "3-2"
+      }
+    ],
     "source": "https://github.com/riscv/riscv-unified-db/blob/32b2577c2debf18b03930164aeaef30efbe8b6f9/spec/std/isa/inst/Zcmp/cm.push.yaml",
     "source_revision": "32b2577c2debf18b03930164aeaef30efbe8b6f9"
   },
