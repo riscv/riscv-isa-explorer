@@ -37,6 +37,10 @@ someone silently. Each release below records its catalogue size.
 
 ### Fixed
 
+- **Zcd, Zcf, Zcb and Zicfiss compressed instructions show their standard
+  equivalent** (#768). `C.FLD`, `C.FLW`, `C.LBU`, `C.SSPUSH` and eleven more
+  had no Compressed Mapping, and `FLD`, `LBU` and the others listed no
+  compressed forms. Each expansion is the one riscv-unified-db states.
 - **Sm is highlighted under Volume II** (#745). Sm (Machine ISA) was dimmed
   under the Vol II filter, so searching `mret` found nothing and `mie` opened
   Smrnmi; it is now classified with S, U, H and N.
@@ -76,6 +80,10 @@ someone silently. Each release below records its catalogue size.
 - **The builder's Accepted by row no longer shows "null+"** (#714). It read
   the toolchain requirements back from the `-march` string, which failed on
   some selections. It now takes the tokens the builder emits.
+- **A locked profile keeps its base ISA** (#790). With RVA23 locked, adding
+  RV32I replaced RV64I and the header still said RVA23. The swap is now refused
+  until the profile is released, and re-locking leaves the profile released when
+  its base cannot be restored.
 
 ## [1.21.0] - 2026-12-11
 

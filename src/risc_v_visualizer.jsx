@@ -624,6 +624,113 @@ const COMPRESSED_INSTRUCTION_MAPPINGS = [
     description: 'Environment Break',
     notes: 'Used for debuggers.',
   },
+  // Zcf, Zcd, Zcb and Zicfiss: each expansion is the one riscv-unified-db's
+  // description states ("It expands to `fld` `fd, offset(xs1)`").
+  {
+    mnemonic: 'C.FLW',
+    compressed: "C.FLW rd', imm(rs1')",
+    standard: "flw rd', offset(rs1')",
+    description: 'Load Single-Precision',
+    notes: "RV32 Only. rd' is f8-f15, rs1' is x8-x15.",
+  },
+  {
+    mnemonic: 'C.FSW',
+    compressed: "C.FSW rs2', imm(rs1')",
+    standard: "fsw rs2', offset(rs1')",
+    description: 'Store Single-Precision',
+    notes: "RV32 Only. rs2' is f8-f15, rs1' is x8-x15.",
+  },
+  {
+    mnemonic: 'C.FLWSP',
+    compressed: 'C.FLWSP rd, imm',
+    standard: 'flw rd, offset(sp)',
+    description: 'Load Single-Precision (SP-relative)',
+    notes: 'RV32 Only. Uses sp implicitly.',
+  },
+  {
+    mnemonic: 'C.FSWSP',
+    compressed: 'C.FSWSP rs2, imm',
+    standard: 'fsw rs2, offset(sp)',
+    description: 'Store Single-Precision (SP-relative)',
+    notes: 'RV32 Only. Uses sp implicitly.',
+  },
+  {
+    mnemonic: 'C.FLD',
+    compressed: "C.FLD rd', imm(rs1')",
+    standard: "fld rd', offset(rs1')",
+    description: 'Load Double-Precision',
+    notes: "RV32/64 Only. rd' is f8-f15, rs1' is x8-x15.",
+  },
+  {
+    mnemonic: 'C.FSD',
+    compressed: "C.FSD rs2', imm(rs1')",
+    standard: "fsd rs2', offset(rs1')",
+    description: 'Store Double-Precision',
+    notes: "RV32/64 Only. rs2' is f8-f15, rs1' is x8-x15.",
+  },
+  {
+    mnemonic: 'C.FLDSP',
+    compressed: 'C.FLDSP rd, imm',
+    standard: 'fld rd, offset(sp)',
+    description: 'Load Double-Precision (SP-relative)',
+    notes: 'RV32/64 Only. Uses sp implicitly.',
+  },
+  {
+    mnemonic: 'C.FSDSP',
+    compressed: 'C.FSDSP rs2, imm',
+    standard: 'fsd rs2, offset(sp)',
+    description: 'Store Double-Precision (SP-relative)',
+    notes: 'RV32/64 Only. Uses sp implicitly.',
+  },
+  {
+    mnemonic: 'C.LBU',
+    compressed: "C.LBU rd', imm(rs1')",
+    standard: "lbu rd', offset(rs1')",
+    description: 'Load Byte Unsigned',
+    notes: "rd' and rs1' must be x8-x15.",
+  },
+  {
+    mnemonic: 'C.LH',
+    compressed: "C.LH rd', imm(rs1')",
+    standard: "lh rd', offset(rs1')",
+    description: 'Load Halfword',
+    notes: "rd' and rs1' must be x8-x15.",
+  },
+  {
+    mnemonic: 'C.LHU',
+    compressed: "C.LHU rd', imm(rs1')",
+    standard: "lhu rd', offset(rs1')",
+    description: 'Load Halfword Unsigned',
+    notes: "rd' and rs1' must be x8-x15.",
+  },
+  {
+    mnemonic: 'C.SB',
+    compressed: "C.SB rs2', imm(rs1')",
+    standard: "sb rs2', offset(rs1')",
+    description: 'Store Byte',
+    notes: "rs2' and rs1' must be x8-x15.",
+  },
+  {
+    mnemonic: 'C.SH',
+    compressed: "C.SH rs2', imm(rs1')",
+    standard: "sh rs2', offset(rs1')",
+    description: 'Store Halfword',
+    notes: "rs2' and rs1' must be x8-x15.",
+  },
+  {
+    mnemonic: 'C.SSPUSH',
+    compressed: 'C.SSPUSH x1',
+    standard: 'sspush x1',
+    description: 'Shadow Stack Push',
+    notes: 'Uses the C.MOP.1 encoding.',
+  },
+  {
+    mnemonic: 'C.SSPOPCHK',
+    compressed: 'C.SSPOPCHK x5',
+    standard: 'sspopchk x5',
+    description: 'Shadow Stack Pop and Check',
+    notes: 'Uses the C.MOP.5 encoding.',
+  },
 ];
 
 const COMPRESSED_INSTRUCTION_LOOKUP = COMPRESSED_INSTRUCTION_MAPPINGS.reduce((acc, entry) => {
@@ -1423,6 +1530,15 @@ const RISCVExplorer = () => {
 
           // 1. Mutually Exclusive Base ISAs
           if (BASE_ISA_IDS.has(id)) {
+            const lockedBase = [...BASE_ISA_IDS].find(
+              (baseId) => baseId !== id && next.has(baseId) && currentLocked.has(baseId),
+            );
+            if (lockedBase) {
+              showToast(
+                `Cannot replace ${lockedBase}: required by ${currentLocked.get(lockedBase).join(', ')}`,
+              );
+              continue;
+            }
             for (const baseId of BASE_ISA_IDS) {
               if (baseId !== id && next.has(baseId)) {
                 // Note: Base ISAs aren't typically locked by other extensions in our SMART_DEPENDENCIES,
@@ -6415,7 +6531,7 @@ const RISCVExplorer = () => {
                   const mandatory = PROFILES[seedProfile] || [];
                   const missing = mandatory.filter((id) => !workspaceIds.has(id));
                   if (missing.length > 0) {
-                    addWorkspaceIdsSmart(missing);
+                    if (!addWorkspaceIdsSmart([...workspaceIds, ...missing], 'replace')) return;
                     showToast(
                       `Re-locked ${seedProfile}: restored ${missing.join(', ')} to the mandatory set.`,
                     );
