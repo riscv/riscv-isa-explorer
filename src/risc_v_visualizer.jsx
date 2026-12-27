@@ -4913,7 +4913,13 @@ const RISCVExplorer = () => {
 
                             <DetailSection id="insn-encoding" icon={Binary} title="Encoding">
                               <div>
-                                <EncodingDiagram encoding={selectedInstruction.encoding} />
+                                <EncodingDiagram
+                                  encoding={selectedInstruction.encoding}
+                                  encodingFields={
+                                    instructionMetadata[selectedInstruction.mnemonic?.toLowerCase()]
+                                      ?.encoding_fields
+                                  }
+                                />
                                 <div className="mt-1 text-[11px] text-slate-500">
                                   Fixed bits are <span className="font-mono">0/1</span>, variable
                                   bits are <span className="font-mono">x</span>.
@@ -6045,7 +6051,13 @@ const RISCVExplorer = () => {
                       border: '1px solid var(--riscv-border-2)',
                     }}
                   >
-                    <EncodingDiagram encoding={selectedInstruction.encoding} />
+                    <EncodingDiagram
+                      encoding={selectedInstruction.encoding}
+                      encodingFields={
+                        instructionMetadata[selectedInstruction.mnemonic?.toLowerCase()]
+                          ?.encoding_fields
+                      }
+                    />
                     <div className="mt-2 text-[11px]" style={{ color: 'var(--riscv-text-3)' }}>
                       Fixed bits are <span className="font-mono">0/1</span>, variable bits are{' '}
                       <span className="font-mono">x</span>.

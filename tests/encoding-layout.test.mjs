@@ -47,3 +47,69 @@ test('32-bit encodings retain the original R-type grouping', () => {
     ['funct7', 'rs2', 'rs1', 'funct3', 'rd', 'opcode'],
   );
 });
+
+test('compressed encodings use UDB field names and group split bit ranges', () => {
+  const layout = encodingLayout('----------------000-----------10', [
+    { name: 'shamt', location: '12|6-2' },
+    { name: 'xd', location: '11-7' },
+  ]);
+  assert.equal(layout.width, 16);
+  // Bit 12 (index 3) and bits 6-2 (indices 9-13) belong to shamt with the same class.
+  const bit12 = layout.fields[15 - 12];
+  const bit6 = layout.fields[15 - 6];
+  const bit2 = layout.fields[15 - 2];
+  assert.equal(bit12.name, 'shamt');
+  assert.equal(bit6.name, 'shamt');
+  assert.equal(bit2.name, 'shamt');
+  assert.equal(bit12.cls, bit6.cls);
+  assert.equal(bit6.cls, bit2.cls);
+
+  // Bits 11-7 (indices 4-8) belong to xd with a distinct class.
+  const bit11 = layout.fields[15 - 11];
+  assert.equal(bit11.name, 'xd');
+  assert.notEqual(bit11.cls, bit12.cls);
+
+  // Legend labels the split field with its bit positions in text.
+  assert.ok(
+    layout.legend.some((f) => f.name === 'shamt (12|6-2)' && f.cls === bit12.cls),
+    `expected split shamt label in legend: ${JSON.stringify(layout.legend)}`,
+  );
+});
+
+test('every instruction with encoding_fields covers exactly its variable bits with no overlaps', () => {
+  const metadata = JSON.parse(
+    fs.readFileSync(new URL('../src/instruction-metadata.json', import.meta.url), 'utf8'),
+  );
+  const instrDict = JSON.parse(
+    fs.readFileSync(new URL('../src/instr_dict.json', import.meta.url), 'utf8'),
+  );
+  for (const [name, entry] of Object.entries(metadata)) {
+    if (!entry.encoding_fields) continue;
+    const dictKey = name.replace(/\./g, '_');
+    const dictEntry = instrDict[dictKey];
+    assert.ok(dictEntry, `missing instr_dict.json entry for ${name}`);
+    const bits = dictEntry.encoding.slice(16);
+    const expectedVarBits = new Set();
+    for (let i = 0; i < 16; i += 1) {
+      if (bits[i] === '-') expectedVarBits.add(15 - i);
+    }
+    const covered = new Set();
+    for (const field of entry.encoding_fields) {
+      for (const part of field.location.split('|')) {
+        const [hiStr, loStr] = part.split('-');
+        const hi = Number(hiStr);
+        const lo = loStr === undefined ? hi : Number(loStr);
+        for (let b = Math.min(hi, lo); b <= Math.max(hi, lo); b += 1) {
+          assert.ok(!covered.has(b), `${name}: bit ${b} covered by multiple fields`);
+          assert.ok(expectedVarBits.has(b), `${name}: bit ${b} is not a variable '-' bit`);
+          covered.add(b);
+        }
+      }
+    }
+    assert.deepEqual(
+      [...covered].sort((a, b) => a - b),
+      [...expectedVarBits].sort((a, b) => a - b),
+      `${name}: encoding_fields must cover all variable bits`,
+    );
+  }
+});
