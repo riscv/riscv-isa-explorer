@@ -103,6 +103,9 @@ someone silently. Each release below records its catalogue size.
 - **The static page of a renamed extension redirects to its new page** (#858).
   `ext/zvdot4a/` returned 404 once Zvdot4a became Zvdot4a8i. It now leads to
   `ext/zvdot4a8i/`, and any later rename gets the same redirect.
+- **Comparison links naming Zvdot4a open Zvdot4a8i** (#883). The rename in #805
+  kept details and builder links working, but `?cmp=e:Zvdot4a,Zvbb` dropped the
+  extension as "Not in the catalog".
 
 ## [1.21.0] - 2026-12-11
 

@@ -239,6 +239,18 @@ test('unknown ids are dropped and reported, never thrown', () => {
   assert.deepEqual(parsed.dropped, ['Zqqq']);
 });
 
+test('a comparison link naming Zvdot4a compares Zvdot4a8i (#883)', () => {
+  const exts = parseComparePermalink('e:Zvdot4a,Zvbb', allExts);
+  assert.deepEqual(exts.resolved, ['Zvdot4a8i', 'Zvbb']);
+  assert.deepEqual(exts.dropped, []);
+
+  const both = parseComparePermalink('e:Zvdot4a,Zvdot4a8i', allExts);
+  assert.deepEqual(both.resolved, ['Zvdot4a8i'], 'the old and new id are one extension');
+
+  const instrs = parseComparePermalink('i:Zvdot4a.VDOT4A.VV,Zvdot4a8i.VDOT4AU.VV', allExts);
+  assert.deepEqual(instrs.resolved, ['Zvdot4a8i.VDOT4A.VV', 'Zvdot4a8i.VDOT4AU.VV']);
+});
+
 test('an instruction its named extension does not define is dropped', () => {
   const parsed = parseComparePermalink('i:RV32I.SLLI,Zba.SLLI', allExts);
   assert.deepEqual(parsed.resolved, ['RV32I.SLLI']);
