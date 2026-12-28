@@ -688,14 +688,38 @@ if (checkOnly) {
     const choices = (node?.requiresOneOf ?? [])
       .map((c) => `one-of(${c.options.slice().sort().join('|')})`)
       .sort();
-    return [...hard, ...choices].join(',');
+    const conditional = (node?.requiresWhen ?? [])
+      .map((edge) => ({
+        ext: edge.ext,
+        present: [...new Set(edge.when?.present ?? [])].sort(),
+        absent: [...new Set(edge.when?.absent ?? [])].sort(),
+        xlenNot: [...new Set(edge.when?.xlenNot ?? [])].sort((a, b) => a - b),
+      }))
+      .filter(
+        (edge, i, edges) =>
+          edges.findIndex((candidate) => JSON.stringify(candidate) === JSON.stringify(edge)) === i,
+      )
+      .sort((a, b) => {
+        const left = JSON.stringify(a);
+        const right = JSON.stringify(b);
+        return left < right ? -1 : left > right ? 1 : 0;
+      });
+    const conditionalDependencies = conditional.map((edge) => {
+      const when = [
+        ...edge.present,
+        ...edge.absent.map((extension) => `not ${extension}`),
+        ...edge.xlenNot.map((xlen) => `XLEN != ${xlen}`),
+      ];
+      return `${edge.ext} when ${when.join(' and ')}`;
+    });
+    return [...hard, ...choices, ...conditionalDependencies].join(',') || '-';
   };
   const drift = [];
   for (const id of [...new Set([...Object.keys(nodes), ...Object.keys(committed)])].sort()) {
     const mine = summarize(committed[id]);
     const theirs = summarize(nodes[id]);
     if (mine !== theirs)
-      drift.push(`  ${id}: committed [${mine || '-'}] vs upstream [${theirs || '-'}]`);
+      drift.push(`  ${id}: committed [${mine}] vs upstream [${theirs}]`);
   }
   // Name the branch on every outcome. Without it a drift report is ambiguous
   // between "this repo is stale" and "you are pointed at a feature branch".
