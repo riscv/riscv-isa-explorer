@@ -1,7 +1,7 @@
 {
   "sail": {
     "repo": "riscv/sail-riscv",
-    "commit": "8118453168a11439fd88318e7e1192eb938efcd1",
+    "commit": "63268e3e764eba0fb5b2ae508a1ef15f25d35b33",
     "files": [
       "model/extensions/I/base_insts.sail",
       "model/extensions/B/zba_insts.sail",
@@ -64,11 +64,11 @@
   },
   "spike": {
     "repo": "riscv-software-src/riscv-isa-sim",
-    "commit": "c20813c1d696e843ff1b7667413f98d1397d85ea"
+    "commit": "7d673bdd2582a39e39d128167c80d0e068124f5d"
   },
   "act": {
     "repo": "riscv/riscv-arch-test",
-    "commit": "7dcf5fc0623a8dbf23938b0d735a31b74874a0be"
+    "commit": "ff048d2af0f435591255c37d2cd07a2f4b2b7c26"
   },
   "instructions": {
     "add": {
@@ -1674,7 +1674,7 @@
     "cbo.clean": {
       "sail": [
         15,
-        125
+        124
       ],
       "spike": "cbo_clean",
       "act": [
@@ -1685,7 +1685,7 @@
     "cbo.flush": {
       "sail": [
         15,
-        132
+        131
       ],
       "spike": "cbo_flush",
       "act": [
@@ -1696,7 +1696,7 @@
     "cbo.inval": {
       "sail": [
         15,
-        139
+        138
       ],
       "spike": "cbo_inval",
       "act": [
@@ -4761,7 +4761,7 @@
     "sfence.vma": {
       "sail": [
         0,
-        778
+        775
       ],
       "spike": "sfence_vma"
     },
@@ -5334,28 +5334,28 @@
     "vaadd.vv": {
       "sail": [
         36,
-        1473
+        1477
       ],
       "spike": "vaadd_vv"
     },
     "vaadd.vx": {
       "sail": [
         36,
-        2085
+        2089
       ],
       "spike": "vaadd_vx"
     },
     "vaaddu.vv": {
       "sail": [
         36,
-        1468
+        1472
       ],
       "spike": "vaaddu_vv"
     },
     "vaaddu.vx": {
       "sail": [
         36,
-        2080
+        2084
       ],
       "spike": "vaaddu_vx"
     },
@@ -5390,7 +5390,7 @@
     "vadc.vim": {
       "sail": [
         38,
-        691
+        695
       ],
       "spike": "vadc_vim"
     },
@@ -5404,126 +5404,126 @@
     "vadc.vxm": {
       "sail": [
         38,
-        439
+        441
       ],
       "spike": "vadc_vxm"
     },
     "vadd.vi": {
       "sail": [
         36,
-        969
+        973
       ],
       "spike": "vadd_vi"
     },
     "vadd.vv": {
       "sail": [
         36,
-        107
+        111
       ],
       "spike": "vadd_vv"
     },
     "vadd.vx": {
       "sail": [
         36,
-        511
+        515
       ],
       "spike": "vadd_vx"
     },
     "vaesdf.vs": {
       "sail": [
         39,
-        47
+        56
       ],
       "spike": "vaesdf_vs"
     },
     "vaesdf.vv": {
       "sail": [
         39,
-        46
+        55
       ],
       "spike": "vaesdf_vv"
     },
     "vaesdm.vs": {
       "sail": [
         39,
-        104
+        120
       ],
       "spike": "vaesdm_vs"
     },
     "vaesdm.vv": {
       "sail": [
         39,
-        103
+        119
       ],
       "spike": "vaesdm_vv"
     },
     "vaesef.vs": {
       "sail": [
         39,
-        162
+        185
       ],
       "spike": "vaesef_vs"
     },
     "vaesef.vv": {
       "sail": [
         39,
-        161
+        184
       ],
       "spike": "vaesef_vv"
     },
     "vaesem.vs": {
       "sail": [
         39,
-        219
+        249
       ],
       "spike": "vaesem_vs"
     },
     "vaesem.vv": {
       "sail": [
         39,
-        218
+        248
       ],
       "spike": "vaesem_vv"
     },
     "vaeskf1.vi": {
       "sail": [
         39,
-        248
+        278
       ],
       "spike": "vaeskf1_vi"
     },
     "vaeskf2.vi": {
       "sail": [
         39,
-        302
+        332
       ],
       "spike": "vaeskf2_vi"
     },
     "vaesz.vs": {
       "sail": [
         39,
-        357
+        387
       ],
       "spike": "vaesz_vs"
     },
     "vand.vi": {
       "sail": [
         36,
-        971
+        975
       ],
       "spike": "vand_vi"
     },
     "vand.vv": {
       "sail": [
         36,
-        109
+        113
       ],
       "spike": "vand_vv"
     },
     "vand.vx": {
       "sail": [
         36,
-        514
+        518
       ],
       "spike": "vand_vx"
     },
@@ -5544,28 +5544,28 @@
     "vasub.vv": {
       "sail": [
         36,
-        1483
+        1487
       ],
       "spike": "vasub_vv"
     },
     "vasub.vx": {
       "sail": [
         36,
-        2095
+        2099
       ],
       "spike": "vasub_vx"
     },
     "vasubu.vv": {
       "sail": [
         36,
-        1478
+        1482
       ],
       "spike": "vasubu_vv"
     },
     "vasubu.vx": {
       "sail": [
         36,
-        2090
+        2094
       ],
       "spike": "vasubu_vx"
     },
@@ -5621,7 +5621,7 @@
     "vcompress.vm": {
       "sail": [
         36,
-        1969
+        1973
       ],
       "spike": "vcompress_vm"
     },
@@ -5649,30 +5649,51 @@
     "vdiv.vv": {
       "sail": [
         36,
-        1498
+        1502
       ],
       "spike": "vdiv_vv"
     },
     "vdiv.vx": {
       "sail": [
         36,
-        2116
+        2120
       ],
       "spike": "vdiv_vx"
     },
     "vdivu.vv": {
       "sail": [
         36,
-        1492
+        1496
       ],
       "spike": "vdivu_vv"
     },
     "vdivu.vx": {
       "sail": [
         36,
-        2110
+        2114
       ],
       "spike": "vdivu_vx"
+    },
+    "vdot4a.vv": {
+      "spike": "vdot4a_vv"
+    },
+    "vdot4a.vx": {
+      "spike": "vdot4a_vx"
+    },
+    "vdot4asu.vv": {
+      "spike": "vdot4asu_vv"
+    },
+    "vdot4asu.vx": {
+      "spike": "vdot4asu_vx"
+    },
+    "vdot4au.vv": {
+      "spike": "vdot4au_vv"
+    },
+    "vdot4au.vx": {
+      "spike": "vdot4au_vx"
+    },
+    "vdot4aus.vx": {
+      "spike": "vdot4aus_vx"
     },
     "vfadd.vf": {
       "sail": [
@@ -5803,7 +5824,7 @@
     "vfmerge.vfm": {
       "sail": [
         43,
-        1330
+        1331
       ],
       "spike": "vfmerge_vfm"
     },
@@ -5873,14 +5894,14 @@
     "vfmv.s.f": {
       "sail": [
         43,
-        1433
+        1434
       ],
       "spike": "vfmv_s_f"
     },
     "vfmv.v.f": {
       "sail": [
         43,
-        1390
+        1391
       ],
       "spike": "vfmv_v_f"
     },
@@ -6162,7 +6183,7 @@
     "vfwadd.wf": {
       "sail": [
         43,
-        1301
+        1302
       ],
       "spike": "vfwadd_wf"
     },
@@ -6232,7 +6253,7 @@
     "vfwmacc.vf": {
       "sail": [
         43,
-        1231
+        1232
       ],
       "spike": "vfwmacc_vf"
     },
@@ -6260,7 +6281,7 @@
     "vfwmsac.vf": {
       "sail": [
         43,
-        1233
+        1234
       ],
       "spike": "vfwmsac_vf"
     },
@@ -6288,7 +6309,7 @@
     "vfwnmacc.vf": {
       "sail": [
         43,
-        1232
+        1233
       ],
       "spike": "vfwnmacc_vf"
     },
@@ -6302,7 +6323,7 @@
     "vfwnmsac.vf": {
       "sail": [
         43,
-        1234
+        1235
       ],
       "spike": "vfwnmsac_vf"
     },
@@ -6344,7 +6365,7 @@
     "vfwsub.wf": {
       "sail": [
         43,
-        1302
+        1303
       ],
       "spike": "vfwsub_wf"
     },
@@ -6372,7 +6393,7 @@
     "vid.v": {
       "sail": [
         42,
-        321
+        320
       ],
       "spike": "vid_v"
     },
@@ -6386,112 +6407,112 @@
     "vl1re16.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl1re16_v"
     },
     "vl1re32.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl1re32_v"
     },
     "vl1re64.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl1re64_v"
     },
     "vl1re8.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl1re8_v"
     },
     "vl2re16.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl2re16_v"
     },
     "vl2re32.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl2re32_v"
     },
     "vl2re64.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl2re64_v"
     },
     "vl2re8.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl2re8_v"
     },
     "vl4re16.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl4re16_v"
     },
     "vl4re32.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl4re32_v"
     },
     "vl4re64.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl4re64_v"
     },
     "vl4re8.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl4re8_v"
     },
     "vl8re16.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl8re16_v"
     },
     "vl8re32.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl8re32_v"
     },
     "vl8re64.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl8re64_v"
     },
     "vl8re8.v": {
       "sail": [
         48,
-        496
+        519
       ],
       "spike": "vl8re8_v"
     },
@@ -6505,7 +6526,7 @@
     "vle16ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle16ff_v"
     },
@@ -6519,7 +6540,7 @@
     "vle32ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle32ff_v"
     },
@@ -6533,7 +6554,7 @@
     "vle64ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle64ff_v"
     },
@@ -6547,266 +6568,266 @@
     "vle8ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle8ff_v"
     },
     "vlm.v": {
       "sail": [
         48,
-        619
+        642
       ],
       "spike": "vlm_v"
     },
     "vloxei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei16_v"
     },
     "vloxei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei32_v"
     },
     "vloxei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei64_v"
     },
     "vloxei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei8_v"
     },
     "vloxseg2ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei16_v"
     },
     "vloxseg2ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei32_v"
     },
     "vloxseg2ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei64_v"
     },
     "vloxseg2ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei8_v"
     },
     "vloxseg3ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei16_v"
     },
     "vloxseg3ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei32_v"
     },
     "vloxseg3ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei64_v"
     },
     "vloxseg3ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei8_v"
     },
     "vloxseg4ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei16_v"
     },
     "vloxseg4ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei32_v"
     },
     "vloxseg4ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei64_v"
     },
     "vloxseg4ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei8_v"
     },
     "vloxseg5ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei16_v"
     },
     "vloxseg5ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei32_v"
     },
     "vloxseg5ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei64_v"
     },
     "vloxseg5ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei8_v"
     },
     "vloxseg6ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei16_v"
     },
     "vloxseg6ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei32_v"
     },
     "vloxseg6ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei64_v"
     },
     "vloxseg6ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei8_v"
     },
     "vloxseg7ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei16_v"
     },
     "vloxseg7ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei32_v"
     },
     "vloxseg7ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei64_v"
     },
     "vloxseg7ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei8_v"
     },
     "vloxseg8ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei16_v"
     },
     "vloxseg8ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei32_v"
     },
     "vloxseg8ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei64_v"
     },
     "vloxseg8ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vloxei8_v"
     },
     "vlse16.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse16_v"
     },
     "vlse32.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse32_v"
     },
     "vlse64.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse64_v"
     },
     "vlse8.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse8_v"
     },
@@ -6820,7 +6841,7 @@
     "vlseg2e16ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle16ff_v"
     },
@@ -6834,7 +6855,7 @@
     "vlseg2e32ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle32ff_v"
     },
@@ -6848,7 +6869,7 @@
     "vlseg2e64ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle64ff_v"
     },
@@ -6862,7 +6883,7 @@
     "vlseg2e8ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle8ff_v"
     },
@@ -6876,7 +6897,7 @@
     "vlseg3e16ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle16ff_v"
     },
@@ -6890,7 +6911,7 @@
     "vlseg3e32ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle32ff_v"
     },
@@ -6904,7 +6925,7 @@
     "vlseg3e64ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle64ff_v"
     },
@@ -6918,7 +6939,7 @@
     "vlseg3e8ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle8ff_v"
     },
@@ -6932,7 +6953,7 @@
     "vlseg4e16ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle16ff_v"
     },
@@ -6946,7 +6967,7 @@
     "vlseg4e32ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle32ff_v"
     },
@@ -6960,7 +6981,7 @@
     "vlseg4e64ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle64ff_v"
     },
@@ -6974,7 +6995,7 @@
     "vlseg4e8ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle8ff_v"
     },
@@ -6988,7 +7009,7 @@
     "vlseg5e16ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle16ff_v"
     },
@@ -7002,7 +7023,7 @@
     "vlseg5e32ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle32ff_v"
     },
@@ -7016,7 +7037,7 @@
     "vlseg5e64ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle64ff_v"
     },
@@ -7030,7 +7051,7 @@
     "vlseg5e8ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle8ff_v"
     },
@@ -7044,7 +7065,7 @@
     "vlseg6e16ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle16ff_v"
     },
@@ -7058,7 +7079,7 @@
     "vlseg6e32ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle32ff_v"
     },
@@ -7072,7 +7093,7 @@
     "vlseg6e64ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle64ff_v"
     },
@@ -7086,7 +7107,7 @@
     "vlseg6e8ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle8ff_v"
     },
@@ -7100,7 +7121,7 @@
     "vlseg7e16ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle16ff_v"
     },
@@ -7114,7 +7135,7 @@
     "vlseg7e32ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle32ff_v"
     },
@@ -7128,7 +7149,7 @@
     "vlseg7e64ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle64ff_v"
     },
@@ -7142,7 +7163,7 @@
     "vlseg7e8ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle8ff_v"
     },
@@ -7156,7 +7177,7 @@
     "vlseg8e16ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle16ff_v"
     },
@@ -7170,7 +7191,7 @@
     "vlseg8e32ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle32ff_v"
     },
@@ -7184,7 +7205,7 @@
     "vlseg8e64ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle64ff_v"
     },
@@ -7198,455 +7219,455 @@
     "vlseg8e8ff.v": {
       "sail": [
         48,
-        110
+        115
       ],
       "spike": "vle8ff_v"
     },
     "vlsseg2e16.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse16_v"
     },
     "vlsseg2e32.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse32_v"
     },
     "vlsseg2e64.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse64_v"
     },
     "vlsseg2e8.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse8_v"
     },
     "vlsseg3e16.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse16_v"
     },
     "vlsseg3e32.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse32_v"
     },
     "vlsseg3e64.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse64_v"
     },
     "vlsseg3e8.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse8_v"
     },
     "vlsseg4e16.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse16_v"
     },
     "vlsseg4e32.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse32_v"
     },
     "vlsseg4e64.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse64_v"
     },
     "vlsseg4e8.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse8_v"
     },
     "vlsseg5e16.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse16_v"
     },
     "vlsseg5e32.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse32_v"
     },
     "vlsseg5e64.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse64_v"
     },
     "vlsseg5e8.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse8_v"
     },
     "vlsseg6e16.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse16_v"
     },
     "vlsseg6e32.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse32_v"
     },
     "vlsseg6e64.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse64_v"
     },
     "vlsseg6e8.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse8_v"
     },
     "vlsseg7e16.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse16_v"
     },
     "vlsseg7e32.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse32_v"
     },
     "vlsseg7e64.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse64_v"
     },
     "vlsseg7e8.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse8_v"
     },
     "vlsseg8e16.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse16_v"
     },
     "vlsseg8e32.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse32_v"
     },
     "vlsseg8e64.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse64_v"
     },
     "vlsseg8e8.v": {
       "sail": [
         48,
-        250
+        264
       ],
       "spike": "vlse8_v"
     },
     "vluxei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei16_v"
     },
     "vluxei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei32_v"
     },
     "vluxei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei64_v"
     },
     "vluxei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei8_v"
     },
     "vluxseg2ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei16_v"
     },
     "vluxseg2ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei32_v"
     },
     "vluxseg2ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei64_v"
     },
     "vluxseg2ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei8_v"
     },
     "vluxseg3ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei16_v"
     },
     "vluxseg3ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei32_v"
     },
     "vluxseg3ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei64_v"
     },
     "vluxseg3ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei8_v"
     },
     "vluxseg4ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei16_v"
     },
     "vluxseg4ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei32_v"
     },
     "vluxseg4ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei64_v"
     },
     "vluxseg4ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei8_v"
     },
     "vluxseg5ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei16_v"
     },
     "vluxseg5ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei32_v"
     },
     "vluxseg5ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei64_v"
     },
     "vluxseg5ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei8_v"
     },
     "vluxseg6ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei16_v"
     },
     "vluxseg6ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei32_v"
     },
     "vluxseg6ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei64_v"
     },
     "vluxseg6ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei8_v"
     },
     "vluxseg7ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei16_v"
     },
     "vluxseg7ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei32_v"
     },
     "vluxseg7ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei64_v"
     },
     "vluxseg7ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei8_v"
     },
     "vluxseg8ei16.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei16_v"
     },
     "vluxseg8ei32.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei32_v"
     },
     "vluxseg8ei64.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei64_v"
     },
     "vluxseg8ei8.v": {
       "sail": [
         48,
-        368
+        391
       ],
       "spike": "vluxei8_v"
     },
     "vmacc.vv": {
       "sail": [
         36,
-        1593
+        1597
       ],
       "spike": "vmacc_vv"
     },
     "vmacc.vx": {
       "sail": [
         36,
-        2211
+        2215
       ],
       "spike": "vmacc_vx"
     },
     "vmadc.vi": {
       "sail": [
         38,
-        629
+        633
       ],
       "spike": "vmadc_vi"
     },
     "vmadc.vim": {
       "sail": [
         38,
-        575
+        577
       ],
       "spike": "vmadc_vim"
     },
@@ -7667,7 +7688,7 @@
     "vmadc.vx": {
       "sail": [
         38,
-        374
+        376
       ],
       "spike": "vmadc_vx"
     },
@@ -7681,14 +7702,14 @@
     "vmadd.vv": {
       "sail": [
         36,
-        1595
+        1599
       ],
       "spike": "vmadd_vv"
     },
     "vmadd.vx": {
       "sail": [
         36,
-        2213
+        2217
       ],
       "spike": "vmadd_vx"
     },
@@ -7709,49 +7730,49 @@
     "vmax.vv": {
       "sail": [
         36,
-        155
+        159
       ],
       "spike": "vmax_vv"
     },
     "vmax.vx": {
       "sail": [
         36,
-        560
+        564
       ],
       "spike": "vmax_vx"
     },
     "vmaxu.vv": {
       "sail": [
         36,
-        154
+        158
       ],
       "spike": "vmaxu_vv"
     },
     "vmaxu.vx": {
       "sail": [
         36,
-        559
+        563
       ],
       "spike": "vmaxu_vx"
     },
     "vmerge.vim": {
       "sail": [
         36,
-        1266
+        1270
       ],
       "spike": "vmerge_vim"
     },
     "vmerge.vvm": {
       "sail": [
         36,
-        365
+        369
       ],
       "spike": "vmerge_vvm"
     },
     "vmerge.vxm": {
       "sail": [
         36,
-        836
+        840
       ],
       "spike": "vmerge_vxm"
     },
@@ -7828,28 +7849,28 @@
     "vmin.vv": {
       "sail": [
         36,
-        153
+        157
       ],
       "spike": "vmin_vv"
     },
     "vmin.vx": {
       "sail": [
         36,
-        558
+        562
       ],
       "spike": "vmin_vx"
     },
     "vminu.vv": {
       "sail": [
         36,
-        152
+        156
       ],
       "spike": "vminu_vv"
     },
     "vminu.vx": {
       "sail": [
         36,
-        557
+        561
       ],
       "spike": "vminu_vx"
     },
@@ -7898,7 +7919,7 @@
     "vmsbc.vx": {
       "sail": [
         38,
-        375
+        377
       ],
       "spike": "vmsbc_vx"
     },
@@ -7919,7 +7940,7 @@
     "vmseq.vi": {
       "sail": [
         38,
-        751
+        755
       ],
       "spike": "vmseq_vi"
     },
@@ -7933,35 +7954,35 @@
     "vmseq.vx": {
       "sail": [
         38,
-        503
+        505
       ],
       "spike": "vmseq_vx"
     },
     "vmsgt.vi": {
       "sail": [
         38,
-        756
+        760
       ],
       "spike": "vmsgt_vi"
     },
     "vmsgt.vx": {
       "sail": [
         38,
-        510
+        512
       ],
       "spike": "vmsgt_vx"
     },
     "vmsgtu.vi": {
       "sail": [
         38,
-        755
+        759
       ],
       "spike": "vmsgtu_vi"
     },
     "vmsgtu.vx": {
       "sail": [
         38,
-        509
+        511
       ],
       "spike": "vmsgtu_vx"
     },
@@ -7975,7 +7996,7 @@
     "vmsle.vi": {
       "sail": [
         38,
-        754
+        758
       ],
       "spike": "vmsle_vi"
     },
@@ -7989,14 +8010,14 @@
     "vmsle.vx": {
       "sail": [
         38,
-        508
+        510
       ],
       "spike": "vmsle_vx"
     },
     "vmsleu.vi": {
       "sail": [
         38,
-        753
+        757
       ],
       "spike": "vmsleu_vi"
     },
@@ -8010,7 +8031,7 @@
     "vmsleu.vx": {
       "sail": [
         38,
-        507
+        509
       ],
       "spike": "vmsleu_vx"
     },
@@ -8024,7 +8045,7 @@
     "vmslt.vx": {
       "sail": [
         38,
-        506
+        508
       ],
       "spike": "vmslt_vx"
     },
@@ -8038,14 +8059,14 @@
     "vmsltu.vx": {
       "sail": [
         38,
-        505
+        507
       ],
       "spike": "vmsltu_vx"
     },
     "vmsne.vi": {
       "sail": [
         38,
-        752
+        756
       ],
       "spike": "vmsne_vi"
     },
@@ -8059,7 +8080,7 @@
     "vmsne.vx": {
       "sail": [
         38,
-        504
+        506
       ],
       "spike": "vmsne_vx"
     },
@@ -8073,119 +8094,119 @@
     "vmul.vv": {
       "sail": [
         36,
-        1488
+        1492
       ],
       "spike": "vmul_vv"
     },
     "vmul.vx": {
       "sail": [
         36,
-        2106
+        2110
       ],
       "spike": "vmul_vx"
     },
     "vmulh.vv": {
       "sail": [
         36,
-        1489
+        1493
       ],
       "spike": "vmulh_vv"
     },
     "vmulh.vx": {
       "sail": [
         36,
-        2107
+        2111
       ],
       "spike": "vmulh_vx"
     },
     "vmulhsu.vv": {
       "sail": [
         36,
-        1491
+        1495
       ],
       "spike": "vmulhsu_vv"
     },
     "vmulhsu.vx": {
       "sail": [
         36,
-        2109
+        2113
       ],
       "spike": "vmulhsu_vx"
     },
     "vmulhu.vv": {
       "sail": [
         36,
-        1490
+        1494
       ],
       "spike": "vmulhu_vv"
     },
     "vmulhu.vx": {
       "sail": [
         36,
-        2108
+        2112
       ],
       "spike": "vmulhu_vx"
     },
     "vmv.s.x": {
       "sail": [
         36,
-        2465
+        2469
       ],
       "spike": "vmv_s_x"
     },
     "vmv.v.i": {
       "sail": [
         36,
-        1321
+        1325
       ],
       "spike": "vmv_v_i"
     },
     "vmv.v.v": {
       "sail": [
         36,
-        422
+        426
       ],
       "spike": "vmv_v_v"
     },
     "vmv.v.x": {
       "sail": [
         36,
-        891
+        895
       ],
       "spike": "vmv_v_x"
     },
     "vmv.x.s": {
       "sail": [
         36,
-        1932
+        1936
       ],
       "spike": "vmv_x_s"
     },
     "vmv1r.v": {
       "sail": [
         36,
-        1371
+        1375
       ],
       "spike": "vmv1r_v"
     },
     "vmv2r.v": {
       "sail": [
         36,
-        1371
+        1375
       ],
       "spike": "vmv2r_v"
     },
     "vmv4r.v": {
       "sail": [
         36,
-        1371
+        1375
       ],
       "spike": "vmv4r_v"
     },
     "vmv8r.v": {
       "sail": [
         36,
-        1371
+        1375
       ],
       "spike": "vmv8r_v"
     },
@@ -8206,133 +8227,133 @@
     "vnclip.wi": {
       "sail": [
         36,
-        1152
+        1156
       ],
       "spike": "vnclip_wi"
     },
     "vnclip.wv": {
       "sail": [
         36,
-        335
+        339
       ],
       "spike": "vnclip_wv"
     },
     "vnclip.wx": {
       "sail": [
         36,
-        721
+        725
       ],
       "spike": "vnclip_wx"
     },
     "vnclipu.wi": {
       "sail": [
         36,
-        1148
+        1152
       ],
       "spike": "vnclipu_wi"
     },
     "vnclipu.wv": {
       "sail": [
         36,
-        331
+        335
       ],
       "spike": "vnclipu_wv"
     },
     "vnclipu.wx": {
       "sail": [
         36,
-        717
+        721
       ],
       "spike": "vnclipu_wx"
     },
     "vnmsac.vv": {
       "sail": [
         36,
-        1594
+        1598
       ],
       "spike": "vnmsac_vv"
     },
     "vnmsac.vx": {
       "sail": [
         36,
-        2212
+        2216
       ],
       "spike": "vnmsac_vx"
     },
     "vnmsub.vv": {
       "sail": [
         36,
-        1596
+        1600
       ],
       "spike": "vnmsub_vv"
     },
     "vnmsub.vx": {
       "sail": [
         36,
-        2214
+        2218
       ],
       "spike": "vnmsub_vx"
     },
     "vnsra.wi": {
       "sail": [
         36,
-        1077
+        1081
       ],
       "spike": "vnsra_wi"
     },
     "vnsra.wv": {
       "sail": [
         36,
-        258
+        262
       ],
       "spike": "vnsra_wv"
     },
     "vnsra.wx": {
       "sail": [
         36,
-        646
+        650
       ],
       "spike": "vnsra_wx"
     },
     "vnsrl.wi": {
       "sail": [
         36,
-        1073
+        1077
       ],
       "spike": "vnsrl_wi"
     },
     "vnsrl.wv": {
       "sail": [
         36,
-        254
+        258
       ],
       "spike": "vnsrl_wv"
     },
     "vnsrl.wx": {
       "sail": [
         36,
-        642
+        646
       ],
       "spike": "vnsrl_wx"
     },
     "vor.vi": {
       "sail": [
         36,
-        972
+        976
       ],
       "spike": "vor_vi"
     },
     "vor.vv": {
       "sail": [
         36,
-        110
+        114
       ],
       "spike": "vor_vv"
     },
     "vor.vx": {
       "sail": [
         36,
-        515
+        519
       ],
       "spike": "vor_vx"
     },
@@ -8395,28 +8416,28 @@
     "vrem.vv": {
       "sail": [
         36,
-        1515
+        1519
       ],
       "spike": "vrem_vv"
     },
     "vrem.vx": {
       "sail": [
         36,
-        2133
+        2137
       ],
       "spike": "vrem_vx"
     },
     "vremu.vv": {
       "sail": [
         36,
-        1508
+        1512
       ],
       "spike": "vremu_vv"
     },
     "vremu.vx": {
       "sail": [
         36,
-        2126
+        2130
       ],
       "spike": "vremu_vx"
     },
@@ -8430,28 +8451,28 @@
     "vrgather.vi": {
       "sail": [
         36,
-        1201
+        1205
       ],
       "spike": "vrgather_vi"
     },
     "vrgather.vv": {
       "sail": [
         36,
-        156
+        160
       ],
       "spike": "vrgather_vv"
     },
     "vrgather.vx": {
       "sail": [
         36,
-        770
+        774
       ],
       "spike": "vrgather_vx"
     },
     "vrgatherei16.vv": {
       "sail": [
         36,
-        163
+        167
       ],
       "spike": "vrgatherei16_vv"
     },
@@ -8493,84 +8514,84 @@
     "vrsub.vi": {
       "sail": [
         36,
-        970
+        974
       ],
       "spike": "vrsub_vi"
     },
     "vrsub.vx": {
       "sail": [
         36,
-        513
+        517
       ],
       "spike": "vrsub_vx"
     },
     "vs1r.v": {
       "sail": [
         48,
-        553
+        576
       ],
       "spike": "vs1r_v"
     },
     "vs2r.v": {
       "sail": [
         48,
-        553
+        576
       ],
       "spike": "vs2r_v"
     },
     "vs4r.v": {
       "sail": [
         48,
-        553
+        576
       ],
       "spike": "vs4r_v"
     },
     "vs8r.v": {
       "sail": [
         48,
-        553
+        576
       ],
       "spike": "vs8r_v"
     },
     "vsadd.vi": {
       "sail": [
         36,
-        975
+        979
       ],
       "spike": "vsadd_vi"
     },
     "vsadd.vv": {
       "sail": [
         36,
-        113
+        117
       ],
       "spike": "vsadd_vv"
     },
     "vsadd.vx": {
       "sail": [
         36,
-        518
+        522
       ],
       "spike": "vsadd_vx"
     },
     "vsaddu.vi": {
       "sail": [
         36,
-        974
+        978
       ],
       "spike": "vsaddu_vi"
     },
     "vsaddu.vv": {
       "sail": [
         36,
-        112
+        116
       ],
       "spike": "vsaddu_vv"
     },
     "vsaddu.vx": {
       "sail": [
         36,
-        517
+        521
       ],
       "spike": "vsaddu_vx"
     },
@@ -8584,35 +8605,35 @@
     "vsbc.vxm": {
       "sail": [
         38,
-        440
+        442
       ],
       "spike": "vsbc_vxm"
     },
     "vse16.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse16_v"
     },
     "vse32.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse32_v"
     },
     "vse64.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse64_v"
     },
     "vse8.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse8_v"
     },
@@ -8640,112 +8661,112 @@
     "vsext.vf2": {
       "sail": [
         36,
-        1866
+        1870
       ],
       "spike": "vsext_vf2"
     },
     "vsext.vf4": {
       "sail": [
         36,
-        1868
+        1872
       ],
       "spike": "vsext_vf4"
     },
     "vsext.vf8": {
       "sail": [
         36,
-        1870
+        1874
       ],
       "spike": "vsext_vf8"
     },
     "vsha2ch.vv": {
       "sail": [
         52,
-        95
+        105
       ],
       "spike": "vsha2ch_vv"
     },
     "vsha2cl.vv": {
       "sail": [
         52,
-        95
+        105
       ],
       "spike": "vsha2cl_vv"
     },
     "vsha2ms.vv": {
       "sail": [
         52,
-        22
+        27
       ],
       "spike": "vsha2ms_vv"
     },
     "vslide1down.vx": {
       "sail": [
         36,
-        2101
+        2105
       ],
       "spike": "vslide1down_vx"
     },
     "vslide1up.vx": {
       "sail": [
         36,
-        2100
+        2104
       ],
       "spike": "vslide1up_vx"
     },
     "vslidedown.vi": {
       "sail": [
         36,
-        1200
+        1204
       ],
       "spike": "vslidedown_vi"
     },
     "vslidedown.vx": {
       "sail": [
         36,
-        769
+        773
       ],
       "spike": "vslidedown_vx"
     },
     "vslideup.vi": {
       "sail": [
         36,
-        1199
+        1203
       ],
       "spike": "vslideup_vi"
     },
     "vslideup.vx": {
       "sail": [
         36,
-        768
+        772
       ],
       "spike": "vslideup_vx"
     },
     "vsll.vi": {
       "sail": [
         36,
-        976
+        980
       ],
       "spike": "vsll_vi"
     },
     "vsll.vv": {
       "sail": [
         36,
-        128
+        132
       ],
       "spike": "vsll_vv"
     },
     "vsll.vx": {
       "sail": [
         36,
-        533
+        537
       ],
       "spike": "vsll_vx"
     },
     "vsm.v": {
       "sail": [
         48,
-        619
+        642
       ],
       "spike": "vsm_v"
     },
@@ -8773,1022 +8794,1022 @@
     "vsm4r.vs": {
       "sail": [
         54,
-        81
+        113
       ],
       "spike": "vsm4r_vs"
     },
     "vsm4r.vv": {
       "sail": [
         54,
-        81
+        112
       ],
       "spike": "vsm4r_vv"
     },
     "vsmul.vv": {
       "sail": [
         36,
-        122
+        126
       ],
       "spike": "vsmul_vv"
     },
     "vsmul.vx": {
       "sail": [
         36,
-        527
+        531
       ],
       "spike": "vsmul_vx"
     },
     "vsoxei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei16_v"
     },
     "vsoxei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei32_v"
     },
     "vsoxei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei64_v"
     },
     "vsoxei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei8_v"
     },
     "vsoxseg2ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei16_v"
     },
     "vsoxseg2ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei32_v"
     },
     "vsoxseg2ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei64_v"
     },
     "vsoxseg2ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei8_v"
     },
     "vsoxseg3ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei16_v"
     },
     "vsoxseg3ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei32_v"
     },
     "vsoxseg3ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei64_v"
     },
     "vsoxseg3ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei8_v"
     },
     "vsoxseg4ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei16_v"
     },
     "vsoxseg4ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei32_v"
     },
     "vsoxseg4ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei64_v"
     },
     "vsoxseg4ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei8_v"
     },
     "vsoxseg5ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei16_v"
     },
     "vsoxseg5ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei32_v"
     },
     "vsoxseg5ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei64_v"
     },
     "vsoxseg5ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei8_v"
     },
     "vsoxseg6ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei16_v"
     },
     "vsoxseg6ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei32_v"
     },
     "vsoxseg6ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei64_v"
     },
     "vsoxseg6ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei8_v"
     },
     "vsoxseg7ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei16_v"
     },
     "vsoxseg7ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei32_v"
     },
     "vsoxseg7ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei64_v"
     },
     "vsoxseg7ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei8_v"
     },
     "vsoxseg8ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei16_v"
     },
     "vsoxseg8ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei32_v"
     },
     "vsoxseg8ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei64_v"
     },
     "vsoxseg8ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsoxei8_v"
     },
     "vsra.vi": {
       "sail": [
         36,
-        984
+        988
       ],
       "spike": "vsra_vi"
     },
     "vsra.vv": {
       "sail": [
         36,
-        136
+        140
       ],
       "spike": "vsra_vv"
     },
     "vsra.vx": {
       "sail": [
         36,
-        541
+        545
       ],
       "spike": "vsra_vx"
     },
     "vsrl.vi": {
       "sail": [
         36,
-        980
+        984
       ],
       "spike": "vsrl_vi"
     },
     "vsrl.vv": {
       "sail": [
         36,
-        132
+        136
       ],
       "spike": "vsrl_vv"
     },
     "vsrl.vx": {
       "sail": [
         36,
-        537
+        541
       ],
       "spike": "vsrl_vx"
     },
     "vsse16.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse16_v"
     },
     "vsse32.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse32_v"
     },
     "vsse64.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse64_v"
     },
     "vsse8.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse8_v"
     },
     "vsseg2e16.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse16_v"
     },
     "vsseg2e32.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse32_v"
     },
     "vsseg2e64.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse64_v"
     },
     "vsseg2e8.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse8_v"
     },
     "vsseg3e16.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse16_v"
     },
     "vsseg3e32.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse32_v"
     },
     "vsseg3e64.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse64_v"
     },
     "vsseg3e8.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse8_v"
     },
     "vsseg4e16.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse16_v"
     },
     "vsseg4e32.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse32_v"
     },
     "vsseg4e64.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse64_v"
     },
     "vsseg4e8.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse8_v"
     },
     "vsseg5e16.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse16_v"
     },
     "vsseg5e32.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse32_v"
     },
     "vsseg5e64.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse64_v"
     },
     "vsseg5e8.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse8_v"
     },
     "vsseg6e16.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse16_v"
     },
     "vsseg6e32.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse32_v"
     },
     "vsseg6e64.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse64_v"
     },
     "vsseg6e8.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse8_v"
     },
     "vsseg7e16.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse16_v"
     },
     "vsseg7e32.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse32_v"
     },
     "vsseg7e64.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse64_v"
     },
     "vsseg7e8.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse8_v"
     },
     "vsseg8e16.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse16_v"
     },
     "vsseg8e32.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse32_v"
     },
     "vsseg8e64.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse64_v"
     },
     "vsseg8e8.v": {
       "sail": [
         48,
-        193
+        203
       ],
       "spike": "vse8_v"
     },
     "vssra.vi": {
       "sail": [
         36,
-        994
+        998
       ],
       "spike": "vssra_vi"
     },
     "vssra.vv": {
       "sail": [
         36,
-        146
+        150
       ],
       "spike": "vssra_vv"
     },
     "vssra.vx": {
       "sail": [
         36,
-        551
+        555
       ],
       "spike": "vssra_vx"
     },
     "vssrl.vi": {
       "sail": [
         36,
-        989
+        993
       ],
       "spike": "vssrl_vi"
     },
     "vssrl.vv": {
       "sail": [
         36,
-        141
+        145
       ],
       "spike": "vssrl_vv"
     },
     "vssrl.vx": {
       "sail": [
         36,
-        546
+        550
       ],
       "spike": "vssrl_vx"
     },
     "vssseg2e16.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse16_v"
     },
     "vssseg2e32.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse32_v"
     },
     "vssseg2e64.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse64_v"
     },
     "vssseg2e8.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse8_v"
     },
     "vssseg3e16.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse16_v"
     },
     "vssseg3e32.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse32_v"
     },
     "vssseg3e64.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse64_v"
     },
     "vssseg3e8.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse8_v"
     },
     "vssseg4e16.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse16_v"
     },
     "vssseg4e32.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse32_v"
     },
     "vssseg4e64.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse64_v"
     },
     "vssseg4e8.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse8_v"
     },
     "vssseg5e16.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse16_v"
     },
     "vssseg5e32.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse32_v"
     },
     "vssseg5e64.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse64_v"
     },
     "vssseg5e8.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse8_v"
     },
     "vssseg6e16.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse16_v"
     },
     "vssseg6e32.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse32_v"
     },
     "vssseg6e64.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse64_v"
     },
     "vssseg6e8.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse8_v"
     },
     "vssseg7e16.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse16_v"
     },
     "vssseg7e32.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse32_v"
     },
     "vssseg7e64.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse64_v"
     },
     "vssseg7e8.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse8_v"
     },
     "vssseg8e16.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse16_v"
     },
     "vssseg8e32.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse32_v"
     },
     "vssseg8e64.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse64_v"
     },
     "vssseg8e8.v": {
       "sail": [
         48,
-        308
+        327
       ],
       "spike": "vsse8_v"
     },
     "vssub.vv": {
       "sail": [
         36,
-        121
+        125
       ],
       "spike": "vssub_vv"
     },
     "vssub.vx": {
       "sail": [
         36,
-        526
+        530
       ],
       "spike": "vssub_vx"
     },
     "vssubu.vv": {
       "sail": [
         36,
-        114
+        118
       ],
       "spike": "vssubu_vv"
     },
     "vssubu.vx": {
       "sail": [
         36,
-        519
+        523
       ],
       "spike": "vssubu_vx"
     },
     "vsub.vv": {
       "sail": [
         36,
-        108
+        112
       ],
       "spike": "vsub_vv"
     },
     "vsub.vx": {
       "sail": [
         36,
-        512
+        516
       ],
       "spike": "vsub_vx"
     },
     "vsuxei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei16_v"
     },
     "vsuxei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei32_v"
     },
     "vsuxei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei64_v"
     },
     "vsuxei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei8_v"
     },
     "vsuxseg2ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei16_v"
     },
     "vsuxseg2ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei32_v"
     },
     "vsuxseg2ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei64_v"
     },
     "vsuxseg2ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei8_v"
     },
     "vsuxseg3ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei16_v"
     },
     "vsuxseg3ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei32_v"
     },
     "vsuxseg3ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei64_v"
     },
     "vsuxseg3ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei8_v"
     },
     "vsuxseg4ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei16_v"
     },
     "vsuxseg4ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei32_v"
     },
     "vsuxseg4ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei64_v"
     },
     "vsuxseg4ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei8_v"
     },
     "vsuxseg5ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei16_v"
     },
     "vsuxseg5ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei32_v"
     },
     "vsuxseg5ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei64_v"
     },
     "vsuxseg5ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei8_v"
     },
     "vsuxseg6ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei16_v"
     },
     "vsuxseg6ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei32_v"
     },
     "vsuxseg6ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei64_v"
     },
     "vsuxseg6ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei8_v"
     },
     "vsuxseg7ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei16_v"
     },
     "vsuxseg7ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei32_v"
     },
     "vsuxseg7ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei64_v"
     },
     "vsuxseg7ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei8_v"
     },
     "vsuxseg8ei16.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei16_v"
     },
     "vsuxseg8ei32.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei32_v"
     },
     "vsuxseg8ei64.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei64_v"
     },
     "vsuxseg8ei8.v": {
       "sail": [
         48,
-        436
+        459
       ],
       "spike": "vsuxei8_v"
     },
@@ -9823,147 +9844,147 @@
     "vwadd.vv": {
       "sail": [
         36,
-        1667
+        1671
       ],
       "spike": "vwadd_vv"
     },
     "vwadd.vx": {
       "sail": [
         36,
-        2284
+        2288
       ],
       "spike": "vwadd_vx"
     },
     "vwadd.wv": {
       "sail": [
         36,
-        1745
+        1749
       ],
       "spike": "vwadd_wv"
     },
     "vwadd.wx": {
       "sail": [
         36,
-        2361
+        2365
       ],
       "spike": "vwadd_wx"
     },
     "vwaddu.vv": {
       "sail": [
         36,
-        1669
+        1673
       ],
       "spike": "vwaddu_vv"
     },
     "vwaddu.vx": {
       "sail": [
         36,
-        2286
+        2290
       ],
       "spike": "vwaddu_vx"
     },
     "vwaddu.wv": {
       "sail": [
         36,
-        1747
+        1751
       ],
       "spike": "vwaddu_wv"
     },
     "vwaddu.wx": {
       "sail": [
         36,
-        2363
+        2367
       ],
       "spike": "vwaddu_wx"
     },
     "vwmacc.vv": {
       "sail": [
         36,
-        1820
+        1824
       ],
       "spike": "vwmacc_vv"
     },
     "vwmacc.vx": {
       "sail": [
         36,
-        2435
+        2439
       ],
       "spike": "vwmacc_vx"
     },
     "vwmaccsu.vv": {
       "sail": [
         36,
-        1822
+        1826
       ],
       "spike": "vwmaccsu_vv"
     },
     "vwmaccsu.vx": {
       "sail": [
         36,
-        2437
+        2441
       ],
       "spike": "vwmaccsu_vx"
     },
     "vwmaccu.vv": {
       "sail": [
         36,
-        1821
+        1825
       ],
       "spike": "vwmaccu_vv"
     },
     "vwmaccu.vx": {
       "sail": [
         36,
-        2434
+        2438
       ],
       "spike": "vwmaccu_vx"
     },
     "vwmaccus.vx": {
       "sail": [
         36,
-        2436
+        2440
       ],
       "spike": "vwmaccus_vx"
     },
     "vwmul.vv": {
       "sail": [
         36,
-        1671
+        1675
       ],
       "spike": "vwmul_vv"
     },
     "vwmul.vx": {
       "sail": [
         36,
-        2288
+        2292
       ],
       "spike": "vwmul_vx"
     },
     "vwmulsu.vv": {
       "sail": [
         36,
-        1673
+        1677
       ],
       "spike": "vwmulsu_vv"
     },
     "vwmulsu.vx": {
       "sail": [
         36,
-        2290
+        2294
       ],
       "spike": "vwmulsu_vx"
     },
     "vwmulu.vv": {
       "sail": [
         36,
-        1672
+        1676
       ],
       "spike": "vwmulu_vv"
     },
     "vwmulu.vx": {
       "sail": [
         36,
-        2289
+        2293
       ],
       "spike": "vwmulu_vx"
     },
@@ -10005,98 +10026,98 @@
     "vwsub.vv": {
       "sail": [
         36,
-        1668
+        1672
       ],
       "spike": "vwsub_vv"
     },
     "vwsub.vx": {
       "sail": [
         36,
-        2285
+        2289
       ],
       "spike": "vwsub_vx"
     },
     "vwsub.wv": {
       "sail": [
         36,
-        1746
+        1750
       ],
       "spike": "vwsub_wv"
     },
     "vwsub.wx": {
       "sail": [
         36,
-        2362
+        2366
       ],
       "spike": "vwsub_wx"
     },
     "vwsubu.vv": {
       "sail": [
         36,
-        1670
+        1674
       ],
       "spike": "vwsubu_vv"
     },
     "vwsubu.vx": {
       "sail": [
         36,
-        2287
+        2291
       ],
       "spike": "vwsubu_vx"
     },
     "vwsubu.wv": {
       "sail": [
         36,
-        1748
+        1752
       ],
       "spike": "vwsubu_wv"
     },
     "vwsubu.wx": {
       "sail": [
         36,
-        2364
+        2368
       ],
       "spike": "vwsubu_wx"
     },
     "vxor.vi": {
       "sail": [
         36,
-        973
+        977
       ],
       "spike": "vxor_vi"
     },
     "vxor.vv": {
       "sail": [
         36,
-        111
+        115
       ],
       "spike": "vxor_vv"
     },
     "vxor.vx": {
       "sail": [
         36,
-        516
+        520
       ],
       "spike": "vxor_vx"
     },
     "vzext.vf2": {
       "sail": [
         36,
-        1865
+        1869
       ],
       "spike": "vzext_vf2"
     },
     "vzext.vf4": {
       "sail": [
         36,
-        1867
+        1871
       ],
       "spike": "vzext_vf4"
     },
     "vzext.vf8": {
       "sail": [
         36,
-        1869
+        1873
       ],
       "spike": "vzext_vf8"
     },
