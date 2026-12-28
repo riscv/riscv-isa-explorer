@@ -416,24 +416,50 @@ test('the combined catalog lists amocas.b and amocas.h only with both Zabha and 
 });
 
 test('the combined catalog and YAML export list what a selected sub-extension brings (#849)', () => {
-  const count = (...ids) => buildCombinedCatalog(ids, ALL, metadata).length;
-  assert.equal(count('RV32I'), 41);
-  assert.equal(count('RV64I'), 53);
+  const catalogOf = (...ids) => buildCombinedCatalog(ids, ALL, metadata);
+  const names = (rows) => new Set(rows.map(({ mnemonic }) => mnemonic));
+  const base = names(catalogOf('RV64I'));
+  assert.ok(base.has('ADDI') && base.has('LD'));
+  const rv32 = names(catalogOf('RV32I'));
+  assert.ok(rv32.has('ADDI') && !rv32.has('LD'));
 
-  const added = { Zmmul: 5, Zaamo: 18, Zalrsc: 4, Zca: 33, Zve64d: 627, Zkn: 32 };
-  for (const [id, expected] of Object.entries(added)) {
-    const instructions = buildCombinedCatalog(['RV64I', id], ALL, metadata);
-    assert.equal(instructions.length, 53 + expected, `RV64I + ${id}`);
+  // Named instructions rather than totals, so a UDB or riscv-opcodes sync that
+  // adds an instruction does not fail this test.
+  const known = {
+    Zmmul: ['MUL', 'MULH', 'MULHSU', 'MULHU', 'MULW'],
+    Zaamo: ['AMOADD.W', 'AMOADD.D', 'AMOSWAP.W', 'AMOMAXU.D'],
+    Zalrsc: ['LR.W', 'LR.D', 'SC.W', 'SC.D'],
+    Zca: ['C.ADDI', 'C.LW', 'C.LD', 'C.ADDIW'],
+    Zve64d: ['VSETVLI', 'VADD.VV', 'VLE64.V', 'VFADD.VV'],
+    Zkn: ['ANDN', 'ROR', 'CLMUL', 'AES64ES', 'SHA256SUM0'],
+  };
+  for (const [id, expected] of Object.entries(known)) {
+    const instructions = catalogOf('RV64I', id);
+    const listed = names(instructions);
+    for (const mnemonic of base) assert.ok(listed.has(mnemonic), `${id} keeps ${mnemonic}`);
 
-    const fromId = instructions.filter((r) => r.sources.some(({ extId }) => extId === id));
-    assert.equal(fromId.length, expected, `${id} is the source of what it adds`);
+    const fromId = names(instructions.filter((r) => r.sources.some(({ extId }) => extId === id)));
+    for (const mnemonic of expected) {
+      assert.ok(!base.has(mnemonic), `${mnemonic} is not in RV64I`);
+      assert.ok(fromId.has(mnemonic), `${id} brings ${mnemonic}`);
+    }
+
+    // Nothing else comes with it, and nothing is listed twice.
+    assert.equal(instructions.length, base.size + fromId.size, `RV64I + ${id}`);
+
+    // Everything the extension lists is there, except its RV32-only forms.
+    const { instructions: own } = ALL.find((ext) => ext.id === id);
+    for (const [mnemonic, { extension: tags }] of Object.entries(own)) {
+      const rv32Only = tags.every((tag) => tag.startsWith('rv32_'));
+      assert.equal(fromId.has(mnemonic), !rv32Only, `${id}: ${mnemonic}`);
+    }
 
     const { yaml } = buildIsaConfigYaml(['RV64I', id], ALL, {
       includeInstructions: true,
       instructionMetadata: metadata,
     });
-    assert.ok(yaml.includes(`Catalog (${53 + expected} instructions)`), `${id}: YAML count`);
-    for (const { mnemonic } of fromId) {
+    assert.ok(yaml.includes(`Catalog (${instructions.length} instructions)`), `${id}: YAML count`);
+    for (const mnemonic of fromId) {
       assert.ok(yaml.includes(`  - mnemonic: ${mnemonic}\n`), `${id}: ${mnemonic} in the YAML`);
     }
   }
