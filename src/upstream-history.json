@@ -51,30 +51,36 @@
    ],
    "ai": {
     "model": "Claude Haiku 5.5",
-    "generated": "2026-11-30",
-    "inputHash": "143186d82472a6cd",
-    "summary": "The Sv57 series adds 5-level page table support to the RISC-V Linux kernel, with the v1 posting using compile-time Kconfig choices for Sv32, Sv39 and Sv57, plus helper functions and changes to the MMU and fixmap headers [2]. Alexandre Ghiti objected in review that this relied on too many ifdefs and that the MMU configuration should instead be chosen at runtime, so that one 64-bit kernel could cover several modes, and he also asked for the series to be rebased on the sv48 patchset [1]. The v2 posting, which Qinglin Pan submitted in January 2022, took the runtime approach: the kernel tries Sv57 first, falls back to Sv48 if the hardware lacks it, and finally falls back to Sv39 [3]. v2 also split the work into four patches covering folding of p4d controlled by pgtable_l5_enabled, pt_ops helpers, making Sv57 the default, and KASAN support, and it changed the KASAN handling for Sv57 in response to Ghiti's feedback [3]. Palmer Dabbelt then applied the v2 series to the for-next branch on 22 February 2022 [4].",
+    "generated": "2026-12-28",
+    "inputHash": "1a8d9715c4bbfe1d",
+    "summary": "The Sv57 series adds 5-level page table support for RISC-V 64-bit, extending the 57-bit virtual addresses to 56-bit physical addresses [1, 4]. In v1, Alexandre Ghiti objected that the many compile-time ifdefs should be reduced and that the MMU configuration should be selected at runtime rather than compile time, so that multiple 64-bit kernels would not be needed; he also asked for a rebase onto the sv48 patchset [2]. The v1 author's reply in the thread accepted the discussion of the ifdef-based approach but gave no decision on it [3]. The v2 cover letter states that Sv57 is now implemented at runtime, with the kernel trying 5-level tables first and falling back to 4-level and then 3-level if the hardware does not support them, and it records a KASAN fix for Sv57 credited to Alex's feedback [4]. The series was applied to for-next by Palmer Dabbelt [5].",
     "sources": [
      {
       "n": 1,
+      "date": "2021-11-14",
+      "from": "panqinglin2020@iscas.ac.cn",
+      "url": "https://lore.kernel.org/all/20211114070449.2891370-1-panqinglin2020%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
       "date": "2021-11-15",
       "from": "Alexandre Ghiti",
       "url": "https://lore.kernel.org/all/CA%2BzEjCuBBQ6Efs_agOohJtd3C1sXR6QcHevZEci5Yjmi%2BdykKA%40mail.gmail.com/"
      },
      {
-      "n": 2,
+      "n": 3,
       "date": "2021-11-16",
       "from": "潘庆霖",
       "url": "https://lore.kernel.org/all/534bda3f.137f3.17d26d6b4cd.Coremail.panqinglin2020%40iscas.ac.cn/"
      },
      {
-      "n": 3,
+      "n": 4,
       "date": "2022-01-27",
       "from": "panqinglin2020@iscas.ac.cn",
       "url": "https://lore.kernel.org/all/20220127024844.2413385-1-panqinglin2020%40iscas.ac.cn/"
      },
      {
-      "n": 4,
+      "n": 5,
       "date": "2022-02-22",
       "from": "Palmer Dabbelt",
       "url": "https://lore.kernel.org/all/mhng-091604b6-82da-4d91-a5f8-58abd7cdb5ff%40palmer-ri-x1c9/"
@@ -11975,13 +11981,20 @@
      "author": "lianfeng.ouyang",
      "resends": 0,
      "href": "https://lore.kernel.org/linux-riscv/20261214073629.3042-1-lianfeng.ouyang@starfivetech.com/"
+    },
+    {
+     "version": "v3",
+     "date": "2026-12-22",
+     "author": "lianfeng.ouyang",
+     "resends": 0,
+     "href": "https://lore.kernel.org/linux-riscv/20261222122507.3572-1-lianfeng.ouyang@starfivetech.com/"
     }
    ],
    "firstPatch": "2026-12-08",
-   "lastPosted": "2026-12-14",
+   "lastPosted": "2026-12-22",
    "review": {
-    "replies": 2,
-    "people": 2
+    "replies": 6,
+    "people": 3
    },
    "earlier": [
     {
@@ -11996,9 +12009,9 @@
    "merged": null,
    "ai": {
     "model": "Claude Haiku 5.5",
-    "generated": "2026-12-21",
-    "inputHash": "727dad7e7f031cbf",
-    "summary": "The series adds a common devicetree binding and an EDAC driver that reports errors logged in RISC-V RERI error banks, with the StarFive JHB100 SoC as the first user [1]. Drew Fustini asked that interrupts and interrupt-names be required only for the JHB100, since RERI does not specify how the RAS signals are wired, and that the node name be the generic edac@ [3]. The v2 changes generalise the binding and driver for RERI error banks and cover the issues found by the Sashiko AI review of v1 [1]. Sashiko reported seven potential issues against the v2 driver, including that riscv_reri_probe() ignores the DT clocks and resets, and several counter and record-handling races [2]. The cover letter also says the clocks and resets properties were added to the binding in v2 [1].",
+    "generated": "2026-12-28",
+    "inputHash": "0afcce84de4784fc",
+    "summary": "The series adds a common devicetree binding and an EDAC driver that reports errors logged in RISC-V RERI error banks, with the StarFive JHB100 SoC as the first user [1, 4]. In v2, Drew Fustini asked that the binding stay generic, so interrupts and interrupt-names would be required only for the JHB100, and that the node name be edac@ [3]; v3 made those changes to the binding [4]. A Sashiko review of v3 flagged that the conditional interrupts rule rejects interrupts-extended, and Drew replied that dt_binding_check passes with dtschema 2026.9 and gave Reviewed-by [5, 8]. Krzysztof Kozlowski also gave Reviewed-by on the binding [7]. In v3 the driver stopped requiring interrupts and only routes errors to RAS signals that are wired to an interrupt, with the poll reporting the others, following Drew's comment [4]. Sashiko's review of the v3 driver raised further points on CE accounting, torn status reads and the DT clocks and resets, which the cover letter answers by leaving the clock and reset of the error banks alone [4, 6].",
     "sources": [
      {
       "n": 1,
@@ -12007,16 +12020,40 @@
       "url": "https://lore.kernel.org/all/20261214073629.3042-1-lianfeng.ouyang%40starfivetech.com/"
      },
      {
-      "n": 2,
-      "date": "2026-12-14",
-      "from": "sashiko-bot@kernel.org",
-      "url": "https://lore.kernel.org/all/sashiko-outbox-268039%40kernel.org/"
-     },
-     {
       "n": 3,
       "date": "2026-12-15",
       "from": "Drew Fustini",
       "url": "https://lore.kernel.org/all/ayDm34BWgoYMiDqv%40thelio/"
+     },
+     {
+      "n": 4,
+      "date": "2026-12-22",
+      "from": "lianfeng.ouyang",
+      "url": "https://lore.kernel.org/all/20261222122507.3572-1-lianfeng.ouyang%40starfivetech.com/"
+     },
+     {
+      "n": 5,
+      "date": "2026-12-22",
+      "from": "sashiko-bot@kernel.org",
+      "url": "https://lore.kernel.org/all/sashiko-outbox-284268%40kernel.org/"
+     },
+     {
+      "n": 6,
+      "date": "2026-12-22",
+      "from": "sashiko-bot@kernel.org",
+      "url": "https://lore.kernel.org/all/sashiko-outbox-284300%40kernel.org/"
+     },
+     {
+      "n": 7,
+      "date": "2026-12-23",
+      "from": "Krzysztof Kozlowski",
+      "url": "https://lore.kernel.org/all/20261223-wise-tested-bull-941ef4%40quoll/"
+     },
+     {
+      "n": 8,
+      "date": "2026-12-26",
+      "from": "Drew Fustini",
+      "url": "https://lore.kernel.org/all/azAljBndl9mbvFTk%40thelio/"
      }
     ]
    }

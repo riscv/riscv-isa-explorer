@@ -1105,6 +1105,14 @@
    "Sstvecd"
   ]
  },
+ "Ziccamoc": {
+  "pending": {
+   "title": "target/riscv: add ziccamoc, gate on zacas",
+   "versions": 1,
+   "lastPosted": "2026-12-22",
+   "merged": false
+  }
+ },
  "Ziccif": {
   "release": "9.0",
   "firstPatch": "2024-01-25",

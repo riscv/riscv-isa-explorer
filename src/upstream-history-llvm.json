@@ -44,7 +44,135 @@
    "adds": [
     "Zihintpause"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-28",
+    "inputHash": "59b348f2781f6eca",
+    "summary": "The series adds assembler support for the Zihintpause 'pause' hint as an alias for 'fence w, 0', which it achieves by allowing the fence operands pred and succ to be set to the empty set so that future hints can be encoded as 'fence 0, <x>' and 'fence <x>, 0' [1].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2022-01-20",
+      "from": "achieveartificialintelligence",
+      "url": "https://reviews.llvm.org/D117789"
+     }
+    ]
+   }
+  },
+  "03bb37060273": {
+   "commit": {
+    "sha": "03bb37060273",
+    "subject": "[RISCV][llvm] Rename zvqdotq to zvdot4a8i (#179393)",
+    "applied": "2026-02-24",
+    "committer": ""
+   },
+   "release": {
+    "version": "23",
+    "date": "2026-08-25"
+   },
+   "title": "[RISCV][llvm] Rename zvqdotq to zvdot4a8i",
+   "partial": false,
+   "curated": false,
+   "people": {
+    "author": "Brandon Wu",
+    "coDevelopedBy": [],
+    "reviewedBy": [
+     "Sam Elliott",
+     "Pengcheng Wang",
+     "Craig Topper"
+    ],
+    "ackedBy": [],
+    "testedBy": [],
+    "seriesAuthors": [
+     "Brandon Wu"
+    ]
+   },
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-02-03",
+     "author": "Brandon Wu",
+     "resends": 0,
+     "href": "https://github.com/llvm/llvm-project/pull/179393"
+    }
+   ],
+   "review": {
+    "replies": 7,
+    "people": 4
+   },
+   "earlier": [],
+   "firstPatch": "2026-02-03",
+   "adds": [
+    "Zvdot4a8i"
+   ],
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-28",
+    "inputHash": "129db764bce776e6",
+    "summary": "The series renames the LLVM RISC-V extension from zvqdotq to zvdot4a8i and updates its version number, with the series author noting that the 8-bit to 32-bit element-width change is deferred to a separate follow-up PR [1, 4, 5]. Nicolas Brunie asked whether the element width is FixedSEW:8 or should be 32, and raised that the rename would put LLVM on version 0.1 of the draft specification [2, 3]. Sam Elliott approved the rename while asking that another reviewer also approve because of its size [6], and Pengcheng Wang asked that the link be updated [7]. Craig Topper pointed out an indentation problem present throughout the patch and suggested the extension's description wording \"Vector 4-element Dot Product of packed 8-bit Integers\" [8, 9, 10].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-02-03",
+      "from": "Brandon Wu",
+      "url": "https://github.com/llvm/llvm-project/pull/179393"
+     },
+     {
+      "n": 2,
+      "date": "2026-02-03",
+      "from": "Nicolas Brunie",
+      "url": "https://github.com/llvm/llvm-project/pull/179393#discussion_r2757231238"
+     },
+     {
+      "n": 3,
+      "date": "2026-02-03",
+      "from": "Nicolas Brunie",
+      "url": "https://github.com/llvm/llvm-project/pull/179393#discussion_r2757236239"
+     },
+     {
+      "n": 4,
+      "date": "2026-02-03",
+      "from": "Brandon Wu",
+      "url": "https://github.com/llvm/llvm-project/pull/179393#discussion_r2757251034"
+     },
+     {
+      "n": 5,
+      "date": "2026-02-03",
+      "from": "Brandon Wu",
+      "url": "https://github.com/llvm/llvm-project/pull/179393#discussion_r2757251786"
+     },
+     {
+      "n": 6,
+      "date": "2026-02-03",
+      "from": "Sam Elliott",
+      "url": "https://github.com/llvm/llvm-project/pull/179393#pullrequestreview-3743234284"
+     },
+     {
+      "n": 7,
+      "date": "2026-02-03",
+      "from": "Pengcheng Wang",
+      "url": "https://github.com/llvm/llvm-project/pull/179393#discussion_r2757458100"
+     },
+     {
+      "n": 8,
+      "date": "2026-02-03",
+      "from": "Craig Topper",
+      "url": "https://github.com/llvm/llvm-project/pull/179393#discussion_r2757622786"
+     },
+     {
+      "n": 9,
+      "date": "2026-02-03",
+      "from": "Craig Topper",
+      "url": "https://github.com/llvm/llvm-project/pull/179393#discussion_r2757634223"
+     },
+     {
+      "n": 10,
+      "date": "2026-02-03",
+      "from": "Craig Topper",
+      "url": "https://github.com/llvm/llvm-project/pull/179393#discussion_r2757635525"
+     }
+    ]
+   }
   },
   "0aecddcee980": {
    "commit": {
@@ -1339,7 +1467,80 @@
    "adds": [
     "B"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-28",
+    "inputHash": "58b44dcbf54ef2fb",
+    "summary": "The series adds the RISC-V B extension, which bundles Zba, Zbb and Zbs, and it originally assigned B version 1.0 while the spec was still unratified [1, 2]. Reviewers asked for version 0.1 instead, and the author then pointed to the riscv-b tag v0.1 [2, 9]. The patch was also moved behind the experimental-extensions flag [4]. Craig Topper raised that inferring B could break builds using an external assembler without B support [8], and later that the change could stop interoperation with older binutils [16]. Pengcheng Wang proposed dropping B from the combination logic in v5 [17], and Kito Cheng questioned whether that would make `__riscv_b` less useful [18]. In v3 Kito Cheng noted that B had passed public review and merged into the ISA manual, and asked for B to be added to CombinedExtsEntry with a test [11, 12]. Pengcheng Wang rebased the patch in v4 after ratification [15].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2024-01-04",
+      "from": "Pengcheng Wang",
+      "url": "https://github.com/llvm/llvm-project/pull/76893"
+     },
+     {
+      "n": 2,
+      "date": "2024-01-04",
+      "from": "Kito Cheng",
+      "url": "https://github.com/llvm/llvm-project/pull/76893#issuecomment-1876508914"
+     },
+     {
+      "n": 4,
+      "date": "2024-01-04",
+      "from": "Craig Topper",
+      "url": "https://github.com/llvm/llvm-project/pull/76893#issuecomment-1876511103"
+     },
+     {
+      "n": 8,
+      "date": "2024-01-04",
+      "from": "Craig Topper",
+      "url": "https://github.com/llvm/llvm-project/pull/76893#issuecomment-1877322075"
+     },
+     {
+      "n": 9,
+      "date": "2024-01-18",
+      "from": "Kito Cheng",
+      "url": "https://github.com/llvm/llvm-project/pull/76893#issuecomment-1897593442"
+     },
+     {
+      "n": 11,
+      "date": "2024-04-11",
+      "from": "Kito Cheng",
+      "url": "https://github.com/llvm/llvm-project/pull/76893#issuecomment-2049113338"
+     },
+     {
+      "n": 12,
+      "date": "2024-04-11",
+      "from": "Kito Cheng",
+      "url": "https://github.com/llvm/llvm-project/pull/76893#issuecomment-2049262242"
+     },
+     {
+      "n": 15,
+      "date": "2024-05-30",
+      "from": "Pengcheng Wang",
+      "url": "https://github.com/llvm/llvm-project/pull/76893#issuecomment-2139200095"
+     },
+     {
+      "n": 16,
+      "date": "2024-05-30",
+      "from": "Craig Topper",
+      "url": "https://github.com/llvm/llvm-project/pull/76893#discussion_r1620511028"
+     },
+     {
+      "n": 17,
+      "date": "2024-06-05",
+      "from": "Pengcheng Wang",
+      "url": "https://github.com/llvm/llvm-project/pull/76893#discussion_r1627180956"
+     },
+     {
+      "n": 18,
+      "date": "2024-06-05",
+      "from": "Kito Cheng",
+      "url": "https://github.com/llvm/llvm-project/pull/76893#discussion_r1627278298"
+     }
+    ]
+   }
   },
   "1d76692cf831": {
    "commit": {
@@ -2419,7 +2620,32 @@
    "adds": [
     "Zvkb"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-28",
+    "inputHash": "3895f841b564ae7b",
+    "summary": "The series bumps the vector crypto extensions to v1.0 RC2 and was posted as v1 and v2 by 4vtomat on 2023-08-16 and 2023-08-17 [1, 2]. A reviewer asked whether the file should be split into zvkb.s and zvbb.s [2], and also asked whether Zvkb and Zvbb belong in the feature list added to ConstructRVVIntrinsics [3].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2023-08-16",
+      "from": "4vtomat",
+      "url": "https://reviews.llvm.org/D158067"
+     },
+     {
+      "n": 2,
+      "date": "2023-08-16",
+      "from": "craig.topper",
+      "url": "https://reviews.llvm.org/D158067#4592557"
+     },
+     {
+      "n": 3,
+      "date": "2023-08-16",
+      "from": "craig.topper",
+      "url": "https://reviews.llvm.org/D158067#4592569"
+     }
+    ]
+   }
   },
   "29f630a1ddcb": {
    "commit": {
@@ -7342,7 +7568,32 @@
    "adds": [
     "Ziccamoc"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-28",
+    "inputHash": "93b519ad1a338542",
+    "summary": "The series adds support for the Ziccamoc RISC-V extension, and the author linked the specification in the v1 cover note [1]. Sam Elliott approved the v1 patch on the condition that release notes be added [2]. Pengcheng Wang asked for the commit message wording to be aligned to the form \"Adds support for Ziccamoc\" [3]. Version v2 followed two days after v1 [1].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-04-22",
+      "from": "T-Tie",
+      "url": "https://github.com/llvm/llvm-project/pull/136694"
+     },
+     {
+      "n": 2,
+      "date": "2025-04-22",
+      "from": "Sam Elliott",
+      "url": "https://github.com/llvm/llvm-project/pull/136694#pullrequestreview-2784056831"
+     },
+     {
+      "n": 3,
+      "date": "2025-04-23",
+      "from": "Pengcheng Wang",
+      "url": "https://github.com/llvm/llvm-project/pull/136694#discussion_r2056046583"
+     }
+    ]
+   }
   },
   "9e26c797ae96": {
    "commit": {
@@ -7541,7 +7792,80 @@
    "adds": [
     "Zcmt"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-28",
+    "inputHash": "0f2fd4385cf182d0",
+    "summary": "The series adds MC (assembler and disassembler) support for the Zcmt extension, covering the cm.jt and cm.jalt instructions and the JVT CSR [1]. Reviewers asked that Zc* extensions be grouped in RISCVInstrInfoC.td with a note in that file's header, and that the documentation be updated with a link to the specification [4, 6]. Reviewers argued that Zcmt reuses encodings from c.fsdsp and so conflicts with Zcd, and that Zcmt does not strictly require C, so the incompatibility check should sit in RISCVISAInfo rather than in the patch [5, 7, 13, 16]. In v3 the author added an error for +c with +zcmt, later reworded to name the incompatible extensions directly rather than using \"or\" [8, 17]. The v6 change to the InputSection size was tied to the new .riscv.jvt section and the author proposed moving it to a separate review [12]. Reviewer Jessica Clayton noted in v9 that the cm.jt and cm.jalt immediate ranges must be enforced in the assembler, with tests for each range [19].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2022-09-14",
+      "from": "VincentWu",
+      "url": "https://reviews.llvm.org/D133863"
+     },
+     {
+      "n": 4,
+      "date": "2022-09-28",
+      "from": "reames",
+      "url": "https://reviews.llvm.org/D133863#3821470"
+     },
+     {
+      "n": 5,
+      "date": "2022-09-30",
+      "from": "craig.topper",
+      "url": "https://reviews.llvm.org/D133863#3827571"
+     },
+     {
+      "n": 6,
+      "date": "2022-09-30",
+      "from": "craig.topper",
+      "url": "https://reviews.llvm.org/D133863#3827606"
+     },
+     {
+      "n": 7,
+      "date": "2022-09-30",
+      "from": "jrtc27",
+      "url": "https://reviews.llvm.org/D133863#3827613"
+     },
+     {
+      "n": 8,
+      "date": "2022-10-22",
+      "from": "VincentWu",
+      "url": "https://reviews.llvm.org/D133863#3877378"
+     },
+     {
+      "n": 12,
+      "date": "2023-04-22",
+      "from": "VincentWu",
+      "url": "https://reviews.llvm.org/D133863#4289594"
+     },
+     {
+      "n": 13,
+      "date": "2023-04-24",
+      "from": "kito-cheng",
+      "url": "https://reviews.llvm.org/D133863#4291783"
+     },
+     {
+      "n": 16,
+      "date": "2023-04-25",
+      "from": "craig.topper",
+      "url": "https://reviews.llvm.org/D133863#4297757"
+     },
+     {
+      "n": 17,
+      "date": "2023-04-26",
+      "from": "craig.topper",
+      "url": "https://reviews.llvm.org/D133863#4298155"
+     },
+     {
+      "n": 19,
+      "date": "2023-05-04",
+      "from": "jrtc27",
+      "url": "https://reviews.llvm.org/D133863#4319704"
+     }
+    ]
+   }
   },
   "9f6aec4b7aab": {
    "commit": {
@@ -12511,6 +12835,13 @@
     "until": null
    }
   },
+  "Zvdot4a8i": {
+   "series": "03bb37060273",
+   "landedWith": [],
+   "experimental": {
+    "until": null
+   }
+  },
   "Zvdota": {
    "series": "7da29bc529d7",
    "landedWith": [],
@@ -13141,6 +13472,100 @@
  },
  "bundles": {},
  "pending": {
+  "Smidctrl": {
+   "title": "[RISCV][MC] Add experimental Smidctrl, Ssidctrl, Smnip, and Ssnip support",
+   "authors": [
+    "Zeyi Xu"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-08-22",
+     "author": "Zeyi Xu",
+     "resends": 0,
+     "href": "https://github.com/llvm/llvm-project/pull/218108"
+    }
+   ],
+   "firstPatch": "2026-08-22",
+   "lastPosted": "2026-08-22",
+   "review": {
+    "replies": 2,
+    "people": 2
+   },
+   "earlier": [],
+   "merged": {
+    "commit": "bce20f538caf",
+    "applied": "2026-09-13"
+   },
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-28",
+    "inputHash": "750e5fd2de86b29f",
+    "summary": "The series adds experimental MC support for the Smidctrl, Ssidctrl, Smnip, and Ssnip extensions from the ACLIC v0.20 specification, and the author describes it as completing MC support for that set [1, 2]. The author takes the extension names and descriptions, the Smidctrl/Ssidctrl and Smnip/Ssnip dependencies, and the machine- and supervisor-level CSR names and addresses from the ACLIC specification [2, 3, 4, 5, 6]. Sam Elliott asked that all affected extensions be listed in the single release-notes bullet so the entry can be found across branches [9]. The author then merged the release-notes entries from the related patches into one entry listing the extensions [7], and reported that the requested change had been made and asked for another look [10]. The author later said the series had been previously approved, that the open review feedback had been addressed, and that they intended to merge it later [11].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-08-22",
+      "from": "Zeyi Xu",
+      "url": "https://github.com/llvm/llvm-project/pull/218108"
+     },
+     {
+      "n": 2,
+      "date": "2026-08-22",
+      "from": "Zeyi Xu",
+      "url": "https://github.com/llvm/llvm-project/pull/218108#discussion_r3835495119"
+     },
+     {
+      "n": 3,
+      "date": "2026-08-22",
+      "from": "Zeyi Xu",
+      "url": "https://github.com/llvm/llvm-project/pull/218108#discussion_r3835496041"
+     },
+     {
+      "n": 4,
+      "date": "2026-08-22",
+      "from": "Zeyi Xu",
+      "url": "https://github.com/llvm/llvm-project/pull/218108#discussion_r3835496906"
+     },
+     {
+      "n": 5,
+      "date": "2026-08-22",
+      "from": "Zeyi Xu",
+      "url": "https://github.com/llvm/llvm-project/pull/218108#discussion_r3835500546"
+     },
+     {
+      "n": 6,
+      "date": "2026-08-22",
+      "from": "Zeyi Xu",
+      "url": "https://github.com/llvm/llvm-project/pull/218108#discussion_r3835500867"
+     },
+     {
+      "n": 7,
+      "date": "2026-08-22",
+      "from": "Zeyi Xu",
+      "url": "https://github.com/llvm/llvm-project/pull/218108#discussion_r3835507908"
+     },
+     {
+      "n": 9,
+      "date": "2026-08-23",
+      "from": "Sam Elliott",
+      "url": "https://github.com/llvm/llvm-project/pull/218108#discussion_r3837603824"
+     },
+     {
+      "n": 10,
+      "date": "2026-08-27",
+      "from": "Zeyi Xu",
+      "url": "https://github.com/llvm/llvm-project/pull/218108#issuecomment-5435624560"
+     },
+     {
+      "n": 11,
+      "date": "2026-09-13",
+      "from": "Zeyi Xu",
+      "url": "https://github.com/llvm/llvm-project/pull/218108#issuecomment-5654579817"
+     }
+    ]
+   }
+  },
   "Smpmpdeleg": {
    "title": "[RISCV]Support Sspmp, Sspmpen and Smpmpdeleg Extensions",
    "authors": [

@@ -3144,7 +3144,26 @@
    "adds": [
     "Smcntrpmf"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-28",
+    "inputHash": "9dd674a2230a09e7",
+    "summary": "The series adds the smcntrpmf extension to GCC's RISC-V support, so the compiler recognises it at compile time, with the extension definitions added to the RISC-V extension definition file, its option file and the extension documentation, plus a new test case [1]. No reviewer raised points on this version, and Jeff Law pushed it to the trunk on 2025-06-02 [2].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-05-29",
+      "from": "Dongyan Chen",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250529114418.8877-1-chendongyan%40isrc.iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2025-06-02",
+      "from": "Jeff Law",
+      "url": "https://inbox.sourceware.org/gcc-patches/1b9140e1-c394-4710-9b3f-32ab9f315838%40gmail.com/"
+     }
+    ]
+   }
   },
   "805a052d0083": {
    "commit": {
@@ -3866,7 +3885,26 @@
    "adds": [
     "Ssccptr"
    ],
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-28",
+    "inputHash": "56e8b7c883ffb3bd",
+    "summary": "The series adds GCC support for the Ssccptr privileged extension as part of a seven-patch set that also covers other privileged extensions, and it was posted as a v1 on 2025-06-05 [1]. The series author pushed the set to trunk the same day without any reviewer comments being recorded [2].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2025-06-05",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20250605061951.628775-1-jiawei%40iscas.ac.cn/"
+     },
+     {
+      "n": 2,
+      "date": "2025-06-05",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/668631cb-c4c5-4246-9ceb-4ad46c402abc%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "ad0518d97cfc": {
    "commit": {
@@ -7535,7 +7573,20 @@
     "commit": "bc9097a6ed8f",
     "applied": "2026-12-11"
    },
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-28",
+    "inputHash": "88d3f487cd0ebfe3",
+    "summary": "The series adds support for the Sspmp, Sspmpen and Smpmpdeleg extensions, which provide supervisor-mode physical memory protection, registering version 1.0 of each in GCC's RISC-V extension table, with Sspmpen requiring Sspmp and Smpmpdeleg requiring Smcsrind and Sspmp [1].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-11-22",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20261122033744.173193-1-jiawei%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "Smpmpmt": {
    "title": "RISC-V: Add Smpmpmt extension support",
@@ -7814,7 +7865,20 @@
     "commit": "bc9097a6ed8f",
     "applied": "2026-12-11"
    },
-   "ai": null
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-28",
+    "inputHash": "d0f4684ac43bab2d",
+    "summary": "This series adds support for three RISC-V extensions, Sspmp, Sspmpen and Smpmpdeleg, which provide supervisor-mode physical memory protection, registering version 1.0 of each and recording their dependencies: Sspmp requires Sscsrind, Sspmpen requires Sspmp, and Smpmpdeleg requires Smcsrind and Sspmp [1].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-11-22",
+      "from": "Jiawei",
+      "url": "https://inbox.sourceware.org/gcc-patches/20261122033744.173193-1-jiawei%40iscas.ac.cn/"
+     }
+    ]
+   }
   },
   "Sspmpen": {
    "title": "RISC-V: Add SPMP extension support",
