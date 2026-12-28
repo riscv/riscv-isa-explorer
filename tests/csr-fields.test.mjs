@@ -111,6 +111,7 @@ function walkYaml(dir) {
 function buildUdbTruth() {
   const names = new Set();
   const xlenSized = new Set();
+  const privModes = new Map();
   const truth = new Map();
   for (const file of walkYaml(csrDir)) {
     let doc;
@@ -121,6 +122,7 @@ function buildUdbTruth() {
     }
     if (!doc || !doc.name) continue;
     names.add(doc.name);
+    if (doc.priv_mode) privModes.set(doc.name, doc.priv_mode);
     if (typeof doc.length === 'string' && doc.length.includes('XLEN')) {
       xlenSized.add(doc.name);
     }
@@ -134,7 +136,7 @@ function buildUdbTruth() {
     }
     truth.set(doc.name, { order, byName });
   }
-  return { names, truth, xlenSized };
+  return { names, truth, xlenSized, privModes };
 }
 
 const udb = haveUdb ? buildUdbTruth() : null;
@@ -305,6 +307,26 @@ test('every CSR UDB marks as *XLEN carries length MXLEN in the catalog', (t) => 
   }
 });
 
+test('every CSR carries the privilege mode UDB gives it', (t) => {
+  if (!haveUdb) return t.skip(SKIP);
+  for (const [extId, csrs] of allCsrs()) {
+    for (const [name, csr] of Object.entries(csrs)) {
+      if (!udb.privModes.has(name)) continue;
+      assert.equal(csr.priv_mode, udb.privModes.get(name), `${extId}/${name}`);
+    }
+  }
+});
+
+test('the hypervisor and virtual supervisor trap CSRs show their own mode (#870)', () => {
+  const { csrs } = Object.values(catalog)
+    .flat()
+    .find(({ id }) => id === 'H');
+  assert.equal(csrs.htval.priv_mode, 'S');
+  assert.equal(csrs.vstval.priv_mode, 'VS');
+  assert.equal(csrs.vstvec.priv_mode, 'VS');
+  assert.equal(csrs.vstvec.desc, 'Virtual Supervisor Trap Vector');
+});
+
 // ---------------------------------------------------------------------------
 // The bit-field backfill pass follows upstream corrections (issue #243).
 //
@@ -448,4 +470,23 @@ test('sync keeps MXLEN when UDB defines length 64 (e.g. sstateen0..3)', () => {
   );
   assert.equal(testcsr.length, 'MXLEN');
   assert.match(stdout, /CSR length pass: 0 XLEN-dependent CSR\(s\) updated to MXLEN/);
+});
+
+test('sync corrects a stale privilege mode and keeps the curated description', () => {
+  const upstream = UDB_TESTCSR.replace('priv_mode: U', 'priv_mode: VS').replace(
+    'long_name: Test CSR',
+    'long_name: Upstream CSR',
+  );
+  const { stdout, testcsr } = runSyncOnFixture({ FOO: { ...FOO_UPSTREAM } }, upstream);
+  assert.equal(testcsr.priv_mode, 'VS');
+  assert.equal(testcsr.desc, 'Test CSR');
+  assert.match(stdout, /CSR privilege pass: 1 mode\(s\) corrected to match UDB/);
+});
+
+test('sync leaves a privilege mode that UDB agrees with, or does not give, alone', () => {
+  for (const upstream of [UDB_TESTCSR, UDB_TESTCSR.replace('priv_mode: U\n', '')]) {
+    const { stdout, testcsr } = runSyncOnFixture({ FOO: { ...FOO_UPSTREAM } }, upstream);
+    assert.equal(testcsr.priv_mode, 'U');
+    assert.match(stdout, /CSR privilege pass: 0 mode\(s\) corrected to match UDB/);
+  }
 });

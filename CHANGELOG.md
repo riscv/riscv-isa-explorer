@@ -96,6 +96,10 @@ someone silently. Each release below records its catalogue size.
   They exist only when both are implemented, which each page now says. The
   builder and its YAML export list them only when both are selected; H alone
   used to include them.
+- **HTVAL, VSTVAL and VSTVEC show the right privilege mode** (#870). HTVAL
+  said M instead of S, and the other two said S instead of VS. The UDB sync now
+  corrects the mode of a CSR the catalogue already has. VSTVEC is also named
+  Virtual Supervisor Trap Vector.
 
 ## [1.21.0] - 2026-12-11
 

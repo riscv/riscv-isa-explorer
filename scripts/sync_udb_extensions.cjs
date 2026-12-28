@@ -690,6 +690,7 @@ const csrIndex = new Map();
 const csrFieldsByName = {};
 const csrAddressesByName = {};
 const csrLengthsByName = {};
+const csrPrivModesByName = {};
 const csrSourcesByName = {};
 for (const filepath of walkCsrFiles(UDB_CSR_DIR)) {
   let doc;
@@ -705,6 +706,7 @@ for (const filepath of walkCsrFiles(UDB_CSR_DIR)) {
   const entry = buildCsrEntry(doc);
   csrAddressesByName[doc.name] = entry.address;
   csrLengthsByName[doc.name] = entry.length;
+  csrPrivModesByName[doc.name] = entry.priv_mode;
   if (udbCommit) {
     csrSourcesByName[doc.name] =
       'https://github.com/riscv/riscv-unified-db/blob/' +
@@ -748,7 +750,8 @@ console.log('Version pass: ' + versionsWritten + ' extension(s) gained a version
 // ---- Pass 3: bit-field backfill (issue #243) ----
 //
 // The coverage pass keeps existing CSR entries. This pass refreshes their
-// UDB-derived fields and source links and normalizes their addresses and widths.
+// UDB-derived fields, privilege modes and source links and normalizes their
+// addresses and widths. Descriptions stay as curated.
 // Field data is machine-extracted from UDB end to end — unlike `csrs`, which may
 // hold a hand-curated entry, `fields` has no curation path, so there is nothing
 // to protect from being overwritten. Rather than write once and never touch
@@ -761,6 +764,7 @@ let fieldsBackfilled = 0; // CSRs that had no map and gained one
 let fieldsCorrected = 0; // CSRs whose existing map diverged from UDB and was rewritten
 let addressesCorrected = 0;
 let lengthsCorrected = 0;
+let privModesCorrected = 0;
 let sourcesAttached = 0;
 const csrsWithoutFields = [];
 for (const [id, loc] of entryIndex) {
@@ -779,6 +783,11 @@ for (const [id, loc] of entryIndex) {
     if (csrLengthsByName[csrName] === 'MXLEN' && Number(csrEntry.length) === 64) {
       csrEntry.length = 'MXLEN';
       lengthsCorrected++;
+    }
+    const privMode = csrPrivModesByName[csrName];
+    if (privMode && csrEntry.priv_mode !== privMode) {
+      csrEntry.priv_mode = privMode;
+      privModesCorrected++;
     }
     const source = csrSourcesByName[csrName];
     if (source && csrEntry.source !== source) {
@@ -807,6 +816,7 @@ if (
   fieldsCorrected > 0 ||
   addressesCorrected > 0 ||
   lengthsCorrected > 0 ||
+  privModesCorrected > 0 ||
   sourcesAttached > 0
 )
   updated++;
@@ -820,6 +830,7 @@ console.log(
 );
 console.log('CSR address pass: ' + addressesCorrected + ' address(es) normalized to hexadecimal');
 console.log('CSR length pass: ' + lengthsCorrected + ' XLEN-dependent CSR(s) updated to MXLEN');
+console.log('CSR privilege pass: ' + privModesCorrected + ' mode(s) corrected to match UDB');
 console.log('CSR provenance pass: ' + sourcesAttached + ' source link(s) pinned to UDB');
 if (csrsWithoutFields.length) {
   console.log('  no UDB fields found for: ' + csrsWithoutFields.join(', '));
