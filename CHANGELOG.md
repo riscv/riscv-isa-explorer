@@ -92,6 +92,10 @@ someone silently. Each release below records its catalogue size.
   RV32I replaced RV64I and the header still said RVA23. The swap is now refused
   until the profile is released, and re-locking leaves the profile released when
   its base cannot be restored.
+- **HINVAL.VVMA and HINVAL.GVMA are listed under Svinval as well as H** (#857).
+  They exist only when both are implemented, which each page now says. The
+  builder and its YAML export list them only when both are selected; H alone
+  used to include them.
 
 ## [1.21.0] - 2026-12-11
 

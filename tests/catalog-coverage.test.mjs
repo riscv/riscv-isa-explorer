@@ -460,6 +460,15 @@ test('amocas.b and amocas.h are listed under both extensions they need', () => {
   }
 });
 
+test('hinval.vvma and hinval.gvma are listed under both extensions they need', () => {
+  const [h, svinval] = ['H', 'Svinval'].map((id) => entries.find((e) => e.id === id));
+  for (const mnemonic of ['HINVAL.VVMA', 'HINVAL.GVMA']) {
+    assert.ok(svinval.instructions[mnemonic], `Svinval must list ${mnemonic} (#857)`);
+    assert.deepEqual(svinval.instructions[mnemonic], h.instructions[mnemonic], mnemonic);
+  }
+  assert.equal(svinval.instructions['HFENCE.VVMA'], undefined, 'HFENCE.VVMA needs only H');
+});
+
 test('every profile-optional extension exists in the catalogue', () => {
   // The builder renders these as add-chips by id. An id with no catalogue entry
   // would silently render nothing, so the profile would appear to offer fewer

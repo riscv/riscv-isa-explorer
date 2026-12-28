@@ -61,10 +61,15 @@ export const tagXlen = (extensionTags) => {
 /*
  * Opcode tags for instructions that need two extensions, neither of which
  * requires the other: amocas.b exists only with both Zabha and Zacas (Zabha
- * chapter of the unprivileged manual; riscv-unified-db#3021). Listed rather
- * than read out of the tag, whose parts are not always extensions we list.
+ * chapter of the unprivileged manual; riscv-unified-db#3021), and hinval.vvma
+ * only with both H and Svinval (Svinval chapter of the privileged manual).
+ * Listed rather than read out of the tag, whose parts are not always
+ * extensions we list.
  */
-const TAG_REQUIRES = { rv_zabha_zacas: ['Zabha', 'Zacas'] };
+const TAG_REQUIRES = {
+  rv_zabha_zacas: ['Zabha', 'Zacas'],
+  rv_svinval_h: ['H', 'Svinval'],
+};
 
 /** The extensions an instruction needs together, or [] when one is enough. */
 export const tagRequires = (extensionTags) =>
