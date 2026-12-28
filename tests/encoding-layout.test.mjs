@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { encodingLayout } from '../src/encodingLayout.js';
+import { encodingFieldsFor, encodingLayout } from '../src/encodingLayout.js';
 import { encodingBitDiff } from '../src/compareModel.js';
 
 const catalogue = JSON.parse(
@@ -74,6 +74,34 @@ test('compressed encodings use UDB field names and group split bit ranges', () =
     layout.legend.some((f) => f.name === 'shamt (12|6-2)' && f.cls === bit12.cls),
     `expected split shamt label in legend: ${JSON.stringify(layout.legend)}`,
   );
+});
+
+test('RV32 compressed shift encodings label xd and 5-bit shamt on bits 6:2 only (#872)', () => {
+  const metadata = JSON.parse(
+    fs.readFileSync(new URL('../src/instruction-metadata.json', import.meta.url), 'utf8'),
+  );
+  const cases = [
+    ['C.SLLI.RV32', [11, 7]],
+    ['C.SRLI.RV32', [9, 7]],
+    ['C.SRAI.RV32', [9, 7]],
+  ];
+  for (const [mnemonic, [regHi, regLo]] of cases) {
+    const item = instruction(mnemonic);
+    const layout = encodingLayout(item.encoding, encodingFieldsFor(mnemonic, metadata));
+    assert.equal(layout.width, 16, mnemonic);
+    assert.deepEqual(
+      layout.legend.map((f) => f.name),
+      ['fixed', 'xd', 'shamt', 'op'],
+      mnemonic,
+    );
+    assert.equal(layout.fields[15 - 12].name, 'fixed', `${mnemonic} bit 12 must stay fixed`);
+    for (let b = regLo; b <= regHi; b += 1) {
+      assert.equal(layout.fields[15 - b].name, 'xd', `${mnemonic} bit ${b}`);
+    }
+    for (let b = 2; b <= 6; b += 1) {
+      assert.equal(layout.fields[15 - b].name, 'shamt', `${mnemonic} bit ${b}`);
+    }
+  }
 });
 
 test('every instruction with encoding_fields covers exactly its variable bits with no overlaps', () => {

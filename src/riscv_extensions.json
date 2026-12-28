@@ -3466,6 +3466,42 @@
           "match": "0x2001",
           "mask": "0xe003"
         },
+        "C.SLLI.RV32": {
+          "encoding": "----------------0000----------10",
+          "variable_fields": [
+            "rd_rs1_n0",
+            "c_nzuimm6lo"
+          ],
+          "extension": [
+            "rv32_c"
+          ],
+          "match": "0x2",
+          "mask": "0xf003"
+        },
+        "C.SRAI.RV32": {
+          "encoding": "----------------100001--------01",
+          "variable_fields": [
+            "rd_rs1_p",
+            "c_nzuimm5"
+          ],
+          "extension": [
+            "rv32_c"
+          ],
+          "match": "0x8401",
+          "mask": "0xfc03"
+        },
+        "C.SRLI.RV32": {
+          "encoding": "----------------100000--------01",
+          "variable_fields": [
+            "rd_rs1_p",
+            "c_nzuimm5"
+          ],
+          "extension": [
+            "rv32_c"
+          ],
+          "match": "0x8001",
+          "mask": "0xfc03"
+        },
         "C.ADDIW": {
           "encoding": "----------------001-----------01",
           "variable_fields": [
@@ -32340,6 +32376,18 @@
           "match": "0x2",
           "mask": "0xe003"
         },
+        "C.SLLI.RV32": {
+          "encoding": "----------------0000----------10",
+          "variable_fields": [
+            "rd_rs1_n0",
+            "c_nzuimm6lo"
+          ],
+          "extension": [
+            "rv32_c"
+          ],
+          "match": "0x2",
+          "mask": "0xf003"
+        },
         "C.SRLI": {
           "encoding": "----------------100-00--------01",
           "variable_fields": [
@@ -32353,6 +32401,18 @@
           "match": "0x8001",
           "mask": "0xec03"
         },
+        "C.SRLI.RV32": {
+          "encoding": "----------------100000--------01",
+          "variable_fields": [
+            "rd_rs1_p",
+            "c_nzuimm5"
+          ],
+          "extension": [
+            "rv32_c"
+          ],
+          "match": "0x8001",
+          "mask": "0xfc03"
+        },
         "C.SRAI": {
           "encoding": "----------------100-01--------01",
           "variable_fields": [
@@ -32365,6 +32425,18 @@
           ],
           "match": "0x8401",
           "mask": "0xec03"
+        },
+        "C.SRAI.RV32": {
+          "encoding": "----------------100001--------01",
+          "variable_fields": [
+            "rd_rs1_p",
+            "c_nzuimm5"
+          ],
+          "extension": [
+            "rv32_c"
+          ],
+          "match": "0x8401",
+          "mask": "0xfc03"
         }
       },
       "state": "ratified",
@@ -33010,6 +33082,18 @@
           "match": "0x2",
           "mask": "0xe003"
         },
+        "C.SLLI.RV32": {
+          "encoding": "----------------0000----------10",
+          "variable_fields": [
+            "rd_rs1_n0",
+            "c_nzuimm6lo"
+          ],
+          "extension": [
+            "rv32_c"
+          ],
+          "match": "0x2",
+          "mask": "0xf003"
+        },
         "C.SRLI": {
           "encoding": "----------------100-00--------01",
           "variable_fields": [
@@ -33023,6 +33107,18 @@
           "match": "0x8001",
           "mask": "0xec03"
         },
+        "C.SRLI.RV32": {
+          "encoding": "----------------100000--------01",
+          "variable_fields": [
+            "rd_rs1_p",
+            "c_nzuimm5"
+          ],
+          "extension": [
+            "rv32_c"
+          ],
+          "match": "0x8001",
+          "mask": "0xfc03"
+        },
         "C.SRAI": {
           "encoding": "----------------100-01--------01",
           "variable_fields": [
@@ -33035,6 +33131,18 @@
           ],
           "match": "0x8401",
           "mask": "0xec03"
+        },
+        "C.SRAI.RV32": {
+          "encoding": "----------------100001--------01",
+          "variable_fields": [
+            "rd_rs1_p",
+            "c_nzuimm5"
+          ],
+          "extension": [
+            "rv32_c"
+          ],
+          "match": "0x8401",
+          "mask": "0xfc03"
         },
         "C.ZEXT.W": {
           "encoding": "----------------100111---1110001",

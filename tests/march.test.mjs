@@ -401,12 +401,82 @@ test('the combined catalog filters RV32 and RV64 instructions without losing sha
     assert.equal(mnemonics.has('C.JAL'), rv32, base);
     assert.equal(mnemonics.has('ZEXT.H.RV32'), rv32, `${base}: ZEXT.H.RV32`);
     assert.equal(mnemonics.has('ZEXT.H'), !rv32, `${base}: ZEXT.H`);
+    for (const mnemonic of ['C.SLLI', 'C.SRLI', 'C.SRAI']) {
+      assert.equal(mnemonics.has(`${mnemonic}.RV32`), rv32, `${base}: ${mnemonic}.RV32`);
+      assert.equal(mnemonics.has(mnemonic), !rv32, `${base}: ${mnemonic}`);
+    }
     for (const mnemonic of ['C.ADDIW', 'C.LD', 'C.SDSP', 'RORW']) {
       assert.equal(mnemonics.has(mnemonic), !rv32, `${base}: ${mnemonic}`);
     }
-    for (const mnemonic of ['C.ADDI', 'C.SLLI', 'RORI', 'REV8']) {
+    for (const mnemonic of ['C.ADDI', 'RORI', 'REV8']) {
       assert.ok(mnemonics.has(mnemonic), `${base}: ${mnemonic}`);
     }
+  }
+});
+
+test('RV32 and RV64 use width-specific encodings for C.SLLI, C.SRLI and C.SRAI (#872)', () => {
+  const cases = [
+    [
+      'C.SLLI',
+      '----------------0000----------10',
+      '0x2',
+      '0xf003',
+      ['rd_rs1_n0', 'c_nzuimm6lo'],
+      '0xe003',
+    ],
+    [
+      'C.SRLI',
+      '----------------100000--------01',
+      '0x8001',
+      '0xfc03',
+      ['rd_rs1_p', 'c_nzuimm5'],
+      '0xec03',
+    ],
+    [
+      'C.SRAI',
+      '----------------100001--------01',
+      '0x8401',
+      '0xfc03',
+      ['rd_rs1_p', 'c_nzuimm5'],
+      '0xec03',
+    ],
+  ];
+
+  for (const ext of ['C', 'Zca', 'Zce']) {
+    for (const base of ['RV32I', 'RV32E', 'RV64I', 'RV64E']) {
+      const rv32 = base.startsWith('RV32');
+      const byName = new Map(
+        buildCombinedCatalog([base, ext], ALL, metadata).map((row) => [row.mnemonic, row]),
+      );
+      for (const [name, rv32Enc, match, rv32Mask, rv32Fields, rv64Mask] of cases) {
+        const expected = rv32 ? `${name}.RV32` : name;
+        const absent = rv32 ? name : `${name}.RV32`;
+        const row = byName.get(expected);
+        assert.ok(row, `${base} + ${ext} missing ${expected}`);
+        assert.equal(byName.has(absent), false, `${base} + ${ext} leaked ${absent}`);
+        assert.equal(row.match, match, `${base} + ${ext} ${expected} match`);
+        assert.equal(row.mask, rv32 ? rv32Mask : rv64Mask, `${base} + ${ext} ${expected} mask`);
+        if (rv32) {
+          assert.equal(row.encoding, rv32Enc, `${base} + ${ext} ${expected} encoding`);
+          assert.deepEqual(row.variable_fields, rv32Fields, `${base} + ${ext} ${expected} fields`);
+        }
+      }
+    }
+  }
+
+  const rv32Yaml = buildIsaConfigYaml(['RV32I', 'C'], ALL, {
+    includeInstructions: true,
+    instructionMetadata: metadata,
+  }).yaml;
+  for (const [name, encoding, match, mask] of cases) {
+    const entry = [
+      `  - mnemonic: ${name}.RV32`,
+      `    encoding: "${encoding}"`,
+      `    match: "${match}"`,
+      `    mask: "${mask}"`,
+    ].join('\n');
+    assert.ok(rv32Yaml.includes(`${entry}\n`), `RV32 YAML missing ${name}.RV32 entry`);
+    assert.ok(!rv32Yaml.includes(`  - mnemonic: ${name}\n`), `RV32 YAML leaked ${name}`);
   }
 });
 

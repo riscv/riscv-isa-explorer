@@ -49,6 +49,11 @@ someone silently. Each release below records its catalogue size.
   `rva23u64` is a valid `-march` value, but the builder answered "Could not
   parse XLEN". It now says the string is a profile name and which profile to
   load, and lists any extra extensions, as in `rva22u64_v`.
+- **RV32 selections use the RV32 encodings of C.SLLI, C.SRLI and C.SRAI**
+  (#872). On an RV32 base with C, Zca or Zce, the builder and YAML export
+  showed the RV64 forms with bit 12 left variable (`0xe003` and `0xec03`). The
+  catalogue now carries `C.SLLI.RV32`, `C.SRLI.RV32` and `C.SRAI.RV32` with
+  bit 12 fixed at zero (`0xf003` and `0xfc03`).
 - **Zcd, Zcf, Zcb and Zicfiss compressed instructions show their standard
   equivalent** (#768). `C.FLD`, `C.FLW`, `C.LBU`, `C.SSPUSH` and eleven more
   had no Compressed Mapping, and `FLD`, `LBU` and the others listed no

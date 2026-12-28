@@ -459,6 +459,19 @@ test('the builder catalog updates instructions and clears stale row selection ac
   assert.ok(mnemonics().includes('ZEXT.H.RV32'), 'RV32 ZEXT.H.RV32 missing');
   assert.ok(!mnemonics().includes('ZEXT.H'), 'RV64 ZEXT.H leaked into RV32');
   assert.ok(!mnemonics().includes('C.ADDIW'), 'RV64 C.ADDIW leaked into RV32');
+  for (const name of ['C.SLLI', 'C.SRLI', 'C.SRAI']) {
+    assert.ok(mnemonics().includes(`${name}.RV32`), `RV32 ${name}.RV32 missing`);
+    assert.ok(!mnemonics().includes(name), `RV64 ${name} leaked into RV32`);
+  }
+
+  rowButton('C.SLLI.RV32').click();
+  await waitFor(() => studio.textContent.includes('Instruction: C.SLLI.RV32'));
+  assert.ok(studio.textContent.includes('0xf003'), 'RV32 C.SLLI mask should be 0xf003');
+  assert.ok(studio.querySelector('[title="bit[12] — fixed"]'), 'RV32 C.SLLI bit 12 fixed');
+  assert.ok(studio.querySelector('[title="bit[11] — xd"]'), 'RV32 C.SLLI bit 11 xd');
+  assert.ok(studio.querySelector('[title="bit[6] — shamt"]'), 'RV32 C.SLLI bit 6 shamt');
+  assert.ok(studio.querySelector('[title="bit[2] — shamt"]'), 'RV32 C.SLLI bit 2 shamt');
+  assert.ok(!studio.textContent.includes('shamt (12|6-2)'), 'RV32 C.SLLI must not claim bit 12');
 
   rowButton('C.JAL').click();
   await waitFor(() => studio.textContent.includes('Instruction: C.JAL'));
@@ -476,6 +489,10 @@ test('the builder catalog updates instructions and clears stale row selection ac
   assert.ok(!mnemonics().includes('C.JAL'), 'RV32 C.JAL leaked into RV64');
   assert.ok(!mnemonics().includes('ZEXT.H.RV32'), 'RV32 ZEXT.H.RV32 leaked into RV64');
   assert.ok(mnemonics().includes('ZEXT.H'), 'RV64 ZEXT.H missing');
+  for (const name of ['C.SLLI', 'C.SRLI', 'C.SRAI']) {
+    assert.ok(!mnemonics().includes(`${name}.RV32`), `RV32 ${name}.RV32 leaked into RV64`);
+    assert.ok(mnemonics().includes(name), `RV64 ${name} missing`);
+  }
   assert.ok(
     !studio.textContent.includes('Instruction: C.JAL'),
     'stale C.JAL inspector remained visible after switching to RV64',
@@ -959,7 +976,9 @@ test('a compressed instruction renders 16 bit cells and marks variable bits with
   );
   noErrors(errors);
 
-  const { document: dSlli, errors: eSlli } = await mount('https://example.test/?ext=C&insn=C.SLLI');
+  const { window: wSlli, document: dSlli, errors: eSlli } = await mount(
+    'https://example.test/?ext=C&insn=C.SLLI',
+  );
   await waitFor(() => {
     const list = dSlli.querySelectorAll('.riscv-bit-cell');
     return list.length ? list : null;
@@ -967,6 +986,49 @@ test('a compressed instruction renders 16 bit cells and marks variable bits with
   assert.ok(
     dSlli.body.textContent.includes('shamt (12|6-2)'),
     'C.SLLI diagram legend should label split shamt (12|6-2)',
+  );
+
+  const cPanel = dSlli.querySelector('#detail-panel');
+  cPanel.querySelector('.riscv-chip-toggle')?.click();
+  for (const [mnemonic, standard, regHi, restricted] of [
+    ['C.SLLI.RV32', 'slli rd, rd, imm', 11, false],
+    ['C.SRLI.RV32', "srli rd', rd', imm", 9, true],
+    ['C.SRAI.RV32', "srai rd', rd', imm", 9, true],
+  ]) {
+    const chip = await waitFor(() => button(cPanel, mnemonic));
+    assert.ok(chip, `${mnemonic} chip missing`);
+    chip.click();
+    await waitFor(() => cPanel.textContent.includes(mnemonic) && cPanel.textContent.includes(standard));
+    assert.ok(cPanel.textContent.includes('Compressed Mapping'), `${mnemonic} mapping heading`);
+    assert.ok(cPanel.textContent.includes(standard), `${mnemonic} standard equivalent`);
+    if (restricted) {
+      assert.ok(
+        cPanel.textContent.includes("rd' restricted to x8-x15."),
+        `${mnemonic} x8-x15 restriction`,
+      );
+    }
+    assert.ok(cPanel.querySelector('[title="bit[12] — fixed"]'), `${mnemonic} bit 12 fixed`);
+    assert.ok(cPanel.querySelector(`[title="bit[${regHi}] — xd"]`), `${mnemonic} xd`);
+    assert.ok(cPanel.querySelector('[title="bit[6] — shamt"]'), `${mnemonic} bit 6 shamt`);
+    assert.ok(cPanel.querySelector('[title="bit[2] — shamt"]'), `${mnemonic} bit 2 shamt`);
+    assert.ok(!cPanel.textContent.includes('shamt (12|6-2)'), `${mnemonic} must not label 12|6-2`);
+    assert.ok(!cPanel.querySelector('[title*="— operand"]'), `${mnemonic} must not fall back`);
+  }
+
+  // Following C.SRAI.RV32's standard equivalent opens SRAI under RV32I.
+  cPanel.querySelector('button[data-tooltip="Open standard instruction details"]').click();
+  await waitFor(() => wSlli.location.search === '?ext=RV32I&insn=SRAI');
+  assert.equal(wSlli.location.search, '?ext=RV32I&insn=SRAI');
+
+  // Zclsd's RV32 register-pair load must not inherit RV64 C.LD's mapping.
+  dSlli.querySelector('#ext-Zclsd .ext-tile-primary')?.click();
+  const zclsdChip = await waitFor(() => button(cPanel, 'C.LD.RV32'));
+  assert.ok(zclsdChip, 'C.LD.RV32 chip missing');
+  zclsdChip.click();
+  await waitFor(() => cPanel.textContent.includes('C.LD.RV32'));
+  assert.ok(
+    !cPanel.textContent.includes('RV64/128 Only.'),
+    'Zclsd C.LD.RV32 must not inherit RV64 C.LD mapping',
   );
   noErrors(eSlli);
 });

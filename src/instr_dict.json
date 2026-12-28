@@ -1720,6 +1720,18 @@
     "match": "0x2",
     "mask": "0xe003"
   },
+  "c_slli_rv32": {
+    "encoding": "----------------0000----------10",
+    "variable_fields": [
+      "rd_rs1_n0",
+      "c_nzuimm6lo"
+    ],
+    "extension": [
+      "rv32_c"
+    ],
+    "match": "0x2",
+    "mask": "0xf003"
+  },
   "c_srai": {
     "encoding": "----------------100-01--------01",
     "variable_fields": [
@@ -1733,6 +1745,18 @@
     "match": "0x8401",
     "mask": "0xec03"
   },
+  "c_srai_rv32": {
+    "encoding": "----------------100001--------01",
+    "variable_fields": [
+      "rd_rs1_p",
+      "c_nzuimm5"
+    ],
+    "extension": [
+      "rv32_c"
+    ],
+    "match": "0x8401",
+    "mask": "0xfc03"
+  },
   "c_srli": {
     "encoding": "----------------100-00--------01",
     "variable_fields": [
@@ -1745,6 +1769,18 @@
     ],
     "match": "0x8001",
     "mask": "0xec03"
+  },
+  "c_srli_rv32": {
+    "encoding": "----------------100000--------01",
+    "variable_fields": [
+      "rd_rs1_p",
+      "c_nzuimm5"
+    ],
+    "extension": [
+      "rv32_c"
+    ],
+    "match": "0x8001",
+    "mask": "0xfc03"
   },
   "c_sub": {
     "encoding": "----------------100011---00---01",
