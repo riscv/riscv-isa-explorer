@@ -342,6 +342,13 @@ function dependsOnIncompatible(baseId, extId, seen = new Set()) {
 const UMBRELLA_PREFIX_IDS = new Set(['zv', 'zve', 'zvf', 'zvk', 'zvw']);
 
 /**
+ * Profile names that compilers accept as -march, with optional extra extensions
+ * (rva22u64_v). The capture is the profile as this explorer names it: RVI20 keeps
+ * its U32/U64, the others merge their U64 and S64 parts.
+ */
+const PROFILE_NAME_RE = /^((rvi20u(?:32|64))|(rva20|rva22|rva23|rvb23)[us]64)(?:_(\w+))?$/;
+
+/**
  * Parse an incoming -march string (e.g. from user input or external tools)
  * into a set of resolved extension IDs matching our riscv_extensions.json catalog.
  *
@@ -381,6 +388,17 @@ export function parseMarchString(marchStr, allExts) {
 
   if (!s.startsWith('rv')) {
     out.warnings.push('Expected string to start with "rv" (e.g. rv64gc_zba).');
+    return out;
+  }
+  const profileMatch = s.match(PROFILE_NAME_RE);
+  if (profileMatch) {
+    const [, name, unprivileged, family, extras] = profileMatch;
+    const card = (unprivileged || family).toUpperCase();
+    out.warnings.push(
+      `"${name}" is a profile name, not a list of extensions. Load ${card} from the profile cards or the profile menu` +
+        (family ? ' (it covers both the U64 and S64 parts)' : '') +
+        (extras ? `, then add ${extras.split('_').join(', ')}.` : '.'),
+    );
     return out;
   }
   s = s.slice(2);
