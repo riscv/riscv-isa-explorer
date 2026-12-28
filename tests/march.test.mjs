@@ -22,6 +22,7 @@ import {
   DATA_PROVENANCE,
 } from '../src/marchUtils.js';
 import { buildIsaConfigYaml } from '../src/exportUtils.js';
+import { resolveSelection } from '../src/isaGraph.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const catalog = JSON.parse(readFileSync(join(here, '..', 'src', 'riscv_extensions.json'), 'utf8'));
@@ -507,4 +508,26 @@ test('the combined catalog lists hinval.vvma and hinval.gvma only with both H an
       'SINVAL.VMA: Svinval',
     ]);
   }
+});
+
+test('the combined catalog gates C.NTL.*, C.SSPUSH/C.SSPOPCHK, and FCVT.H.Q/FCVT.Q.H on both extensions (#871)', () => {
+  const matching = (ids, pattern) =>
+    buildCombinedCatalog(resolveSelection({ selected: ['RV64I', ...ids], base: 'RV64I' }).resolved, ALL, metadata)
+      .map(({ mnemonic }) => mnemonic)
+      .filter((mnemonic) => pattern.test(mnemonic));
+
+  const ntl = ['NTL.ALL', 'NTL.P1', 'NTL.PALL', 'NTL.S1'];
+  const cntl = ['C.NTL.ALL', 'C.NTL.P1', 'C.NTL.PALL', 'C.NTL.S1'];
+  assert.deepEqual(matching(['Zihintntl'], /^(C\.)?NTL\./), ntl);
+  assert.deepEqual(matching(['Zca', 'Zihintntl'], /^(C\.)?NTL\./), [...cntl, ...ntl]);
+  assert.deepEqual(matching(['C', 'Zihintntl'], /^(C\.)?NTL\./), [...cntl, ...ntl]);
+
+  const ss = ['SSPOPCHK', 'SSPUSH'];
+  const css = ['C.SSPOPCHK', 'C.SSPUSH'];
+  assert.deepEqual(matching(['Zicfiss'], /^(C\.)?SS(PUSH|POPCHK)$/), ss);
+  assert.deepEqual(matching(['Zcmop', 'Zicfiss'], /^(C\.)?SS(PUSH|POPCHK)$/), [...css, ...ss]);
+
+  assert.deepEqual(matching(['Zfhmin'], /^FCVT\.(H\.Q|Q\.H)$/), []);
+  assert.deepEqual(matching(['Q', 'Zfhmin'], /^FCVT\.(H\.Q|Q\.H)$/), ['FCVT.H.Q', 'FCVT.Q.H']);
+  assert.deepEqual(matching(['Q', 'Zfh'], /^FCVT\.(H\.Q|Q\.H)$/), ['FCVT.H.Q', 'FCVT.Q.H']);
 });
