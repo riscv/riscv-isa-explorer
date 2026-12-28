@@ -35,6 +35,14 @@ someone silently. Each release below records its catalogue size.
   the `Zvl*b` extensions and `-march` string while keeping any higher floor a
   selected vector extension requires.
 
+### Removed
+
+- **Six mnemonics no ratified extension defines are gone** (#781, #782, #783).
+  `CSRRAND` and `CSRRAND64` (Zkr, Zk), `FMV.X.Q` and `FMV.Q.X` (Q), `URET` (U)
+  and `HRET` (H) are in neither riscv-opcodes nor UDB, and the ISA manual does
+  not define them. Zkr and U now list no instructions, and Zk lists 49 instead
+  of 51.
+
 ### Fixed
 
 - **Zcd, Zcf, Zcb and Zicfiss compressed instructions show their standard
