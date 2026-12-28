@@ -704,14 +704,22 @@ if (checkOnly) {
         const right = JSON.stringify(b);
         return left < right ? -1 : left > right ? 1 : 0;
       });
-    return JSON.stringify({ hard, choices, conditional });
+    const conditionalDependencies = conditional.map((edge) => {
+      const when = [
+        ...edge.present,
+        ...edge.absent.map((extension) => `not ${extension}`),
+        ...edge.xlenNot.map((xlen) => `XLEN != ${xlen}`),
+      ];
+      return `${edge.ext} when ${when.join(' and ')}`;
+    });
+    return [...hard, ...choices, ...conditionalDependencies].join(',') || '-';
   };
   const drift = [];
   for (const id of [...new Set([...Object.keys(nodes), ...Object.keys(committed)])].sort()) {
     const mine = summarize(committed[id]);
     const theirs = summarize(nodes[id]);
     if (mine !== theirs)
-      drift.push(`  ${id}: committed [${mine || '-'}] vs upstream [${theirs || '-'}]`);
+      drift.push(`  ${id}: committed [${mine}] vs upstream [${theirs}]`);
   }
   // Name the branch on every outcome. Without it a drift report is ambiguous
   // between "this repo is stale" and "you are pointed at a feature branch".

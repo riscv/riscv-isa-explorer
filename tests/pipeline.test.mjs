@@ -152,10 +152,25 @@ test('the graph check detects conditional dependency drift', (t) => {
   const duplicated = checkFixture();
   assert.equal(duplicated.status, 0, duplicated.stdout + duplicated.stderr);
 
+  fs.writeFileSync(
+    cYaml,
+    original.replace(/requirements:\n[\s\S]*?(?=description:)/, 'requirements: {}\n'),
+  );
+  const emptyDependencies = checkFixture();
+  assert.equal(emptyDependencies.status, 1, emptyDependencies.stdout + emptyDependencies.stderr);
+  assert.match(
+    emptyDependencies.stderr,
+    /C: committed \[Zca,Zcd when D,Zcf when F and XLEN != 64\] vs upstream \[-\]/,
+  );
+
   fs.writeFileSync(cYaml, original.replace('name: Zcd', 'name: Zcf'));
   const changed = checkFixture();
   assert.equal(changed.status, 1, changed.stdout + changed.stderr);
   assert.match(changed.stderr, /\bC: committed \[/, changed.stderr);
+  assert.match(
+    changed.stderr,
+    /C: committed \[Zca,Zcd when D,Zcf when F and XLEN != 64\] vs upstream \[Zca,Zcf when D,Zcf when F and XLEN != 64\]/,
+  );
 });
 
 test('the ISA manual snapshot regenerates byte for byte from its pinned commit', (t) => {
