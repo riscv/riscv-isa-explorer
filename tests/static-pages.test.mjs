@@ -8,9 +8,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildStaticPages, loadInputs, pagePathFor, SITE_URL } from '../scripts/static-pages.mjs';
+import { RENAMED_EXTENSION_IDS } from '../src/permalinks.js';
 
 const inputs = loadInputs();
-const { pages, sitemap, indexHtml } = buildStaticPages(inputs);
+const { pages, redirects, sitemap, indexHtml } = buildStaticPages(inputs);
 const extensions = Object.values(inputs.catalog).flat();
 const byPath = new Map(pages.map((p) => [p.path, p.html]));
 
@@ -82,6 +83,51 @@ test('the sitemap lists the app and every page, and nothing else', () => {
 test('the index placed in index.html links to every page', () => {
   for (const ext of extensions) {
     assert.ok(indexHtml.includes(`href="ext/${ext.id.toLowerCase()}/"`), `${ext.id} missing`);
+  }
+});
+
+// A renamed extension's old page used to disappear on the next deploy, so its
+// published URL returned 404 (#858).
+const assertRedirects = (actual, renamed) => {
+  assert.deepEqual(
+    actual.map((r) => r.path),
+    [...renamed.keys()].map(pagePathFor),
+  );
+  [...renamed.values()].forEach((newId, i) => {
+    const { path, html } = actual[i];
+    const url = `${SITE_URL}ext/${newId.toLowerCase()}/`;
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`), `${path}: wrong canonical`);
+    assert.ok(
+      html.includes(`<meta http-equiv="refresh" content="0; url=${url}">`),
+      `${path}: wrong refresh`,
+    );
+    assert.ok(html.includes(`<a href="${url}">${newId}</a>`), `${path}: no link to the new page`);
+  });
+};
+
+test('every renamed extension id has one page that redirects to its new page', () => {
+  assertRedirects(redirects, RENAMED_EXTENSION_IDS);
+  const renamed = new Map([
+    ['zoldone', 'Zba'],
+    ['zoldtwo', 'Zbb'],
+  ]);
+  assertRedirects(buildStaticPages({ ...inputs, renamed }).redirects, renamed);
+});
+
+test('a redirect points to a catalogue extension and never replaces a page', () => {
+  const ids = new Set(extensions.map((e) => e.id));
+  for (const [oldId, newId] of RENAMED_EXTENSION_IDS) {
+    assert.ok(ids.has(newId), `${oldId} redirects to ${newId}, which is not in the catalogue`);
+  }
+  for (const { path } of redirects) assert.ok(!byPath.has(path), `${path} is also a real page`);
+});
+
+test('old ids are in neither the sitemap nor the index', () => {
+  assert.equal(redirects.length, RENAMED_EXTENSION_IDS.size);
+  for (const { path } of redirects) {
+    const dir = path.replace(/index\.html$/, '');
+    assert.ok(!sitemap.includes(`/${dir}<`), `${dir} is in the sitemap`);
+    assert.ok(!indexHtml.includes(`href="${dir}"`), `${dir} is in the index`);
   }
 });
 
