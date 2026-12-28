@@ -18,14 +18,34 @@
 
 export const ROW_BITS = 32;
 
+/** Whether a defined_by tree rules the CSR or field out at this XLEN. */
+function excludedAtXlen(condition, xlen) {
+  if (!condition) return false;
+  if (condition.xlen) return Number(condition.xlen) !== xlen;
+  if (condition.allOf) return condition.allOf.some((item) => excludedAtXlen(item, xlen));
+  if (condition.anyOf || condition.oneOf) {
+    return (condition.anyOf || condition.oneOf).every((item) => excludedAtXlen(item, xlen));
+  }
+  return false;
+}
+
+/** Supported XLENs for this register, falling back to both if unrestricted. */
+export function csrAvailableXlens(csr) {
+  const xlens = [32, 64].filter((xlen) => !excludedAtXlen(csr?.defined_by, xlen));
+  return xlens.length ? xlens : [32, 64];
+}
+
 /** The register's width in bits for the chosen XLEN. */
 export function csrWidth(csr, xlen) {
   const fixed = Number(csr?.length);
-  return fixed === 32 || fixed === 64 ? fixed : xlen;
+  if (fixed === 32 || fixed === 64) return fixed;
+  const xlens = csrAvailableXlens(csr);
+  return xlens.includes(xlen) ? xlen : xlens[0];
 }
 
 /** Whether the RV32/RV64 choice changes anything for this register. */
 export function csrDependsOnXlen(csr) {
+  if (csrAvailableXlens(csr).length < 2) return false;
   if (csrWidth(csr, 32) !== csrWidth(csr, 64)) return true;
   return Object.values(csr?.fields || {}).some(
     (field) => field.bits && typeof field.bits === 'object',
@@ -45,21 +65,15 @@ export function bitRange(bits, xlen, width = xlen) {
   return { high, low };
 }
 
-/** Whether a defined_by tree rules the field out at this XLEN. */
-function excludedAtXlen(condition, xlen) {
-  if (!condition) return false;
-  if (condition.xlen) return Number(condition.xlen) !== xlen;
-  if (condition.allOf) return condition.allOf.some((item) => excludedAtXlen(item, xlen));
-  if (condition.anyOf) return condition.anyOf.every((item) => excludedAtXlen(item, xlen));
-  return false;
-}
-
 /**
  * The fields present at this XLEN, highest bit first, each with its range.
  * Fields that exist only at the other XLEN are counted, not returned, so the
  * table does not list bits the reader cannot have.
  */
 export function csrFields(csr, xlen) {
+  if (excludedAtXlen(csr?.defined_by, xlen)) {
+    return { fields: [], otherXlen: Object.keys(csr?.fields || {}).length };
+  }
   const width = csrWidth(csr, xlen);
   const present = [];
   let otherXlen = 0;
@@ -174,8 +188,16 @@ export function conditionTerms(condition, xlen) {
     }
   }
   if (condition.param?.name) {
-    const { name, equal } = condition.param;
-    return [equal === true ? name : `${name} = ${String(equal)}`];
+    const { name, equal, notEqual, greaterThan, greaterThanOrEqual, lessThan, lessThanOrEqual } =
+      condition.param;
+    if (equal === true) return [name];
+    if (equal !== undefined) return [`${name} = ${String(equal)}`];
+    if (notEqual !== undefined) return [`${name} != ${String(notEqual)}`];
+    if (greaterThan !== undefined) return [`${name} > ${String(greaterThan)}`];
+    if (greaterThanOrEqual !== undefined) return [`${name} >= ${String(greaterThanOrEqual)}`];
+    if (lessThan !== undefined) return [`${name} < ${String(lessThan)}`];
+    if (lessThanOrEqual !== undefined) return [`${name} <= ${String(lessThanOrEqual)}`];
+    return [name];
   }
   return [JSON.stringify(condition)];
 }
