@@ -5954,7 +5954,7 @@
         },
         "htval": {
           "address": "0x643",
-          "priv_mode": "M",
+          "priv_mode": "S",
           "length": "MXLEN",
           "desc": "Hypervisor Trap Value Register",
           "fields": {
@@ -6190,7 +6190,7 @@
         },
         "vstval": {
           "address": "0x243",
-          "priv_mode": "S",
+          "priv_mode": "VS",
           "length": "MXLEN",
           "desc": "Virtual supervisor Trap Value",
           "fields": {
@@ -6207,9 +6207,9 @@
         },
         "vstvec": {
           "address": "0x205",
-          "priv_mode": "S",
+          "priv_mode": "VS",
           "length": "MXLEN",
-          "desc": "Supervisor Trap Vector",
+          "desc": "Virtual Supervisor Trap Vector",
           "fields": {
             "BASE": {
               "bits": {
