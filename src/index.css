@@ -3030,10 +3030,12 @@ pre,
 }
 .riscv-csr-meta > div {
   display: flex;
+  align-items: baseline;
   gap: 5px;
 }
 .riscv-csr-meta dt {
   color: var(--riscv-text-3);
+  white-space: nowrap;
 }
 .riscv-csr-meta dd {
   color: var(--riscv-text);

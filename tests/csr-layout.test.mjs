@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import {
   accessInfo,
   conditionTerms,
+  csrAvailableXlens,
   csrDependsOnXlen,
   csrFields,
   csrRows,
@@ -124,6 +125,43 @@ test('conditions become short terms and drop the XLEN already chosen', () => {
   assert.deepEqual(conditionTerms({ param: { name: 'X_IMPLEMENTED', equal: true } }, 64), [
     'X_IMPLEMENTED',
   ]);
+});
+
+test('RV32-only CSRs such as pmpcfg1 and mcycleh restrict width and hide the RV64 layout', () => {
+  const pmpcfg1 = csrOf('Sm', 'pmpcfg1');
+  assert.deepEqual(csrAvailableXlens(pmpcfg1), [32]);
+  assert.equal(csrDependsOnXlen(pmpcfg1), false);
+  assert.equal(csrWidth(pmpcfg1, 32), 32);
+  assert.equal(csrWidth(pmpcfg1, 64), 32);
+  assert.deepEqual(csrFields(pmpcfg1, 64).fields, []);
+  assert.equal(csrFields(pmpcfg1, 32).fields.length, 4);
+  assert.equal(csrRows(csrFields(pmpcfg1, 32).fields, 32).length, 1);
+
+  const mcycleh = csrOf('Sm', 'mcycleh');
+  assert.deepEqual(csrAvailableXlens(mcycleh), [32]);
+  assert.equal(csrDependsOnXlen(mcycleh), false);
+  assert.deepEqual(csrFields(mcycleh, 64).fields, []);
+  assert.equal(csrFields(mcycleh, 32).fields.length, 1);
+
+  const mstatus = csrOf('Sm', 'mstatus');
+  assert.deepEqual(csrAvailableXlens(mstatus), [32, 64]);
+  assert.equal(csrDependsOnXlen(mstatus), true);
+});
+
+test('conditionTerms formats parameter inequalities and preserves XLEN for register conditions', () => {
+  assert.deepEqual(conditionTerms({ param: { name: 'NUM_PMP_ENTRIES', greaterThan: 0 } }), [
+    'NUM_PMP_ENTRIES > 0',
+  ]);
+  assert.deepEqual(
+    conditionTerms({
+      allOf: [
+        { extension: { name: 'Sm' } },
+        { xlen: 32 },
+        { param: { name: 'NUM_PMP_ENTRIES', greaterThan: 16 } },
+      ],
+    }),
+    ['Sm', 'RV32', 'NUM_PMP_ENTRIES > 16'],
+  );
 });
 
 test('numbered CSR families fold, in natural order, and RV32 high halves stay apart', () => {

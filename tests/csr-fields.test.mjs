@@ -112,6 +112,7 @@ function buildUdbTruth() {
   const names = new Set();
   const xlenSized = new Set();
   const privModes = new Map();
+  const definedBy = new Map();
   const truth = new Map();
   for (const file of walkYaml(csrDir)) {
     let doc;
@@ -123,6 +124,7 @@ function buildUdbTruth() {
     if (!doc || !doc.name) continue;
     names.add(doc.name);
     if (doc.priv_mode) privModes.set(doc.name, doc.priv_mode);
+    if (doc.definedBy) definedBy.set(doc.name, doc.definedBy);
     if (typeof doc.length === 'string' && doc.length.includes('XLEN')) {
       xlenSized.add(doc.name);
     }
@@ -136,7 +138,7 @@ function buildUdbTruth() {
     }
     truth.set(doc.name, { order, byName });
   }
-  return { names, truth, xlenSized, privModes };
+  return { names, truth, xlenSized, privModes, definedBy };
 }
 
 const udb = haveUdb ? buildUdbTruth() : null;
@@ -327,6 +329,28 @@ test('the hypervisor and virtual supervisor trap CSRs show their own mode (#870)
   assert.equal(csrs.vstvec.desc, 'Virtual Supervisor Trap Vector');
 });
 
+test('every catalog CSR defined in UDB carries its register-level defined_by predicate', (t) => {
+  if (!haveUdb) return t.skip(SKIP);
+  for (const [extId, csrs] of allCsrs()) {
+    for (const [name, csr] of Object.entries(csrs)) {
+      if (!udb.names.has(name)) continue;
+      const expected = udb.definedBy.get(name);
+      if (expected) {
+        assert.deepEqual(
+          csr.defined_by,
+          expected,
+          `${extId}/${name}: defined_by does not match UDB`,
+        );
+      } else {
+        assert.ok(
+          !('defined_by' in csr),
+          `${extId}/${name}: UDB omits definedBy but catalog carries defined_by`,
+        );
+      }
+    }
+  }
+});
+
 // ---------------------------------------------------------------------------
 // The bit-field backfill pass follows upstream corrections (issue #243).
 //
@@ -348,7 +372,13 @@ const SCRIPT = join(here, '..', 'scripts', 'sync_udb_extensions.cjs');
 /**
  * Run the sync on a temporary catalog and UDB checkout with one extension.
  */
-function runSyncOnFixture(catalogFields, udbCsrYaml, catalogLength = '32', additionalCsrs = {}) {
+function runSyncOnFixture(
+  catalogFields,
+  udbCsrYaml,
+  catalogLength = '32',
+  additionalCsrs = {},
+  catalogDefinedBy = undefined,
+) {
   const ws = mkdtempSync(join(os.tmpdir(), 'csr-sync-ws-'));
   const udb = mkdtempSync(join(os.tmpdir(), 'csr-sync-udb-'));
   try {
@@ -359,6 +389,7 @@ function runSyncOnFixture(catalogFields, udbCsrYaml, catalogLength = '32', addit
       length: catalogLength,
       desc: 'Test CSR',
     };
+    if (catalogDefinedBy) testcsr.defined_by = catalogDefinedBy;
     if (catalogFields) testcsr.fields = catalogFields;
     const catalog = { base: [{ id: 'TestExt', name: 'Test', tags: [], csrs: { testcsr } }] };
     writeFileSync(join(ws, 'src', 'riscv_extensions.json'), JSON.stringify(catalog, null, 2) + '\n');
@@ -489,4 +520,37 @@ test('sync leaves a privilege mode that UDB agrees with, or does not give, alone
     assert.equal(testcsr.priv_mode, 'U');
     assert.match(stdout, /CSR privilege pass: 0 mode\(s\) corrected to match UDB/);
   }
+});
+
+test('sync preserves and updates register-level defined_by conditions from UDB', () => {
+  const rv32Yaml = UDB_TESTCSR.replace(
+    'definedBy: TestExt',
+    ['definedBy:', '  allOf:', '    - extension:', '        name: TestExt', '    - xlen: 32'].join(
+      '\n',
+    ),
+  );
+  const expected = { allOf: [{ extension: { name: 'TestExt' } }, { xlen: 32 }] };
+
+  const added = runSyncOnFixture({ FOO: { ...FOO_UPSTREAM } }, rv32Yaml);
+  assert.deepEqual(added.testcsr.defined_by, expected);
+  assert.match(added.stdout, /CSR availability pass: 1 CSR\(s\) updated availability conditions/);
+
+  const updated = runSyncOnFixture(
+    { FOO: { ...FOO_UPSTREAM } },
+    rv32Yaml,
+    '32',
+    {},
+    {
+      extension: { name: 'TestExt' },
+    },
+  );
+  assert.deepEqual(updated.testcsr.defined_by, expected);
+  assert.match(updated.stdout, /CSR availability pass: 1 CSR\(s\) updated availability conditions/);
+
+  const unchanged = runSyncOnFixture({ FOO: { ...FOO_UPSTREAM } }, rv32Yaml, '32', {}, expected);
+  assert.deepEqual(unchanged.testcsr.defined_by, expected);
+  assert.match(
+    unchanged.stdout,
+    /CSR availability pass: 0 CSR\(s\) updated availability conditions/,
+  );
 });

@@ -283,6 +283,55 @@ test('a CSR expands to a full-width dialog and Escape closes it', async () => {
   noErrors(errors);
 });
 
+test('RV32-only CSRs such as pmpcfg1 and mcycleh show a 32-bit layout without an RV64 toggle and list availability', async () => {
+  const { document, errors } = await mount('https://example.test/?ext=Sm');
+  const panel = document.querySelector('#detail-panel');
+  const familyBtn = await waitFor(() =>
+    [...panel.querySelectorAll('button')].find((b) => b.textContent.startsWith('PMPCFG0')),
+  );
+  assert.ok(familyBtn, 'PMPCFG family chip missing');
+  familyBtn.click();
+  const pmpcfg1Btn = await waitFor(() => byLabel(panel, 'PMPCFG1'));
+  assert.ok(pmpcfg1Btn, 'PMPCFG1 chip missing');
+  pmpcfg1Btn.click();
+
+  const pmpcfg1 = await waitFor(() => byLabel(panel, 'pmpcfg1 CSR details'));
+  assert.ok(pmpcfg1, 'pmpcfg1 details did not open');
+  assert.equal(
+    Boolean(button(pmpcfg1, 'RV64')),
+    false,
+    'RV64 toggle should not appear for pmpcfg1',
+  );
+  assert.equal(
+    Boolean(button(pmpcfg1, 'RV32')),
+    false,
+    'RV32 toggle should not appear for pmpcfg1',
+  );
+  assert.match(pmpcfg1.textContent, /MXLEN \(32 bits\)/);
+  assert.match(pmpcfg1.textContent, /Present when/);
+  assert.match(pmpcfg1.textContent, /RV32/);
+  assert.match(pmpcfg1.textContent, /NUM_PMP_ENTRIES > 0/);
+  const diagram = pmpcfg1.querySelector('.riscv-csr-diagram');
+  assert.ok(diagram, 'pmpcfg1 diagram missing');
+  assert.match(diagram.getAttribute('aria-label'), /^PMPCFG1 bit layout, 32 bits:/);
+  assert.equal(pmpcfg1.querySelectorAll('.riscv-csr-row').length, 1);
+
+  const mcyclehBtn = await waitFor(() => button(panel, 'MCYCLEH'));
+  assert.ok(mcyclehBtn, 'MCYCLEH chip missing');
+  mcyclehBtn.click();
+  const mcycleh = await waitFor(() => byLabel(panel, 'mcycleh CSR details'));
+  assert.ok(mcycleh, 'mcycleh details did not open');
+  assert.equal(
+    Boolean(button(mcycleh, 'RV64')),
+    false,
+    'RV64 toggle should not appear for mcycleh',
+  );
+  assert.match(mcycleh.textContent, /Present when/);
+  assert.match(mcycleh.textContent, /RV32/);
+  assert.match(mcycleh.textContent, /Sm/);
+  noErrors(errors);
+});
+
 test('the Evolution dialog draws the ratification chart and the toolchain timeline', async () => {
   const { document, errors } = await mount('https://example.test/');
   button(document, 'Evolution').click();

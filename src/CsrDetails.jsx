@@ -3,6 +3,7 @@ import { Maximize2, X } from 'lucide-react';
 import {
   accessInfo,
   conditionTerms,
+  csrAvailableXlens,
   csrDependsOnXlen,
   csrFields,
   csrRows,
@@ -99,7 +100,13 @@ export function CsrChipList({ csrs, selected, onSelect }) {
 
   const tip = (name) => {
     const csr = csrs[name] || {};
-    return [csr.desc, csr.address, csr.priv_mode && `${csr.priv_mode}-mode`]
+    const xlens = csrAvailableXlens(csr);
+    return [
+      csr.desc,
+      csr.address,
+      csr.priv_mode && `${csr.priv_mode}-mode`,
+      xlens.length === 1 && `RV${xlens[0]} only`,
+    ]
       .filter(Boolean)
       .join(' · ');
   };
@@ -191,9 +198,12 @@ export default function CsrDetails({
     return () => observer.disconnect();
   }, [expanded]);
   const charsPerBit = expanded ? expandedCharsPerBit(diagramWidth) : CHARS_PER_BIT;
-  const width = csrWidth(csr, xlen);
-  const { fields, otherXlen } = useMemo(() => csrFields(csr, xlen), [csr, xlen]);
+  const xlens = useMemo(() => csrAvailableXlens(csr), [csr]);
+  const activeXlen = xlens.includes(xlen) ? xlen : xlens[0];
+  const width = csrWidth(csr, activeXlen);
+  const { fields, otherXlen } = useMemo(() => csrFields(csr, activeXlen), [csr, activeXlen]);
   const rows = useMemo(() => csrRows(fields, width), [fields, width]);
+  const availabilityTerms = useMemo(() => conditionTerms(csr?.defined_by), [csr]);
   const placed = fields.filter((field) => field.range);
   const kinds = new Set(placed.map((field) => accessInfo(field.type).kind));
   const hasGap = rows.some((row) => row.segments.some((segment) => !segment.field));
@@ -236,6 +246,18 @@ export default function CsrDetails({
                 <dd>{owners.join(', ')}</dd>
               </div>
             )}
+            {availabilityTerms.length > 0 && (
+              <div>
+                <dt>Present when</dt>
+                <dd className="riscv-csr-terms">
+                  {availabilityTerms.map((term) => (
+                    <span key={term} className="riscv-csr-term">
+                      {term}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            )}
           </dl>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -273,7 +295,7 @@ export default function CsrDetails({
             <button
               key={value}
               type="button"
-              aria-pressed={xlen === value}
+              aria-pressed={activeXlen === value}
               onClick={() => {
                 setXlen(value);
                 setActive(null);
@@ -341,7 +363,7 @@ export default function CsrDetails({
             <tbody>
               {fields.map((field) => {
                 const access = accessInfo(field.type);
-                const terms = conditionTerms(field.defined_by, xlen);
+                const terms = conditionTerms(field.defined_by, activeXlen);
                 const bits = field.range
                   ? field.range.high === field.range.low
                     ? `${field.range.high}`
@@ -402,7 +424,7 @@ export default function CsrDetails({
         {otherXlen > 0 && (
           <p>
             {otherXlen} {otherXlen === 1 ? 'field exists' : 'fields exist'} only in RV
-            {xlen === 64 ? 32 : 64}.
+            {activeXlen === 64 ? 32 : 64}.
           </p>
         )}
         {placed.length !== fields.length && (
