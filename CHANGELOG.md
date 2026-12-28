@@ -45,6 +45,10 @@ someone silently. Each release below records its catalogue size.
 
 ### Fixed
 
+- **A profile name pasted as an `-march` string gets a clear note** (#873).
+  `rva23u64` is a valid `-march` value, but the builder answered "Could not
+  parse XLEN". It now says the string is a profile name and which profile to
+  load, and lists any extra extensions, as in `rva22u64_v`.
 - **Zcd, Zcf, Zcb and Zicfiss compressed instructions show their standard
   equivalent** (#768). `C.FLD`, `C.FLW`, `C.LBU`, `C.SSPUSH` and eleven more
   had no Compressed Mapping, and `FLD`, `LBU` and the others listed no
