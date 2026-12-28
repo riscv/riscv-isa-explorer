@@ -12,6 +12,7 @@
  * not in the view.
  */
 import { closure, conditionallyImplied } from './isaGraph.js';
+import { currentExtensionId } from './permalinks.js';
 import { PROFILES } from './profiles.js';
 import PROFILE_OPTIONAL from './profile-optional.json' with { type: 'json' };
 import { profileMembership, REQUIREMENTS } from './profileExport.js';
@@ -359,11 +360,11 @@ export function parseComparePermalink(value, allExts) {
     if (kind === 'profile') {
       key = Object.keys(PROFILES).find((n) => n.toLowerCase() === segment.toLowerCase()) || null;
     } else if (kind === 'ext') {
-      const ext = byExtId.get(segment.toLowerCase());
+      const ext = byExtId.get(currentExtensionId(segment).toLowerCase());
       if (ext) key = ext.id;
     } else {
       const parsed = parseInstructionKey(segment);
-      const ext = parsed ? byExtId.get(parsed.extId.toLowerCase()) : null;
+      const ext = parsed ? byExtId.get(currentExtensionId(parsed.extId).toLowerCase()) : null;
       const mnemonic = ext
         ? Object.keys(ext.instructions || {}).find(
             (m) => m.toLowerCase() === parsed.mnemonic.toLowerCase(),
