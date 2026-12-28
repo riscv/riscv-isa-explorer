@@ -60,7 +60,12 @@ const UDB_CSR_DIR = path.join(udbRoot, 'spec', 'std', 'isa', 'csr');
 // everything. Count them and fail the run past this threshold so the workflow
 // surfaces a real error instead of reporting "No new extensions found".
 const PARSE_FAILURE_THRESHOLD = 10;
-let parseFailures = 0;
+const parseFailures = new Set();
+
+function recordParseFailure(filepath) {
+  const normalized = path.normalize(path.resolve(filepath));
+  parseFailures.add(process.platform === 'win32' ? normalized.toLowerCase() : normalized);
+}
 
 // ---- YAML helpers ----
 // Minimal parser — handles only the fields we need from UDB's extension and
@@ -304,7 +309,7 @@ function findCsrs(extId) {
         const csr = YAML.parse(fs.readFileSync(path.join(subdir, f), 'utf8'));
         if (csr && csr.name) csrs[csr.name] = buildCsrEntry(csr);
       } catch (err) {
-        parseFailures++;
+        recordParseFailure(path.join(subdir, f));
         console.warn('  warning: could not parse ' + path.join(subdir, f) + ': ' + err.message);
       }
     }
@@ -324,7 +329,7 @@ function findCsrs(extId) {
         if (csr && csr.name) csrs[csr.name] = buildCsrEntry(csr);
       }
     } catch (err) {
-      parseFailures++;
+      recordParseFailure(path.join(UDB_CSR_DIR, f));
       console.warn('  warning: could not parse ' + path.join(UDB_CSR_DIR, f) + ': ' + err.message);
     }
   }
@@ -335,7 +340,7 @@ function findCsrs(extId) {
 // Sanity floor: fail fast if a UDB directory is missing or holds no YAML at all.
 // This is distinct from PARSE_FAILURE_THRESHOLD, which only counts files that
 // were found and then failed to parse. If UDB renames or moves a directory,
-// readdirSync returns nothing, parseFailures stays 0, and the run would
+// readdirSync returns nothing, parseFailures.size stays 0, and the run would
 // otherwise exit 0 as "No new extensions found" — the exact silent failure the
 // threshold exists to prevent, which it can't catch because zero attempts
 // produce zero failures. The floor catches "never found the files"; the
@@ -466,7 +471,7 @@ for (const id of gaps) {
   try {
     ext = parseYaml(yamlPath);
   } catch (err) {
-    parseFailures++;
+    recordParseFailure(yamlPath);
     console.warn('  warning: could not parse ' + yamlPath + ': ' + err.message + ' — skipping');
     continue;
   }
@@ -534,8 +539,10 @@ if (updated === 0) {
 
 console.log('');
 console.log('Done. Updated: ' + updated + ', Still missing: ' + stillMissing.length);
-if (parseFailures > 0) {
-  console.log('Parse failures: ' + parseFailures + ' (threshold ' + PARSE_FAILURE_THRESHOLD + ')');
+if (parseFailures.size > 0) {
+  console.log(
+    'Parse failures: ' + parseFailures.size + ' (threshold ' + PARSE_FAILURE_THRESHOLD + ')',
+  );
 }
 
 // Fail the run if parse failures cross the threshold — a burst almost always
@@ -590,7 +597,7 @@ for (const [id, loc] of entryIndex) {
   try {
     doc = YAML.parse(fs.readFileSync(yamlPath, 'utf8'));
   } catch (err) {
-    parseFailures++;
+    recordParseFailure(yamlPath);
     console.warn('  warning: could not parse ' + yamlPath + ': ' + err.message);
     continue;
   }
@@ -689,7 +696,7 @@ for (const filepath of walkCsrFiles(UDB_CSR_DIR)) {
   try {
     doc = YAML.parse(fs.readFileSync(filepath, 'utf8'));
   } catch (err) {
-    parseFailures++;
+    recordParseFailure(filepath);
     console.warn('  warning: could not parse ' + filepath + ': ' + err.message);
     continue;
   }
@@ -821,10 +828,10 @@ if (csrsWithoutFields.length) {
 // This guard runs BEFORE the write: past the threshold, the in-memory catalog is
 // half-synced (real fields silently dropped), so persisting it would corrupt the
 // checked-in data on local runs and stage a bad diff. Abort untouched instead.
-if (parseFailures > PARSE_FAILURE_THRESHOLD) {
+if (parseFailures.size > PARSE_FAILURE_THRESHOLD) {
   console.error(
     'ERROR: ' +
-      parseFailures +
+      parseFailures.size +
       ' YAML parse failures exceed the threshold of ' +
       PARSE_FAILURE_THRESHOLD +
       ' — UDB layout may have changed. Aborting without writing.',

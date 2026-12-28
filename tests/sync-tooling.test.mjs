@@ -17,7 +17,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -78,6 +78,84 @@ function run(script, args = []) {
   }
 }
 
+function makeUdbSyncFixture(t, owners, malformedCsrs = []) {
+  const fixtureRoot = fs.mkdtempSync(path.join(tmpdir(), 'udb-sync-parse-failures-'));
+  t.after(() => fs.rmSync(fixtureRoot, { recursive: true, force: true }));
+
+  const workspace = path.join(fixtureRoot, 'workspace');
+  const udb = path.join(fixtureRoot, 'udb');
+  const extDir = path.join(udb, 'spec', 'std', 'isa', 'ext');
+  const csrDir = path.join(udb, 'spec', 'std', 'isa', 'csr');
+  fs.mkdirSync(path.join(workspace, 'src'), { recursive: true });
+  fs.mkdirSync(extDir, { recursive: true });
+  fs.mkdirSync(csrDir, { recursive: true });
+
+  const catalogPath = path.join(workspace, 'src', 'riscv_extensions.json');
+  fs.writeFileSync(
+    catalogPath,
+    JSON.stringify({ supervisor: owners.map((id) => ({ id })) }, null, 2) + '\n',
+  );
+  for (const id of owners) {
+    fs.writeFileSync(
+      path.join(extDir, `${id}.yaml`),
+      [
+        'kind: extension',
+        `name: ${id}`,
+        'long_name: Fixture supervisor extension',
+        'versions:',
+        "  - version: '1.0.0'",
+        '    state: development',
+        '',
+      ].join('\n'),
+    );
+  }
+
+  // Keep one valid CSR at the root so the fixture has the same basic layout as UDB.
+  fs.writeFileSync(
+    path.join(csrDir, 'unrelated.yaml'),
+    'kind: csr\nname: unrelated\naddress: 0x100\ndefinedBy: Other\n',
+  );
+  for (const [index, { owners: csrOwners }] of malformedCsrs.entries()) {
+    fs.writeFileSync(
+      path.join(csrDir, `malformed-${index}.yaml`),
+      [
+        'kind: csr',
+        `name: malformed${index}`,
+        'address: 0x777',
+        'definedBy:',
+        '  anyOf:',
+        ...csrOwners.map((id) => `    - name: ${id}`),
+        'fields:',
+        '  bad: [',
+        '',
+      ].join('\n'),
+    );
+  }
+
+  return { workspace, udb, catalogPath };
+}
+
+function runUdbSyncFixture(fixture, args = []) {
+  const result = spawnSync(
+    process.execPath,
+    [
+      path.join(root, 'scripts', 'sync_udb_extensions.cjs'),
+      fixture.udb,
+      '--revision=fixture',
+      ...args,
+    ],
+    { cwd: fixture.workspace, encoding: 'utf8' },
+  );
+  const stdout = result.stdout ?? '';
+  const stderr = result.stderr ?? '';
+  return {
+    status: result.status ?? 1,
+    stdout,
+    stderr,
+    output: stdout + stderr,
+  };
+}
+
 test('the committed catalogue is what the instruction sync produces', () => {
   // --strict fails when a mapped tag yields no instructions, so a clean exit
   // means every routing rule still resolves against the current instr_dict.
@@ -131,6 +209,51 @@ test('the UDB sync fails loudly when pointed somewhere wrong', () => {
   const { status, stdout, stderr } = run('sync_udb_extensions.cjs', ['/nonexistent-udb-path']);
   assert.equal(status, 1, 'a missing UDB checkout must be a failure, not a warning');
   assert.match(stdout + stderr, /not found/i, 'it should say what it could not find');
+});
+
+test('the UDB sync counts one malformed shared CSR only once across owners', (t) => {
+  const owners = Array.from({ length: 11 }, (_, i) => `SsFixture${String(i + 1).padStart(2, '0')}`);
+  const fixture = makeUdbSyncFixture(t, owners, [{ owners }]);
+
+  const { status, stdout, stderr, output } = runUdbSyncFixture(fixture);
+  assert.equal(status, 0, output);
+  assert.match(stdout, /Parse failures: 1 \(threshold 10\)/);
+  assert.equal((stderr.match(/could not parse/g) ?? []).length, 12);
+  assert.doesNotMatch(output, /ERROR: .*parse failures exceed the threshold/);
+});
+
+test('the UDB sync still completes with one malformed CSR owner', (t) => {
+  const owners = ['SsFixture01'];
+  const fixture = makeUdbSyncFixture(t, owners, [{ owners }]);
+
+  const { status, stdout, stderr, output } = runUdbSyncFixture(fixture);
+  assert.equal(status, 0, output);
+  assert.match(stdout, /Parse failures: 1 \(threshold 10\)/);
+  assert.equal((stderr.match(/could not parse/g) ?? []).length, 2);
+  assert.match(stdout, /Done\. Updated: 1, Still missing: 0/);
+});
+
+test('the UDB sync aborts on more than ten distinct malformed files without writing', (t) => {
+  const owners = ['SsFixture01'];
+  const malformedCsrs = Array.from({ length: 11 }, () => ({ owners }));
+  const fixture = makeUdbSyncFixture(t, owners, malformedCsrs);
+  const before = fs.readFileSync(fixture.catalogPath, 'utf8');
+
+  const { status, output, stderr } = runUdbSyncFixture(fixture);
+  assert.equal(status, 1, output);
+  assert.match(output, /ERROR: 11 YAML parse failures exceed the threshold of 10/);
+  assert.equal((stderr.match(/could not parse/g) ?? []).length, 22);
+  assert.equal(fs.readFileSync(fixture.catalogPath, 'utf8'), before);
+});
+
+test('the UDB sync dry-run does not write catalogue changes', (t) => {
+  const fixture = makeUdbSyncFixture(t, ['SsFixture01']);
+  const before = fs.readFileSync(fixture.catalogPath, 'utf8');
+
+  const { status, stdout, output } = runUdbSyncFixture(fixture, ['--dry-run']);
+  assert.equal(status, 0, output);
+  assert.match(stdout, /--dry-run: catalogue not written/);
+  assert.equal(fs.readFileSync(fixture.catalogPath, 'utf8'), before);
 });
 
 test('the UDB sync captures the extension version, when a UDB checkout is available', (t) => {
