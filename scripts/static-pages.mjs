@@ -11,10 +11,13 @@
  *   - a sitemap listing the app and every page
  *   - a linked index of every extension, placed inside #root, which React
  *     replaces on mount
+ *   - a redirect at the old address of each renamed extension
+ *     (RENAMED_EXTENSION_IDS), in neither the sitemap nor the index
  *
  * Nothing here is committed. webpack.config.js calls it on every build, so a
  * UDB sync or a new catalogue entry reaches the pages on the next deploy with
- * no extra step. A removed entry's page disappears the same way.
+ * no extra step. A removed entry's page disappears the same way; a renamed
+ * entry's old page becomes a redirect, since GitHub Pages has none of its own.
  *
  * buildStaticPages() is pure: it takes the parsed data and returns strings.
  * loadInputs() reads the data files, so the build and the tests share it.
@@ -24,6 +27,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATALOGUE_GROUPS } from '../src/evolutionModel.js';
 import { tagRequires } from '../src/instructionMetadata.js';
+import { RENAMED_EXTENSION_IDS } from '../src/permalinks.js';
 
 export const SITE_URL = 'https://tech.riscv.org/isa-explorer/';
 
@@ -219,10 +223,40 @@ ${sections.join('\n')}
 `;
 }
 
+function renderRedirect(newId, siteUrl) {
+  const url = esc(pageUrlFor(siteUrl, newId));
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renamed to ${esc(newId)} | RISC-V ISA Explorer</title>
+<link rel="canonical" href="${url}">
+<meta http-equiv="refresh" content="0; url=${url}">
+</head>
+<body>
+<p>This extension was renamed. See <a href="${url}">${esc(newId)}</a>.</p>
+</body>
+</html>
+`;
+}
+
 /**
- * @returns {{ pages: {path: string, html: string}[], sitemap: string, indexHtml: string }}
+ * @returns {{
+ *   pages: {path: string, html: string}[],
+ *   redirects: {path: string, html: string}[],
+ *   sitemap: string,
+ *   indexHtml: string,
+ * }}
  */
-export function buildStaticPages({ catalog, graph, metadata, groups, siteUrl = SITE_URL }) {
+export function buildStaticPages({
+  catalog,
+  graph,
+  metadata,
+  groups,
+  renamed = RENAMED_EXTENSION_IDS,
+  siteUrl = SITE_URL,
+}) {
   const labels = new Map(groups.map((g) => [g.key, g.label]));
   const entries = Object.entries(catalog).flatMap(([group, list]) =>
     list.map((ext) => ({ group, ext })),
@@ -250,6 +284,11 @@ export function buildStaticPages({ catalog, graph, metadata, groups, siteUrl = S
       ids,
       siteUrl,
     }),
+  }));
+
+  const redirects = [...renamed].map(([oldId, newId]) => ({
+    path: pagePathFor(oldId),
+    html: renderRedirect(newId, siteUrl),
   }));
 
   const urls = [siteUrl, ...entries.map(({ ext }) => pageUrlFor(siteUrl, ext.id))];
@@ -284,5 +323,5 @@ export function buildStaticPages({ catalog, graph, metadata, groups, siteUrl = S
     'configuration with a valid -march string.</p>' +
     `<p>The catalogue lists ${entries.length} extensions:</p>${groupSections}</main>`;
 
-  return { pages, sitemap, indexHtml };
+  return { pages, redirects, sitemap, indexHtml };
 }

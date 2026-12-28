@@ -100,6 +100,9 @@ someone silently. Each release below records its catalogue size.
   said M instead of S, and the other two said S instead of VS. The UDB sync now
   corrects the mode of a CSR the catalogue already has. VSTVEC is also named
   Virtual Supervisor Trap Vector.
+- **The static page of a renamed extension redirects to its new page** (#858).
+  `ext/zvdot4a/` returned 404 once Zvdot4a became Zvdot4a8i. It now leads to
+  `ext/zvdot4a8i/`, and any later rename gets the same redirect.
 
 ## [1.21.0] - 2026-12-11
 

@@ -20,7 +20,7 @@ export const normalizeMnemonicKey = (value) =>
  * share links and saved builder state written before a rename still name the
  * old id, and would otherwise lose that extension without a word (#805).
  */
-const RENAMED_EXTENSION_IDS = new Map([['zvdot4a', 'Zvdot4a8i']]);
+export const RENAMED_EXTENSION_IDS = new Map([['zvdot4a', 'Zvdot4a8i']]);
 
 /** The catalogue id for `id` today: its new id if it was renamed, else `id`. */
 export const currentExtensionId = (id) => RENAMED_EXTENSION_IDS.get(String(id).toLowerCase()) ?? id;

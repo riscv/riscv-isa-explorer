@@ -25,7 +25,7 @@ const staticPages = (compilation) => {
   return staticPagesFor.get(compilation);
 };
 
-/** Emits one page per extension plus sitemap.xml next to the bundle. */
+/** Emits one page per extension, the redirects and sitemap.xml next to the bundle. */
 class StaticPagesPlugin {
   apply(compiler) {
     const { RawSource } = compiler.webpack.sources;
@@ -39,7 +39,9 @@ class StaticPagesPlugin {
           const { mod, out } = await staticPages(compilation);
           // Rebuild in dev when the catalogue changes, as for any import.
           for (const file of mod.INPUT_FILES) compilation.fileDependencies.add(file);
-          for (const page of out.pages) compilation.emitAsset(page.path, new RawSource(page.html));
+          for (const page of [...out.pages, ...out.redirects]) {
+            compilation.emitAsset(page.path, new RawSource(page.html));
+          }
           compilation.emitAsset('sitemap.xml', new RawSource(out.sitemap));
         },
       );
