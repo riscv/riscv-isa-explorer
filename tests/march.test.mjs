@@ -487,3 +487,24 @@ test('a base ISA alone does not list the Zicsr instructions nested in it', () =>
     assert.equal(csr([base, 'Zicsr']).length, 6, `${base} + Zicsr`);
   }
 });
+
+test('the combined catalog lists hinval.vvma and hinval.gvma only with both H and Svinval', () => {
+  const privileged = (ids) =>
+    buildCombinedCatalog(['RV64I', 'S', ...ids], ALL, metadata)
+      .filter(({ mnemonic }) => /^(HINVAL|HFENCE|SINVAL)/.test(mnemonic))
+      .map(({ mnemonic, sources }) => `${mnemonic}: ${sources.map((s) => s.extId).join(', ')}`);
+  const hfence = ['HFENCE.GVMA: H', 'HFENCE.VVMA: H'];
+  assert.deepEqual(privileged(['H']), hfence);
+  assert.deepEqual(privileged(['Svinval']), ['SINVAL.VMA: Svinval']);
+  for (const ids of [
+    ['H', 'Svinval'],
+    ['Svinval', 'H'],
+  ]) {
+    assert.deepEqual(privileged(ids), [
+      ...hfence,
+      'HINVAL.GVMA: H, Svinval',
+      'HINVAL.VVMA: H, Svinval',
+      'SINVAL.VMA: Svinval',
+    ]);
+  }
+});

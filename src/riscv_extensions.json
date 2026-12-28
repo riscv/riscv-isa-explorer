@@ -80217,7 +80217,8 @@
       "name": "Svinval",
       "short": "Fine-Grained TLB Invalidate",
       "tags": [
-        "rv_svinval"
+        "rv_svinval",
+        "rv_svinval_h"
       ],
       "desc": "Splits the SFENCE.VMA family into finer invalidate and ordering operations that pipeline better on wide cores.",
       "use": "Fine-grain TLB shootdown instructions",
@@ -80251,6 +80252,30 @@
             "rv_svinval"
           ],
           "match": "0x16000073",
+          "mask": "0xfe007fff"
+        },
+        "HINVAL.GVMA": {
+          "encoding": "0110011----------000000001110011",
+          "variable_fields": [
+            "rs1",
+            "rs2"
+          ],
+          "extension": [
+            "rv_svinval_h"
+          ],
+          "match": "0x66000073",
+          "mask": "0xfe007fff"
+        },
+        "HINVAL.VVMA": {
+          "encoding": "0010011----------000000001110011",
+          "variable_fields": [
+            "rs1",
+            "rs2"
+          ],
+          "extension": [
+            "rv_svinval_h"
+          ],
+          "match": "0x26000073",
           "mask": "0xfe007fff"
         }
       },
