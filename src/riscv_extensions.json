@@ -34637,6 +34637,61 @@
           ],
           "match": "0x40600053",
           "mask": "0xfff0007f"
+        },
+        "FLH": {
+          "encoding": "-----------------001-----0000111",
+          "variable_fields": [
+            "rd",
+            "rs1",
+            "imm12"
+          ],
+          "extension": [
+            "rv_zfhmin",
+            "rv_zfbfmin"
+          ],
+          "match": "0x1007",
+          "mask": "0x707f"
+        },
+        "FMV.H.X": {
+          "encoding": "111101000000-----000-----1010011",
+          "variable_fields": [
+            "rd",
+            "rs1"
+          ],
+          "extension": [
+            "rv_zfhmin",
+            "rv_zfbfmin"
+          ],
+          "match": "0xf4000053",
+          "mask": "0xfff0707f"
+        },
+        "FMV.X.H": {
+          "encoding": "111001000000-----000-----1010011",
+          "variable_fields": [
+            "rd",
+            "rs1"
+          ],
+          "extension": [
+            "rv_zfhmin",
+            "rv_zfbfmin"
+          ],
+          "match": "0xe4000053",
+          "mask": "0xfff0707f"
+        },
+        "FSH": {
+          "encoding": "-----------------001-----0100111",
+          "variable_fields": [
+            "imm12hi",
+            "rs1",
+            "rs2",
+            "imm12lo"
+          ],
+          "extension": [
+            "rv_zfhmin",
+            "rv_zfbfmin"
+          ],
+          "match": "0x1027",
+          "mask": "0x707f"
         }
       },
       "state": "ratified",
@@ -35108,7 +35163,8 @@
             "imm12"
           ],
           "extension": [
-            "rv_zfhmin"
+            "rv_zfhmin",
+            "rv_zfbfmin"
           ],
           "match": "0x1007",
           "mask": "0x707f"
@@ -35120,7 +35176,8 @@
             "rs1"
           ],
           "extension": [
-            "rv_zfhmin"
+            "rv_zfhmin",
+            "rv_zfbfmin"
           ],
           "match": "0xf4000053",
           "mask": "0xfff0707f"
@@ -35132,7 +35189,8 @@
             "rs1"
           ],
           "extension": [
-            "rv_zfhmin"
+            "rv_zfhmin",
+            "rv_zfbfmin"
           ],
           "match": "0xe4000053",
           "mask": "0xfff0707f"
@@ -35146,7 +35204,8 @@
             "imm12lo"
           ],
           "extension": [
-            "rv_zfhmin"
+            "rv_zfhmin",
+            "rv_zfbfmin"
           ],
           "match": "0x1027",
           "mask": "0x707f"

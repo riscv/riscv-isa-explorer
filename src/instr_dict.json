@@ -3328,7 +3328,8 @@
       "imm12"
     ],
     "extension": [
-      "rv_zfhmin"
+      "rv_zfhmin",
+      "rv_zfbfmin"
     ],
     "match": "0x1007",
     "mask": "0x707f"
@@ -3914,7 +3915,8 @@
       "rs1"
     ],
     "extension": [
-      "rv_zfhmin"
+      "rv_zfhmin",
+      "rv_zfbfmin"
     ],
     "match": "0xf4000053",
     "mask": "0xfff0707f"
@@ -3950,7 +3952,8 @@
       "rs1"
     ],
     "extension": [
-      "rv_zfhmin"
+      "rv_zfhmin",
+      "rv_zfbfmin"
     ],
     "match": "0xe4000053",
     "mask": "0xfff0707f"
@@ -4420,7 +4423,8 @@
       "imm12lo"
     ],
     "extension": [
-      "rv_zfhmin"
+      "rv_zfhmin",
+      "rv_zfbfmin"
     ],
     "match": "0x1027",
     "mask": "0x707f"

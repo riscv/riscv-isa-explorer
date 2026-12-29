@@ -109,6 +109,9 @@ someone silently. Each release below records its catalogue size.
   said M instead of S, and the other two said S instead of VS. The UDB sync now
   corrects the mode of a CSR the catalogue already has. VSTVEC is also named
   Virtual Supervisor Trap Vector.
+- **Zfbfmin lists FLH, FSH, FMV.H.X and FMV.X.H** (#875). It had only its two
+  conversions, so its page and the builder showed no way to load, store or move
+  a BF16 value. Zfhmin still lists the four as well.
 - **The static page of a renamed extension redirects to its new page** (#858).
   `ext/zvdot4a/` returned 404 once Zvdot4a became Zvdot4a8i. It now leads to
   `ext/zvdot4a8i/`, and any later rename gets the same redirect.

@@ -209,6 +209,25 @@ test('Zbb carries both width-specific encodings of ZEXT.H', () => {
   );
 });
 
+test('Zfbfmin lists the half-precision loads, stores and moves it shares with Zfhmin', () => {
+  const [zfbfmin, zfhmin] = ['Zfbfmin', 'Zfhmin'].map((id) => entries.find((e) => e.id === id));
+  const shared = ['FLH', 'FMV.H.X', 'FMV.X.H', 'FSH'];
+  assert.deepEqual(
+    Object.keys(zfbfmin.instructions).sort(),
+    ['FCVT.BF16.S', 'FCVT.S.BF16', ...shared].sort(),
+  );
+  for (const mnemonic of shared) {
+    assert.deepEqual(zfbfmin.instructions[mnemonic], zfhmin.instructions[mnemonic], mnemonic);
+  }
+  // The binary16 conversions stay with Zfhmin, and the BF16 ones with Zfbfmin.
+  for (const mnemonic of ['FCVT.S.H', 'FCVT.H.S']) {
+    assert.ok(zfhmin.instructions[mnemonic], `Zfhmin must list ${mnemonic}`);
+  }
+  for (const mnemonic of ['FCVT.BF16.S', 'FCVT.S.BF16']) {
+    assert.equal(zfhmin.instructions[mnemonic], undefined, `Zfhmin must not list ${mnemonic}`);
+  }
+});
+
 test('Zcmt separates CM.JT from CM.JALT', () => {
   // riscv-opcodes carries one row, cm.jalt, whose 8-bit index spans 0-255. The
   // Zcmt spec defines two instructions on that range: CM.JT for index < 32,

@@ -576,6 +576,26 @@ test('the combined catalog lists an instruction once with every selected source'
   }
 });
 
+test('the combined catalog lists flh, fsh and the moves with Zfbfmin, Zfhmin or both (#875)', () => {
+  const half = (ids) =>
+    buildCombinedCatalog(ids, ALL, metadata)
+      .filter(({ mnemonic }) =>
+        /^(FLH|FSH|FMV\.(H\.X|X\.H)|FCVT\..*BF16.*|FCVT\.(S\.H|H\.S))$/.test(mnemonic),
+      )
+      .map(({ mnemonic, sources }) => `${mnemonic}: ${sources.map((s) => s.extId).join(', ')}`);
+  const shared = (from) => ['FLH', 'FMV.H.X', 'FMV.X.H', 'FSH'].map((m) => `${m}: ${from}`);
+  const bf16 = ['FCVT.BF16.S: Zfbfmin', 'FCVT.S.BF16: Zfbfmin'];
+  const binary16 = ['FCVT.H.S: Zfhmin', 'FCVT.S.H: Zfhmin'];
+  for (const base of ['RV32I', 'RV64I']) {
+    const listed = (...ids) => half([base, 'F', ...ids]).sort();
+    assert.deepEqual(listed('Zfbfmin'), [...bf16, ...shared('Zfbfmin')].sort(), base);
+    assert.deepEqual(listed('Zfhmin'), [...binary16, ...shared('Zfhmin')].sort(), base);
+    const both = [...bf16, ...binary16, ...shared('Zfhmin, Zfbfmin')].sort();
+    assert.deepEqual(listed('Zfbfmin', 'Zfhmin'), both, base);
+    assert.deepEqual(listed('Zfhmin', 'Zfbfmin'), both, `${base}, other order`);
+  }
+});
+
 test('a base ISA alone does not list the Zicsr instructions nested in it', () => {
   const csr = (ids) =>
     buildCombinedCatalog(ids, ALL, metadata).filter((r) => r.mnemonic.startsWith('CSRR'));
