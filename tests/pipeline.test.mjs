@@ -101,6 +101,58 @@ test('the UDB-derived files regenerate byte for byte from the pinned commit', (t
   }
 });
 
+test('the graph check reports changes to committed constraints', async (t) => {
+  if (!haveUdb) return t.skip('no riscv-unified-db checkout (CI clones one at the pinned commit)');
+  const head = spawnSync('git', ['-C', UDB, 'rev-parse', 'HEAD'], { encoding: 'utf8' });
+  if (head.stdout?.trim() !== graph.sources.udb.commit) {
+    return t.skip('UDB is not at the pinned commit');
+  }
+
+  const fixture = fs.mkdtempSync(path.join(root, '.graph-check-'));
+  t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
+  const script = 'scripts/seed-dependency-graph.mjs';
+  for (const file of [script, 'src/riscv_extensions.json']) {
+    fs.cpSync(path.join(root, file), path.join(fixture, file));
+  }
+  const check = (edit, message) => {
+    const nodes = structuredClone(graph.nodes);
+    edit(nodes);
+    fs.writeFileSync(path.join(fixture, 'src/isa-dependency-graph.json'), JSON.stringify({ nodes }));
+    const run = spawnSync(process.execPath, [script, '--check', '--udb', UDB], {
+      cwd: fixture,
+      encoding: 'utf8',
+    });
+    assert.equal(run.status, 1, run.stdout + run.stderr);
+    assert.match(run.stderr, message);
+  };
+
+  await t.test('missing conflict', () => {
+    check((nodes) => {
+      nodes.Zfinx.conflicts = nodes.Zfinx.conflicts.filter((edge) => edge.ext !== 'F');
+    }, /Zfinx: committed \[Zicsr\] vs upstream \[Zicsr,conflicts with F\]/);
+  });
+  await t.test('changed parameter constraint', () => {
+    check((nodes) => {
+      nodes.Sv39.params.find((p) => p.name === 'SXLEN').value = 32;
+    }, /Sv39: committed \[S,SXLEN includes 32\] vs upstream \[S,SXLEN includes 64\]/);
+  });
+  await t.test('changed one-of default', () => {
+    check((nodes) => {
+      nodes.Smcdeleg.requiresOneOf[0].default = 'Smcsrind';
+    }, /Smcdeleg: committed \[.*default=Smcsrind.*\] vs upstream \[.*default=Sscsrind/);
+  });
+  await t.test('missing one-of auto flag', () => {
+    check((nodes) => {
+      delete nodes.Zvl32b.requiresOneOf[0].auto;
+    }, /Zvl32b: committed \[.*default=Zve32x\).*\] vs upstream \[.*default=Zve32x auto=false\)/);
+  });
+  await t.test('missing conditional requirements marker', () => {
+    check((nodes) => {
+      delete nodes.Smnpm.conditionalRequirements;
+    }, /Smnpm: committed \[U\] vs upstream \[U,conditionalRequirements\]/);
+  });
+});
+
 test('the graph check detects conditional dependency drift', (t) => {
   if (!haveUdb) return t.skip('no riscv-unified-db checkout (CI clones one at the pinned commit)');
   const revision = spawnSync('git', ['-C', UDB, 'rev-parse', 'HEAD'], {
@@ -160,7 +212,7 @@ test('the graph check detects conditional dependency drift', (t) => {
   assert.equal(emptyDependencies.status, 1, emptyDependencies.stdout + emptyDependencies.stderr);
   assert.match(
     emptyDependencies.stderr,
-    /C: committed \[Zca,Zcd when D,Zcf when F and XLEN != 64\] vs upstream \[-\]/,
+    /C: committed \[Zca,Zcd when D,Zcf when F and XLEN != 64,conditionalRequirements\] vs upstream \[-\]/,
   );
 
   fs.writeFileSync(cYaml, original.replace('name: Zcd', 'name: Zcf'));
@@ -169,7 +221,7 @@ test('the graph check detects conditional dependency drift', (t) => {
   assert.match(changed.stderr, /\bC: committed \[/, changed.stderr);
   assert.match(
     changed.stderr,
-    /C: committed \[Zca,Zcd when D,Zcf when F and XLEN != 64\] vs upstream \[Zca,Zcf when D,Zcf when F and XLEN != 64\]/,
+    /C: committed \[Zca,Zcd when D,Zcf when F and XLEN != 64,conditionalRequirements\] vs upstream \[Zca,Zcf when D,Zcf when F and XLEN != 64,conditionalRequirements\]/,
   );
 });
 
