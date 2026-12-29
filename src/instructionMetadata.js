@@ -3,11 +3,16 @@
  * catalogue's concise lead paragraph and remove common inline formatting;
  * tables, conditional templates, and the rest of the full specification stay
  * available through the pinned source link.
+ *
+ * Where UDB describes both widths, an RV32 row (`ld.rv32`) gets the part that
+ * starts at "For RV32".
  */
-export function instructionSynopsis(description) {
+export function instructionSynopsis(description, mnemonic = '') {
   if (typeof description !== 'string') return '';
 
+  const rv32 = /\.rv32$/i.test(mnemonic) ? description.indexOf('For RV32') : -1;
   const lead = description
+    .slice(Math.max(rv32, 0))
     .replace(/\r/g, '')
     .split(/\n\s*\n/)
     .map((paragraph) => paragraph.trim())
@@ -25,6 +30,24 @@ export function instructionSynopsis(description) {
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+/**
+ * An instruction's name. UDB names its one rev8 record "(RV64 encoding)", which
+ * is wrong on the REV8.RV32 row; a test fails once UDB drops the suffix.
+ */
+export const instructionName = (longName, mnemonic) =>
+  /\.rv32$/i.test(mnemonic) ? longName?.replace(/ \(RV64 encoding\)$/, '') : longName;
+
+/**
+ * Width rows whose UDB description is wrong for RV32, and why. The details show
+ * the reason and the source link instead of UDB's name and text. Checked against
+ * the ISA manual's Zclsd chapter; a test fails once UDB changes the text, so the
+ * entry can be dropped.
+ */
+export const RV64_FORM_TEXT = {
+  'c.ldsp.rv32': 'it calls C.LDSP an RV64C/RV128C-only instruction',
+  'c.sdsp.rv32': 'it names one register, not the RV32 register pair',
+};
 
 /**
  * Removes AsciiDoc's inline formatting (`code`, **strong**, *strong*,

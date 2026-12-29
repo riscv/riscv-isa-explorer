@@ -49,7 +49,8 @@ import {
 } from 'lucide-react';
 import extensions from './riscv_extensions.json';
 import instructionMetadata from './instruction-metadata.json';
-import { instructionSynopsis } from './instructionMetadata.js';
+import { RV64_FORM_TEXT, instructionName, instructionSynopsis } from './instructionMetadata.js';
+import { assemblyRecord } from './instructionUsage.js';
 import ExtensionTile from './ExtensionTile.jsx';
 import CompareView from './CompareView.jsx';
 import EncodingDiagram from './EncodingDiagram.jsx';
@@ -1853,6 +1854,15 @@ const RISCVExplorer = () => {
     [selectInstructionByMnemonicKey],
   );
 
+  // A width row such as LD.RV32 is described by its base mnemonic's record.
+  const describedBy = selectedInstruction
+    ? assemblyRecord(selectedInstruction.mnemonic, instructionMetadata).record
+    : null;
+  const rv64Reason = RV64_FORM_TEXT[selectedInstruction?.mnemonic.toLowerCase()];
+  const instructionText = rv64Reason
+    ? `The riscv-unified-db text describes the RV64 form: ${rv64Reason}.`
+    : instructionSynopsis(describedBy?.description, selectedInstruction?.mnemonic) ||
+      'No descriptive text is available in the upstream source.';
   const compressedMapping = selectedInstruction
     ? COMPRESSED_INSTRUCTION_LOOKUP[normalizeMnemonicKey(selectedInstruction.mnemonic)]
     : null;
@@ -4954,29 +4964,22 @@ const RISCVExplorer = () => {
                               <div className="text-white font-black tracking-tight text-xl">
                                 {selectedInstruction.mnemonic}
                               </div>
-                              {instructionMetadata[selectedInstruction.mnemonic.toLowerCase()] && (
+                              {describedBy && (
                                 <div className="mt-1 text-xs text-slate-300">
-                                  <div className="font-semibold">
-                                    {
-                                      instructionMetadata[
-                                        selectedInstruction.mnemonic.toLowerCase()
-                                      ].long_name
-                                    }
-                                  </div>
+                                  {!rv64Reason && (
+                                    <div className="font-semibold">
+                                      {instructionName(
+                                        describedBy.long_name,
+                                        selectedInstruction.mnemonic,
+                                      )}
+                                    </div>
+                                  )}
                                   <p className="mt-1 leading-relaxed line-clamp-3">
-                                    {instructionSynopsis(
-                                      instructionMetadata[
-                                        selectedInstruction.mnemonic.toLowerCase()
-                                      ].description,
-                                    ) || 'No descriptive text is available in the upstream source.'}
+                                    {instructionText}
                                   </p>
                                   <a
                                     className="mt-1 inline-flex items-center gap-1 text-sky-300 hover:underline"
-                                    href={
-                                      instructionMetadata[
-                                        selectedInstruction.mnemonic.toLowerCase()
-                                      ].source
-                                    }
+                                    href={describedBy.source}
                                     target="_blank"
                                     rel="noreferrer"
                                   >
@@ -4984,7 +4987,7 @@ const RISCVExplorer = () => {
                                   </a>
                                 </div>
                               )}
-                              {!instructionMetadata[selectedInstruction.mnemonic.toLowerCase()] && (
+                              {!describedBy && (
                                 <p className="mt-1 text-xs text-slate-400">
                                   No source-backed instruction description is available yet.
                                 </p>
@@ -6129,7 +6132,7 @@ const RISCVExplorer = () => {
                 className="p-5 space-y-6 overflow-y-auto"
                 style={{ maxHeight: 'calc(90vh - 100px)' }}
               >
-                {instructionMetadata[selectedInstruction.mnemonic.toLowerCase()] && (
+                {describedBy && (
                   <section
                     className="rounded-xl p-4"
                     style={{
@@ -6137,21 +6140,21 @@ const RISCVExplorer = () => {
                       border: '1px solid var(--riscv-border-2)',
                     }}
                   >
-                    <h3 className="font-semibold" style={{ color: 'var(--riscv-text)' }}>
-                      {instructionMetadata[selectedInstruction.mnemonic.toLowerCase()].long_name}
-                    </h3>
+                    {!rv64Reason && (
+                      <h3 className="font-semibold" style={{ color: 'var(--riscv-text)' }}>
+                        {instructionName(describedBy.long_name, selectedInstruction.mnemonic)}
+                      </h3>
+                    )}
                     <p
                       className="mt-1 text-sm leading-relaxed"
                       style={{ color: 'var(--riscv-text-2)' }}
                     >
-                      {instructionSynopsis(
-                        instructionMetadata[selectedInstruction.mnemonic.toLowerCase()].description,
-                      ) || 'No descriptive text is available in the upstream source.'}
+                      {instructionText}
                     </p>
                     <a
                       className="mt-2 inline-flex items-center gap-1 text-xs"
                       style={{ color: 'var(--riscv-violet)' }}
-                      href={instructionMetadata[selectedInstruction.mnemonic.toLowerCase()].source}
+                      href={describedBy.source}
                       target="_blank"
                       rel="noreferrer"
                     >

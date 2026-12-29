@@ -233,6 +233,125 @@ test('an RV32 width row is written with its base mnemonic', async () => {
   noErrors(errors);
 });
 
+/*
+ * What each width row shows, read against the ISA manual. UDB has one text per
+ * mnemonic, and it can describe RV64 only, so a new row, or a text that UDB
+ * changes, fails here until someone reads it for that width. A row with no name
+ * is in RV64_FORM_TEXT: its UDB text is wrong for RV32.
+ */
+const RV64_FORM = 'The riscv-unified-db text describes the RV64 form: ';
+const WIDTH_ROW_TEXT = {
+  'ZEXT.H.RV32': [
+    'Zero-extend halfword',
+    "Zero-extends the least-significant halfword of the source to XLEN by inserting 0's into all of the bits more significant than 15.",
+  ],
+  'C.SLLI.RV32': [
+    'Shift left logical immediate',
+    'Shift the value in xd left by shamt, and store the result back in xd. C.SLLI expands into slli xd, xd, shamt.',
+  ],
+  'C.SRLI.RV32': [
+    'Shift right logical immediate',
+    'Shift the value in xd right by shamt, and store the result back in xd. The xd register index should be used as xd+8 (registers x8-x15). C.SRLI expands into srli xd, xd, shamt.',
+  ],
+  'C.SRAI.RV32': [
+    'Shift right arithmetical immediate',
+    'Arithmetic shift (the original sign bit is copied into the vacated upper bits) the value in xd right by shamt, and store the result in xd. The xd register index should be used as xd+8 (registers x8-x15). C.SRAI expands into srai xd, xd, shamt.',
+  ],
+  'C.LD.RV32': [
+    'Load double',
+    'For RV32, if the Zclsd extension is enabled, this instruction loads a 64-bit value into registers xd and xd+1. It computes an effective address by adding the zero-extended imm, scaled by 8, to the base address in register xs1.',
+  ],
+  'C.SD.RV32': [
+    'Store double',
+    'For RV32 with Zclsd extension, store a 64-bit value from the combined values in register pair [xs2, xs2+1] to memory. It computes an effective address by adding the zero-extended offset, scaled by 8, to the base address in register xs1. It expands to sd xs2, offset(xs1).',
+  ],
+  'LD.RV32': [
+    'Load doubleword',
+    'For RV32, Loads a 64-bit value into registers xd and xd+1. The effective address is obtained by adding register xs1 to the sign-extended 12-bit offset.',
+  ],
+  'SD.RV32': ['Store doubleword', 'For RV32, store doubleword from even/odd register pair.'],
+  'C.LDSP.RV32': [null, `${RV64_FORM}it calls C.LDSP an RV64C/RV128C-only instruction.`],
+  'C.SDSP.RV32': [null, `${RV64_FORM}it names one register, not the RV32 register pair.`],
+  'REV8.RV32': ['Byte-reverse register', 'Reverses the order of the bytes in xs1.'],
+};
+
+/** Opens an instruction's link and returns the text block of its card and expanded view. */
+const openInstruction = async (mnemonic) => {
+  const { window, document, errors } = await mount(`https://example.test/?insn=${mnemonic}`);
+  const card = await waitFor(() =>
+    document.querySelector(`[aria-label="Instruction details: ${mnemonic}"]`),
+  );
+  assert.ok(card, `${mnemonic} details did not open`);
+  byLabel(card, 'Expand instruction details to full view').click();
+  const dialog = await waitFor(() =>
+    document.querySelector('[aria-labelledby="instr-expand-title"]'),
+  );
+  assert.ok(dialog, `${mnemonic} expanded view did not open`);
+  const views = Object.entries({ card, dialog }).map(([view, root]) => {
+    const source = [...root.querySelectorAll('a')].find((a) =>
+      /^(?:Source: riscv-unified-db|Unified DB source)$/.test(a.textContent.trim()),
+    );
+    const block = source?.parentElement;
+    return {
+      where: `${mnemonic} ${view}`,
+      facts: root.textContent,
+      name: block?.querySelector('h3, .font-semibold')?.textContent ?? null,
+      text: block?.querySelector('p')?.textContent,
+      source: source?.href,
+    };
+  });
+  noErrors(errors);
+  window.close();
+  return views;
+};
+
+test('every width row shows a description read for its width, or says why not (#908)', async () => {
+  const catalog = JSON.parse(
+    fs.readFileSync(path.join(here, '..', 'src', 'riscv_extensions.json'), 'utf8'),
+  );
+  const rows = Object.values(catalog)
+    .flat()
+    .flatMap((ext) => Object.keys(ext.instructions || {}))
+    .filter((mnemonic) => /\.RV(?:32|64)$/i.test(mnemonic));
+  assert.deepEqual([...new Set(rows)].sort(), Object.keys(WIDTH_ROW_TEXT).sort());
+
+  for (const [mnemonic, [name, text]] of Object.entries(WIDTH_ROW_TEXT)) {
+    const base = mnemonic.toLowerCase().replace(/\.rv(?:32|64)$/, '');
+    for (const view of await openInstruction(mnemonic)) {
+      assert.equal(view.name, name, view.where);
+      assert.equal(view.text, text, view.where);
+      assert.ok(view.source.endsWith(`/${base}.yaml`), `${view.where}: ${view.source}`);
+      if (name) assert.doesNotMatch(`${view.name} ${view.text}`, /RV64|RV128/, view.where);
+      assert.match(view.facts, /RV32 only/, view.where);
+    }
+  }
+});
+
+test('a width row keeps the constant-time flag, and plain rows are unchanged (#908)', async () => {
+  for (const view of await openInstruction('C.SLLI')) {
+    assert.equal(view.text, WIDTH_ROW_TEXT['C.SLLI.RV32'][1], view.where);
+    assert.match(view.facts, /data-independent timing/, view.where);
+    assert.doesNotMatch(view.facts, /RV32 only/, view.where);
+  }
+  for (const view of await openInstruction('LD')) {
+    assert.equal(view.name, 'Load doubleword', view.where);
+    assert.equal(
+      view.text,
+      'For RV64, load 64 bits of data into register xd from an address formed by adding xs1 to a signed offset.',
+      view.where,
+    );
+    assert.doesNotMatch(view.facts, /RV32 only|data-independent timing/, view.where);
+  }
+  for (const view of await openInstruction('REV8')) {
+    assert.equal(view.name, 'Byte-reverse register (RV64 encoding)', view.where);
+    assert.equal(view.text, WIDTH_ROW_TEXT['REV8.RV32'][1], view.where);
+    assert.doesNotMatch(view.facts, /RV32 only/, view.where);
+  }
+  for (const view of await openInstruction('C.SLLI.RV32')) {
+    assert.match(view.facts, /data-independent timing/, view.where);
+  }
+});
+
 test('a CSR chip opens its details', async () => {
   const { document, errors } = await mount('https://example.test/?ext=F');
   const chip = await waitFor(() => button(document.querySelector('#detail-panel'), 'FCSR'));
