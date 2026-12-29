@@ -719,7 +719,7 @@ test('a -march string pasted on the empty builder shows the Decode notes (#798)'
     input.dispatchEvent(new window.Event('input', { bubbles: true }));
   };
 
-  type('-march=rv64imac_zicsr');
+  type('-mabi=lp64d');
   button(studio, 'Parse').click();
   await waitFor(() => alert.textContent);
   assert.match(alert.textContent, /Expected string to start with "rv"/);
