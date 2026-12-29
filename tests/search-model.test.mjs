@@ -56,6 +56,7 @@ test('a tile matches if the query is a substring of its index', () => {
     ext('Zfoo', {
       name: 'Foo Ops',
       short: 'Fo',
+      long_name: 'Bounded-Latency Gadgets',
       desc: 'Describes foo.',
       use: 'Used for widgets.',
       csrs: { fooctl: { desc: 'Foo control register' } },
@@ -70,6 +71,7 @@ test('a tile matches if the query is a substring of its index', () => {
   for (const q of [
     'zfoo',
     'FOO OPS',
+    'bounded-latency gadgets',
     'describes',
     'widgets',
     'fooctl',

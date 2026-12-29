@@ -15,7 +15,7 @@ export function buildSearchIndex(extensions, instructionMetadata) {
   for (const ext of extensions) {
     const parts = [];
 
-    for (const field of [ext.id, ext.name, ext.short, ext.desc, ext.use]) {
+    for (const field of [ext.id, ext.name, ext.short, ext.long_name, ext.desc, ext.use]) {
       if (field) parts.push(String(field));
     }
 
