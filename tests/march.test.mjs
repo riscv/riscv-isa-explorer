@@ -562,6 +562,21 @@ test('the combined catalog and YAML export list what a selected sub-extension br
   }
 });
 
+test('the combined catalog lists for Zk what its members bring, without SM3 and SM4 (#874)', () => {
+  const rows = (ids) => buildCombinedCatalog(ids, ALL, metadata);
+  const names = (ids) => rows(ids).map(({ mnemonic }) => mnemonic);
+  for (const base of ['RV32I', 'RV64I']) {
+    assert.deepEqual(names([base, 'Zk']), names([base, 'Zkn', 'Zkr', 'Zkt']), base);
+
+    const shangmi = rows([base, 'Zk', 'Zks']).filter((r) => /^SM[34]/.test(r.mnemonic));
+    assert.deepEqual(
+      shangmi.map((r) => `${r.mnemonic}: ${r.sources.map((s) => s.extId).join(', ')}`),
+      ['SM3P0: Zks', 'SM3P1: Zks', 'SM4ED: Zks', 'SM4KS: Zks'],
+      base,
+    );
+  }
+});
+
 test('the combined catalog lists an instruction once with every selected source', () => {
   for (const ids of [
     ['RV64I', 'M', 'Zmmul'],

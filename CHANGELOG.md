@@ -124,6 +124,10 @@ someone silently. Each release below records its catalogue size.
   extensions (matching `defined_by` in riscv-unified-db). The builder and its
   YAML export now omit them unless both are selected, and the Zihintntl,
   Zicfiss, and Zfhmin pages name both required extensions.
+- **Zk no longer lists the SM3 and SM4 instructions** (#874). Zks was one of its
+  members, so SM3P0, SM3P1, SM4ED and SM4KS appeared on its page, in the
+  builder and in the YAML export. Zk is Zkn, Zkr and Zkt, so it lists 45
+  instructions; the four stay under Zks.
 
 ## [1.21.0] - 2026-12-11
 

@@ -77183,68 +77183,11 @@
           ],
           "match": "0x10101013",
           "mask": "0xfff0707f"
-        },
-        "SM4ED": {
-          "encoding": "--11000----------000-----0110011",
-          "variable_fields": [
-            "rd",
-            "rs1",
-            "rs2",
-            "bs"
-          ],
-          "extension": [
-            "rv_zksed",
-            "rv_zks"
-          ],
-          "match": "0x30000033",
-          "mask": "0x3e00707f"
-        },
-        "SM4KS": {
-          "encoding": "--11010----------000-----0110011",
-          "variable_fields": [
-            "rd",
-            "rs1",
-            "rs2",
-            "bs"
-          ],
-          "extension": [
-            "rv_zksed",
-            "rv_zks"
-          ],
-          "match": "0x34000033",
-          "mask": "0x3e00707f"
-        },
-        "SM3P0": {
-          "encoding": "000100001000-----001-----0010011",
-          "variable_fields": [
-            "rd",
-            "rs1"
-          ],
-          "extension": [
-            "rv_zksh",
-            "rv_zks"
-          ],
-          "match": "0x10801013",
-          "mask": "0xfff0707f"
-        },
-        "SM3P1": {
-          "encoding": "000100001001-----001-----0010011",
-          "variable_fields": [
-            "rd",
-            "rs1"
-          ],
-          "extension": [
-            "rv_zksh",
-            "rv_zks"
-          ],
-          "match": "0x10901013",
-          "mask": "0xfff0707f"
         }
       },
       "members": [
         "Zkn",
         "Zkr",
-        "Zks",
         "Zkt"
       ],
       "state": "ratified",

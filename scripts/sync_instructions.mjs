@@ -752,7 +752,7 @@ assertExtension('B', { count: 40 });
 // Pinned explicitly because this is the count that was wrong: ratified Zbb has
 // 24 instructions across RV32 and RV64, and the four draft ops made it read 28.
 assertExtension('Zbb', { count: 24 });
-assertExtension('Zk', { count: 49 }); // Zkn(45) ∪ Zks(24) minus shared Zbkb/Zbkc/Zbkx = 49 unique
+assertExtension('Zk', { count: 45 }); // Zkn(45); Zkr and Zkt add no instructions
 
 const zkExt = extMap.get('Zk');
 assert(zkExt?.members?.includes('Zkt'), 'Zk umbrella must include Zkt.');

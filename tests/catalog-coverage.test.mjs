@@ -89,6 +89,29 @@ test('umbrella members all exist', () => {
   );
 });
 
+test('umbrella members match what the dependency graph says they require', () => {
+  // The sync fills an umbrella from its members, so a wrong member brings in
+  // instructions the extension does not have. Zk listed Zks, and with it the
+  // SM3 and SM4 instructions (#874).
+  const { nodes } = JSON.parse(
+    fs.readFileSync(path.join(here, '..', 'src', 'isa-dependency-graph.json'), 'utf8'),
+  );
+  const umbrellas = entries.filter((e) => (e.members || []).length > 0);
+  assert.ok(umbrellas.length > 0, 'the catalogue has umbrellas');
+  for (const { id, members } of umbrellas) {
+    const required = (nodes[id]?.requires || []).map(({ ext }) => ext);
+    assert.deepEqual([...members].sort(), required.sort(), id);
+  }
+});
+
+test('SM3 and SM4 are listed under Zks and not under Zk', () => {
+  const [zk, zks] = ['Zk', 'Zks'].map((id) => entries.find((e) => e.id === id));
+  for (const mnemonic of ['SM3P0', 'SM3P1', 'SM4ED', 'SM4KS']) {
+    assert.ok(zks.instructions[mnemonic], `Zks must list ${mnemonic}`);
+    assert.equal(zk.instructions[mnemonic], undefined, `Zk must not list ${mnemonic}`);
+  }
+});
+
 test('CSR coverage does not regress', () => {
   // Ratchet. CSRs come from riscv-unified-db via scripts/sync_udb_extensions.cjs,
   // and the two ways that sync silently under-delivered are worth pinning:
