@@ -13,6 +13,14 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The builder accepts a string pasted with its `-march=` flag** (#907).
+  `-march=rv64gc_zba_zbb`, as it appears in a Makefile or build log, was
+  rejected with 'Expected string to start with "rv"'. It now loads the same
+  extensions as `rv64gc_zba_zbb`, and a flag after it, such as `-mabi=lp64d`,
+  is ignored.
+
 ## [1.22.0] - 2026-12-29
 
 Catalogue: 215 -> 216 entries. `Smidctrl` is added (#840), and `Zvdot4a` is
