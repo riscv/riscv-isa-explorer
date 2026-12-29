@@ -327,7 +327,9 @@ Then `npm run sync` and `npm run check`.
   compiles every intrinsic, when `RISCV_CLANG` names a RISC-V clang (CI's
   distro clang is too old, so it is opt-in: run it after a sync). A UDB
   template that is simply wrong goes in `ASSEMBLY_FIXES`, which the tests
-  fail on once upstream is fixed. Compiler Explorer links are pinned to
+  fail on once upstream is fixed. A UDB description that is wrong for an RV32
+  row (`c.ldsp.rv32`) goes in `RV64_FORM_TEXT` (`src/instructionMetadata.js`),
+  and the row shows the reason instead. Compiler Explorer links are pinned to
   clang 23.1; extensions it only takes as experimental are listed in
   `COMPILER_EXPLORER_UNSUPPORTED` and get no link.
   `tests/toolchain-support.test.mjs` checks that list against

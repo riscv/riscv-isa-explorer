@@ -22,7 +22,11 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
-import { instructionSynopsis } from '../src/instructionMetadata.js';
+import {
+  RV64_FORM_TEXT,
+  instructionName,
+  instructionSynopsis,
+} from '../src/instructionMetadata.js';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -275,6 +279,30 @@ test('instructionSynopsis keeps the lead paragraph as plain text', () => {
     instructionSynopsis('Stores 64 bits.\n{%- if extensions.Zilsd -%}\nOr a pair.\n{%- endif -%}'),
     'Stores 64 bits. Or a pair.',
   );
+  // An RV32 row takes UDB's RV32 part, when it has one.
+  const both = 'For RV64, one.\n\n{%- if extensions.Zilsd -%}\nFor RV32, a pair.\n{%- endif -%}';
+  assert.equal(instructionSynopsis(both, 'LD.RV32'), 'For RV32, a pair.');
+  assert.equal(instructionSynopsis(both, 'LD'), 'For RV64, one.');
+  assert.equal(instructionSynopsis('Either width.', 'LD.RV32'), 'Either width.');
   // Admonitions are cut from the lead, and UDB's "Can causes" typo is fixed.
   assert.equal(instructionSynopsis('Can causes a trap. [NOTE] Details.'), 'Can cause a trap.');
+});
+
+test('every RV64_FORM_TEXT entry is still needed', () => {
+  // The wrong part of UDB's text. Once it changes, read it again and drop the entry.
+  const wrong = {
+    'c.ldsp.rv32': /RV64C\/RV128C-only/,
+    'c.sdsp.rv32': /^Stores a 64-bit value in register xs2 to memory\.(?!.*(?:RV32|pair))/s,
+  };
+  assert.deepEqual(Object.keys(RV64_FORM_TEXT).sort(), Object.keys(wrong).sort());
+  for (const [row, pattern] of Object.entries(wrong)) {
+    assert.match(metadata[row.replace('.rv32', '')].description, pattern, row);
+  }
+});
+
+test('REV8.RV32 still needs the "(RV64 encoding)" suffix removed from its name', () => {
+  // Once UDB drops the suffix this fails: remove the rule in instructionName().
+  assert.match(metadata.rev8.long_name, / \(RV64 encoding\)$/);
+  assert.equal(instructionName(metadata.rev8.long_name, 'REV8.RV32'), 'Byte-reverse register');
+  assert.equal(instructionName(metadata.rev8.long_name, 'REV8'), metadata.rev8.long_name);
 });

@@ -147,7 +147,7 @@ export default function InstructionUsage({
     const intrinsic = instructionIntrinsics[key];
     const xlenOnly = xlenRestriction(instruction.extension, meta);
     const xlen = preferredXlen(instruction.extension, meta?.defined_by);
-    // A width row such as ld.rv32 is written as its base mnemonic.
+    // A width row such as ld.rv32 is written as its base mnemonic, and has its timing.
     const written = assemblyRecord(key, instructionMetadata);
     const syntax = assemblySyntax(written.name, written.record?.assembly);
     const example = exampleAssembly(written.name, written.record?.assembly, extension?.id);
@@ -176,7 +176,7 @@ export default function InstructionUsage({
       example: example && example !== syntax ? example : null,
       xlenOnly,
       requires: tagRequires(instruction.extension),
-      constantTime: meta?.data_independent_timing === true,
+      constantTime: written.record?.data_independent_timing === true,
       intrinsic: intrinsic && prototype ? { ...intrinsic, prototype } : null,
       explorer: compilerExplorerUrl({ source, march }),
       explorerKind: cSource ? 'intrinsic' : 'assembly',

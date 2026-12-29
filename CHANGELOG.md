@@ -48,6 +48,13 @@ someone silently. Each release below records its catalogue size.
 - **Search finds an extension by its long name** (#906). Searching
   `Quality-of-Service` found nothing, though Ssqosid and Smqosid carry it in
   the long name the comparison shows.
+- **RV32 instruction rows show their description** (#908). `LD.RV32`,
+  `ZEXT.H.RV32`, `C.SLLI.RV32` and the other eight had no name, description or
+  link to riscv-unified-db. They now show UDB's text, or its RV32 part when it
+  covers both widths. Where that text only fits RV64 (`C.LDSP.RV32`,
+  `C.SDSP.RV32`), they say so and link to it. `REV8.RV32` drops UDB's
+  "(RV64 encoding)" from its name. `C.SLLI.RV32`, `C.SRLI.RV32`, `C.SRAI.RV32`
+  and `REV8.RV32` also get the data-independent timing label.
 - **A profile name pasted as an `-march` string gets a clear note** (#873).
   `rva23u64` is a valid `-march` value, but the builder answered "Could not
   parse XLEN". It now says the string is a profile name and which profile to
