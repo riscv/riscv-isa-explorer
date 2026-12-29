@@ -240,6 +240,43 @@ test('RV32-only encodings conflict with wider base ISAs', () => {
   }
 });
 
+test('RV64-only supervisor and pointer-masking extensions conflict with RV32 bases', () => {
+  const rv64Only = [
+    ['Sv39'],
+    ['Sv48'],
+    ['Sv57'],
+    ['Svnapot'],
+    ['Svpbmt', 'Sv39'],
+    ['Svrsw60t59b'],
+    ['Svukte'],
+    ['Smmpm'],
+    ['Smnpm'],
+    ['Ssnpm'],
+    ['Sspm'],
+    ['Supm'],
+    ['Ssu64xl'],
+  ];
+
+  for (const base of ['RV32I', 'RV32E']) {
+    for (const exts of rv64Only) {
+      const result = resolveSelection({ selected: [base, ...exts], base });
+      assert.ok(
+        result.conflicts.some((conflict) => conflict.ext === base),
+        `${exts.join(' + ')} should conflict with ${base}`,
+      );
+    }
+  }
+
+  for (const exts of rv64Only) {
+    const result = resolveSelection({ selected: ['RV64I', ...exts], base: 'RV64I' });
+    assert.deepEqual(
+      result.conflicts,
+      [],
+      `${exts.join(' + ')} should be allowed on RV64I, got ${JSON.stringify(result.conflicts)}`,
+    );
+  }
+});
+
 // ---------------------------------------------------------------------------
 // Structural validation — negative tests
 // ---------------------------------------------------------------------------

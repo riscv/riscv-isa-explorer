@@ -163,8 +163,22 @@ export function builderParamStates(ids, stored = {}) {
     const v = fromStored(value);
     if (v !== undefined && v !== null) values[name] = v;
   }
-  const constraints = resolveParams(ids).filter((c) => c.name !== 'MXLEN');
-  constraints.push({ name: 'MXLEN', kind: 'equal', value: info.xlen, from: [base] });
+  const resolved = resolveParams(ids);
+  const mxlen = resolved.find((c) => c.name === 'MXLEN');
+  const constraints = resolved.filter((c) => c.name !== 'MXLEN');
+  if (mxlen && !mxlen.conflict && (mxlen.kind !== 'equal' || mxlen.value !== info.xlen)) {
+    // Keep the extension's MXLEN constraint (such as Smmpm requiring 64) and
+    // pin the base width so paramStates reports the disagreement.
+    constraints.push(mxlen);
+    values.MXLEN = info.xlen;
+  } else {
+    constraints.push({
+      name: 'MXLEN',
+      kind: 'equal',
+      value: info.xlen,
+      from: mxlen?.kind === 'equal' && mxlen.value === info.xlen ? [base, ...mxlen.from] : [base],
+    });
+  }
   return paramStates({ extensions, values, constraints });
 }
 

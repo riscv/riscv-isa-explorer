@@ -546,6 +546,18 @@
           "ref": "Smmpm.yaml requirements.extension"
         }
       ],
+      "conflicts": [
+        {
+          "ext": "RV32I",
+          "src": "isa-manual",
+          "ref": "Vol.II Pointer Masking Extensions (Smmpm): pointer masking only applies to RV64"
+        },
+        {
+          "ext": "RV32E",
+          "src": "isa-manual",
+          "ref": "Vol.II Pointer Masking Extensions (Smmpm): pointer masking only applies to RV64"
+        }
+      ],
       "params": [
         {
           "name": "MXLEN",
@@ -562,6 +574,18 @@
           "ext": "U",
           "src": "udb",
           "ref": "Smnpm.yaml requirements.extension"
+        }
+      ],
+      "conflicts": [
+        {
+          "ext": "RV32I",
+          "src": "isa-manual",
+          "ref": "Vol.II Pointer Masking Extensions (Smnpm): pointer masking only applies to RV64"
+        },
+        {
+          "ext": "RV32E",
+          "src": "isa-manual",
+          "ref": "Vol.II Pointer Masking Extensions (Smnpm): pointer masking only applies to RV64"
         }
       ],
       "conditionalRequirements": true
@@ -730,6 +754,18 @@
           "ext": "S",
           "src": "udb",
           "ref": "Ssnpm.yaml requirements.extension"
+        }
+      ],
+      "conflicts": [
+        {
+          "ext": "RV32I",
+          "src": "isa-manual",
+          "ref": "Vol.II Pointer Masking Extensions (Ssnpm): pointer masking only applies to RV64"
+        },
+        {
+          "ext": "RV32E",
+          "src": "isa-manual",
+          "ref": "Vol.II Pointer Masking Extensions (Ssnpm): pointer masking only applies to RV64"
         }
       ],
       "params": [
@@ -921,6 +957,18 @@
     },
     "Ssu64xl": {
       "requires": [],
+      "conflicts": [
+        {
+          "ext": "RV32I",
+          "src": "isa-manual",
+          "ref": "Vol.II Ssu64xl Extension: Ssu64xl requires UXLEN=64 support"
+        },
+        {
+          "ext": "RV32E",
+          "src": "isa-manual",
+          "ref": "Vol.II Ssu64xl Extension: Ssu64xl requires UXLEN=64 support"
+        }
+      ],
       "params": [
         {
           "name": "UXLEN",
@@ -993,6 +1041,18 @@
           "ext": "S",
           "src": "udb",
           "ref": "Sv39.yaml requirements.extension"
+        }
+      ],
+      "conflicts": [
+        {
+          "ext": "RV32I",
+          "src": "isa-manual",
+          "ref": "Vol.II Supervisor-Level ISA (Sv39): Sv39 is a virtual-memory system for SXLEN=64"
+        },
+        {
+          "ext": "RV32E",
+          "src": "isa-manual",
+          "ref": "Vol.II Supervisor-Level ISA (Sv39): Sv39 is a virtual-memory system for SXLEN=64"
         }
       ],
       "params": [
