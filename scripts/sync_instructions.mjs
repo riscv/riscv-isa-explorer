@@ -85,8 +85,11 @@ const SPLIT_RULES = {
     'C.ADDW',
     'C.SUBW',
     'C.SLLI',
+    'C.SLLI.RV32',
     'C.SRLI',
+    'C.SRLI.RV32',
     'C.SRAI',
+    'C.SRAI.RV32',
   ],
 
   // Vector FP subsets
@@ -683,7 +686,11 @@ function assertExtension(id, { count, mustInclude = [], mustExclude = [] } = {})
 }
 
 // Validations
-Object.keys(SPLIT_RULES).forEach((id) => assertExtension(id, { count: SPLIT_RULES[id].length }));
+Object.keys(SPLIT_RULES).forEach((id) =>
+  assertExtension(id, {
+    count: new Set(SPLIT_RULES[id].map((m) => m.replace(/\.RV(32|64)$/, ''))).size,
+  }),
+);
 
 if (process.argv.includes('--strict') && missingLog.size > 0) {
   assert(

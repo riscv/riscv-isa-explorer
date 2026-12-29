@@ -53,6 +53,7 @@ import { instructionSynopsis } from './instructionMetadata.js';
 import ExtensionTile from './ExtensionTile.jsx';
 import CompareView from './CompareView.jsx';
 import EncodingDiagram from './EncodingDiagram.jsx';
+import { encodingFieldsFor } from './encodingLayout.js';
 import InstructionUsage from './InstructionUsage.jsx';
 import DetailSection from './DetailSection.jsx';
 import { specificationLink } from './specLink.js';
@@ -737,6 +738,9 @@ const COMPRESSED_INSTRUCTION_LOOKUP = COMPRESSED_INSTRUCTION_MAPPINGS.reduce((ac
   acc[normalizeMnemonicKey(entry.mnemonic)] = entry;
   return acc;
 }, {});
+for (const mnemonic of ['C.SLLI', 'C.SRLI', 'C.SRAI']) {
+  COMPRESSED_INSTRUCTION_LOOKUP[`${mnemonic}.RV32`] = COMPRESSED_INSTRUCTION_LOOKUP[mnemonic];
+}
 
 const COMPRESSED_BY_STANDARD = COMPRESSED_INSTRUCTION_MAPPINGS.reduce((acc, entry) => {
   const key = normalizeMnemonicKey(entry.standard);
@@ -5031,10 +5035,10 @@ const RISCVExplorer = () => {
                               <div>
                                 <EncodingDiagram
                                   encoding={selectedInstruction.encoding}
-                                  encodingFields={
-                                    instructionMetadata[selectedInstruction.mnemonic?.toLowerCase()]
-                                      ?.encoding_fields
-                                  }
+                                  encodingFields={encodingFieldsFor(
+                                    selectedInstruction.mnemonic,
+                                    instructionMetadata,
+                                  )}
                                 />
                                 <div className="mt-1 text-[11px] text-slate-500">
                                   Fixed bits are <span className="font-mono">0/1</span>, variable
@@ -5169,6 +5173,16 @@ const RISCVExplorer = () => {
                                         {compressedMapping.description}
                                       </div>
                                     </div>
+                                    {compressedMapping.notes && (
+                                      <div>
+                                        <div className="text-[11px] uppercase tracking-wider text-slate-500 font-bold mb-1">
+                                          Notes
+                                        </div>
+                                        <div className="text-[12px] text-slate-200">
+                                          {compressedMapping.notes}
+                                        </div>
+                                      </div>
+                                    )}
                                   </div>
                                 </div>
                               )}
@@ -6169,10 +6183,10 @@ const RISCVExplorer = () => {
                   >
                     <EncodingDiagram
                       encoding={selectedInstruction.encoding}
-                      encodingFields={
-                        instructionMetadata[selectedInstruction.mnemonic?.toLowerCase()]
-                          ?.encoding_fields
-                      }
+                      encodingFields={encodingFieldsFor(
+                        selectedInstruction.mnemonic,
+                        instructionMetadata,
+                      )}
                     />
                     <div className="mt-2 text-[11px]" style={{ color: 'var(--riscv-text-3)' }}>
                       Fixed bits are <span className="font-mono">0/1</span>, variable bits are{' '}

@@ -43,7 +43,7 @@ import {
   DATA_PROVENANCE,
 } from './marchUtils.js';
 import { MarchToolchains } from './ToolchainSupport.jsx';
-import { encodingLayout } from './encodingLayout.js';
+import { encodingFieldsFor, encodingLayout } from './encodingLayout.js';
 import ExportMenu from './ExportMenu.jsx';
 import {
   DEPENDENCY_GRAPH,
@@ -2255,10 +2255,10 @@ export default function WorkspacePanel({
                         </div>
                         <EncodingDiagram
                           encoding={inspectedRowInstruction.encoding}
-                          encodingFields={
-                            instructionMetadata[inspectedRowInstruction.mnemonic?.toLowerCase()]
-                              ?.encoding_fields
-                          }
+                          encodingFields={encodingFieldsFor(
+                            inspectedRowInstruction.mnemonic,
+                            instructionMetadata,
+                          )}
                         />
                       </div>
                     )}
