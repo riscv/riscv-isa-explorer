@@ -84,6 +84,19 @@ test('I or E with MXLEN gives the base', () => {
   assert.ok(rv32e.ids.includes('RV32E'));
 });
 
+test('a UDB config with multiple base ISAs is rejected', () => {
+  const r = importUdbConfig(
+    doc({
+      implemented_extensions: [{ name: 'I' }, { name: 'E' }, { name: 'Sm' }],
+      params: { MXLEN: 32 },
+    }),
+    ALL,
+  );
+
+  assert.equal(r.ok, false);
+  assert.match(r.errors.join(' '), /Multiple base ISAs are not allowed: RV32I and RV32E\./);
+});
+
 test('invalid values load and are listed; they do not block', () => {
   const r = importUdbConfig(
     doc({

@@ -119,7 +119,11 @@ export function importUdbConfig(doc, catalog) {
     }
     ids.push(ext.id);
   }
-  const base = ids.find((id) => BASE_ISA_IDS.has(id));
+  const bases = [...new Set(ids.filter((id) => BASE_ISA_IDS.has(id)))];
+  if (bases.length > 1) {
+    return fail(`Multiple base ISAs are not allowed: ${bases.join(' and ')}.`);
+  }
+  const base = bases[0];
   if (!base) {
     errors.push('implemented_extensions has no I or E, so there is no base ISA.');
   }
