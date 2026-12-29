@@ -686,7 +686,12 @@ if (checkOnly) {
   const summarize = (node) => {
     const hard = (node?.requires ?? []).map((r) => r.ext).sort();
     const choices = (node?.requiresOneOf ?? [])
-      .map((c) => `one-of(${c.options.slice().sort().join('|')})`)
+      .map((c) => {
+        const parts = [c.options.slice().sort().join('|')];
+        if (c.default !== undefined) parts.push(`default=${c.default}`);
+        if (c.auto !== undefined) parts.push(`auto=${c.auto}`);
+        return `one-of(${parts.join(' ')})`;
+      })
       .sort();
     const conditional = (node?.requiresWhen ?? [])
       .map((edge) => ({
@@ -712,7 +717,13 @@ if (checkOnly) {
       ];
       return `${edge.ext} when ${when.join(' and ')}`;
     });
-    return [...hard, ...choices, ...conditionalDependencies].join(',') || '-';
+    const conflicts = (node?.conflicts ?? []).map((edge) => `conflicts with ${edge.ext}`).sort();
+    const params = (node?.params ?? [])
+      .map((p) => `${p.name} ${p.kind} ${JSON.stringify(p.value)}`)
+      .sort();
+    const parts = [...hard, ...choices, ...conditionalDependencies, ...conflicts, ...params];
+    if (node?.conditionalRequirements) parts.push('conditionalRequirements');
+    return parts.join(',') || '-';
   };
   const drift = [];
   for (const id of [...new Set([...Object.keys(nodes), ...Object.keys(committed)])].sort()) {
