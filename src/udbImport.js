@@ -70,6 +70,12 @@ export function importUdbConfig(doc, catalog) {
     );
   }
 
+  if (typeof doc.arch_overlay === 'string' && doc.arch_overlay.trim() !== '') {
+    warnings.push(
+      'arch_overlay is not applied by the builder and will be omitted on export.',
+    );
+  }
+
   const params = doc.params && typeof doc.params === 'object' ? doc.params : {};
   const mxlen = Number(params.MXLEN);
   if (![32, 64, 128].includes(mxlen)) {
