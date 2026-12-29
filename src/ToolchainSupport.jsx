@@ -188,6 +188,8 @@ export function ExtensionToolchains({ id }) {
     );
   if (!build) return null;
   const run = extensionSupport(toolchainData, id, RUN_TOOLS);
+  const chipOpen = Object.fromEntries(projects.map((k) => [k, () => setHistoryOpen(k)]));
+  const chipHistory = Object.fromEntries(projects.map((k) => [k, summaryText(k, id)]));
   return (
     <div>
       <h3
@@ -202,13 +204,15 @@ export function ExtensionToolchains({ id }) {
           label="Tools"
           title="Compilers that accept it in -march, and the assembler"
           support={build}
+          onOpen={chipOpen}
+          history={chipHistory}
         />
         <StandingRow
           label="Run"
           title="Emulator and kernel"
           support={run}
-          onOpen={Object.fromEntries(projects.map((k) => [k, () => setHistoryOpen(k)]))}
-          history={Object.fromEntries(projects.map((k) => [k, summaryText(k, id)]))}
+          onOpen={chipOpen}
+          history={chipHistory}
         />
       </div>
       {dialog}

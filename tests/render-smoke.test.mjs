@@ -801,10 +801,23 @@ test('the header and the footer link to Learn RISC-V', () => {
   // page catalogues. Same tab, because it is the same site.
   const doc = dom.window.document;
   const links = [...doc.querySelectorAll('a[href="/learn/"]')];
-  assert.equal(links.length, 2, 'expected one Learn RISC-V link in the header and one in the footer');
-  assert.ok(links.every((a) => /Learn RISC-V/.test(a.textContent)), 'both links should read Learn RISC-V');
-  assert.ok(doc.querySelector('footer').contains(links[1]), 'the second link belongs to the footer');
-  assert.ok(links.every((a) => !a.target), 'a same-site link opens in the same tab');
+  assert.equal(
+    links.length,
+    2,
+    'expected one Learn RISC-V link in the header and one in the footer',
+  );
+  assert.ok(
+    links.every((a) => /Learn RISC-V/.test(a.textContent)),
+    'both links should read Learn RISC-V',
+  );
+  assert.ok(
+    doc.querySelector('footer').contains(links[1]),
+    'the second link belongs to the footer',
+  );
+  assert.ok(
+    links.every((a) => !a.target),
+    'a same-site link opens in the same tab',
+  );
 });
 
 /*
@@ -1095,7 +1108,7 @@ test('?history=linux opens the history over the extension, and Esc closes only i
 
 test('a ?history= value that names no project is dropped, even an Object.prototype name', async () => {
   // A plain lookup let these through, and the page rendered nothing.
-  for (const value of ['constructor', 'toString', '__proto__', 'gcc']) {
+  for (const value of ['constructor', 'toString', '__proto__', 'binutils']) {
     const { dom: d, errors } = await mountAt(`https://example.test/?ext=Zawrs&history=${value}`);
     const panel = () => d.window.document.getElementById('detail-panel');
     await waitFor(() => panel()?.classList.contains('panel-open') && !query(d).has('history'));
@@ -1210,7 +1223,10 @@ test("a bundle's QEMU and Linux chips say what their own history counts (#742)",
       new RegExp(`^${name} `).test(b.textContent.trim()),
     );
   await waitFor(() => chip('QEMU'));
-  assert.match(chip('QEMU').title, /QEMU 7\.0 and later.*Upstream: First QEMU patch .*until QEMU 9\.1/);
+  assert.match(
+    chip('QEMU').title,
+    /QEMU 7\.0 and later.*Upstream: First QEMU patch .*until QEMU 9\.1/,
+  );
   assert.match(chip('Linux').title, /Upstream: Detected through Zba \(6\.5\), Zbb \(6\.3\)/);
 });
 
@@ -1376,6 +1392,138 @@ test('an extension merged before a release shows it applied, not in review', asy
   assert.match(label, /not in a release yet/);
   assert.doesNotMatch(dialog.textContent, /Linux release(?! yet)/, 'no release in the legend');
   assert.deepEqual(realErrors(errors), []);
+});
+
+test('Clang and GCC chips open LLVM and GCC histories and switch between all four projects (#841)', async () => {
+  const { dom: d, errors } = await mountAt('https://example.test/?ext=Zawrs');
+  await waitFor(() => panelOpen(d));
+  const panel = d.window.document.getElementById('detail-panel');
+  const chip = (name) =>
+    [...panel.querySelectorAll('button')].find((b) =>
+      new RegExp(`^${name} `).test(b.textContent.trim()),
+    );
+  const gccChip = chip('GCC');
+  const clangChip = chip('Clang');
+  assert.ok(gccChip, 'the GCC chip should open its upstream history');
+  assert.ok(clangChip, 'the Clang chip should open the LLVM upstream history');
+  assert.match(gccChip.title, /Upstream: First GCC patch \d{4}-\d{2}/);
+  assert.match(
+    clangChip.title,
+    /Upstream: First LLVM patch \d{4}-\d{2}.*experimental until LLVM 17/,
+  );
+  assert.doesNotMatch(clangChip.title, /experimental \(x-\)/);
+
+  gccChip.focus();
+  gccChip.click();
+  await waitFor(() => historyDialog(d));
+  const title = () => d.window.document.getElementById('history-title').textContent;
+  assert.match(title(), /Upstream history · GCC/);
+  assert.equal(query(d).get('history'), 'gcc');
+  const radio = (name) =>
+    [...historyDialog(d).querySelectorAll('[role="radio"]')].find((b) => b.textContent === name);
+  for (const name of ['Linux', 'QEMU', 'GCC', 'LLVM']) {
+    assert.ok(radio(name), `${name} missing from project switch`);
+  }
+  assert.equal(radio('GCC').getAttribute('aria-checked'), 'true');
+
+  radio('LLVM').click();
+  await waitFor(() => /· LLVM/.test(title()));
+  assert.match(title(), /Upstream history · LLVM/);
+  assert.equal(query(d).get('history'), 'llvm');
+  escapeOnWindow(d);
+  await waitFor(() => !historyDialog(d));
+  assert.ok(d.window.document.activeElement === gccChip, 'focus should return to the GCC chip');
+  assert.deepEqual(realErrors(errors), []);
+  d.window.close();
+});
+
+test('GCC and LLVM histories show collected facts without committed AI summaries (#841)', async () => {
+  const gccData = JSON.parse(
+    fs.readFileSync(path.join(here, '..', 'src', 'upstream-history-gcc.json'), 'utf8'),
+  );
+  const llvmData = JSON.parse(
+    fs.readFileSync(path.join(here, '..', 'src', 'upstream-history-llvm.json'), 'utf8'),
+  );
+
+  // Landed GCC history: facts + links only, no committed AI summary.
+  const gcc = await mountAt('https://example.test/?ext=Zawrs&history=gcc');
+  await waitFor(() => historyDialog(gcc.dom));
+  await loadLazyChunks(gcc.dom);
+  await waitFor(() => /TIMELINE|Timeline/.test(historyDialog(gcc.dom)?.textContent ?? ''));
+  const gccDialog = historyDialog(gcc.dom);
+  const gccText = gccDialog.textContent;
+  const zawrsGcc = gccData.series[gccData.extensions.Zawrs.series];
+  assert.match(gccText, /GCC 13/);
+  assert.match(gccText, /found on gcc-patches/);
+  assert.match(gccText, /Christoph/);
+  assert.match(gccText, /Applied by Philipp Tomsich/);
+  assert.doesNotMatch(gccText, /AI summary|cited messages|written by an AI model|No summary/);
+  assert.ok(!gccText.includes(zawrsGcc.ai.summary.slice(0, 60)), 'GCC summary must not appear');
+  const gccLinks = [...gccDialog.querySelectorAll('ol a.font-mono')].map((a) =>
+    a.getAttribute('href'),
+  );
+  assert.deepEqual(
+    gccLinks.slice(0, zawrsGcc.versions.length),
+    zawrsGcc.versions.map((v) => v.href),
+  );
+
+  // Switch to graduated LLVM history: facts + links + non-QEMU experimental wording, no AI summary.
+  const llvmRadio = [...gccDialog.querySelectorAll('[role="radio"]')].find(
+    (b) => b.textContent === 'LLVM',
+  );
+  llvmRadio.click();
+  await loadLazyChunks(gcc.dom);
+  await waitFor(() => /found on Phabricator/.test(historyDialog(gcc.dom)?.textContent ?? ''));
+  const llvmDialog = historyDialog(gcc.dom);
+  const llvmText = llvmDialog.textContent;
+  const zawrsLlvm = llvmData.series[llvmData.extensions.Zawrs.series];
+  assert.match(llvmText, /LLVM 17/);
+  assert.match(llvmText, /Experimental in 16/);
+  assert.match(llvmText, /found on Phabricator/);
+  assert.match(llvmText, /Philip Reames/);
+  assert.match(llvmText, /Graduated from experimental/);
+  assert.match(llvmText, /Released as non-experimental in LLVM 17/);
+  assert.doesNotMatch(
+    llvmText,
+    /x- switch|plain switch|AI summary|cited messages|written by an AI model|No summary/,
+  );
+  assert.ok(!llvmText.includes(zawrsLlvm.ai.summary.slice(0, 60)), 'LLVM summary must not appear');
+  const llvmLinks = [...llvmDialog.querySelectorAll('ol a.font-mono')].map((a) =>
+    a.getAttribute('href'),
+  );
+  assert.deepEqual(
+    llvmLinks.slice(0, zawrsLlvm.versions.length),
+    zawrsLlvm.versions.map((v) => v.href),
+  );
+  assert.deepEqual(realErrors(gcc.errors), []);
+  gcc.dom.window.close();
+
+  // Pending merged GCC history also hides its committed AI summary.
+  const gccPending = await mountAt('https://example.test/?ext=Sdext&history=gcc');
+  await waitFor(() => historyDialog(gccPending.dom));
+  await loadLazyChunks(gccPending.dom);
+  await waitFor(() => /Merged on /.test(historyDialog(gccPending.dom)?.textContent ?? ''));
+  const pendingText = historyDialog(gccPending.dom).textContent;
+  assert.match(pendingText, /Merged on 2026-12-11/);
+  assert.match(pendingText, /gcc-patches/);
+  assert.doesNotMatch(pendingText, /AI summary|cited messages|written by an AI model|No summary/);
+  assert.ok(!pendingText.includes(gccData.pending.Sdext.ai.summary.slice(0, 60)));
+  assert.deepEqual(realErrors(gccPending.errors), []);
+  gccPending.dom.window.close();
+
+  // Still-experimental LLVM extension without -march chips keeps an Upstream line and GitHub source.
+  const llvmP = await mountAt('https://example.test/?ext=P&history=llvm');
+  await waitFor(() => historyDialog(llvmP.dom));
+  await loadLazyChunks(llvmP.dom);
+  await waitFor(() => /TIMELINE|Timeline/.test(historyDialog(llvmP.dom)?.textContent ?? ''));
+  const pPanel = llvmP.dom.window.document.getElementById('detail-panel');
+  assert.ok(pPanel.querySelector('button[aria-label="View the LLVM history"]'));
+  const pText = historyDialog(llvmP.dom).textContent;
+  assert.match(pText, /since LLVM 21/);
+  assert.doesNotMatch(pText, /enable with|Applied by\s+·|AI summary|written by an AI model/);
+  assert.match(pText, /found on GitHub/);
+  assert.deepEqual(realErrors(llvmP.errors), []);
+  llvmP.dom.window.close();
 });
 
 const pasteSearch = (d, text) => {
