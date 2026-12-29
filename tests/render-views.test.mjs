@@ -1270,7 +1270,7 @@ test('undoing a UDB import restores the profile, lock, and custom-from-profile s
 const savedBuilder = (window) =>
   JSON.parse(window.localStorage.getItem('riscv-landscape-builder-state'));
 
-const startFromRva23 = async () => {
+const startFromProfile = async (name = 'RVA23') => {
   const view = await mount('https://example.test/');
   const { window, document } = view;
   byLabel(document, 'ISA Configuration Builder mode').click();
@@ -1278,13 +1278,13 @@ const startFromRva23 = async () => {
     document.querySelector('[data-tooltip="Start the configuration from a supported profile"]'),
   );
   menu.click();
-  const rva23 = await waitFor(() =>
-    [...document.querySelectorAll('.builder-menu button')].find((b) =>
-      /^RVA23\d+ extensions$/.test(b.textContent.trim()),
+  const item = await waitFor(() =>
+    [...document.querySelectorAll('.builder-menu button')].find(
+      (b) => b.textContent.trim().startsWith(name) && !b.textContent.includes(`${name}.`),
     ),
   );
-  rva23.click();
-  await waitFor(() => savedBuilder(window)?.seedProfile === 'RVA23');
+  item.click();
+  await waitFor(() => savedBuilder(window)?.seedProfile === name);
   return view;
 };
 
@@ -1317,7 +1317,7 @@ const releaseAndSwapToRv32i = async ({ window, document }) => {
 };
 
 test('a locked profile refuses a base swap from the grid (#790)', async () => {
-  const view = await startFromRva23();
+  const view = await startFromProfile('RVA23');
   const before = savedBuilder(view.window);
   addRv32iFromGrid(view.document);
   await assertSwapBlocked(view, before);
@@ -1325,7 +1325,7 @@ test('a locked profile refuses a base swap from the grid (#790)', async () => {
 });
 
 test('a locked profile refuses a base swap from the builder search (#790)', async () => {
-  const view = await startFromRva23();
+  const view = await startFromProfile('RVA23');
   const { window, document } = view;
   const before = savedBuilder(window);
   const studio = await openStudio(document);
@@ -1347,7 +1347,8 @@ test('a locked profile refuses a base swap from the builder search (#790)', asyn
 });
 
 test('releasing the profile allows the base swap again (#790)', async () => {
-  const view = await startFromRva23();
+  // RVA23 carries RV64-only extensions (Sv39, Ssnpm, Ssu64xl); use RVI20U64 so RV32I is valid.
+  const view = await startFromProfile('RVI20U64');
   await releaseAndSwapToRv32i(view);
   const after = savedBuilder(view.window);
   assert.ok(after.workspaceIds.includes('RV32I'), 'RV32I was not added');
@@ -1357,9 +1358,11 @@ test('releasing the profile allows the base swap again (#790)', async () => {
 });
 
 test('re-locking stays released when the base cannot be restored (#790)', async () => {
-  const view = await startFromRva23();
+  const view = await startFromProfile('RVI20U64');
   const { window, document } = view;
   const studio = await releaseAndSwapToRv32i(view);
+  byLabel(document, 'Add Zilsd to ISA Configuration Builder').click();
+  await waitFor(() => savedBuilder(window).workspaceIds.includes('Zilsd'));
   button(studio, 'Released').click();
   await waitFor(() => /Architecturally Invalid|Re-locked/.test(document.body.textContent));
   const after = savedBuilder(window);
@@ -1368,6 +1371,6 @@ test('re-locking stays released when the base cannot be restored (#790)', async 
   assert.ok(!after.workspaceIds.includes('RV64I'), 'RV64I was added');
   assert.equal(button(studio, 'Locked'), undefined, 'the header shows the profile as locked');
   assert.equal(button(studio, 'Released').getAttribute('aria-pressed'), 'false');
-  assert.doesNotMatch(document.body.textContent, /Re-locked RVA23/);
+  assert.doesNotMatch(document.body.textContent, /Re-locked RVI20U64/);
   noErrors(view.errors);
 });

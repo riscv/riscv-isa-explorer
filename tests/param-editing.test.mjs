@@ -130,6 +130,20 @@ test('a gate set in the tab brings its parameter in, and MXLEN is fixed by the b
   assert.equal(builderParamStates([], {}), null, 'no base, no parameters');
 });
 
+test('builderParamStates preserves Smmpm MXLEN constraint against a 32-bit base', () => {
+  const rv32 = builderParamStates(['RV32I', 'Smmpm', 'Sm'], {});
+  const mxlen32 = rv32.params.find((p) => p.name === 'MXLEN');
+  assert.equal(mxlen32.value, 32);
+  assert.match(mxlen32.errors.join(' '), /must be 64 \(Smmpm\)/);
+  assert.ok(rv32.summary.invalid >= 1);
+
+  const rv64 = builderParamStates(['RV64I', 'Smmpm', 'Sm'], {});
+  const mxlen64 = rv64.params.find((p) => p.name === 'MXLEN');
+  assert.equal(mxlen64.value, 64);
+  assert.deepEqual(mxlen64.errors, []);
+  assert.equal(rv64.summary.invalid, 0);
+});
+
 test('share links carry lists and 64-bit values, and old links still decode', () => {
   const state = {
     workspaceIds: new Set(['RV64I', 'M']),

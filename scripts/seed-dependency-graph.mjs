@@ -460,6 +460,56 @@ const CONFLICTS = {
     { ext: 'RV64E', ref: 'Zilsd v1.0 — Zilsd is defined only for RV32' },
     { ext: 'RV128I', ref: 'Zilsd v1.0 — Zilsd is defined only for RV32' },
   ],
+  Sv39: [
+    {
+      ext: 'RV32I',
+      ref: 'Vol.II Supervisor-Level ISA (Sv39): Sv39 is a virtual-memory system for SXLEN=64',
+    },
+    {
+      ext: 'RV32E',
+      ref: 'Vol.II Supervisor-Level ISA (Sv39): Sv39 is a virtual-memory system for SXLEN=64',
+    },
+  ],
+  Smmpm: [
+    {
+      ext: 'RV32I',
+      ref: 'Vol.II Pointer Masking Extensions (Smmpm): pointer masking only applies to RV64',
+    },
+    {
+      ext: 'RV32E',
+      ref: 'Vol.II Pointer Masking Extensions (Smmpm): pointer masking only applies to RV64',
+    },
+  ],
+  Smnpm: [
+    {
+      ext: 'RV32I',
+      ref: 'Vol.II Pointer Masking Extensions (Smnpm): pointer masking only applies to RV64',
+    },
+    {
+      ext: 'RV32E',
+      ref: 'Vol.II Pointer Masking Extensions (Smnpm): pointer masking only applies to RV64',
+    },
+  ],
+  Ssnpm: [
+    {
+      ext: 'RV32I',
+      ref: 'Vol.II Pointer Masking Extensions (Ssnpm): pointer masking only applies to RV64',
+    },
+    {
+      ext: 'RV32E',
+      ref: 'Vol.II Pointer Masking Extensions (Ssnpm): pointer masking only applies to RV64',
+    },
+  ],
+  Ssu64xl: [
+    {
+      ext: 'RV32I',
+      ref: 'Vol.II Ssu64xl Extension: Ssu64xl requires UXLEN=64 support',
+    },
+    {
+      ext: 'RV32E',
+      ref: 'Vol.II Ssu64xl Extension: Ssu64xl requires UXLEN=64 support',
+    },
+  ],
 };
 
 // Zvl*b states a minimum vector-register length; it is not a standalone vector
