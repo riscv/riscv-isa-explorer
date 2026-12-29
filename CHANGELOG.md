@@ -45,6 +45,9 @@ someone silently. Each release below records its catalogue size.
 
 ### Fixed
 
+- **Search finds an extension by its long name** (#906). Searching
+  `Quality-of-Service` found nothing, though Ssqosid and Smqosid carry it in
+  the long name the comparison shows.
 - **A profile name pasted as an `-march` string gets a clear note** (#873).
   `rva23u64` is a valid `-march` value, but the builder answered "Could not
   parse XLEN". It now says the string is a profile name and which profile to
