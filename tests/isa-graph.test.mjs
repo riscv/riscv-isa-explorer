@@ -33,6 +33,7 @@ import {
 } from '../src/isaGraph.js';
 import { PROFILES } from '../src/profiles.js';
 import { buildIsaConfigYaml } from '../src/exportUtils.js';
+import { BASE_ISA_IDS } from '../src/marchUtils.js';
 
 import { fileURLToPath } from 'node:url';
 
@@ -238,6 +239,41 @@ test('RV32-only encodings conflict with wider base ISAs', () => {
       `${ext} should conflict with RV64I`,
     );
   }
+});
+
+test('a completed selection has exactly one base ISA', () => {
+  assert.deepEqual(
+    [...BASE_ISA_IDS].sort(),
+    ['RV128I', 'RV32E', 'RV32I', 'RV64E', 'RV64I'],
+    'the resolver must use the canonical base ISA IDs',
+  );
+
+  for (const [first, second] of [
+    ['RV32I', 'RV32E'],
+    ['RV64I', 'RV64E'],
+  ]) {
+    const result = resolveSelection({ selected: [first, second], base: first });
+    assert.ok(
+      result.conflicts.some((conflict) => conflict.ext === second && conflict.with === first),
+      `${first} and ${second} should conflict, got ${JSON.stringify(result.conflicts)}`,
+    );
+  }
+
+  const explicitBase = resolveSelection({ selected: ['RV32E'], base: 'RV32I' });
+  assert.ok(
+    explicitBase.conflicts.some(
+      (conflict) => conflict.ext === 'RV32E' && conflict.with === 'RV32I',
+    ),
+    `an explicit base absent from selected should still conflict, got ${JSON.stringify(explicitBase.conflicts)}`,
+  );
+
+  for (const base of ['RV32I', 'RV32E', 'RV64I', 'RV64E', 'RV128I']) {
+    const result = resolveSelection({ selected: [base], base });
+    assert.deepEqual(result.conflicts, [], `${base} alone is valid`);
+  }
+
+  const nonBase = resolveSelection({ selected: ['RV32E'], base: 'RV128E' });
+  assert.deepEqual(nonBase.conflicts, [], 'RV128E is not a canonical base ISA');
 });
 
 // ---------------------------------------------------------------------------

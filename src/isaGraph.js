@@ -32,6 +32,14 @@
 import graphData from './isa-dependency-graph.json' with { type: 'json' };
 
 export const DEPENDENCY_GRAPH = graphData;
+export const BASE_ISA_PREFIX_MAP = {
+  RV32I: { xlen: 32, base: 'i', id: 'RV32I' },
+  RV64I: { xlen: 64, base: 'i', id: 'RV64I' },
+  RV32E: { xlen: 32, base: 'e', id: 'RV32E' },
+  RV64E: { xlen: 64, base: 'e', id: 'RV64E' },
+  RV128I: { xlen: 128, base: 'i', id: 'RV128I' },
+};
+export const BASE_ISA_IDS = new Set(Object.keys(BASE_ISA_PREFIX_MAP));
 
 /**
  * Provenance values an edge may claim. An edge citing anything else is a bug.
@@ -445,7 +453,18 @@ export function resolveSelection({
 
   // Conflicts, reported with the path that pulled the offending extension in —
   // "D conflicts with RV32E" is useless when the user never picked D.
-  const conflicts = [];
+  const bases = [
+    ...new Set([
+      ...(BASE_ISA_IDS.has(base) ? [base] : []),
+      ...seed.filter((id) => BASE_ISA_IDS.has(id)),
+    ]),
+  ];
+  const conflicts = bases.slice(1).map((id) => ({
+    ext: id,
+    with: bases[0],
+    path: [id],
+    ref: 'A configuration may select only one base ISA.',
+  }));
   const candidates = base ? [base, ...resolved] : [...resolved];
   for (const holder of new Set(candidates)) {
     for (const conflict of nodes[holder]?.conflicts ?? []) {

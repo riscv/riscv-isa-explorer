@@ -146,7 +146,9 @@ export function importUdbConfig(doc, catalog) {
     const resolution = resolveSelection({ selected: ids, base });
     for (const c of resolution.conflicts) {
       errors.push(
-        `${c.ext} conflicts with ${c.with}${c.path.length > 1 ? ` (through ${c.path.join(' -> ')})` : ''}.`,
+        BASE_ISA_IDS.has(c.ext) && BASE_ISA_IDS.has(c.with)
+          ? `Multiple base ISAs are not allowed: ${c.with} and ${c.ext}.`
+          : `${c.ext} conflicts with ${c.with}${c.path.length > 1 ? ` (through ${c.path.join(' -> ')})` : ''}.`,
       );
     }
     const listed = new Set(ids);

@@ -94,15 +94,14 @@ export const SINGLE_LETTER_CANONICAL_ORDER = [
 ];
 
 // Mapping from canonical base extension ID (in riscv_extensions.json) to prefix string
-export const BASE_ISA_PREFIX_MAP = {
-  RV32I: { xlen: 32, base: 'i', id: 'RV32I' },
-  RV64I: { xlen: 64, base: 'i', id: 'RV64I' },
-  RV32E: { xlen: 32, base: 'e', id: 'RV32E' },
-  RV64E: { xlen: 64, base: 'e', id: 'RV64E' },
-  RV128I: { xlen: 128, base: 'i', id: 'RV128I' },
-};
+import {
+  BASE_ISA_IDS,
+  BASE_ISA_PREFIX_MAP,
+  INCOMPATIBLE_WITH,
+  SMART_DEPENDENCIES,
+} from './isaGraph.js';
 
-export const BASE_ISA_IDS = new Set(Object.keys(BASE_ISA_PREFIX_MAP));
+export { BASE_ISA_IDS, BASE_ISA_PREFIX_MAP, SMART_DEPENDENCIES, INCOMPATIBLE_WITH };
 
 // ============================================================================
 // Dependencies and conflicts
@@ -116,12 +115,7 @@ export const BASE_ISA_IDS = new Set(Object.keys(BASE_ISA_PREFIX_MAP));
  * code should prefer resolveSelection() from ./isaGraph.js, which reports what
  * it implied and why instead of returning a bare set.
  */
-// Imported, not `export ... from`: a re-export creates no local binding, and
-// isIncompatible()/dependsOnIncompatible() below reference these directly.
-import { SMART_DEPENDENCIES, INCOMPATIBLE_WITH } from './isaGraph.js';
 import { definedByXlen, tagRequires, tagXlen } from './instructionMetadata.js';
-
-export { SMART_DEPENDENCIES, INCOMPATIBLE_WITH };
 
 // ============================================================================
 // Architectural tags that are not -march ISA options
@@ -433,8 +427,7 @@ export function parseMarchString(marchStr, allExts) {
   // s can also be the misa letter: the riscv-config export writes RV64IMACSUSvnapot.
   // So unless the rest is a known name, an s is a single letter when only S, U, H, N
   // and V come before a z or x name, a known s name or the end.
-  const isKnownName = (name) =>
-    lookup.has(name) || lookup.has(name.replace(/\d+(p\d+)?$/, ''));
+  const isKnownName = (name) => lookup.has(name) || lookup.has(name.replace(/\d+(p\d+)?$/, ''));
   const isMisaS = (rest) => {
     if (isKnownName(rest)) return false;
     const [, next] = rest.match(/^s[uhnv]*(.*)$/) ?? [];
@@ -519,7 +512,10 @@ export function parseMarchString(marchStr, allExts) {
       const version = versionMatch[2];
       const isBitwidthOrUmbrella =
         UMBRELLA_PREFIX_IDS.has(stripped) ||
-        (!version.includes('p') && [32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536].includes(parseInt(version, 10)));
+        (!version.includes('p') &&
+          [32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536].includes(
+            parseInt(version, 10),
+          ));
 
       if (!isBitwidthOrUmbrella && lookup.has(stripped)) {
         const resolved = lookup.get(stripped);
@@ -584,9 +580,7 @@ export function buildMarchString(selectedIds, _allExts) {
   // D implies F and both belong in the string. Only these three shorthands
   // absorb their members.
   const absorbed = absorbedByShorthand(selectedIds); // member -> shorthand covering it
-  const hasVectorProvider = selectedIds.some(
-    (id) => id === 'V' || /^Zve(?:32|64)[xfd]$/.test(id),
-  );
+  const hasVectorProvider = selectedIds.some((id) => id === 'V' || /^Zve(?:32|64)[xfd]$/.test(id));
 
   for (const id of selectedIds) {
     if (BASE_ISA_IDS.has(id)) continue;
