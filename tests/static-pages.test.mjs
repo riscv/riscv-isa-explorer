@@ -59,6 +59,19 @@ test('an instruction that needs two extensions says so on both pages', () => {
   }
 });
 
+test('two-extension instructions under Zihintntl, Zicfiss, and Zfhmin name both extensions (#871)', () => {
+  const cases = [
+    ['Zihintntl', 'C.NTL.P1', 'Zca and Zihintntl'],
+    ['Zicfiss', 'C.SSPUSH', 'Zcmop and Zicfiss'],
+    ['Zfhmin', 'FCVT.H.Q', 'Q and Zfhmin'],
+  ];
+  for (const [id, mnemonic, needs] of cases) {
+    const html = byPath.get(pagePathFor(id));
+    const escaped = mnemonic.replaceAll('.', '\\.');
+    assert.match(html, new RegExp(`${escaped}<\\/code><\\/td><td>[^<]*\\(needs ${needs}\\)`), id);
+  }
+});
+
 test('catalogue text is escaped, not injected as markup', () => {
   const [group] = Object.keys(inputs.catalog);
   const hostile = {

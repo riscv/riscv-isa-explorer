@@ -106,6 +106,12 @@ someone silently. Each release below records its catalogue size.
 - **Comparison links naming Zvdot4a open Zvdot4a8i** (#883). The rename in #805
   kept details and builder links working, but `?cmp=e:Zvdot4a,Zvbb` dropped the
   extension as "Not in the catalog".
+- **The builder requires both extensions for `C.NTL.*`, `C.SSPUSH`/`C.SSPOPCHK`,
+  and `FCVT.H.Q`/`FCVT.Q.H`** (#871). Selecting Zihintntl, Zicfiss, or Zfhmin
+  without Zca, Zcmop, or Q respectively listed instructions that need both
+  extensions (matching `defined_by` in riscv-unified-db). The builder and its
+  YAML export now omit them unless both are selected, and the Zihintntl,
+  Zicfiss, and Zfhmin pages name both required extensions.
 
 ## [1.21.0] - 2026-12-11
 
