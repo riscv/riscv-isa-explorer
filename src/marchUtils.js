@@ -384,7 +384,7 @@ export function parseMarchString(marchStr, allExts) {
   }
 
   const lookup = buildLookup(allExts);
-  let s = marchStr.trim().toLowerCase();
+  let s = marchStr.trim().toLowerCase().replace(/^-march=(\S*).*/, '$1');
 
   if (!s.startsWith('rv')) {
     out.warnings.push('Expected string to start with "rv" (e.g. rv64gc_zba).');
