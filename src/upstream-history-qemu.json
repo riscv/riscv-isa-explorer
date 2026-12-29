@@ -14028,9 +14028,9 @@
    ],
    "ai": {
     "model": "Claude Haiku 5.5",
-    "generated": "2026-12-02",
-    "inputHash": "c7f2aaa5e5d6da6a",
-    "summary": "The series adds QEMU support for RISC-V (RV32GC and RV64GC) covering the A, C, D, F, M, I, S, U extensions and Sv32/Sv39/Sv48/Sv57 paging, with machines for Spike, virt, and SiFive boards [1]. Reviewers raised checkpatch line-length and style complaints about the generated disassembler table, which the author defended as machine-generated code and which the maintainers accepted in review rather than reformatting [2, 3, 4, 5]. Main technical objections concerned TCG and MMU correctness: using mmu_idx instead of duplicated mode logic, dropping exit() calls in favour of qemu_log_mask plus error return, marking dirty/accessed PTE bits only when needed, folding privilege state into tb flags, and making fmin/fmax and NaN handling match the spec [7, 8, 11, 15, 17, 24, 59, 94, 96, 102]. Other reviewers asked for the 1.9.1 privileged-spec support to be dropped, for HTIF and virtio-mmio to be justified, and for the cpu-type naming and CPU list code to follow QEMU conventions [12, 52, 103, 175]. Most of these were resolved by the authors with respect to the core code, though the 1.9.1 question was not settled to reviewers' satisfaction and some hw/ conversions and the fmin/fmax softfloat change were deferred [79, 116, 122, 127, 175]. Across versions the series went from v1 through v8, with the largest changes in v2 and v4 for MMU and FPU cleanup, v6 for MTTCG and HTIF rework, v7 for relicensing to GPLv2+ after contributor sign-off, and v8 for CPU model and machine renaming before it was applied to master [23, 60, 110, 138, 155, 162, 188].",
+    "generated": "2026-12-28",
+    "inputHash": "2fc6540bfd45d6d3",
+    "summary": "The series adds RISC-V (RV32GC and RV64GC) full-system and user-mode emulation to QEMU, including the spike, virt, SiFive E/U and HTIF-based machines, along with the disassembler, CPU, FPU, MMU/PMP and GDB support [1]. Reviewers raised concerns about the disassembler's table-driven code breaking checkpatch's 80/90-column rules, and Michael Clark defended it as machine-generated code and kept it [2, 3, 4, 5]. Richard Henderson asked for many target changes, including use of unwinding exceptions, `ULL` suffixes, removing `exit()` calls, and making `tb_flags` carry all state affecting translation, which the author addressed across versions [7, 11, 17, 24, 58, 59, 72, 75, 91, 94]. Richard Henderson also asked that the atomic/fence handling and the NaN and rounding behaviour follow established QEMU helpers, and later reviewers accepted the revised versions [17, 92, 94, 102, 127]. Concerns about the 1.9.1 privileged-spec support, the HTIF machines and the virtio-mmio choice were raised, and the author kept them, pointing to Spike compatibility and the lack of a PCI host so far [12, 18, 52, 65, 85]. Igor Mammedov asked that CPU types use QEMU's standard `DEFINE_TYPES` and `object_class_get_list` scheme rather than custom registration, and the author reworked the code to do so [154, 174, 176]. Eric Blake and Richard Henderson asked for documentation of the 2.12 CPU info addition and for cleanups in error handling, and the author applied them [25, 26, 80, 107]. Daniel Berrangé raised a licensing concern about MIT-licensed files, and the author relicensed the affected files as GPLv2+ after getting contributor agreement, which Peter Maydell accepted [140, 141, 150, 152, 156, 162]. The series was applied to master after the v8 review, with Philippe Mathieu-Daudé's review of the final patches [184, 188].",
     "sources": [
      {
       "n": 1,
@@ -14069,12 +14069,6 @@
       "url": "https://lore.kernel.org/all/0a498d8a-e59e-616f-9489-1e874a956341%40linaro.org/"
      },
      {
-      "n": 8,
-      "date": "2018-01-03",
-      "from": "Richard Henderson",
-      "url": "https://lore.kernel.org/all/c6604226-cab3-6b6b-7a2b-79ae4d071174%40linaro.org/"
-     },
-     {
       "n": 11,
       "date": "2018-01-03",
       "from": "Richard Henderson",
@@ -14087,22 +14081,16 @@
       "url": "https://lore.kernel.org/all/20180103113544.GI2450%40redhat.com/"
      },
      {
-      "n": 15,
-      "date": "2018-01-03",
-      "from": "Richard Henderson",
-      "url": "https://lore.kernel.org/all/f15753f1-7446-26f1-9937-f3b67d15c0a6%40linaro.org/"
-     },
-     {
       "n": 17,
       "date": "2018-01-03",
       "from": "Richard Henderson",
       "url": "https://lore.kernel.org/all/9e14e29c-101f-cc9d-94d0-13226c66a724%40linaro.org/"
      },
      {
-      "n": 23,
+      "n": 18,
       "date": "2018-01-03",
       "from": "Michael Clark",
-      "url": "https://lore.kernel.org/all/CAHNT7NsOYOiK1gJ68GfRW%2BWDM5OF0JEk_YX%2BdMzYo25s3gno-Q%40mail.gmail.com/"
+      "url": "https://lore.kernel.org/all/CAHNT7Nvo-O2s6xX7kdh-EDd%2BTSpKHqHAzpGUS7vcUWJBV2Op3w%40mail.gmail.com/"
      },
      {
       "n": 24,
@@ -14111,10 +14099,28 @@
       "url": "https://lore.kernel.org/all/d2f758ef-d699-7b4d-cef5-bd692b8ba791%40linaro.org/"
      },
      {
+      "n": 25,
+      "date": "2018-01-03",
+      "from": "Eric Blake",
+      "url": "https://lore.kernel.org/all/4e3bcfa2-c511-3ffb-44ab-be4567f2fb17%40redhat.com/"
+     },
+     {
+      "n": 26,
+      "date": "2018-01-03",
+      "from": "Richard Henderson",
+      "url": "https://lore.kernel.org/all/510622d0-649f-4187-90db-7222da892fc4%40linaro.org/"
+     },
+     {
       "n": 52,
       "date": "2018-01-08",
       "from": "Christoph Hellwig",
       "url": "https://lore.kernel.org/all/20180108142419.GA10273%40lst.de/"
+     },
+     {
+      "n": 58,
+      "date": "2018-01-10",
+      "from": "Stefan O'Rear",
+      "url": "https://lore.kernel.org/all/CADJ6UvPdmyk8ewh6AN-mzici9DB3bLwb6ta0EMK6dDk4QhL%2B6w%40mail.gmail.com/"
      },
      {
       "n": 59,
@@ -14123,16 +14129,46 @@
       "url": "https://lore.kernel.org/all/a76929f5-925f-87c3-aa9d-6067210d6db5%40linaro.org/"
      },
      {
-      "n": 60,
-      "date": "2018-01-10",
-      "from": "Michael Clark",
-      "url": "https://lore.kernel.org/all/1515628000-93285-1-git-send-email-mjc%40sifive.com/"
+      "n": 65,
+      "date": "2018-01-11",
+      "from": "Christoph Hellwig",
+      "url": "https://lore.kernel.org/all/20180111075812.GA32651%40lst.de/"
      },
      {
-      "n": 79,
+      "n": 72,
+      "date": "2018-01-11",
+      "from": "Richard Henderson",
+      "url": "https://lore.kernel.org/all/41a5696b-905d-9081-0b1d-cfe16d89f9cd%40linaro.org/"
+     },
+     {
+      "n": 75,
+      "date": "2018-01-11",
+      "from": "Richard Henderson",
+      "url": "https://lore.kernel.org/all/8b8162d6-f20e-270c-2aad-9c34eb00759d%40linaro.org/"
+     },
+     {
+      "n": 80,
       "date": "2018-01-11",
       "from": "Michael Clark",
-      "url": "https://lore.kernel.org/all/CAHNT7Ns%2Bye2djyqKqr2VmHkjgTLxqkkr6%3DJKL2B7HvnQm3xRGQ%40mail.gmail.com/"
+      "url": "https://lore.kernel.org/all/CAHNT7NuoL8b6EQdcku8Ex41_AHD8BVoA8504EBGFwNZqXyf1tw%40mail.gmail.com/"
+     },
+     {
+      "n": 85,
+      "date": "2018-01-12",
+      "from": "Christoph Hellwig",
+      "url": "https://lore.kernel.org/all/20180112080916.GA23324%40lst.de/"
+     },
+     {
+      "n": 91,
+      "date": "2018-01-23",
+      "from": "Michael Clark",
+      "url": "https://lore.kernel.org/all/CAHNT7Nu-6WvTZyit-xU_bNS6bLKRay3_9e9YtYFmG5tmqr0RXA%40mail.gmail.com/"
+     },
+     {
+      "n": 92,
+      "date": "2018-01-23",
+      "from": "Michael Clark",
+      "url": "https://lore.kernel.org/all/CAHNT7NvcUU8D10jaq%2By%3DB2odsD7-r0MnsZRsq2yheY_a-THSUA%40mail.gmail.com/"
      },
      {
       "n": 94,
@@ -14141,40 +14177,16 @@
       "url": "https://lore.kernel.org/all/318eed49-c986-897a-0e4d-59e0946d11ad%40linaro.org/"
      },
      {
-      "n": 96,
-      "date": "2018-01-24",
-      "from": "Richard Henderson",
-      "url": "https://lore.kernel.org/all/14dcf85d-a8e0-fc21-df46-b94fe48d1067%40linaro.org/"
-     },
-     {
       "n": 102,
       "date": "2018-01-24",
       "from": "Richard Henderson",
       "url": "https://lore.kernel.org/all/75ba8c40-803f-4652-93d9-852c97334aad%40linaro.org/"
      },
      {
-      "n": 103,
-      "date": "2018-01-29",
-      "from": "Igor Mammedov",
-      "url": "https://lore.kernel.org/all/20180129163754.6ac70282%40redhat.com/"
-     },
-     {
-      "n": 110,
+      "n": 107,
       "date": "2018-02-04",
       "from": "Michael Clark",
-      "url": "https://lore.kernel.org/all/1517787119-74569-1-git-send-email-mjc%40sifive.com/"
-     },
-     {
-      "n": 116,
-      "date": "2018-02-08",
-      "from": "Richard Henderson",
-      "url": "https://lore.kernel.org/all/36012021-2859-8690-002d-aaef6b3b8bae%40linaro.org/"
-     },
-     {
-      "n": 122,
-      "date": "2018-02-08",
-      "from": "Michael Clark",
-      "url": "https://lore.kernel.org/all/CAHNT7NvjnUz0RHdYpRoaK1rM_6tWJZcK8uhpj90-WRmh_Q4Ayw%40mail.gmail.com/"
+      "url": "https://lore.kernel.org/all/CAHNT7NtxixSEz5J%2B5m1QufA_R%2B%3DoTuU_Avp2-X8_uoCpxkkQyw%40mail.gmail.com/"
      },
      {
       "n": 127,
@@ -14183,16 +14195,40 @@
       "url": "https://lore.kernel.org/all/2832ff22-e0c8-85b9-c0ce-15b0cc3cdc72%40linaro.org/"
      },
      {
-      "n": 138,
+      "n": 140,
       "date": "2018-02-23",
-      "from": "Michael Clark",
-      "url": "https://lore.kernel.org/all/1519344729-73482-1-git-send-email-mjc%40sifive.com/"
+      "from": "Daniel P. Berrangé",
+      "url": "https://lore.kernel.org/all/20180223101032.GA31076%40redhat.com/"
      },
      {
-      "n": 155,
+      "n": 141,
+      "date": "2018-02-23",
+      "from": "Michael Clark",
+      "url": "https://lore.kernel.org/all/CAHNT7NvMMAD6sAT60RnLgFXwdFPWHEXtysMQt04Qejnpw30Bkg%40mail.gmail.com/"
+     },
+     {
+      "n": 150,
+      "date": "2018-02-26",
+      "from": "Peter Maydell",
+      "url": "https://lore.kernel.org/all/CAFEAcA_Gwh3EpVVhZ_zU3LuogZXjh8cpRWrvtHbNdfgQmdzgJg%40mail.gmail.com/"
+     },
+     {
+      "n": 152,
+      "date": "2018-02-26",
+      "from": "Peter Maydell",
+      "url": "https://lore.kernel.org/all/CAFEAcA8kj_anJKOccobs25%2BdcENQ1Oc0DhiFFbb4A%3DwuJnk8UA%40mail.gmail.com/"
+     },
+     {
+      "n": 154,
+      "date": "2018-02-26",
+      "from": "Igor Mammedov",
+      "url": "https://lore.kernel.org/all/20180226165237.79b6a03d%40redhat.com/"
+     },
+     {
+      "n": 156,
       "date": "2018-02-26",
       "from": "Michael Clark",
-      "url": "https://lore.kernel.org/all/1519683480-33201-1-git-send-email-mjc%40sifive.com/"
+      "url": "https://lore.kernel.org/all/CAHNT7Nts7hHdrXe9-eVCG5h050bt%3DpgtTfeDGZ%2BBBpie3uz6wA%40mail.gmail.com/"
      },
      {
       "n": 162,
@@ -14201,10 +14237,22 @@
       "url": "https://lore.kernel.org/all/1519998711-73430-1-git-send-email-mjc%40sifive.com/"
      },
      {
-      "n": 175,
+      "n": 174,
       "date": "2018-03-06",
       "from": "Igor Mammedov",
-      "url": "https://lore.kernel.org/all/20180306114112.591d488c%40redhat.com/"
+      "url": "https://lore.kernel.org/all/20180306095834.187ce0bc%40redhat.com/"
+     },
+     {
+      "n": 176,
+      "date": "2018-03-07",
+      "from": "Michael Clark",
+      "url": "https://lore.kernel.org/all/CAHNT7NuJCXj7K2iOruRyenr%2BVQa_x%2BdtGFC09Ys6461xPgy7Yw%40mail.gmail.com/"
+     },
+     {
+      "n": 184,
+      "date": "2018-03-09",
+      "from": "Philippe Mathieu-Daudé",
+      "url": "https://lore.kernel.org/all/968be638-272d-24b3-58b7-6309356bf648%40amsat.org/"
      },
      {
       "n": 188,
@@ -18759,6 +18807,43 @@
       "date": "2026-12-18",
       "from": "Nutty.Liu",
       "url": "https://lore.kernel.org/all/TYZPR04MB74917DC77BB15F217F949408F35C2%40TYZPR04MB7491.apcprd04.prod.outlook.com/"
+     }
+    ]
+   }
+  },
+  "Ziccamoc": {
+   "title": "target/riscv: add ziccamoc, gate on zacas",
+   "authors": [
+    "Trevor Gamblin"
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2026-12-22",
+     "author": "Trevor Gamblin",
+     "resends": 0,
+     "href": "https://lore.kernel.org/qemu-riscv/20261222-ziccamoc-v1-2-bbdd8cb24e8e@baylibre.com/"
+    }
+   ],
+   "firstPatch": "2026-12-22",
+   "lastPosted": "2026-12-22",
+   "review": {
+    "replies": 0,
+    "people": 0
+   },
+   "earlier": [],
+   "merged": null,
+   "ai": {
+    "model": "Claude Haiku 5.5",
+    "generated": "2026-12-28",
+    "inputHash": "82bce46c4e67975b",
+    "summary": "The series adds Ziccamoc as an internal extension gated on Zacas, and also gates Ziccamoa on either A or Zaamo so that the thead-c906 keeps its current behaviour [1]. The author's testing compared a patched and an unpatched build, checking whether ziccamoc and ziccamoa appear in the riscv,isa string across a set of -cpu configurations, and noted that an LLM was used to help write the test script [1].",
+    "sources": [
+     {
+      "n": 1,
+      "date": "2026-12-22",
+      "from": "Trevor Gamblin",
+      "url": "https://lore.kernel.org/all/20261222-ziccamoc-v1-0-bbdd8cb24e8e%40baylibre.com/"
      }
     ]
    }

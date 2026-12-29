@@ -93,8 +93,8 @@
  "RERI": {
   "pending": {
    "title": "EDAC: Add RISC-V RERI error bank driver",
-   "versions": 1,
-   "lastPosted": "2026-12-14",
+   "versions": 2,
+   "lastPosted": "2026-12-22",
    "merged": false
   }
  },
