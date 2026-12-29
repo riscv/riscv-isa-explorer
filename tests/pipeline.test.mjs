@@ -138,7 +138,7 @@ test('the graph check reports changes to committed constraints', async (t) => {
   await t.test('changed parameter constraint', () => {
     check((nodes) => {
       nodes.Sv39.params.find((p) => p.name === 'SXLEN').value = 32;
-    }, /Sv39: committed \[S,SXLEN includes 32\] vs upstream \[S,SXLEN includes 64\]/);
+    }, /Sv39: committed \[S,.*SXLEN includes 32\] vs upstream \[S,.*SXLEN includes 64\]/);
   });
   await t.test('changed one-of default', () => {
     check((nodes) => {
@@ -153,7 +153,7 @@ test('the graph check reports changes to committed constraints', async (t) => {
   await t.test('missing conditional requirements marker', () => {
     check((nodes) => {
       delete nodes.Smnpm.conditionalRequirements;
-    }, /Smnpm: committed \[U\] vs upstream \[U,conditionalRequirements\]/);
+    }, /Smnpm: committed \[U,((?!conditionalRequirements).)*\] vs upstream \[U,.*conditionalRequirements\]/);
   });
 });
 

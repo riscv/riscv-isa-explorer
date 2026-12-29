@@ -45,6 +45,12 @@ someone silently. Each release below records its catalogue size.
 
 ### Fixed
 
+- **RV64-only extensions are refused on RV32I and RV32E** (#899). Sv39, Sv48,
+  Sv57, Svnapot, Svrsw60t59b, Svukte, Smmpm, Smnpm, Ssnpm, Sspm, Supm and
+  Ssu64xl could be added to an RV32 base, and Svpbmt too once Sv39 was
+  selected, which gave impossible strings such as `rv32i_smmpm`. The
+  Parameters tab also reports an `MXLEN` an extension requires when it differs
+  from the base's.
 - **Search finds an extension by its long name** (#906). Searching
   `Quality-of-Service` found nothing, though Ssqosid and Smqosid carry it in
   the long name the comparison shows.
