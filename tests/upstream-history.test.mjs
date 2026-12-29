@@ -1250,6 +1250,37 @@ test('the timeline orders attempts, versions, applied and released', () => {
   assert.equal(items[0].sub, 'A, 2 postings');
 });
 
+test('LLVM timelines handle empty committers and non-switch graduation (#841)', () => {
+  const series = {
+    earlier: [],
+    versions: [
+      { version: 'v1', date: '2022-09-07', author: 'Philip Reames', resends: 0, href: 'h' },
+    ],
+    commit: { applied: '2022-09-20', committer: '', sha: 'eda2af575fdf' },
+    release: { version: '16', date: '2023-03-17' },
+  };
+  const plain = timelineItems(series, { project: 'LLVM' });
+  assert.equal(plain.find((i) => i.kind === 'applied').text, 'Applied');
+
+  const items = timelineItems(series, {
+    project: 'LLVM',
+    experimental: {
+      until: {
+        commit: 'd41a73aa94cb',
+        subject: '[RISCV][MC] Mark Zawrs extension as non-experimental',
+        applied: '2023-02-19',
+        release: { version: '17', date: '2023-09-19' },
+      },
+    },
+  });
+  assert.equal(items[1].text, 'Applied');
+  assert.match(items[1].sub, /, experimental$/);
+  assert.doesNotMatch(items[1].sub, /x- switch/);
+  assert.equal(items[2].text, 'Graduated from experimental');
+  assert.equal(items[3].text, 'Released in LLVM 16');
+  assert.equal(items[4].text, 'Released as non-experimental in LLVM 17');
+});
+
 test('a QEMU timeline names QEMU and marks when an x- switch became a plain one (#700)', () => {
   const series = {
     earlier: [],
@@ -1687,4 +1718,76 @@ test('a series is said to be found on the list its versions came from (#710)', (
   assert.equal(archiveOf(on('all'), 'qemu-riscv'), 'qemu-riscv');
   assert.equal(archiveOf({ versions: [{}] }, 'linux-riscv'), 'linux-riscv');
   assert.equal(archiveOf({ ...on('all'), archive: 'qemu-devel' }, 'qemu-riscv'), 'qemu-devel');
+  assert.equal(
+    archiveOf(
+      { versions: [{ href: 'https://inbox.sourceware.org/gcc-patches/a@x/' }] },
+      'gcc-patches',
+    ),
+    'gcc-patches',
+  );
+  assert.equal(
+    archiveOf({ versions: [{ href: 'https://reviews.llvm.org/D133443' }] }, 'LLVM review'),
+    'Phabricator',
+  );
+  assert.equal(
+    archiveOf(
+      { versions: [{ href: 'https://github.com/llvm/llvm-project/pull/127160' }] },
+      'LLVM review',
+    ),
+    'GitHub',
+  );
+});
+
+test('statCards omit QEMU switch copy for LLVM experimental extensions (#841)', () => {
+  const h = {
+    firstPatch: '2022-09-07',
+    versions: [{ version: 'v1', date: '2022-09-07' }],
+    commit: { applied: '2022-09-20' },
+    release: { version: '16', date: '2023-03-17' },
+    review: { replies: 6, people: 3 },
+    partial: false,
+  };
+  const today = '2026-12-30';
+
+  const graduated = statCards({
+    h,
+    project: 'LLVM',
+    list: 'LLVM review',
+    experimental: { until: { release: { version: '17', date: '2023-09-19' } } },
+    switchNow: null,
+    today,
+  });
+  assert.deepEqual(
+    graduated.slice(0, 2).map((c) => [c.value, c.label, c.code ?? null]),
+    [
+      ['LLVM 17', 'first release with it, 2023-09-19', null],
+      ['Experimental in 16', 'from 2023-03-17', null],
+    ],
+  );
+
+  const stillExperimental = statCards({
+    h: { ...h, release: { version: '21', date: '2025-08-26' } },
+    project: 'LLVM',
+    list: 'LLVM review',
+    experimental: { until: null },
+    switchNow: null,
+    today,
+  });
+  assert.deepEqual(
+    [stillExperimental[0].value, stillExperimental[0].label, stillExperimental[0].code],
+    ['Experimental', 'since LLVM 21 (2025-08-26)', null],
+  );
+
+  const unshippedGraduation = statCards({
+    h: { ...h, release: { version: '18', date: '2024-03-06' } },
+    project: 'LLVM',
+    list: 'LLVM review',
+    experimental: { until: { release: null } },
+    switchNow: null,
+    today,
+  });
+  assert.equal(
+    unshippedGraduation[0].label,
+    'experimental from 2024-03-06; non-experimental in the next release',
+  );
 });

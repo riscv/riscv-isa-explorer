@@ -52,6 +52,7 @@ export function bundleRelease(index, parts) {
  * release.
  */
 export function timelineItems(series, { project = 'Linux', experimental = null } = {}) {
+  const qemu = project === 'QEMU';
   const until = experimental?.until ?? null;
   const items = [
     ...series.earlier.map((e) => ({
@@ -73,9 +74,9 @@ export function timelineItems(series, { project = 'Linux', experimental = null }
           {
             kind: 'applied',
             date: series.commit.applied,
-            text: `Applied by ${series.commit.committer}`,
+            text: series.commit.committer ? `Applied by ${series.commit.committer}` : 'Applied',
             sub: experimental
-              ? `${series.commit.sha}, as an experimental x- switch`
+              ? `${series.commit.sha}, ${qemu ? 'as an experimental x- switch' : 'experimental'}`
               : series.commit.sha,
           },
         ]
@@ -84,7 +85,7 @@ export function timelineItems(series, { project = 'Linux', experimental = null }
             {
               kind: 'applied',
               date: series.merged.applied,
-              text: `Merged, not in a ${project} release yet`,
+              text: `Merged, not in ${project === 'LLVM' ? 'an' : 'a'} ${project} release yet`,
               sub: series.merged.commit,
             },
           ]
@@ -103,7 +104,7 @@ export function timelineItems(series, { project = 'Linux', experimental = null }
           {
             kind: 'promoted',
             date: until.applied,
-            text: 'Became a plain switch',
+            text: qemu ? 'Became a plain switch' : 'Graduated from experimental',
             sub: `${until.commit} ${until.subject}`,
           },
           ...(until.release
@@ -111,7 +112,9 @@ export function timelineItems(series, { project = 'Linux', experimental = null }
                 {
                   kind: 'release',
                   date: until.release.date,
-                  text: `Released as a plain switch in ${project} ${until.release.version}`,
+                  text: qemu
+                    ? `Released as a plain switch in ${project} ${until.release.version}`
+                    : `Released as non-experimental in ${project} ${until.release.version}`,
                 },
               ]
             : []),
@@ -220,18 +223,26 @@ export function labelColumn(labels) {
 }
 
 /**
- * The list a series was found on: the one a curated series names (QEMU's
- * port went to qemu-devel, #710), else the one its versions' lore links
- * name, else the project's own.
+ * Where a series was reviewed: a curated archive name, a mailing list on lore
+ * or sourceware, or LLVM's Phabricator / GitHub reviews. Falls back to `fallback`.
  */
 export function archiveOf(series, fallback) {
   if (series.archive) return series.archive;
-  const lists = new Set(
+  const sources = new Set(
     series.versions
-      .map((v) => (v.href ?? '').match(/^https:\/\/lore\.kernel\.org\/([\w.-]+)\//)?.[1])
-      .filter((l) => l && l !== 'all'),
+      .map((v) => {
+        const href = v.href ?? '';
+        const list = href.match(
+          /^https:\/\/(?:lore\.kernel\.org|inbox\.sourceware\.org)\/([\w.-]+)\//,
+        )?.[1];
+        if (list) return list === 'all' ? null : list;
+        if (/^https:\/\/reviews\.llvm\.org\//.test(href)) return 'Phabricator';
+        if (/^https:\/\/github\.com\/llvm\/llvm-project\/pull\//.test(href)) return 'GitHub';
+        return null;
+      })
+      .filter(Boolean),
   );
-  return lists.size === 1 ? [...lists][0] : fallback;
+  return sources.size === 1 ? [...sources][0] : fallback;
 }
 
 /**
@@ -248,19 +259,22 @@ export function archiveOf(series, fallback) {
 export function statCards({ h, project, list, experimental = null, switchNow, today }) {
   const qemu = project === 'QEMU';
   // Sv32 exists only on RV32; every other switch is shown on rv64.
-  const option = (sw) => (sw ? `-cpu ${sw === 'sv32' ? 'rv32' : 'rv64'},${sw}=on` : null);
+  const option = (sw) => (qemu && sw ? `-cpu ${sw === 'sv32' ? 'rv32' : 'rv64'},${sw}=on` : null);
   const until = experimental?.until ?? null;
   const stillExperimental = Boolean(experimental) && !until;
   // The release that counts: where it stopped being experimental, else the first.
   const counts = experimental ? (until?.release ?? null) : h.release;
   const cards = [];
-  if (stillExperimental)
+  if (stillExperimental) {
+    const code = option(experimental.switch ?? switchNow);
     cards.push({
       value: 'Experimental',
-      label: `since ${project} ${h.release.version} (${h.release.date}); enable with`,
-      code: option(experimental.switch ?? switchNow),
+      label: code
+        ? `since ${project} ${h.release.version} (${h.release.date}); enable with`
+        : `since ${project} ${h.release.version} (${h.release.date})`,
+      code,
     });
-  else if (counts)
+  } else if (counts)
     cards.push({
       value: `${project} ${counts.version}`,
       label: !qemu
@@ -273,15 +287,17 @@ export function statCards({ h, project, list, experimental = null, switchNow, to
   else
     cards.push({
       value: `${project} ${h.release.version}`,
-      label: `experimental from ${h.release.date}; a plain switch in the next release`,
+      label: `experimental from ${h.release.date}; ${qemu ? 'a plain switch' : 'non-experimental'} in the next release`,
       code: null,
     });
-  if (experimental && until)
+  if (experimental && until) {
+    const code = option(experimental.switch);
     cards.push({
       value: `Experimental in ${h.release.version}`,
-      label: `from ${h.release.date}, as`,
-      code: option(experimental.switch),
+      label: code ? `from ${h.release.date}, as` : `from ${h.release.date}`,
+      code,
     });
+  }
   const end = counts?.date ?? today;
   cards.push({
     value: span(h.firstPatch, end),

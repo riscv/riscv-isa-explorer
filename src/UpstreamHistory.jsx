@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import historyIndex from './upstream-history-index.json';
 import qemuIndex from './upstream-history-qemu-index.json';
+import gccIndex from './upstream-history-gcc-index.json';
+import llvmIndex from './upstream-history-llvm-index.json';
 import { focusableWithin, nextFocus } from './focusTrap.js';
 import {
   bundleRelease,
@@ -21,12 +23,12 @@ import {
 } from './upstreamHistory.js';
 
 /*
- * How an extension got into Linux (#649) and into QEMU (#700), opened from
- * the details panel's Linux and QEMU chips. Each project's index (a few
- * numbers per extension) ships with the bundle; its full history, with the AI
- * summaries, is a separate chunk loaded the first time a dialog shows it, so
- * the bundle does not grow with the data. ?history=linux or ?history=qemu,
- * beside ?ext=, opens the dialog on that project.
+ * How an extension got into Linux (#649), QEMU (#700), GCC, and LLVM (#841),
+ * opened from the details panel's toolchain chips. Each project's index (a few
+ * numbers per extension) ships with the bundle; its full history is a separate
+ * chunk loaded the first time a dialog shows it, so the bundle does not grow
+ * with the data. GCC and LLVM show collected facts only, without AI summaries
+ * (#841). ?history=linux|qemu|gcc|llvm, beside ?ext=, opens the dialog.
  */
 export const HISTORY_PARAM = 'history';
 export const PROJECTS = {
@@ -36,6 +38,7 @@ export const PROJECTS = {
     index: historyIndex,
     list: 'linux-riscv',
     listed: "In the kernel's extension list",
+    summaries: true,
     load: () => import(/* webpackChunkName: "upstream-history" */ './upstream-history.json'),
   },
   qemu: {
@@ -44,8 +47,29 @@ export const PROJECTS = {
     index: qemuIndex,
     list: 'qemu-riscv',
     listed: 'A QEMU switch',
+    summaries: true,
     load: () =>
       import(/* webpackChunkName: "upstream-history-qemu" */ './upstream-history-qemu.json'),
+  },
+  gcc: {
+    key: 'gcc',
+    name: 'GCC',
+    index: gccIndex,
+    list: 'gcc-patches',
+    listed: "In GCC's extension list",
+    summaries: false,
+    load: () =>
+      import(/* webpackChunkName: "upstream-history-gcc" */ './upstream-history-gcc.json'),
+  },
+  llvm: {
+    key: 'llvm',
+    name: 'LLVM',
+    index: llvmIndex,
+    list: 'LLVM review',
+    listed: "In LLVM's target table",
+    summaries: false,
+    load: () =>
+      import(/* webpackChunkName: "upstream-history-llvm" */ './upstream-history-llvm.json'),
   },
 };
 export const hasHistory = (id, project = 'linux') => indexHasHistory(PROJECTS[project].index, id);
@@ -109,12 +133,13 @@ export function summaryText(project, id) {
       : `${listed} since ${name} ${h.listed.release}, added there with ${h.listed.others} others in one commit; the work that made it supported is older and not collected yet.`;
   if (h.parts)
     return `Detected through ${h.parts.map((p) => (index[p]?.release ? `${p} (${index[p].release})` : p)).join(', ')}`;
+  const expLabel = project === 'qemu' ? 'experimental (x-)' : 'experimental';
   const experimental =
     h.experimentalUntil === undefined
       ? ''
       : h.experimentalUntil
-        ? ` · experimental (x-) until ${name} ${h.experimentalUntil}`
-        : ' · still experimental (x-)';
+        ? ` · ${expLabel} until ${name} ${h.experimentalUntil}`
+        : ` · still ${expLabel}`;
   return `First ${name} patch ${month(h.firstPatch)} · ${plural(h.versions, 'version')} · ${h.replies} review replies${experimental}${h.landedWith.length ? ` · landed with ${h.landedWith.join(', ')}` : ''}`;
 }
 
@@ -407,7 +432,7 @@ export function HistoryDialog({ id, project: opened = 'linux', onProject, onClos
           style={{ borderRadius: 16, boxShadow: '0 0 60px rgba(0,0,0,0.6)' }}
         >
           <div
-            className="flex items-center justify-between gap-3 px-5 py-3"
+            className="flex flex-wrap items-center justify-between gap-2 px-5 py-3"
             style={{ borderBottom: '1px solid var(--riscv-border-2)' }}
           >
             <h2
@@ -432,7 +457,7 @@ export function HistoryDialog({ id, project: opened = 'linux', onProject, onClos
               </span>
               <span style={{ color: 'var(--riscv-text-2)' }}>Upstream history · {P.name}</span>
             </h2>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2 shrink-0 ml-auto">
               {projects.length > 1 && (
                 <ProjectSwitch projects={projects} project={project} onPick={setProject} />
               )}
@@ -591,7 +616,9 @@ function Progression({ ids, current, data, project, onPick }) {
         )}
         {lanes.some((l) => l.experimental) && (
           <Swatch style={{ borderTop: '2px dashed var(--riscv-violet)' }} cls="w-5 h-0">
-            Experimental x- switch, until it became a plain one
+            {project.key === 'qemu'
+              ? 'Experimental x- switch, until it became a plain one'
+              : 'Experimental, until non-experimental'}
           </Swatch>
         )}
       </div>
@@ -637,6 +664,7 @@ function Progression({ ids, current, data, project, onPick }) {
             <Lane
               key={l.id}
               lane={l}
+              project={project}
               cy={top + i * laneH + 22}
               laneH={laneH}
               width={W}
@@ -651,7 +679,7 @@ function Progression({ ids, current, data, project, onPick }) {
   );
 }
 
-function Lane({ lane, cy, laneH, width, x, selected, onPick }) {
+function Lane({ lane, project, cy, laneH, width, x, selected, onPick }) {
   const s = lane.s;
   const landed = s.versions[0].date;
   // A series still in review has no applied or release mark: its path ends
@@ -761,9 +789,13 @@ function Lane({ lane, cy, laneH, width, x, selected, onPick }) {
           strokeDasharray="4 3"
         >
           <title>
-            {lane.experimental.until
-              ? `Experimental x- switch from ${s.commit.applied}, plain from ${lane.experimental.until.applied} (${lane.experimental.until.commit})`
-              : `Experimental x- switch since ${s.commit.applied}`}
+            {project.key === 'qemu'
+              ? lane.experimental.until
+                ? `Experimental x- switch from ${s.commit.applied}, plain from ${lane.experimental.until.applied} (${lane.experimental.until.commit})`
+                : `Experimental x- switch since ${s.commit.applied}`
+              : lane.experimental.until
+                ? `Experimental from ${s.commit.applied}, non-experimental from ${lane.experimental.until.applied} (${lane.experimental.until.commit})`
+                : `Experimental since ${s.commit.applied}`}
           </title>
         </line>
       )}
@@ -1165,6 +1197,11 @@ function BundleBody({ id, parts, project, onPick }) {
   );
 }
 
+function archiveLabel(series, project) {
+  const source = archiveOf(series, project.list);
+  return source === 'Phabricator' || source === 'GitHub' ? source : `the ${source} archive`;
+}
+
 /** An extension the project does not support yet: the series in review for it. */
 function PendingBody({ p, project }) {
   const { name } = project;
@@ -1179,7 +1216,7 @@ function PendingBody({ p, project }) {
         }}
       >
         {p.merged
-          ? `Merged on ${p.merged.applied} (${p.merged.commit}), not in a ${name} release yet.`
+          ? `Merged on ${p.merged.applied} (${p.merged.commit}), not in ${name === 'LLVM' ? 'an' : 'a'} ${name} release yet.`
           : dormant(p.lastPosted)
             ? `Not in ${name} yet. This series was posted for it and not merged; nothing has been posted since ${p.lastPosted}.`
             : `Not in ${name} yet. This series is working towards it and has not been merged; the last version was posted ${p.lastPosted}.`}
@@ -1217,12 +1254,13 @@ function PendingBody({ p, project }) {
               committer={null}
             />
           </div>
-          <Summary ai={p.ai} review={p.review} />
+          {project.summaries && <Summary ai={p.ai} review={p.review} />}
         </section>
       </div>
       <p className="m-0 text-[11px]" style={{ color: 'var(--riscv-text-3)' }}>
-        Versions and people come from the {project.list} archive. The summary is written by an AI
-        model from the review messages; each number links to the message it rests on.
+        Versions and people come from {archiveLabel(p, project)}.
+        {project.summaries &&
+          ' The summary is written by an AI model from the review messages; each number links to the message it rests on.'}
       </p>
     </div>
   );
@@ -1289,13 +1327,13 @@ function HistoryBody({ h, landedWith, experimental, switchNow = null, project, o
             </h3>
             <People p={h.people} committer={h.commit.committer} />
           </div>
-          <Summary ai={h.ai} review={h.review} />
+          {project.summaries && <Summary ai={h.ai} review={h.review} />}
         </section>
       </div>
       <p className="m-0 text-[11px]" style={{ color: 'var(--riscv-text-3)' }}>
-        Dates, people and counts come from git and the {archiveOf(h, project.list)} archive. The
-        summary is written by an AI model from the review messages; each number links to the message
-        it rests on.
+        Dates, people and counts come from git and {archiveLabel(h, project)}.
+        {project.summaries &&
+          ' The summary is written by an AI model from the review messages; each number links to the message it rests on.'}
       </p>
     </div>
   );
