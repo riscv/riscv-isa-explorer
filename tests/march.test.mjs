@@ -23,6 +23,7 @@ import {
 } from '../src/marchUtils.js';
 import { buildIsaConfigYaml } from '../src/exportUtils.js';
 import { resolveSelection } from '../src/isaGraph.js';
+import { PROFILES } from '../src/profiles.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const catalog = JSON.parse(readFileSync(join(here, '..', 'src', 'riscv_extensions.json'), 'utf8'));
@@ -156,6 +157,31 @@ test('[defect] F implies Zicsr', () => {
   // encodes the same implication. Absent here, a config with F but no Zicsr
   // resolves without complaint.
   assert.ok(SMART_DEPENDENCIES.F?.includes('Zicsr'), 'SMART_DEPENDENCIES has no F -> Zicsr entry');
+});
+
+test('decoder names the profile when given a profile name (#873)', () => {
+  for (const [name, card] of [
+    ['rvi20u32', 'RVI20U32'],
+    ['rvi20u64', 'RVI20U64'],
+    ['rva20u64', 'RVA20'],
+    ['rva22s64', 'RVA22'],
+    ['RVA23U64', 'RVA23'],
+    ['rvb23u64', 'RVB23'],
+  ]) {
+    assert.ok(PROFILES[card], `${card} is not a profile card`);
+    const p = parseMarchString(name, ALL);
+    assert.deepEqual(p.resolvedIds, [], name);
+    assert.equal(p.warnings.length, 1, name);
+    assert.ok(p.warnings[0].startsWith(`"${name.toLowerCase()}" is a profile name`), p.warnings[0]);
+    assert.ok(p.warnings[0].includes(`Load ${card} from the profile cards`), p.warnings[0]);
+  }
+
+  const extra = parseMarchString('rva22u64_v_zvkng', ALL);
+  assert.match(extra.warnings[0], /^"rva22u64" is a profile name.*Load RVA22 .*then add v, zvkng\.$/);
+
+  for (const s of ['rvfoo', 'rva23u', 'rva23u64zba', 'rva99u64', 'rv_v']) {
+    assert.match(parseMarchString(s, ALL).warnings[0], /Could not parse XLEN/, s);
+  }
 });
 
 // ---------------------------------------------------------------------------
