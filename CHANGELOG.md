@@ -13,15 +13,33 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-29
+
+Catalogue: 215 -> 216 entries. `Smidctrl` is added (#840), and `Zvdot4a` is
+renamed `Zvdot4a8i` (#846); nothing else is added or removed. Exports and
+`-march` strings write the new name, and the YAML export lists different
+instructions for some selections: see the entries on RV32 shifts, Zabha,
+Svinval, Zk, Zfbfmin and instructions that need two extensions. RV64-only
+extensions are now refused on RV32 bases (#917).
+
 ### Added
 
+- **Smidctrl is in the catalogue** (#840). The Machine-level interface to a
+  hart-local APLIC domain on ACLIC systems, in development at 0.8.0, requires
+  Smaia and Smcsrind.
+- **The builder's instruction catalogue has pages** (#769). It stopped after
+  the first 200 rows, and RVA23 has over 1,000. Previous and Next now reach
+  the rest.
+- **The header and footer link to Learn RISC-V** (#774).
+- **71 CSRs that seven extensions were missing** (#853). The UDB sync skipped
+  any extension that already had a CSR list, so H had no `hideleg`, `hie` or
+  `hvip`. H, Sdtrig, Smctr, Sscofpmf, Sscsrind, Sstc and Zkr gained entries.
 - **Pull requests with unsigned commits are labelled and told how to fix
-  them** (#884). `main` only accepts verified commits, and nothing said why
+  them** (#885). `main` only accepts verified commits, and nothing said why
   the merge was blocked. A bot now adds the `unsigned-commits` label and one
   comment, kept up to date, listing each unverified commit, why GitHub did not
   verify it and how to sign it. `CONTRIBUTING.md` documents the requirement.
-
-- **Compressed encodings show their UDB field names** (#787). The 16-bit
+- **Compressed encodings show their UDB field names** (#861). The 16-bit
   diagram labelled every variable bit `operand`; it now names each field from
   riscv-unified-db, and a field split across the word is labelled with its bit
   range, such as `shamt (12|6-2)` in `C.SLLI`.
@@ -34,67 +52,88 @@ someone silently. Each release below records its catalogue size.
   control under `Zvl32b` remains; changing, clearing, or resetting it updates
   the `Zvl*b` extensions and `-march` string while keeping any higher floor a
   selected vector extension requires.
+- **The UDB export states each parameter's rule and flags a value that breaks
+  it** (#859). With F, `MSTATUS_FS_LEGAL_VALUES` must include 3; the export
+  left it as a TODO without saying so, and wrote `[0, 1]` with no warning.
+- **CSR details say when a register exists** (#895). RV32-only registers such
+  as `mcycleh` and the odd `pmpcfg` ones no longer offer an RV64 layout, and
+  a "Present when" line gives the condition from riscv-unified-db.
+- **The AI history summaries are more careful** (#829, #835, #839). Every cited
+  message is checked and listed, dates and authors come from the message
+  itself, and a rewrite that fails the checks is not published.
+- **Data synced from upstream**: extension metadata and parameters from
+  riscv-unified-db (#820, #886), Sail, Spike and ACT links (#898), the ISA
+  manual's ratified list (#793, #813), and how each extension got into Linux,
+  QEMU, GCC and LLVM (#825, #902).
+- **The graph check covers more than plain requirements** (#882, #914). It
+  missed drift from riscv-unified-db in conflicts, parameters, one-of settings
+  and conditional requirements.
+- **Issue assignments with no activity for 30 days are released** (#851), after
+  a comment seven days before.
+- `npm run test:fast` runs the tests that need no build (#867), and webpack is
+  held below 5.114, which builds a blank page (#855).
+- Dependency updates: GitHub Actions (#808), webpack-cli (#791) and
+  postcss-selector-parser (#860).
 
 ### Removed
 
-- **Six mnemonics no ratified extension defines are gone** (#781, #782, #783).
+- **Six mnemonics no ratified extension defines are gone** (#868).
   `CSRRAND` and `CSRRAND64` (Zkr, Zk), `FMV.X.Q` and `FMV.Q.X` (Q), `URET` (U)
   and `HRET` (H) are in neither riscv-opcodes nor UDB, and the ISA manual does
-  not define them. Zkr and U now list no instructions, and Zk lists 49 instead
-  of 51.
+  not define them. Zkr and U now list no instructions.
 
 ### Fixed
 
-- **RV64-only extensions are refused on RV32I and RV32E** (#899). Sv39, Sv48,
+- **RV64-only extensions are refused on RV32I and RV32E** (#917). Sv39, Sv48,
   Sv57, Svnapot, Svrsw60t59b, Svukte, Smmpm, Smnpm, Ssnpm, Sspm, Supm and
   Ssu64xl could be added to an RV32 base, and Svpbmt too once Sv39 was
   selected, which gave impossible strings such as `rv32i_smmpm`. The
   Parameters tab also reports an `MXLEN` an extension requires when it differs
   from the base's.
-- **Search finds an extension by its long name** (#906). Searching
+- **Search finds an extension by its long name** (#911). Searching
   `Quality-of-Service` found nothing, though Ssqosid and Smqosid carry it in
   the long name the comparison shows.
-- **RV32 instruction rows show their description** (#908). `LD.RV32`,
+- **RV32 instruction rows show their description** (#913). `LD.RV32`,
   `ZEXT.H.RV32`, `C.SLLI.RV32` and the other eight had no name, description or
   link to riscv-unified-db. They now show UDB's text, or its RV32 part when it
   covers both widths. Where that text only fits RV64 (`C.LDSP.RV32`,
   `C.SDSP.RV32`), they say so and link to it. `REV8.RV32` drops UDB's
   "(RV64 encoding)" from its name. `C.SLLI.RV32`, `C.SRLI.RV32`, `C.SRAI.RV32`
   and `REV8.RV32` also get the data-independent timing label.
-- **A profile name pasted as an `-march` string gets a clear note** (#873).
+- **A profile name pasted as an `-march` string gets a clear note** (#904).
   `rva23u64` is a valid `-march` value, but the builder answered "Could not
   parse XLEN". It now says the string is a profile name and which profile to
   load, and lists any extra extensions, as in `rva22u64_v`.
 - **RV32 selections use the RV32 encodings of C.SLLI, C.SRLI and C.SRAI**
-  (#872). On an RV32 base with C, Zca or Zce, the builder and YAML export
+  (#894). On an RV32 base with C, Zca or Zce, the builder and YAML export
   showed the RV64 forms with bit 12 left variable (`0xe003` and `0xec03`). The
   catalogue now carries `C.SLLI.RV32`, `C.SRLI.RV32` and `C.SRAI.RV32` with
   bit 12 fixed at zero (`0xf003` and `0xfc03`).
 - **Zcd, Zcf, Zcb and Zicfiss compressed instructions show their standard
-  equivalent** (#768). `C.FLD`, `C.FLW`, `C.LBU`, `C.SSPUSH` and eleven more
+  equivalent** (#775). `C.FLD`, `C.FLW`, `C.LBU`, `C.SSPUSH` and eleven more
   had no Compressed Mapping, and `FLD`, `LBU` and the others listed no
   compressed forms. Each expansion is the one riscv-unified-db states.
-- **Sm is highlighted under Volume II** (#745). Sm (Machine ISA) was dimmed
+- **Sm is highlighted under Volume II** (#789). Sm (Machine ISA) was dimmed
   under the Vol II filter, so searching `mret` found nothing and `mie` opened
   Smrnmi; it is now classified with S, U, H and N.
-- **Extensions compare side by side again** (#779). The longest description set
+- **Extensions compare side by side again** (#815). The longest description set
   the width of every column, so only the first of three extensions was visible
   at 1440 pixels wide. Three now fit from 1024 pixels up.
-- **AMOCAS.B and AMOCAS.H are listed under Zabha as well as Zacas** (#802).
+- **AMOCAS.B and AMOCAS.H are listed under Zabha as well as Zacas** (#816).
   They exist only when both are implemented, which each page now says. The
   builder and its YAML export list them only when both are selected; Zacas
   alone used to include them.
-- **The details panel agrees with the tiles on profile membership** (#803). With
+- **The details panel agrees with the tiles on profile membership** (#837). With
   RVA23 highlighted it said "Not required" for Zca and Zvl128b, which RVA23
   implies. The panel and the expanded view now say Mandatory, Implied (and by
   what) or Optional.
-- **The UDB import accepts `[name, version]` extension entries** (#797).
+- **The UDB import accepts `[name, version]` extension entries** (#799).
   Two-item `implemented_extensions` lists such as `[M, "2.0"]` were ignored
   silently, causing configurations that use them (including six in
   `riscv-unified-db`'s `cfgs/`) to fail to import. They now import alongside
   strings and `{ name, version }` objects; a list of any other length is
   skipped with a warning.
-- **Zvdot4a is renamed Zvdot4a8i and lists its seven instructions** (#805).
+- **Zvdot4a is renamed Zvdot4a8i and lists its seven instructions** (#846).
   Zvdot4a8i is the id its specification and UDB use. This is a rename, not a
   removal, so the number of entries does not change. Under the old id the UDB
   sync never matched it, so it had no state, version or instructions; it now
@@ -102,48 +141,84 @@ someone silently. Each release below records its catalogue size.
   VDOT4AU.VV/.VX, VDOT4ASU.VV/.VX and VDOT4AUS.VX. Exports and `-march`
   strings now write `zvdot4a8i`. `?ext=Zvdot4a` links, shared configurations
   and saved Builder state that name Zvdot4a open it as Zvdot4a8i.
-- **The `-march` decoder notes are readable in light theme** (#843). Their
+- **The `-march` decoder notes are readable in light theme** (#852). Their
   headings and chips kept the dark theme's pale green, yellow and orange on a
   white background. They now use each theme's own colours.
 - **The builder lists the instructions of a sub-extension selected on its own**
-  (#849). Adding Zmmul, Zaamo, Zca, Zve64d, Zkn or another subset to a base
+  (#856). Adding Zmmul, Zaamo, Zca, Zve64d, Zkn or another subset to a base
   added no instructions, or only some, to the instruction list and the YAML
   export, because they are tagged for the parent extension. An instruction that
   several selected extensions list appears once and names each of them.
-- **The builder's Accepted by row no longer shows "null+"** (#714). It read
+- **The builder's Accepted by row no longer shows "null+"** (#778). It read
   the toolchain requirements back from the `-march` string, which failed on
   some selections. It now takes the tokens the builder emits.
-- **A locked profile keeps its base ISA** (#790). With RVA23 locked, adding
+- **A locked profile keeps its base ISA** (#863). With RVA23 locked, adding
   RV32I replaced RV64I and the header still said RVA23. The swap is now refused
   until the profile is released, and re-locking leaves the profile released when
   its base cannot be restored.
-- **HINVAL.VVMA and HINVAL.GVMA are listed under Svinval as well as H** (#857).
+- **HINVAL.VVMA and HINVAL.GVMA are listed under Svinval as well as H** (#888).
   They exist only when both are implemented, which each page now says. The
   builder and its YAML export list them only when both are selected; H alone
   used to include them.
-- **HTVAL, VSTVAL and VSTVEC show the right privilege mode** (#870). HTVAL
+- **HTVAL, VSTVAL and VSTVEC show the right privilege mode** (#889). HTVAL
   said M instead of S, and the other two said S instead of VS. The UDB sync now
   corrects the mode of a CSR the catalogue already has. VSTVEC is also named
   Virtual Supervisor Trap Vector.
-- **Zfbfmin lists FLH, FSH, FMV.H.X and FMV.X.H** (#875). It had only its two
+- **Zfbfmin lists FLH, FSH, FMV.H.X and FMV.X.H** (#909). It had only its two
   conversions, so its page and the builder showed no way to load, store or move
   a BF16 value. Zfhmin still lists the four as well.
-- **The static page of a renamed extension redirects to its new page** (#858).
+- **The static page of a renamed extension redirects to its new page** (#890).
   `ext/zvdot4a/` returned 404 once Zvdot4a became Zvdot4a8i. It now leads to
   `ext/zvdot4a8i/`, and any later rename gets the same redirect.
-- **Comparison links naming Zvdot4a open Zvdot4a8i** (#883). The rename in #805
+- **Comparison links naming Zvdot4a open Zvdot4a8i** (#893). The rename in #846
   kept details and builder links working, but `?cmp=e:Zvdot4a,Zvbb` dropped the
   extension as "Not in the catalog".
 - **The builder requires both extensions for `C.NTL.*`, `C.SSPUSH`/`C.SSPOPCHK`,
-  and `FCVT.H.Q`/`FCVT.Q.H`** (#871). Selecting Zihintntl, Zicfiss, or Zfhmin
+  and `FCVT.H.Q`/`FCVT.Q.H`** (#905). Selecting Zihintntl, Zicfiss, or Zfhmin
   without Zca, Zcmop, or Q respectively listed instructions that need both
   extensions (matching `defined_by` in riscv-unified-db). The builder and its
   YAML export now omit them unless both are selected, and the Zihintntl,
   Zicfiss, and Zfhmin pages name both required extensions.
-- **Zk no longer lists the SM3 and SM4 instructions** (#874). Zks was one of its
+- **Zk no longer lists the SM3 and SM4 instructions** (#910). Zks was one of its
   members, so SM3P0, SM3P1, SM4ED and SM4KS appeared on its page, in the
   builder and in the YAML export. Zk is Zkn, Zkr and Zkt, so it lists 45
-  instructions; the four stay under Zks.
+  instructions, down from 51 with the two mnemonics removed above; the four
+  stay under Zks.
+- **Compressed instructions are drawn as 16 bits** (#762). `C.ADDI` and the
+  others were drawn as 32-bit words and overflowed the comparison columns.
+- **`C.FLW`, `C.FLWSP`, `C.FSW` and `C.FSWSP` say RV32 only** (#811).
+- **Sha's Read Online link opens the RVA23 profile, which defines it** (#812).
+  It opened the Vector Crypto chapter, where "SHA-2" matched the name.
+- **The builder's start page explains a pasted `-march` string** (#842). An
+  error or an extension not in the catalogue got no message there; it now
+  shows the same notes as the Decode tab.
+- **Undoing a UDB import restores the locked profile** (#847). Undo brought
+  back the extensions and values but left the profile as Custom Base.
+- **An unrelated QEMU patch is no longer shown as Sm support in review**
+  (#827).
+- **Zvkgs's dependency on Zvkg cites clang and the open proposal** (#780). It
+  cited the ISA manual, which does not define Zvkgs yet.
+
+### Contributors
+
+Thanks to everyone who wrote code or reported an issue for this release:
+
+- @AdityasagarR123: the 16-bit encoding diagrams and their field names, the UDB export's parameter rules, the Accepted by row and the graph check; reported the comparison layout and four of those issues
+- @ARYAN10227: search by long name and renamed extensions in comparison links, and reported both
+- @Goyamjain06: the Zvdot4a8i rename and its page redirect, and the RV32 row descriptions; reported the first two
+- @hharshhsaini: Smidctrl, and reported it
+- @jordancarlin: reported the duplicate VLEN control
+- @LakshyaBagani: the start page notes, the Zcf width and Sha's link; reported those and the UDB `[name, version]` entries
+- @Madhavraj03: the Zfbfmin, Zk, Svinval and sub-extension instruction lists, and CSR privilege modes; reported those and the Zabha AMOCAS lists
+- @NeoSamyak: profile membership in the details, the locked profile's base and Sm under Volume II, and reported all three
+- @philip-lloyd: the RV32 compressed shifts, and reported them
+- @rpsene: Zabha's AMOCAS, the comparison layout, light theme notes, the AI history summaries, UDB's Python validator, unsigned-commit labels, release
+- @shubhamrai9122-creator: the undefined mnemonics and the Zvkgs citation, and reported both
+- @Siraryansingh: UDB `[name, version]` entries and instructions that need two extensions, and reported the second
+- @Spy1198: the profile name note, and reported it
+- @sridhar-git05: conditional drift in the graph check and the UDB sync's failure count, and reported both
+- @tuhinbuilds: RV64-only extensions on RV32, catalogue pages, the single VLEN control, undo after an import, the missing CSRs and register availability; reported all but the VLEN control
+- @vikash2006-dot: the standard equivalents of compressed instructions, and reported them
 
 ## [1.21.0] - 2026-12-11
 
