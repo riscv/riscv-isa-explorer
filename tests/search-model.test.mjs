@@ -87,14 +87,46 @@ test('a tile matches if the query is a substring of its index', () => {
   ]) {
     assert.deepEqual([...searchMatchIds(q, index)], ['Zfoo'], q);
   }
-  assert.equal(index.get('Zfoo'), index.get('Zfoo').toLowerCase());
+  assert.equal(index.get('Zfoo').text, index.get('Zfoo').text.toLowerCase());
   assert.deepEqual([...searchMatchIds('z', index)].sort(), ['Zbar', 'Zfoo']);
   assert.deepEqual([...searchMatchIds('  ZBAR  ', index)], ['Zbar']);
   assert.equal(
     instructionMatchesQuery('FOO.W', extensions[0].instructions['FOO.W'], '  foo.w  '),
     true,
   );
-  assert.equal(searchMatchIds('0x00001234', index).size, 0);
+});
+
+test('hex search opens exact match and mask values regardless of padding or case', () => {
+  const base = ext('RV32I', {
+    instructions: { ADDI: insn('0x13', { mask: '0x707f' }) },
+  });
+  const floating = ext('F', {
+    instructions: { OTHER: insn('0x2007ef'), FLW: insn('0x2007') },
+  });
+  const partial = ext('Zfoo', { instructions: { FOO: insn('0x2007abcd') } });
+  const extensions = [partial, base, floating];
+  const index = buildSearchIndex(extensions, {});
+
+  for (const [queries, owner, mnemonic] of [
+    [['0x00002007', '0x2007', '0X00002007'], floating, 'FLW'],
+    [['0x13', '0X00000013'], base, 'ADDI'],
+    [['0x707f', '0x0000707F', '0X707F'], base, 'ADDI'],
+  ]) {
+    for (const q of queries) {
+      assert.equal(searchMatchIds(q, index).has(owner.id), true, q);
+      assert.equal(hasVisibleMatch(q, [owner], index, nothingDimmed), true, q);
+      assert.equal(hasVisibleMatch(q, [owner], index, dimming(owner.id)), false, q);
+      assert.equal(instructionMatchesQuery(mnemonic, owner.instructions[mnemonic], q), true, q);
+      const result = pick(extensions, q);
+      assert.equal(result.ext, owner, q);
+      assert.equal(result.mnemonic, mnemonic, q);
+    }
+  }
+
+  assert.equal(pick(extensions, '2007ab').mnemonic, 'FOO');
+  assert.equal(pick(extensions, '0x2007a').mnemonic, 'FOO');
+  assert.equal(pick(extensions, '0x00002007junk').ext, null);
+  assert.equal(pick(extensions, '0x100002007').ext, null);
 });
 
 test('no results found shows when no visible extension matches', () => {
