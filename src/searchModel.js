@@ -4,6 +4,23 @@
  * risc_v_visualizer.jsx.
  */
 
+import { parseHexToBigInt } from './encodingUtils.js';
+
+function hexQueryValue(query) {
+  return /^0x[0-9a-f]+$/.test(query) ? parseHexToBigInt(query) : null;
+}
+
+function matchesEncodingValue(details, value) {
+  return (
+    value !== null &&
+    (parseHexToBigInt(details?.match) === value || parseHexToBigInt(details?.mask) === value)
+  );
+}
+
+function matchesIndex(entry, query, value) {
+  return entry?.encodingValues.has(value) || entry?.text.includes(query);
+}
+
 // Shared so an empty query allocates nothing and searchMatchIds keeps a stable
 // reference for anything that depends on it. Note this is NOT what protects the
 // tile memo: tiles receive a boolean, so a fresh Set would compare the same.
@@ -14,6 +31,7 @@ export function buildSearchIndex(extensions, instructionMetadata) {
 
   for (const ext of extensions) {
     const parts = [];
+    const encodingValues = new Set();
 
     for (const field of [ext.id, ext.name, ext.short, ext.long_name, ext.desc, ext.use]) {
       if (field) parts.push(String(field));
@@ -51,8 +69,11 @@ export function buildSearchIndex(extensions, instructionMetadata) {
         }
 
         if (details.encoding) parts.push(String(details.encoding));
-        if (details.match) parts.push(String(details.match));
-        if (details.mask) parts.push(String(details.mask));
+        for (const field of [details.match, details.mask]) {
+          if (field) parts.push(String(field));
+          const value = parseHexToBigInt(field);
+          if (value !== null) encodingValues.add(value);
+        }
 
         if (Array.isArray(details.variable_fields)) {
           parts.push(details.variable_fields.join(' '));
@@ -66,7 +87,7 @@ export function buildSearchIndex(extensions, instructionMetadata) {
       }
     }
 
-    index.set(ext.id, parts.join(' ').toLowerCase());
+    index.set(ext.id, { text: parts.join(' ').toLowerCase(), encodingValues });
   }
 
   return index;
@@ -81,6 +102,8 @@ export function instructionMatchesQuery(mnemonic, details, q) {
   if (mnemonic && String(mnemonic).toLowerCase().includes(needle)) return true;
   if (!details || typeof details !== 'object') return false;
 
+  if (matchesEncodingValue(details, hexQueryValue(needle))) return true;
+
   for (const field of [details.encoding, details.match, details.mask]) {
     if (field && String(field).toLowerCase().includes(needle)) return true;
   }
@@ -94,9 +117,10 @@ export function instructionMatchesQuery(mnemonic, details, q) {
 export function searchMatchIds(searchQuery, searchIndex) {
   const q = searchQuery.trim().toLowerCase();
   if (!q) return EMPTY_MATCH_SET;
+  const value = hexQueryValue(q);
   const hits = new Set();
   for (const [id, index] of searchIndex) {
-    if ((index || '').includes(q)) hits.add(id);
+    if (matchesIndex(index, q, value)) hits.add(id);
   }
   return hits;
 }
@@ -104,11 +128,10 @@ export function searchMatchIds(searchQuery, searchIndex) {
 export function hasVisibleMatch(searchQuery, extensions, searchIndex, isDimmed) {
   const q = searchQuery.trim().toLowerCase();
   if (!q) return true;
-  return extensions.some((ext) => {
-    if (isDimmed(ext.id)) return false;
-    const indexStr = searchIndex.get(ext.id) || '';
-    return indexStr.includes(q);
-  });
+  const value = hexQueryValue(q);
+  return extensions.some(
+    (ext) => !isDimmed(ext.id) && matchesIndex(searchIndex.get(ext.id), q, value),
+  );
 }
 
 export function pickSearchTarget({
@@ -122,6 +145,7 @@ export function pickSearchTarget({
   const q = searchQuery.trim().toLowerCase();
   if (!q) return null;
 
+  const value = hexQueryValue(q);
   const allExts = extensions.filter((ext) => !isDimmed(ext.id));
   // A selection outside the filter must not be searched first either.
   const searchFirst = selectedExt && !isDimmed(selectedExt.id) ? selectedExt : null;
@@ -174,13 +198,17 @@ export function pickSearchTarget({
   }
 
   if (!targetExt) {
-    targetExt = allExts.find((ext) => (searchIndex.get(ext.id) || '').includes(q)) || null;
+    targetExt =
+      allExts.find((ext) => searchIndex.get(ext.id)?.encodingValues.has(value)) ||
+      allExts.find((ext) => searchIndex.get(ext.id)?.text.includes(q)) ||
+      null;
   }
 
   const hits = [];
   if (targetExt && !matchedId && !matchedCsrName) {
     if (targetExt.instructions && typeof targetExt.instructions === 'object') {
       for (const [mnemonic, details] of Object.entries(targetExt.instructions)) {
+        if (!matchedMnemonic && matchesEncodingValue(details, value)) matchedMnemonic = mnemonic;
         const prose = instructionMetadata[mnemonic.toLowerCase()];
         if (
           instructionMatchesQuery(mnemonic, details, q) ||
