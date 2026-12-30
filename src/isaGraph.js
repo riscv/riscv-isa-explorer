@@ -451,10 +451,14 @@ export function resolveSelection({
     for (const conflict of nodes[holder]?.conflicts ?? []) {
       if (holder === conflict.ext) continue;
       if (!resolved.has(conflict.ext) && conflict.ext !== base) continue;
+      const targetPath = pathTo.get(conflict.ext) ?? [conflict.ext];
+      const holderPath = pathTo.get(holder) ?? [holder];
+      const path =
+        targetPath.length > 1 ? targetPath : holderPath.length > 1 ? holderPath : targetPath;
       conflicts.push({
         ext: conflict.ext,
         with: holder,
-        path: pathTo.get(conflict.ext) ?? [conflict.ext],
+        path,
         ref: conflict.ref ?? '',
       });
     }
