@@ -443,8 +443,20 @@ const LOCAL_EDGES = {
 
 /** Base-ISA conflicts. Not dependencies, but they belong to the same graph. */
 const CONFLICTS = {
-  RV32E: [{ ext: 'F', ref: 'Vol.I §5 — RV32E has 16 GPRs and no F register file' }],
-  RV64E: [{ ext: 'F', ref: 'Vol.I §5 — RV64E has 16 GPRs and no F register file' }],
+  RV32E: [
+    { ext: 'F', ref: 'Vol.I §5 — RV32E has 16 GPRs and no F register file' },
+    {
+      ext: 'H',
+      ref: 'Vol.II "H" Extension for Hypervisor Support: H depends on RV32I or RV64I, not RV32E or RV64E',
+    },
+  ],
+  RV64E: [
+    { ext: 'F', ref: 'Vol.I §5 — RV64E has 16 GPRs and no F register file' },
+    {
+      ext: 'H',
+      ref: 'Vol.II "H" Extension for Hypervisor Support: H depends on RV32I or RV64I, not RV32E or RV64E',
+    },
+  ],
   Zcf: [
     { ext: 'RV64I', ref: 'Vol.I Zc §3 — Zcf is defined only for RV32' },
     { ext: 'RV64E', ref: 'Vol.I Zc §3 — Zcf is defined only for RV32' },

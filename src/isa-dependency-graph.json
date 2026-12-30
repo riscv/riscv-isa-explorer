@@ -161,6 +161,11 @@
           "ext": "F",
           "src": "isa-manual",
           "ref": "Vol.I §5 — RV32E has 16 GPRs and no F register file"
+        },
+        {
+          "ext": "H",
+          "src": "isa-manual",
+          "ref": "Vol.II \"H\" Extension for Hypervisor Support: H depends on RV32I or RV64I, not RV32E or RV64E"
         }
       ],
       "verified": "none"
@@ -176,6 +181,11 @@
           "ext": "F",
           "src": "isa-manual",
           "ref": "Vol.I §5 — RV64E has 16 GPRs and no F register file"
+        },
+        {
+          "ext": "H",
+          "src": "isa-manual",
+          "ref": "Vol.II \"H\" Extension for Hypervisor Support: H depends on RV32I or RV64I, not RV32E or RV64E"
         }
       ],
       "verified": "none"

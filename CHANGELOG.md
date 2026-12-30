@@ -13,6 +13,13 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+### Fixed
+
+- **H is refused on RV32E and RV64E** (#891). The hypervisor extension needs a
+  base with 32 `x` registers. The builder accepted it on these two, along with
+  `Sha` and the other extensions that require it, and gave strings such as
+  `rv64eh`.
+
 ## [1.22.0] - 2026-12-29
 
 Catalogue: 215 -> 216 entries. `Smidctrl` is added (#840), and `Zvdot4a` is
