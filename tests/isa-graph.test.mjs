@@ -454,6 +454,46 @@ test('traversal explains a conflict with the path that caused it', () => {
   assert.ok(conflict.ref.includes('GPR'), 'the conflict should carry its citation');
 });
 
+test('traversal explains a conflict when the declaring extension is implied (Supm -> Smnpm)', () => {
+  const result = resolveSelection({ selected: ['RV32I', 'Supm'], base: 'RV32I' });
+  const conflict = result.conflicts.find((c) => c.with === 'Smnpm');
+  assert.ok(conflict, `expected an Smnpm conflict, got ${JSON.stringify(result.conflicts)}`);
+  assert.equal(conflict.ext, 'RV32I');
+  assert.equal(conflict.with, 'Smnpm');
+  assert.deepEqual(conflict.path, ['Supm', 'Smnpm']);
+});
+
+test('traversal explains a conflict when the target is directly selected and the holder is implied (F + Zdinx -> Zfinx)', () => {
+  const result = resolveSelection({ selected: ['RV64I', 'F', 'Zdinx'], base: 'RV64I' });
+  const conflict = result.conflicts.find((c) => c.ext === 'F' && c.with === 'Zfinx');
+  assert.ok(conflict, `expected an F/Zfinx conflict, got ${JSON.stringify(result.conflicts)}`);
+  assert.equal(conflict.ext, 'F');
+  assert.equal(conflict.with, 'Zfinx');
+  assert.deepEqual(conflict.path, ['Zdinx', 'Zfinx']);
+});
+
+test('traversal preserves single-element conflict path when both sides are directly selected', () => {
+  const result = resolveSelection({ selected: ['RV64I', 'F', 'Zfinx'], base: 'RV64I' });
+  const conflict = result.conflicts.find((c) => c.ext === 'F' && c.with === 'Zfinx');
+  assert.ok(conflict, `expected an F/Zfinx conflict, got ${JSON.stringify(result.conflicts)}`);
+  assert.deepEqual(conflict.path, ['F']);
+});
+
+test('traversal explains multi-hop and mixed direct/implied conflicts (Sv57, Zclsd)', () => {
+  const sv57 = resolveSelection({ selected: ['RV32I', 'Sv57'], base: 'RV32I' });
+  const sv39Conflict = sv57.conflicts.find((c) => c.with === 'Sv39');
+  assert.ok(sv39Conflict, `expected an Sv39 conflict, got ${JSON.stringify(sv57.conflicts)}`);
+  assert.equal(sv39Conflict.ext, 'RV32I');
+  assert.deepEqual(sv39Conflict.path, ['Sv57', 'Sv48', 'Sv39']);
+
+  const zclsd = resolveSelection({ selected: ['RV64I', 'Zclsd'], base: 'RV64I' });
+  const zclsdDirect = zclsd.conflicts.find((c) => c.with === 'Zclsd');
+  const zilsdImplied = zclsd.conflicts.find((c) => c.with === 'Zilsd');
+  assert.ok(zclsdDirect && zilsdImplied, `expected Zclsd and Zilsd conflicts, got ${JSON.stringify(zclsd.conflicts)}`);
+  assert.deepEqual(zclsdDirect.path, ['RV64I']);
+  assert.deepEqual(zilsdImplied.path, ['Zclsd', 'Zilsd']);
+});
+
 test('no conflict is reported when the base has no quarrel with the selection', () => {
   const result = resolveSelection({ selected: ['Zve64d'], base: 'RV64I' });
   assert.deepEqual(result.conflicts, []);
