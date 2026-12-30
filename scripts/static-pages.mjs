@@ -26,7 +26,12 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATALOGUE_GROUPS } from '../src/evolutionModel.js';
-import { tagRequires } from '../src/instructionMetadata.js';
+import {
+  RV64_FORM_TEXT,
+  instructionName as normalizeInstructionName,
+  tagRequires,
+} from '../src/instructionMetadata.js';
+import { assemblyRecord } from '../src/instructionUsage.js';
 import { RENAMED_EXTENSION_IDS } from '../src/permalinks.js';
 
 export const SITE_URL = 'https://tech.riscv.org/isa-explorer/';
@@ -74,10 +79,16 @@ function statusLine(ext) {
 
 // riscv-unified-db fills long_name with this placeholder for instructions it
 // has not described yet; a blank cell says the same thing without pretending
-// to be a name.
+// to be a name. Width rows in RV64_FORM_TEXT also keep an empty cell because
+// UDB's name describes only the RV64 form.
 const PLACEHOLDER_NAMES = new Set(['No synopsis available']);
-const instructionName = (meta) =>
-  meta?.long_name && !PLACEHOLDER_NAMES.has(meta.long_name) ? meta.long_name : '';
+const instructionName = (mnemonic, metadata) => {
+  if (RV64_FORM_TEXT[mnemonic.toLowerCase()]) return '';
+  const meta = assemblyRecord(mnemonic, metadata).record;
+  return meta?.long_name && !PLACEHOLDER_NAMES.has(meta.long_name)
+    ? normalizeInstructionName(meta.long_name, mnemonic)
+    : '';
+};
 
 const STYLE = `
 :root{--bg:#ffffff;--fg:#1a1a24;--muted:#4a4a5a;--line:#d8d8e0;--link:#0b57a4;--code:#f3f3f7}
@@ -142,7 +153,7 @@ function renderPage({ ext, groupLabel, node, requiredBy, metadata, ids, siteUrl 
       .map(([mnemonic, enc]) => {
         const requires = tagRequires(enc.extension);
         const name =
-          instructionName(metadata[mnemonic.toLowerCase()]) +
+          instructionName(mnemonic, metadata) +
           (requires.length ? ` (needs ${requires.join(' and ')})` : '');
         return (
           `<tr><td><code>${esc(mnemonic)}</code></td><td>${esc(name)}</td>` +

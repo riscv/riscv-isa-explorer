@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   EMPTY_MATCH_SET,
   buildSearchIndex,
@@ -8,6 +11,7 @@ import {
   pickSearchTarget,
   searchMatchIds,
 } from '../src/searchModel.js';
+import { RV64_FORM_TEXT, instructionName } from '../src/instructionMetadata.js';
 
 const ext = (id, fields = {}) => ({ id, name: `${id} extension`, instructions: {}, ...fields });
 const insn = (match, extra = {}) => ({
@@ -241,4 +245,110 @@ test('an exact mnemonic match leads the hit list so the counter starts on the op
   assert.equal(result.mnemonic, 'C.ADDI');
   assert.deepEqual(result.hits, ['C.ADDI', 'C.ADDIW', 'C.ADDI16SP']);
   assert.equal(result.hits[0], result.mnemonic);
+});
+
+test('RV32 width rows match their base metadata in search without leaking RV64-only text (#919)', () => {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const catalog = JSON.parse(
+    readFileSync(join(here, '..', 'src', 'riscv_extensions.json'), 'utf8'),
+  );
+  const metadata = JSON.parse(
+    readFileSync(join(here, '..', 'src', 'instruction-metadata.json'), 'utf8'),
+  );
+  const catalogExts = Object.values(catalog).flat();
+  const fullIndex = buildSearchIndex(catalogExts, metadata);
+
+  // Zilsd's LD.RV32 matches "load doubleword"; Zclsd must not match via RV64-only C.LDSP text.
+  const doublewordHits = searchMatchIds('load doubleword', fullIndex);
+  assert.equal(doublewordHits.has('Zilsd'), true);
+  assert.equal(doublewordHits.has('Zclsd'), false);
+
+  const zilsd = catalogExts.find((e) => e.id === 'Zilsd');
+  const zilsdHit = pick([zilsd], 'load doubleword', { instructionMetadata: metadata });
+  assert.equal(zilsdHit.ext, zilsd);
+  assert.equal(zilsdHit.mnemonic, 'LD.RV32');
+  assert.deepEqual(zilsdHit.hits, ['LD.RV32']);
+  assert.equal(pick([zilsd], 'for rv64', { instructionMetadata: metadata }).ext, null);
+  assert.equal(pick([zilsd], 'extensions.zilsd', { instructionMetadata: metadata }).ext, null);
+
+  const zclsd = catalogExts.find((e) => e.id === 'Zclsd');
+  assert.equal(
+    pick([zclsd], 'load double', { instructionMetadata: metadata }).mnemonic,
+    'C.LD.RV32',
+  );
+  for (const rv64Query of [
+    'from stack pointer',
+    'to stack',
+    'RV64C/RV128C',
+    'register xs2 to memory',
+  ]) {
+    assert.equal(pick([zclsd], rv64Query, { instructionMetadata: metadata }).ext, null, rv64Query);
+  }
+
+  const rv32Rows = catalogExts.flatMap((entry) =>
+    Object.entries(entry.instructions ?? {})
+      .filter(([mnemonic]) => /\.rv32$/i.test(mnemonic))
+      .map(([mnemonic, details]) => ({ extId: entry.id, mnemonic, details })),
+  );
+  const uniqueRows = new Set(rv32Rows.map((row) => row.mnemonic));
+  assert.ok(uniqueRows.size >= 11, `expected at least 11 .RV32 rows, found ${uniqueRows.size}`);
+
+  for (const { extId, mnemonic, details } of rv32Rows) {
+    const base = mnemonic.toLowerCase().replace(/\.rv32$/, '');
+    const record = metadata[base];
+    assert.ok(record?.long_name, `${extId} ${mnemonic}: missing base metadata`);
+    const single = ext(extId, { instructions: { [mnemonic]: details } });
+    const singleIndex = buildSearchIndex([single], metadata);
+
+    if (RV64_FORM_TEXT[mnemonic.toLowerCase()]) {
+      assert.equal(searchMatchIds(record.long_name, singleIndex).size, 0, `${extId} ${mnemonic}`);
+      assert.equal(
+        pick([single], record.long_name, { instructionMetadata: metadata }).ext,
+        null,
+        `${extId} ${mnemonic}`,
+      );
+      continue;
+    }
+
+    const expectedName = instructionName(record.long_name, mnemonic);
+    assert.deepEqual(
+      [...searchMatchIds(expectedName, singleIndex)],
+      [extId],
+      `${extId} ${mnemonic}`,
+    );
+    const result = pick([single], expectedName, { instructionMetadata: metadata });
+    assert.equal(result.ext, single, `${extId} ${mnemonic}`);
+    assert.equal(result.mnemonic, mnemonic, `${extId} ${mnemonic}`);
+    assert.deepEqual(result.hits, [mnemonic], `${extId} ${mnemonic}`);
+
+    if (mnemonic === 'REV8.RV32') {
+      assert.equal(searchMatchIds('rv64 encoding', singleIndex).size, 0);
+      assert.equal(pick([single], 'rv64 encoding', { instructionMetadata: metadata }).ext, null);
+    }
+    if (record.description.includes('For RV32')) {
+      assert.equal(searchMatchIds('for rv64', singleIndex).size, 0, `${extId} ${mnemonic}`);
+      assert.deepEqual(
+        [...searchMatchIds('for rv32', singleIndex)],
+        [extId],
+        `${extId} ${mnemonic}`,
+      );
+    }
+  }
+
+  // C lists C.SLLI.RV32/C.SRAI.RV32/C.SRLI.RV32 before C.SLLI/C.SRAI/C.SRLI;
+  // general queries must still open the plain instruction ahead of the .RV32 row.
+  const cExt = catalogExts.find((e) => e.id === 'C');
+  for (const q of ['arithmetical', 'shift right arithmetical immediate']) {
+    const hit = pick(catalogExts, q, { instructionMetadata: metadata });
+    assert.equal(hit.ext, cExt, q);
+    assert.equal(hit.mnemonic, 'C.SRAI', q);
+    assert.deepEqual(hit.hits, ['C.SRAI', 'C.SRAI.RV32'], q);
+  }
+  const exactRv32 = pick(catalogExts, 'c.srai.rv32', { instructionMetadata: metadata });
+  assert.equal(exactRv32.ext, cExt);
+  assert.equal(exactRv32.mnemonic, 'C.SRAI.RV32');
+  assert.deepEqual(exactRv32.hits, ['C.SRAI.RV32']);
+  const cShiftLeft = pick([cExt], 'c.slli expands', { instructionMetadata: metadata });
+  assert.equal(cShiftLeft.mnemonic, 'C.SLLI');
+  assert.deepEqual(cShiftLeft.hits, ['C.SLLI', 'C.SLLI.RV32']);
 });

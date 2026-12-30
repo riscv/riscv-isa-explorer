@@ -8,6 +8,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildStaticPages, loadInputs, pagePathFor, SITE_URL } from '../scripts/static-pages.mjs';
+import { RV64_FORM_TEXT } from '../src/instructionMetadata.js';
 import { RENAMED_EXTENSION_IDS } from '../src/permalinks.js';
 
 const inputs = loadInputs();
@@ -70,6 +71,65 @@ test('two-extension instructions under Zihintntl, Zicfiss, and Zfhmin name both 
     const escaped = mnemonic.replaceAll('.', '\\.');
     assert.match(html, new RegExp(`${escaped}<\\/code><\\/td><td>[^<]*\\(needs ${needs}\\)`), id);
   }
+});
+
+test('every .RV32 instruction row shows its base name unless RV64-only (#919)', () => {
+  const rv32Rows = extensions.flatMap((ext) =>
+    Object.keys(ext.instructions ?? {})
+      .filter((mnemonic) => /\.rv32$/i.test(mnemonic))
+      .map((mnemonic) => ({ extId: ext.id, mnemonic })),
+  );
+  const uniqueRows = new Set(rv32Rows.map((row) => row.mnemonic));
+  assert.ok(uniqueRows.size >= 11, `expected at least 11 .RV32 rows, found ${uniqueRows.size}`);
+
+  for (const { extId, mnemonic } of rv32Rows) {
+    const html = byPath.get(pagePathFor(extId));
+    const escaped = mnemonic.replaceAll('.', '\\.');
+    const match = html.match(new RegExp(`<tr><td><code>${escaped}</code></td><td>([^<]*)</td>`));
+    assert.ok(match, `${extId}: missing table row for ${mnemonic}`);
+    const name = match[1];
+    if (RV64_FORM_TEXT[mnemonic.toLowerCase()]) {
+      assert.equal(name, '', `${extId} ${mnemonic} must keep an empty name`);
+    } else {
+      assert.ok(name.length > 0, `${extId} ${mnemonic} has an empty name`);
+      assert.doesNotMatch(name, / \(RV64 encoding\)$/, `${extId} ${mnemonic} kept RV64 suffix`);
+    }
+  }
+
+  assert.match(byPath.get(pagePathFor('Zilsd')), /LD\.RV32<\/code><\/td><td>Load doubleword<\/td>/);
+  assert.match(
+    byPath.get(pagePathFor('Zilsd')),
+    /SD\.RV32<\/code><\/td><td>Store doubleword<\/td>/,
+  );
+  assert.match(
+    byPath.get(pagePathFor('Zbkb')),
+    /REV8\.RV32<\/code><\/td><td>Byte-reverse register<\/td>/,
+  );
+
+  const [group] = Object.keys(inputs.catalog);
+  const placeholderHtml = buildStaticPages({
+    ...inputs,
+    catalog: {
+      [group]: [
+        {
+          id: 'Xplaceholder',
+          name: 'Xplaceholder',
+          instructions: {
+            'FOO.RV32': {
+              encoding: '0'.repeat(32),
+              match: '0x0',
+              mask: '0x0',
+              extension: ['rv32'],
+            },
+          },
+        },
+      ],
+    },
+    metadata: {
+      foo: { long_name: 'No synopsis available' },
+    },
+  }).pages[0].html;
+  assert.match(placeholderHtml, /FOO\.RV32<\/code><\/td><td><\/td>/);
 });
 
 test('catalogue text is escaped, not injected as markup', () => {

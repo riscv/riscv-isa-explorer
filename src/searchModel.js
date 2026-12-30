@@ -3,11 +3,27 @@
  * search opens. State, the debounce, scrolling and the URL stay in
  * risc_v_visualizer.jsx.
  */
+import { RV64_FORM_TEXT, instructionName, instructionSynopsis } from './instructionMetadata.js';
+import { assemblyRecord } from './instructionUsage.js';
 
 // Shared so an empty query allocates nothing and searchMatchIds keeps a stable
 // reference for anything that depends on it. Note this is NOT what protects the
 // tile memo: tiles receive a boolean, so a fresh Set would compare the same.
 export const EMPTY_MATCH_SET = new Set();
+
+const WIDTH_SUFFIX = /\.rv(?:32|64)$/i;
+
+function instructionProse(mnemonic, instructionMetadata) {
+  if (!instructionMetadata || RV64_FORM_TEXT[String(mnemonic || '').toLowerCase()]) return null;
+  const { record } = assemblyRecord(mnemonic, instructionMetadata);
+  if (!record) return null;
+  return {
+    longName: instructionName(record.long_name, mnemonic),
+    description: /\.rv32$/i.test(mnemonic)
+      ? instructionSynopsis(record.description, mnemonic)
+      : record.description,
+  };
+}
 
 export function buildSearchIndex(extensions, instructionMetadata) {
   const index = new Map();
@@ -60,8 +76,8 @@ export function buildSearchIndex(extensions, instructionMetadata) {
         if (Array.isArray(details.extension)) {
           parts.push(details.extension.join(' '));
         }
-        const prose = instructionMetadata[mnemonic.toLowerCase()];
-        if (prose?.long_name) parts.push(prose.long_name);
+        const prose = instructionProse(mnemonic, instructionMetadata);
+        if (prose?.longName) parts.push(prose.longName);
         if (prose?.description) parts.push(prose.description);
       }
     }
@@ -181,16 +197,20 @@ export function pickSearchTarget({
   if (targetExt && !matchedId && !matchedCsrName) {
     if (targetExt.instructions && typeof targetExt.instructions === 'object') {
       for (const [mnemonic, details] of Object.entries(targetExt.instructions)) {
-        const prose = instructionMetadata[mnemonic.toLowerCase()];
+        const prose = instructionProse(mnemonic, instructionMetadata);
         if (
           instructionMatchesQuery(mnemonic, details, q) ||
-          prose?.long_name?.toLowerCase().includes(q) ||
+          prose?.longName?.toLowerCase().includes(q) ||
           prose?.description?.toLowerCase().includes(q)
         ) {
           hits.push(mnemonic);
         }
       }
     }
+
+    // Prefer general instructions over width-specific rows when prose matches both
+    // (C lists C.SRAI.RV32 before C.SRAI); an exact mnemonic match moves first below.
+    hits.sort((a, b) => Number(WIDTH_SUFFIX.test(a)) - Number(WIDTH_SUFFIX.test(b)));
 
     // The exact match is the instruction that opens, so it leads the hits even
     // when a longer mnemonic containing it is listed first.
