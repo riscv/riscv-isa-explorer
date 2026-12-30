@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { backupFile } from '../src/paramLog.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(here, '..', 'dist');
@@ -906,6 +907,88 @@ test('a compressed instruction renders 16 bit cells and marks variable bits with
   noErrors(errors);
 });
 
+async function prepareUdbImport(win, doc, studio, yaml) {
+  (await waitFor(() => doc.getElementById('builder-tab-parameters'))).click();
+  const textarea = await waitFor(() => byLabel(studio, 'UDB config text'));
+  const setTextarea = Object.getOwnPropertyDescriptor(
+    win.HTMLTextAreaElement.prototype,
+    'value',
+  ).set;
+  setTextarea.call(textarea, yaml);
+  textarea.dispatchEvent(new win.Event('input', { bubbles: true }));
+  button(studio, 'Check').click();
+  (await waitFor(() => button(studio, 'Load into builder'))).click();
+  return waitFor(() => button(studio, 'Replace'));
+}
+
+test('a rejected UDB import preserves the builder, undo history and activity log', async () => {
+  const { window, document, errors } = await mount(
+    'https://example.test/?cfg=1;p:RVA23;u;o:VLEN=256',
+  );
+  byLabel(document, 'Open the builder panel')?.click();
+  const studio = await waitFor(() => byLabel(document, 'ISA Configuration Builder Studio'), 15000);
+  assert.ok(studio, 'the builder did not open');
+  const saved = () => JSON.parse(window.localStorage.getItem('riscv-landscape-builder-state'));
+  const before = saved();
+  assert.equal(before.seedProfile, 'RVA23');
+  assert.equal(before.paramChoices.VLEN, 256);
+
+  const yaml = [
+    'kind: architecture configuration',
+    'type: fully configured',
+    'name: incomplete',
+    'implemented_extensions:',
+    '  - { name: I, version: "2.1.0" }',
+    '  - { name: Sm, version: "1.13.0" }',
+    '  - { name: Zvl128b, version: "1.0.0" }',
+    'params: { MXLEN: 64 }',
+  ].join('\n');
+  const replace = await prepareUdbImport(window, document, studio, yaml);
+  const history = window.sessionStorage.getItem('riscv-param-history-v1');
+  const log = window.sessionStorage.getItem('riscv-param-log-v1');
+  replace.click();
+  const rejected = await waitFor(() =>
+    document.body.textContent.includes('Architecturally Incomplete'),
+  );
+  assert.deepEqual(saved(), before);
+  assert.ok(rejected, 'the builder should explain the missing dependency');
+  assert.equal(window.sessionStorage.getItem('riscv-param-history-v1'), history);
+  assert.equal(window.sessionStorage.getItem('riscv-param-log-v1'), log);
+  noErrors(errors);
+});
+
+test('a rejected backup leaves no history and a resolved restore can be undone', async () => {
+  const { window, document, errors } = await mount('https://example.test/?cfg=1;p:RVI20U64');
+  byLabel(document, 'Open the builder panel')?.click();
+  const studio = await waitFor(() => byLabel(document, 'ISA Configuration Builder Studio'), 15000);
+  (await waitFor(() => document.getElementById('builder-tab-parameters'))).click();
+  const input = await waitFor(() => studio.querySelector('input[type="file"][accept*="json"]'));
+  const restore = async (ids) => {
+    const { text } = backupFile({ ids, values: {}, entries: [] });
+    const file = { size: text.length, text: async () => text };
+    Object.defineProperty(input, 'files', { configurable: true, value: [file] });
+    input.dispatchEvent(new window.Event('change', { bubbles: true }));
+    (await waitFor(() => button(studio, 'restore'))).click();
+  };
+  const saved = () => JSON.parse(window.localStorage.getItem('riscv-landscape-builder-state'));
+  const before = saved();
+  const history = window.sessionStorage.getItem('riscv-param-history-v1');
+  const log = window.sessionStorage.getItem('riscv-param-log-v1');
+  await restore(['RV64I', 'Sm', 'Zvl128b']);
+  assert.ok(await waitFor(() => document.body.textContent.includes('Architecturally Incomplete')));
+  assert.deepEqual(saved(), before);
+  assert.equal(window.sessionStorage.getItem('riscv-param-history-v1'), history);
+  assert.equal(window.sessionStorage.getItem('riscv-param-log-v1'), log);
+
+  await restore(['RV32I', 'M']);
+  assert.ok(await waitFor(() => saved().workspaceIds.includes('Zmmul')));
+  assert.ok(document.body.textContent.includes('Auto-added: Zmmul'));
+  byLabel(document, 'Undo the last change (Ctrl/⌘+Z)').click();
+  assert.ok(await waitFor(() => saved().seedProfile === before.seedProfile));
+  assert.deepEqual(saved(), before);
+  noErrors(errors);
+});
+
 test('undoing a UDB import restores the profile, lock, and custom-from-profile state, and redo clears them', async () => {
   const rv32Yaml = [
     'kind: architecture configuration',
@@ -921,19 +1004,7 @@ test('undoing a UDB import restores the profile, lock, and custom-from-profile s
   ].join('\n');
 
   const importRv32 = async (win, doc, studio) => {
-    doc.getElementById('builder-tab-parameters').click();
-    const textarea = await waitFor(() => byLabel(studio, 'UDB config text'));
-    const setTextarea = Object.getOwnPropertyDescriptor(
-      win.HTMLTextAreaElement.prototype,
-      'value',
-    ).set;
-    setTextarea.call(textarea, rv32Yaml);
-    textarea.dispatchEvent(new win.Event('input', { bubbles: true }));
-    button(studio, 'Check').click();
-    const loadBtn = await waitFor(() => button(studio, 'Load into builder'));
-    loadBtn.click();
-    const replaceBtn = await waitFor(() => button(studio, 'Replace'));
-    replaceBtn.click();
+    (await prepareUdbImport(win, doc, studio, rv32Yaml)).click();
     await waitFor(() => button(studio, 'Profile: Custom Base'));
   };
 
