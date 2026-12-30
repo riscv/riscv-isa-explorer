@@ -384,7 +384,8 @@ export function parseMarchString(marchStr, allExts) {
   }
 
   const lookup = buildLookup(allExts);
-  let s = marchStr.trim().toLowerCase();
+  // A value copied from a Makefile can still have its flag, or other flags after it.
+  let s = marchStr.trim().toLowerCase().replace(/^-march=(\S*).*|\s-.*/s, '$1');
 
   if (!s.startsWith('rv')) {
     out.warnings.push('Expected string to start with "rv" (e.g. rv64gc_zba).');

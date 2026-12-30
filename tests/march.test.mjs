@@ -184,6 +184,28 @@ test('decoder names the profile when given a profile name (#873)', () => {
   }
 });
 
+test('decoder accepts a string pasted with its -march= flag (#907)', () => {
+  for (const s of ['rv64gc_zba_zbb', 'RV32IMAC', 'rva23u64']) {
+    assert.deepEqual(parseMarchString(`-march=${s}`, ALL), parseMarchString(s, ALL), s);
+  }
+  assert.deepEqual(
+    parseMarchString('-march=rv64gc -mabi=lp64d', ALL),
+    parseMarchString('rv64gc', ALL),
+    'a flag after -march was read as extensions',
+  );
+  assert.match(parseMarchString('-march=', ALL).warnings[0], /start with "rv"/);
+});
+
+test('decoder ignores the flags after a string pasted without -march= (#907)', () => {
+  for (const s of ['rv64gc', 'rv64gc_zba', 'rva23u64']) {
+    assert.deepEqual(parseMarchString(`${s} -mabi=lp64d`, ALL), parseMarchString(s, ALL), s);
+  }
+  assert.ok(
+    parseMarchString('rv64gc zba', ALL).resolvedIds.includes('Zba'),
+    'an extension after a space was dropped',
+  );
+});
+
 // ---------------------------------------------------------------------------
 // Extension version suffix handling (RISC-V §27)
 // ---------------------------------------------------------------------------
