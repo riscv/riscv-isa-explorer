@@ -482,6 +482,65 @@ test('UDB export states parameter rules and flags violating values without choos
   );
 });
 
+test('both exports flag an invalid value for a parameter an extension constrains (#892)', async () => {
+  const { parse } = await import('yaml');
+  const region = (bytes) => `reserve naturally-aligned ${bytes}-byte region`;
+  const cases = [
+    // greaterThanOrEqual, includes, oneOf
+    { ext: ['V'], name: 'VLEN', bad: 64, good: 256, reason: /must be at least 128/ },
+    { ext: ['Sv39'], name: 'SXLEN', bad: [32], good: [32, 64], reason: /must include 64/ },
+    {
+      ext: ['Zalrsc', 'Za64rs'],
+      name: 'LRSC_RESERVATION_STRATEGY',
+      bad: region(128),
+      good: region(64),
+      reason: /must be one of reserve exactly enough/,
+    },
+  ];
+  for (const { ext, name, bad, good, reason } of cases) {
+    const exportWith = (value, format) =>
+      buildIsaConfigYaml(resolve(['RV64I', ...ext]), ALL, {
+        format,
+        paramChoices: { [name]: value },
+      });
+    const about = (warnings) => warnings.filter((w) => w.startsWith(`${name}:`));
+
+    const udbBad = exportWith(bad, 'udb');
+    assert.deepEqual(parse(udbBad.yaml).params[name], bad, 'the value stays in the file');
+    const udbLine = udbBad.yaml.split('\n').find((l) => l.startsWith(`  ${name}:`));
+    assert.match(udbLine, /# INVALID \(.*\); your (value|choice)/);
+    assert.match(udbLine, reason);
+    assert.match(udbLine, /required by /);
+    assert.equal(about(udbBad.warnings).length, 1, 'one warning per invalid value');
+    assert.match(about(udbBad.warnings)[0], reason);
+
+    const udbGood = exportWith(good, 'udb');
+    assert.deepEqual(parse(udbGood.yaml).params[name], good);
+    assert.doesNotMatch(udbGood.yaml, /INVALID/);
+    assert.deepEqual(about(udbGood.warnings), []);
+
+    const standardBad = exportWith(bad, 'landscape').yaml;
+    assert.deepEqual(parse(standardBad).parameters[name].chosen, bad);
+    const chosen = standardBad.split('\n').find((l) => l.startsWith('    chosen:'));
+    assert.match(chosen, /# INVALID: /);
+    assert.match(chosen, reason);
+
+    const standardGood = exportWith(good, 'landscape').yaml;
+    assert.deepEqual(parse(standardGood).parameters[name].chosen, good);
+    assert.doesNotMatch(standardGood, /INVALID/);
+  }
+});
+
+test('an INVALID reason that spans lines upstream stays inside its comment', async () => {
+  const { parse } = await import('yaml');
+  const { yaml } = buildIsaConfigYaml(resolve(['RV64I']), ALL, {
+    format: 'udb',
+    paramChoices: { CONFIG_PTR_ADDRESS: 1 },
+  });
+  assert.match(yaml, /^ {2}CONFIG_PTR_ADDRESS: 1 {3}# INVALID \(.*must be zero\.\); your value/m);
+  assert.equal(parse(yaml).params.CONFIG_PTR_ADDRESS, 1);
+});
+
 test('every comment line in a UDB export is a single line', () => {
   // long_name and description are folded scalars upstream and land inside `#`
   // comments here. An embedded newline does not wrap the comment, it ends it,

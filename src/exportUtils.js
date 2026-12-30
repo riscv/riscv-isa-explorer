@@ -247,6 +247,12 @@ function yamlValue(stored) {
   return String(v);
 }
 
+// Why a parameter's value is invalid, or '' when it is not. On one line: UDB's
+// rule reasons can span several, and a line break would end the YAML comment.
+function invalidReason(state) {
+  return (state?.errors ?? []).join('; ').replace(/\s+/g, ' ').trim();
+}
+
 // "MARCHID_IMPLEMENTED = true", for the CONDITIONAL block's comments.
 function gatingSummary(definedBy) {
   const parts = [];
@@ -535,6 +541,15 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
       (prm) => parameterInScope(prm.name, { extensions: udbExtensions }) === false,
     );
     const constrained = allConstrained.filter((prm) => !outOfScope.includes(prm));
+    const stateByName = new Map(
+      builderParamStates(selectedIds, paramChoices).params.map((p) => [p.name, p]),
+    );
+    const invalidNote = (name) => {
+      const reason = invalidReason(stateByName.get(name));
+      if (!reason) return '';
+      warnings.push(`${name}: ${reason}`);
+      return `INVALID (${reason}); `;
+    };
     if (constrained.length) {
       u.push(``);
       u.push(`  # CONSTRAINED — forced by the extensions above. Changing any of these`);
@@ -571,7 +586,7 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
         } else if (prm.kind === 'greaterThanOrEqual') {
           if (Object.prototype.hasOwnProperty.call(paramChoices, prm.name)) {
             u.push(
-              `  ${prm.name}: ${yamlValue(paramChoices[prm.name])}   # your value, at least ${prm.value}; ${why}`,
+              `  ${prm.name}: ${yamlValue(paramChoices[prm.name])}   # ${invalidNote(prm.name)}your value, at least ${prm.value}; ${why}`,
             );
           } else {
             u.push(`  ${prm.name}: ${prm.value}   # at least this; ${why}`);
@@ -582,7 +597,7 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
           const must = [].concat(prm.value).join(', ');
           if (Object.prototype.hasOwnProperty.call(paramChoices, prm.name)) {
             u.push(
-              `  ${prm.name}: ${yamlValue(paramChoices[prm.name])}   # your value, including ${must}; ${why}`,
+              `  ${prm.name}: ${yamlValue(paramChoices[prm.name])}   # ${invalidNote(prm.name)}your value, including ${must}; ${why}`,
             );
           } else {
             u.push(`  ${prm.name}:   # TODO a list including ${must}; ${why}`);
@@ -593,9 +608,9 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
           // has always recorded that pick. Emitting TODO here regardless threw
           // the choice away and asked them to make it again in a text editor.
           if (Object.prototype.hasOwnProperty.call(paramChoices, prm.name)) {
-            const picked = paramChoices[prm.name];
-            const rendered = typeof picked === 'string' ? JSON.stringify(picked) : picked;
-            u.push(`  ${prm.name}: ${rendered}   # your choice of [${allowed}]; ${why}`);
+            u.push(
+              `  ${prm.name}: ${yamlValue(paramChoices[prm.name])}   # ${invalidNote(prm.name)}your choice of [${allowed}]; ${why}`,
+            );
           } else {
             u.push(`  ${prm.name}:   # TODO one of [${allowed}]; ${why}`);
           }
@@ -641,9 +656,6 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
       if (scope === true) required.add(name);
       else if (scope === null) gated.push(name);
     }
-    const stateByName = new Map(
-      builderParamStates(selectedIds, paramChoices).params.map((p) => [p.name, p]),
-    );
     const fallbackHint = new Map(UDB_REQUIRED_PARAMS);
     const hintFor = (name) => {
       const def = parameterDefinition(name);
@@ -666,16 +678,9 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
       alreadyEmitted.add(name);
       // A value the user set in the Parameters tab replaces the TODO (#600).
       if (Object.prototype.hasOwnProperty.call(paramChoices, name)) {
-        const errors = stateByName.get(name)?.errors;
-        if (errors?.length) {
-          const reason = errors.join('; ');
-          warnings.push(`${name}: ${reason}`);
-          u.push(
-            `  ${name}: ${yamlValue(paramChoices[name])}   # INVALID (${reason}); your value; ${hintFor(name)}`,
-          );
-        } else {
-          u.push(`  ${name}: ${yamlValue(paramChoices[name])}   # your value; ${hintFor(name)}`);
-        }
+        u.push(
+          `  ${name}: ${yamlValue(paramChoices[name])}   # ${invalidNote(name)}your value; ${hintFor(name)}`,
+        );
       } else {
         u.push(`  ${name}:   # ${hintFor(name)}`);
       }
@@ -944,6 +949,13 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
   lines.push(`#   oneOf              — pick one; each extension narrows the field`);
   lines.push(`#   equal              — fixed`);
   const params = resolveParams(selectedIds);
+  const states = builderParamStates(selectedIds, paramChoices)?.params ?? [];
+  // A value that breaks its schema, constraint or a UDB rule is kept, with the
+  // reason: dropping it would hide the problem.
+  const chosenValue = (name) => {
+    const reason = invalidReason(states.find((p) => p.name === name));
+    return `${yamlValue(paramChoices[name])}${reason ? `   # INVALID: ${reason}` : ''}`;
+  };
   if (params.length === 0) {
     lines.push(`parameters: {}   # nothing in this selection constrains one`);
   } else {
@@ -960,7 +972,7 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
       lines.push(`    required_by: [${prm.from.join(', ')}]`);
       // The value set in the builder, for any kind of constraint (#596).
       if (prm.kind !== 'equal' && Object.prototype.hasOwnProperty.call(paramChoices, prm.name)) {
-        lines.push(`    chosen: ${yamlValue(paramChoices[prm.name])}`);
+        lines.push(`    chosen: ${chosenValue(prm.name)}`);
       }
       if (prm.reason) lines.push(`    reason: ${JSON.stringify(prm.reason)}`);
       // A conflict is left in the file on purpose: silently dropping it would
@@ -969,11 +981,9 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
     }
   }
   // Every other value set in the builder's Parameters tab, for a parameter
-  // this configuration has (#596). A value that breaks its schema or a UDB rule
-  // is kept, with the reason: dropping it would hide the problem.
-  const states = builderParamStates(selectedIds, paramChoices);
+  // this configuration has (#596).
   const constrainedNames = new Set(params.map((prm) => prm.name));
-  const userValues = (states?.params ?? []).filter(
+  const userValues = states.filter(
     (p) =>
       Object.prototype.hasOwnProperty.call(paramChoices, p.name) &&
       p.scope !== false &&
@@ -985,12 +995,7 @@ export function buildIsaConfigYaml(selectedIds, allExts, options = {}) {
     lines.push(`# Values set in the builder's Parameters tab, for parameters this`);
     lines.push(`# configuration has, checked against riscv-unified-db's schemas and rules.`);
     lines.push(`parameter_values:`);
-    for (const p of userValues) {
-      const note = p.errors.length
-        ? `   # INVALID: ${p.errors.join('; ').replace(/\s+/g, ' ')}`
-        : '';
-      lines.push(`  ${p.name}: ${yamlValue(paramChoices[p.name])}${note}`);
-    }
+    for (const p of userValues) lines.push(`  ${p.name}: ${chosenValue(p.name)}`);
   }
   lines.push(``);
   lines.push(`extensions:`);
