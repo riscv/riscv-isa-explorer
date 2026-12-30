@@ -1374,3 +1374,31 @@ test('re-locking stays released when the base cannot be restored (#790)', async 
   assert.doesNotMatch(document.body.textContent, /Re-locked RVI20U64/);
   noErrors(view.errors);
 });
+
+test('switching RV32I to RV64I drops the Zcf that C needs only on RV32 (#900)', async () => {
+  const { window, document, errors } = await mount('https://example.test/');
+  byLabel(document, 'ISA Configuration Builder mode').click();
+  for (const id of ['RV32I', 'F', 'C']) {
+    (await waitFor(() => byLabel(document, `Add ${id} to ISA Configuration Builder`))).click();
+    await waitFor(() => savedBuilder(window)?.workspaceIds.includes(id));
+  }
+  assert.ok(savedBuilder(window).workspaceIds.includes('Zcf'), 'C did not add Zcf on RV32I');
+  byLabel(document, 'Add RV64I to ISA Configuration Builder').click();
+  await waitFor(() => savedBuilder(window).workspaceIds.includes('RV64I'));
+  const ids = savedBuilder(window).workspaceIds;
+  assert.deepEqual([...ids].sort(), ['C', 'F', 'RV64I', 'Zca', 'Zicsr']);
+  assert.match(document.body.textContent, /Previous base removed, along with Zcf\./);
+  noErrors(errors);
+});
+
+test('an RV32-only extension picked by hand still blocks the switch to RV64I (#900)', async () => {
+  const { window, document, errors } = await mount('https://example.test/?cfg=1;a:RV32I,Zilsd');
+  await waitFor(() => savedBuilder(window)?.workspaceIds.includes('Zilsd'));
+  byLabel(document, 'Add RV64I to ISA Configuration Builder').click();
+  await waitFor(() => /Zilsd is incompatible with RV64I/.test(document.body.textContent));
+  assert.match(document.body.textContent, /Zilsd is incompatible with RV64I/);
+  const ids = savedBuilder(window).workspaceIds;
+  assert.ok(ids.includes('RV32I') && ids.includes('Zilsd'), 'the selection changed');
+  assert.ok(!ids.includes('RV64I'), 'RV64I was added');
+  noErrors(errors);
+});

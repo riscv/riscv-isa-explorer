@@ -1557,6 +1557,19 @@ const RISCVExplorer = () => {
           next.add(id);
         }
 
+        const dropped = [];
+        if (baseChanged) {
+          const base = Array.from(next).find((x) => BASE_ISA_IDS.has(x));
+          for (const c of resolveSelection({ selected: Array.from(next), base }).conflicts) {
+            const blocked = c.ext === base ? c.with : c.with === base ? c.ext : null;
+            if (!next.has(blocked) || !currentLocked.has(blocked) || arrToAdd.includes(blocked)) {
+              continue;
+            }
+            next.delete(blocked);
+            dropped.push(blocked);
+          }
+        }
+
         // 2. Dependencies, resolved transitively through the graph.
         //
         // This used to walk SMART_DEPENDENCIES one level deep, which is only
@@ -1601,7 +1614,8 @@ const RISCVExplorer = () => {
         if (autoAdded.length > 0) {
           showToast(`Auto-added: ${autoAdded.join(', ')} (Required dependency)`);
         } else if (baseChanged) {
-          showToast('Base ISA is mutually exclusive. Previous base removed.');
+          const also = dropped.length > 0 ? `, along with ${dropped.join(', ')}` : '';
+          showToast(`Base ISA is mutually exclusive. Previous base removed${also}.`);
         }
 
         return next;

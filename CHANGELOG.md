@@ -13,6 +13,14 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The builder switches RV32I back to RV64I after C has added Zcf** (#900).
+  With RV32I, F and C, C adds Zcf, which only RV32 supports. C held it, so it
+  could not be removed, and adding RV64I was refused. The swap now drops what
+  something else holds and the new base does not support, and says so. An
+  RV32-only extension picked by hand, such as Zilsd, still blocks the swap.
+
 ## [1.22.0] - 2026-12-29
 
 Catalogue: 215 -> 216 entries. `Smidctrl` is added (#840), and `Zvdot4a` is
