@@ -277,6 +277,33 @@ test('RV64-only supervisor and pointer-masking extensions conflict with RV32 bas
   }
 });
 
+test('H and everything that requires it conflict with the 16-register bases (#891)', () => {
+  const needsH = catalogIds.filter((id) => closure(id).has('H'));
+  assert.ok(needsH.includes('Sha'), `Sha should require H, found: ${needsH.join(', ')}`);
+
+  for (const base of ['RV32E', 'RV64E']) {
+    for (const ext of ['H', ...needsH]) {
+      const result = resolveSelection({ selected: [base, ext], base });
+      assert.ok(
+        result.conflicts.some((conflict) => conflict.with === base && conflict.ext === 'H'),
+        `${ext} should conflict with ${base}`,
+      );
+    }
+    const withF = resolveSelection({ selected: [base, 'F'], base });
+    assert.ok(
+      withF.conflicts.some((conflict) => conflict.with === base && conflict.ext === 'F'),
+      `F should still conflict with ${base}`,
+    );
+  }
+
+  for (const base of ['RV32I', 'RV64I']) {
+    for (const ext of ['H', 'Sha']) {
+      const result = resolveSelection({ selected: [base, ext], base });
+      assert.deepEqual(result.conflicts, [], `${ext} should be allowed on ${base}`);
+    }
+  }
+});
+
 // ---------------------------------------------------------------------------
 // Structural validation — negative tests
 // ---------------------------------------------------------------------------
