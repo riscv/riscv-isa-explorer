@@ -13,6 +13,14 @@ someone silently. Each release below records its catalogue size.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Exports flag an invalid value for a parameter an extension constrains**
+  (#892). With Za64rs, `LRSC_RESERVATION_STRATEGY` set to the 128-byte region
+  was invalid in the Parameters tab, but the UDB and Standard YAML exports
+  wrote it with no note. Both now mark it INVALID with the reason. A UDB rule
+  whose reason spans lines no longer breaks the UDB file.
+
 ## [1.22.0] - 2026-12-29
 
 Catalogue: 215 -> 216 entries. `Smidctrl` is added (#840), and `Zvdot4a` is
