@@ -334,4 +334,21 @@ test('RV32 width rows match their base metadata in search without leaking RV64-o
       );
     }
   }
+
+  // C lists C.SLLI.RV32/C.SRAI.RV32/C.SRLI.RV32 before C.SLLI/C.SRAI/C.SRLI;
+  // general queries must still open the plain instruction ahead of the .RV32 row.
+  const cExt = catalogExts.find((e) => e.id === 'C');
+  for (const q of ['arithmetical', 'shift right arithmetical immediate']) {
+    const hit = pick(catalogExts, q, { instructionMetadata: metadata });
+    assert.equal(hit.ext, cExt, q);
+    assert.equal(hit.mnemonic, 'C.SRAI', q);
+    assert.deepEqual(hit.hits, ['C.SRAI', 'C.SRAI.RV32'], q);
+  }
+  const exactRv32 = pick(catalogExts, 'c.srai.rv32', { instructionMetadata: metadata });
+  assert.equal(exactRv32.ext, cExt);
+  assert.equal(exactRv32.mnemonic, 'C.SRAI.RV32');
+  assert.deepEqual(exactRv32.hits, ['C.SRAI.RV32']);
+  const cShiftLeft = pick([cExt], 'c.slli expands', { instructionMetadata: metadata });
+  assert.equal(cShiftLeft.mnemonic, 'C.SLLI');
+  assert.deepEqual(cShiftLeft.hits, ['C.SLLI', 'C.SLLI.RV32']);
 });

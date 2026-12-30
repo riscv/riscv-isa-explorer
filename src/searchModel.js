@@ -11,6 +11,8 @@ import { assemblyRecord } from './instructionUsage.js';
 // tile memo: tiles receive a boolean, so a fresh Set would compare the same.
 export const EMPTY_MATCH_SET = new Set();
 
+const WIDTH_SUFFIX = /\.rv(?:32|64)$/i;
+
 function instructionProse(mnemonic, instructionMetadata) {
   if (!instructionMetadata || RV64_FORM_TEXT[String(mnemonic || '').toLowerCase()]) return null;
   const { record } = assemblyRecord(mnemonic, instructionMetadata);
@@ -205,6 +207,10 @@ export function pickSearchTarget({
         }
       }
     }
+
+    // Prefer general instructions over width-specific rows when prose matches both
+    // (C lists C.SRAI.RV32 before C.SRAI); an exact mnemonic match moves first below.
+    hits.sort((a, b) => Number(WIDTH_SUFFIX.test(a)) - Number(WIDTH_SUFFIX.test(b)));
 
     // The exact match is the instruction that opens, so it leads the hits even
     // when a longer mnemonic containing it is listed first.
