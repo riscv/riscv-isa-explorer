@@ -1474,15 +1474,22 @@ export default function ParametersView({
       customFromProfile: null,
       baselineLocked: true,
     };
+    const applied = onImport({
+      ids: next.ids,
+      paramChoices: next.values,
+      ...clearedProfile,
+      source,
+    });
+    if (!applied) return false;
     record(
       pushMove(historyRef.current, {
         kind: 'config',
         label,
         before: { ids: [...ids], values: { ...(values ?? {}) }, ...currentProfile },
-        after: { ids: [...next.ids], values: { ...next.values }, ...clearedProfile },
+        after: { ids: [...applied], values: { ...next.values }, ...clearedProfile },
       }),
     );
-    onImport({ ids: next.ids, paramChoices: next.values, ...clearedProfile, source });
+    return applied;
   };
 
   // Backup and restore: the configuration, its values and the log, as JSON.
@@ -1511,6 +1518,8 @@ export default function ParametersView({
     const r = pendingRestore;
     setPendingRestore(null);
     if (!r || r.error) return;
+    const restored = replaceConfig('restore', { ids: r.ids, values: r.values }, 'backup');
+    if (!restored) return;
     // The current log is kept; the backup's log follows a marker, then the
     // restore itself, so both histories stay readable.
     const day = r.exported ? r.exported.slice(0, 10) : 'an unknown date';
@@ -1522,13 +1531,13 @@ export default function ParametersView({
         t: now(),
         kind: 'restore',
         text:
-          `${plural(r.ids.length, 'extension')}, ${plural(Object.keys(r.values).length, 'value')} from the backup of ${day}` +
+          `${plural(restored.size, 'extension')}, ${plural(Object.keys(r.values).length, 'value')} from the backup of ${day}` +
           (r.dropped.length ? ` · left out: ${r.dropped.join(', ')}` : ''),
       },
     ]);
-    replaceConfig('restore', { ids: r.ids, values: r.values }, 'backup');
   };
   const importConfig = (report) => {
+    if (!replaceConfig('import', { ids: report.ids, values: report.paramChoices }, 'udb')) return;
     log([
       {
         t: now(),
@@ -1538,7 +1547,6 @@ export default function ParametersView({
           (report.invalid?.length ? `, ${report.invalid.length} invalid` : ''),
       },
     ]);
-    replaceConfig('import', { ids: report.ids, values: report.paramChoices }, 'udb');
   };
   // The last parameter a value was set on (set, change, clear, undo, redo):
   // its row carries a blinking bar, so the list shows where you are. Taken

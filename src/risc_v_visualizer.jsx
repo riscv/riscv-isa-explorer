@@ -1612,7 +1612,7 @@ const RISCVExplorer = () => {
         const next = resolveUpdate(new Set());
         if (!next) return false;
         setWorkspaceIds(next);
-        return true;
+        return next;
       }
 
       setWorkspaceIds((prev) => resolveUpdate(prev) ?? prev);
@@ -6570,25 +6570,24 @@ const RISCVExplorer = () => {
             }) => {
               // A UDB config replaces the configuration and its values (#604),
               // the same way loading a profile replaces the selection.
-              if (source === 'history') {
-                setWorkspaceIds(new Set(ids));
-              } else {
-                setWorkspaceIds(new Set());
-                addWorkspaceIdsSmart(ids);
-              }
+              const next =
+                source === 'history' ? new Set(ids) : addWorkspaceIdsSmart(ids, 'replace');
+              if (!next) return false;
+              if (source === 'history') setWorkspaceIds(next);
               setSeedProfile(nextSeed ?? null);
               setCustomFromProfile(nextCustom ?? null);
               setBaselineLocked(typeof nextLocked === 'boolean' ? nextLocked : true);
               setParamChoices(imported);
-              // An undo or redo of a whole configuration is shown in the
-              // Parameters tab's log; a toast on top of it would be noise.
-              if (source !== 'history') {
+              // Undo/redo has its own log. Keep the dependency notice if the
+              // builder added extensions missing from the backup.
+              if (source !== 'history' && next.size === ids.length) {
                 showToast(
                   source === 'backup'
                     ? `Restored a parameter backup: ${ids.length} extensions`
                     : `Imported a UDB config: ${ids.length} extensions`,
                 );
               }
+              return next;
             }}
             onRemoveId={(id) => {
               // Decide before mutating anything. The previous order downgraded the
