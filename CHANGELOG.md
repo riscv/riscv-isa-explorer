@@ -19,7 +19,7 @@ someone silently. Each release below records its catalogue size.
   `-march=rv64gc_zba_zbb`, as it appears in a Makefile or build log, was
   rejected with 'Expected string to start with "rv"'. It now loads the same
   extensions as `rv64gc_zba_zbb`, and a flag after it, such as `-mabi=lp64d`,
-  is ignored.
+  is ignored, with or without `-march=`.
 
 ## [1.22.0] - 2026-12-29
 
