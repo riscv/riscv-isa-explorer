@@ -1374,3 +1374,32 @@ test('re-locking stays released when the base cannot be restored (#790)', async 
   assert.doesNotMatch(document.body.textContent, /Re-locked RVI20U64/);
   noErrors(view.errors);
 });
+
+test('Clear all resets the catalog and extension filters in the builder', async () => {
+  const { window, document, errors } = await mount('https://example.test/?cfg=1;p:RVA23');
+  byLabel(document, 'Open the builder panel')?.click();
+  const catalogFilter = await waitFor(() =>
+    document.querySelector('input[placeholder="Filter mnemonic, extension, match..."]'),
+  );
+  const extFilter = document.querySelector('input[placeholder="Search 220+ extensions..."]');
+  const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+  setValue.call(catalogFilter, 'VADD');
+  catalogFilter.dispatchEvent(new window.Event('input', { bubbles: true }));
+  setValue.call(extFilter, 'Zba');
+  extFilter.dispatchEvent(new window.Event('input', { bubbles: true }));
+
+  button(document, 'Clear all').click();
+  const rva20 = await waitFor(() =>
+    [...document.querySelectorAll('button')].find((b) => b.textContent.includes('RVA20')),
+  );
+  rva20.click();
+  await waitFor(() => document.body.textContent.includes('41 / 41'));
+
+  const nextCatalogFilter = document.querySelector(
+    'input[placeholder="Filter mnemonic, extension, match..."]',
+  );
+  const nextExtFilter = document.querySelector('input[placeholder="Search 220+ extensions..."]');
+  assert.equal(nextCatalogFilter.value, '');
+  assert.equal(nextExtFilter.value, '');
+  noErrors(errors);
+});
