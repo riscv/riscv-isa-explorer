@@ -286,6 +286,15 @@ test('instructionSynopsis keeps the lead paragraph as plain text', () => {
   assert.equal(instructionSynopsis('Either width.', 'LD.RV32'), 'Either width.');
   // Admonitions are cut from the lead, and UDB's "Can causes" typo is fixed.
   assert.equal(instructionSynopsis('Can causes a trap. [NOTE] Details.'), 'Can cause a trap.');
+  // Underscores inside inline code spans stay intact while prose emphasis is stripped.
+  assert.equal(
+    instructionSynopsis('Pops `reg_list` and adjusts by `stack_adj`.'),
+    'Pops reg_list and adjusts by stack_adj.',
+  );
+  assert.equal(
+    instructionSynopsis('Use _half_ with `foo_bar` and `a_b`.'),
+    'Use half with foo_bar and a_b.',
+  );
 });
 
 test('every RV64_FORM_TEXT entry is still needed', () => {

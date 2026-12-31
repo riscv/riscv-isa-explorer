@@ -56,10 +56,17 @@ export const RV64_FORM_TEXT = {
  */
 export function stripInlineFormatting(text) {
   return text
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    .replace(/_([^_]+)_/g, '$1');
+    .split(/(`[^`]+`)/g)
+    .map((part) => {
+      if (part.length >= 2 && part.startsWith('`') && part.endsWith('`')) {
+        return part.slice(1, -1);
+      }
+      return part
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/\*([^*]+)\*/g, '$1')
+        .replace(/_([^_]+)_/g, '$1');
+    })
+    .join('');
 }
 
 /** Returns 32 or 64 when `defined_by` restricts an instruction to one XLEN, else null. */
