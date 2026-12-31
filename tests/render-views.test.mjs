@@ -1376,30 +1376,31 @@ test('re-locking stays released when the base cannot be restored (#790)', async 
 });
 
 test('Clear all resets the catalog and extension filters in the builder', async () => {
-  const { window, document, errors } = await mount('https://example.test/?cfg=1;p:RVA23');
-  byLabel(document, 'Open the builder panel')?.click();
-  const catalogFilter = await waitFor(() =>
-    document.querySelector('input[placeholder="Filter mnemonic, extension, match..."]'),
-  );
-  const extFilter = document.querySelector('input[placeholder="Search 220+ extensions..."]');
+  const { window, document, errors } = await mount('https://example.test/');
+  byLabel(document, 'ISA Configuration Builder mode').click();
+  (await waitFor(() => byLabel(document, 'Open the builder panel'))).click();
+  const studio = await waitFor(() => byLabel(document, 'ISA Configuration Builder Studio'));
+  const profile = (id) =>
+    [...studio.querySelectorAll('button')].find((b) => b.textContent.startsWith(id));
+  const catalogFilter = () =>
+    studio.querySelector('input[placeholder="Filter mnemonic, extension, match..."]');
+  const extFilter = () => studio.querySelector('input[placeholder="Search 220+ extensions..."]');
+
+  profile('RVI20U64').click();
+  const catalog = await waitFor(catalogFilter);
+  const extensions = extFilter();
   const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-  setValue.call(catalogFilter, 'VADD');
-  catalogFilter.dispatchEvent(new window.Event('input', { bubbles: true }));
-  setValue.call(extFilter, 'Zba');
-  extFilter.dispatchEvent(new window.Event('input', { bubbles: true }));
+  setValue.call(catalog, 'ADDW');
+  catalog.dispatchEvent(new window.Event('input', { bubbles: true }));
+  setValue.call(extensions, 'Zba');
+  extensions.dispatchEvent(new window.Event('input', { bubbles: true }));
+  assert.ok(await waitFor(() => studio.textContent.includes('1 / 53')), 'ADDW should match once');
+  assert.equal(extensions.value, 'Zba');
 
-  button(document, 'Clear all').click();
-  const rva20 = await waitFor(() =>
-    [...document.querySelectorAll('button')].find((b) => b.textContent.includes('RVA20')),
-  );
-  rva20.click();
-  await waitFor(() => document.body.textContent.includes('41 / 41'));
-
-  const nextCatalogFilter = document.querySelector(
-    'input[placeholder="Filter mnemonic, extension, match..."]',
-  );
-  const nextExtFilter = document.querySelector('input[placeholder="Search 220+ extensions..."]');
-  assert.equal(nextCatalogFilter.value, '');
-  assert.equal(nextExtFilter.value, '');
+  button(studio, 'Clear all').click();
+  (await waitFor(() => profile('RVI20U32'))).click();
+  assert.equal((await waitFor(catalogFilter)).value, '');
+  assert.equal(extFilter().value, '');
+  assert.ok(studio.textContent.includes('41 / 41'), 'expected the full RVI20U32 catalog');
   noErrors(errors);
 });
