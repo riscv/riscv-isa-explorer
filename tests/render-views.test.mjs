@@ -1374,3 +1374,34 @@ test('re-locking stays released when the base cannot be restored (#790)', async 
   assert.doesNotMatch(document.body.textContent, /Re-locked RVI20U64/);
   noErrors(view.errors);
 });
+
+test('the builder catalog sorts the Match column numerically in both directions', async () => {
+  const { document, errors } = await mount('https://example.test/?cfg=1;p:RVA23');
+  byLabel(document, 'Open the builder panel')?.click();
+  const pagination = await waitFor(() => byLabel(document, 'Instruction catalog pagination'));
+  const matchHeader = button(document, 'Match');
+  const rows = pagination.previousElementSibling;
+  assert.ok(rows && rows.childElementCount > 10, 'catalog rows did not render');
+
+  const readMatches = () =>
+    [...rows.children].map((row) => {
+      const m = row.textContent.match(/0x[0-9a-f]+/i);
+      assert.ok(m, `row missing hex match: ${row.textContent}`);
+      return Number(m[0]);
+    });
+
+  matchHeader.click();
+  await waitFor(() => rows.firstElementChild?.textContent.includes('0x0'));
+  const asc = readMatches();
+  for (let i = 1; i < asc.length; i += 1) {
+    assert.ok(asc[i - 1] <= asc[i], `ascending order broken at ${i}: ${asc[i - 1]} > ${asc[i]}`);
+  }
+
+  matchHeader.click();
+  await waitFor(() => !rows.firstElementChild?.textContent.includes('0x0'));
+  const desc = readMatches();
+  for (let i = 1; i < desc.length; i += 1) {
+    assert.ok(desc[i - 1] >= desc[i], `descending order broken at ${i}: ${desc[i - 1]} < ${desc[i]}`);
+  }
+  noErrors(errors);
+});

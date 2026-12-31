@@ -576,7 +576,7 @@ export default function WorkspacePanel({
     return [...rows].sort((a, b) => {
       if (col === 'mnemonic') return dir * a.mnemonic.localeCompare(b.mnemonic);
       if (col === 'source') return dir * a.sources[0].extId.localeCompare(b.sources[0].extId);
-      if (col === 'match') return dir * String(a.match || '').localeCompare(String(b.match || ''));
+      if (col === 'match') return dir * (Number(a.match || 0) - Number(b.match || 0));
       return 0;
     });
   }, [combinedCatalog, catalogQuery, catalogSort]);
