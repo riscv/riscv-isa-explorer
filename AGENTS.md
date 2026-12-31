@@ -76,7 +76,7 @@ For live-reload development: `npm run dev` (serves on :8080 with source maps).
 | `npm run lint` | ESLint (flat config, must stay green — it's a ratchet) |
 | `npm run format` | Prettier over `src/**/*.{js,jsx,css}` |
 | `npm run sync` | Regenerate instruction data from `src/instr_dict.json` |
-| `npm run sync:check` | Check instruction drift, write nothing (`sync --strict`) |
+| `npm run sync:check` | Check instruction drift, write nothing (`sync --dry-run --strict`) |
 | `npm run sync:udb` | Sync extension metadata from riscv-unified-db |
 | `npm run sync:intrinsics -- <rvv-intrinsic-doc> <riscv-c-api-doc>` | Regenerate `src/instruction-intrinsics.json` |
 | `npm run sync:references -- <sail-riscv> <riscv-isa-sim> <riscv-arch-test>` | Regenerate `src/instruction-references.json` |
