@@ -300,6 +300,18 @@ test('suffix-stripping does not resolve naming-prefix/umbrella typos (e.g. zve32
   assert.deepEqual(p4.unknownTokens, []);
 });
 
+test('decoder resolves renamed extension ids with a warning (#918)', () => {
+  const p1 = parseMarchString('rv64i_zvdot4a', ALL);
+  assert.deepEqual(p1.resolvedIds, ['RV64I', 'Zvdot4a8i']);
+  assert.deepEqual(p1.unknownTokens, []);
+  assert.match(p1.warnings.join('\n'), /zvdot4a.*Zvdot4a8i/i);
+
+  const p2 = parseMarchString('rv64i_zvdot4a1p0', ALL);
+  assert.deepEqual(p2.resolvedIds, ['RV64I', 'Zvdot4a8i']);
+  assert.deepEqual(p2.unknownTokens, []);
+  assert.match(p2.warnings.join('\n'), /Zvdot4a8i/);
+});
+
 test('a shared member is absorbed by the widest bundle that claims it', () => {
   // Zbkb and Zknd belong to both Zkn and Zk, and Zk lists Zkn among its own
   // members, so Zk is the wider claim and has to win. This used to be decided

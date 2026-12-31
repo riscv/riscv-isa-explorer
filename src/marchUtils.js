@@ -1,3 +1,5 @@
+import { RENAMED_EXTENSION_IDS } from './permalinks.js';
+
 /**
  * marchUtils.js — RISC-V -march String Utilities
  *
@@ -511,6 +513,19 @@ export function parseMarchString(marchStr, allExts) {
       continue;
     }
 
+    // Renamed catalogue id (e.g. zvdot4a -> Zvdot4a8i)
+    const renamedId = RENAMED_EXTENSION_IDS.get(token);
+    if (renamedId && lookup.has(renamedId.toLowerCase())) {
+      const resolved = lookup.get(renamedId.toLowerCase());
+      if (!NON_MARCH_IDS.has(resolved.id) && !NON_ISA_EXTENSION_IDS.has(resolved.id)) {
+        resolvedSet.add(resolved.id);
+        out.warnings.push(
+          `"${token}" was renamed to "${resolved.id}"; resolved as "${resolved.id}".`,
+        );
+        continue;
+      }
+    }
+
     // Fallback: strip version suffix (RISC-V Spec §27: e.g. zba1p0 -> zba, zicsr2p0 -> zicsr).
     // Umbrella prefix tags (e.g. zve32, zve64) must NOT match umbrellas via trailing digits.
     const versionMatch = token.match(/^([a-z][a-z0-9]*?)(\d+p\d+|\d+)$/);
@@ -521,10 +536,17 @@ export function parseMarchString(marchStr, allExts) {
         UMBRELLA_PREFIX_IDS.has(stripped) ||
         (!version.includes('p') && [32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536].includes(parseInt(version, 10)));
 
-      if (!isBitwidthOrUmbrella && lookup.has(stripped)) {
-        const resolved = lookup.get(stripped);
+      const strippedRenamed = RENAMED_EXTENSION_IDS.get(stripped);
+      const strippedKey = strippedRenamed ? strippedRenamed.toLowerCase() : stripped;
+      if (!isBitwidthOrUmbrella && lookup.has(strippedKey)) {
+        const resolved = lookup.get(strippedKey);
         if (!NON_MARCH_IDS.has(resolved.id) && !NON_ISA_EXTENSION_IDS.has(resolved.id)) {
           resolvedSet.add(resolved.id);
+          if (strippedRenamed) {
+            out.warnings.push(
+              `"${token}" was renamed to "${resolved.id}"; resolved as "${resolved.id}".`,
+            );
+          }
           continue;
         }
       }
