@@ -247,3 +247,25 @@ test('cells carry their coordinates as bits', () => {
     assert.equal(rebuilt, cell.opcode, `${cell.name} coordinates do not rebuild its opcode`);
   }
 });
+
+test('sandbox instructions with empty or malformed match/mask are skipped', () => {
+  const result = buildEncodingMap({}, [
+    {
+      id: 'Xfoo',
+      instructions: [
+        { mnemonic: 'EMPTY', match: '', mask: '' },
+        { mnemonic: 'SPACE', match: '   ', mask: '0x7f' },
+        { mnemonic: 'BAD', match: 'invalid', mask: '0x7f' },
+        { mnemonic: 'VALID', match: '0x0200000b', mask: '0xfe00707f' },
+      ],
+    },
+  ]);
+
+  assert.equal(result.totals.distinct, 1);
+  assert.equal(result.totals.compressed, 0);
+  assert.equal(result.quadrants[0].count, 0);
+  const custom0 = result.cells.find((c) => c.opcode === 0x0b);
+  assert.equal(custom0.count, 1);
+  assert.equal(custom0.instructions[0].mnemonic, 'VALID');
+  assert.equal(custom0.instructions[0].isSandbox, true);
+});

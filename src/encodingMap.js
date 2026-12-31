@@ -15,6 +15,8 @@
  * node's test runner cannot import .jsx.
  */
 
+import { parseHexToBigInt } from './encodingUtils.js';
+
 /** Canonical names from the ISA manual's opcode map, keyed by inst[6:0]. */
 export const OPCODE_NAMES = {
   0x03: 'LOAD',
@@ -176,11 +178,13 @@ export function buildEncodingMap(catalog, sandboxExtensions = []) {
   // Inject custom sandbox instructions
   for (const ext of sandboxExtensions) {
     for (const instr of ext.instructions || []) {
-      if (instr.match == null || instr.mask == null) continue;
+      const match = parseHexToBigInt(instr.match);
+      const mask = parseHexToBigInt(instr.mask);
+      if (match === null || mask === null) continue;
       instructions.push({
         mnemonic: instr.mnemonic || '(unnamed sandbox)',
-        match: BigInt(instr.match),
-        mask: BigInt(instr.mask),
+        match,
+        mask,
         extensions: [ext.id],
         isSandbox: true,
       });
