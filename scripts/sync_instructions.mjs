@@ -692,7 +692,8 @@ Object.keys(SPLIT_RULES).forEach((id) =>
   }),
 );
 
-if (process.argv.includes('--strict') && missingLog.size > 0) {
+const strict = process.argv.includes('--strict');
+if (strict && missingLog.size > 0) {
   assert(
     false,
     `Strict mode: ${missingLog.size} extension(s) have unresolved SPLIT_RULES mnemonics.`,
@@ -813,11 +814,18 @@ if (dryRun) {
   const next = JSON.stringify(extensionsCatalog, null, 2) + '\n';
   const current = fs.readFileSync(catalogPath, 'utf8');
   console.log('  DRY RUN: no files were modified.');
-  console.log(
-    current === next
-      ? '  riscv_extensions.json is already up to date.\n'
-      : `  riscv_extensions.json would change (${current.length} -> ${next.length} bytes).\n`,
-  );
+  if (current === next) {
+    console.log('  riscv_extensions.json is already up to date.\n');
+  } else if (strict) {
+    console.error(
+      `  riscv_extensions.json is out of date (${current.length} -> ${next.length} bytes); run npm run sync.`,
+    );
+    process.exit(1);
+  } else {
+    console.log(
+      `  riscv_extensions.json would change (${current.length} -> ${next.length} bytes).\n`,
+    );
+  }
 } else {
   const tmpPath = catalogPath + '.tmp';
   fs.writeFileSync(tmpPath, JSON.stringify(extensionsCatalog, null, 2) + '\n', 'utf8');

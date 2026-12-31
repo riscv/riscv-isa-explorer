@@ -172,6 +172,69 @@ test('--dry-run does not touch the catalogue', () => {
   assert.equal(hashCatalog(), before, '--dry-run wrote to the catalogue');
 });
 
+function runInstructionSyncFixture(t, { dictText, catalogText, args }) {
+  const workspace = fs.mkdtempSync(path.join(tmpdir(), 'instruction-sync-check-'));
+  t.after(() => fs.rmSync(workspace, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(workspace, 'src'), { recursive: true });
+  fs.writeFileSync(path.join(workspace, 'src', 'instr_dict.json'), dictText, 'utf8');
+  const catalogCopy = path.join(workspace, 'src', 'riscv_extensions.json');
+  fs.writeFileSync(catalogCopy, catalogText, 'utf8');
+  const result = spawnSync(
+    process.execPath,
+    [path.join(root, 'scripts', 'sync_instructions.mjs'), ...args],
+    { cwd: workspace, encoding: 'utf8' },
+  );
+  return {
+    status: result.status ?? 1,
+    stdout: result.stdout ?? '',
+    stderr: result.stderr ?? '',
+    catalogText: fs.readFileSync(catalogCopy, 'utf8'),
+  };
+}
+
+test('sync:check passes --dry-run --strict and fails on stderr without rewriting a drifted catalogue', (t) => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const script = pkg.scripts['sync:check'] ?? '';
+  const match = script.match(/^npm run sync -- (.+)$/);
+  assert.ok(match, `unexpected sync:check script: ${script}`);
+  const flags = match[1].trim().split(/\s+/);
+  assert.ok(flags.includes('--dry-run'), `sync:check must include --dry-run: ${script}`);
+  assert.ok(flags.includes('--strict'), `sync:check must include --strict: ${script}`);
+
+  const catalog = JSON.parse(fs.readFileSync(CATALOG, 'utf8'));
+  const mExt = Object.values(catalog)
+    .flat()
+    .find((ext) => ext?.id === 'M');
+  assert.ok(mExt?.instructions?.DIV, 'M.instructions.DIV must exist in the catalogue');
+  mExt.instructions.DIV.match = '0xdeadbeef';
+  const drifted = JSON.stringify(catalog, null, 2) + '\n';
+
+  const { status, stdout, stderr, catalogText } = runInstructionSyncFixture(t, {
+    dictText: fs.readFileSync(path.join(root, 'src', 'instr_dict.json'), 'utf8'),
+    catalogText: drifted,
+    args: flags,
+  });
+  assert.equal(status, 1, `expected exit 1 on drifted catalogue:\n${stdout}${stderr}`);
+  assert.match(stderr, /riscv_extensions\.json/, 'drift error must be written to stderr');
+  assert.equal(catalogText, drifted, 'sync:check rewrote the catalogue');
+});
+
+test('--dry-run --strict fails on stderr when instr_dict changes without re-syncing', (t) => {
+  const dict = JSON.parse(fs.readFileSync(path.join(root, 'src', 'instr_dict.json'), 'utf8'));
+  assert.ok(dict.div, 'div must exist in instr_dict.json');
+  dict.div.match = '0x0200c033';
+  const committedCatalog = fs.readFileSync(CATALOG, 'utf8');
+
+  const { status, stdout, stderr, catalogText } = runInstructionSyncFixture(t, {
+    dictText: JSON.stringify(dict, null, 2),
+    catalogText: committedCatalog,
+    args: ['--dry-run', '--strict'],
+  });
+  assert.equal(status, 1, `expected exit 1 when instr_dict drifts:\n${stdout}${stderr}`);
+  assert.match(stderr, /riscv_extensions\.json/, 'drift error must be written to stderr');
+  assert.equal(catalogText, committedCatalog, '--dry-run wrote to the catalogue');
+});
+
 test('the sync reports the instruction count it actually wrote', () => {
   const { stdout } = run('sync_instructions.mjs', ['--dry-run']);
   const reported = Number(stdout.match(/Instructions written:\s+(\d+)/)?.[1]);

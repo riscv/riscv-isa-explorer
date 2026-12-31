@@ -12,7 +12,7 @@
     "udb:check": "node scripts/check-udb-completeness.mjs",
     "toolchain:check": "node scripts/check-toolchain-gaps.mjs",
     "sync": "node scripts/sync_instructions.mjs",
-    "sync:check": "npm run sync -- --strict",
+    "sync:check": "npm run sync -- --dry-run --strict",
     "sync:instruction-metadata": "node scripts/sync_instruction_metadata.mjs",
     "sync:instruction-metadata:check": "node scripts/sync_instruction_metadata.mjs --check",
     "sync:intrinsics": "node scripts/sync_intrinsics.mjs",
