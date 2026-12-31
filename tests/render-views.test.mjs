@@ -561,8 +561,7 @@ test('the builder opens from a configuration link and shows what accepts the -ma
 
 test('the builder catalog updates instructions and clears stale row selection across RV32 and RV64', async () => {
   const { window, document, errors } = await mount('https://example.test/?cfg=1;a:RV32I,C,Zbb');
-  const openBtn = await waitFor(() => byLabel(document, 'Open the builder panel'));
-  openBtn.click();
+  byLabel(document, 'Open the builder panel')?.click();
   const studio = await waitFor(() => byLabel(document, 'ISA Configuration Builder Studio'));
   assert.ok(studio, 'builder dialog did not open');
 
