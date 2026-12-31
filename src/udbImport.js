@@ -11,6 +11,7 @@
  * no data import; the caller passes the flat catalogue.
  */
 import { BASE_ISA_IDS } from './marchUtils.js';
+import { currentExtensionId } from './permalinks.js';
 import { parameterDefinition } from './isaParams.js';
 import { resolveSelection } from './isaGraph.js';
 import { builderParamStates, toStored } from './paramEditing.js';
@@ -108,7 +109,7 @@ export function importUdbConfig(doc, catalog) {
       ids.push(base);
       continue;
     }
-    const ext = byLower.get(name.toLowerCase());
+    const ext = byLower.get(currentExtensionId(name).toLowerCase());
     if (!ext) {
       warnings.push(`${name} is not in the catalogue, so it was left out.`);
       continue;

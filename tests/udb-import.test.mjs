@@ -252,6 +252,23 @@ test('a value an extension fixes is not stored as a choice', () => {
   assert.ok(!('REPORT_VA_IN_STVAL_ON_LOAD_PAGE_FAULT' in r.paramChoices), 'fixed by Sstvala');
 });
 
+test('import resolves renamed extension ids like Zvdot4a to Zvdot4a8i (#918)', () => {
+  const r = importUdbConfig(
+    doc({
+      implemented_extensions: [
+        { name: 'I', version: '= 2.1.0' },
+        { name: 'Sm', version: '= 1.13.0' },
+        { name: 'Zvdot4a' },
+      ],
+    }),
+    ALL,
+  );
+  assert.equal(r.ok, true);
+  assert.ok(r.ids.includes('Zvdot4a8i'), 'expected Zvdot4a8i in imported selection');
+  assert.doesNotMatch(r.warnings.join('\n'), /Zvdot4a is not in the catalogue/);
+  assert.match(r.info.join('\n'), /Zvdot4a read as Zvdot4a8i\./);
+});
+
 test('the Parameters tab offers the import, and an empty builder shows the tab', () => {
   const view = fs.readFileSync(new URL('../src/ParametersView.jsx', import.meta.url), 'utf8');
   assert.match(view, /function ImportPanel/);
