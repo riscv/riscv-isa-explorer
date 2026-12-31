@@ -1374,3 +1374,33 @@ test('re-locking stays released when the base cannot be restored (#790)', async 
   assert.doesNotMatch(document.body.textContent, /Re-locked RVI20U64/);
   noErrors(view.errors);
 });
+
+test('Clear all resets the catalog and extension filters in the builder', async () => {
+  const { window, document, errors } = await mount('https://example.test/');
+  byLabel(document, 'ISA Configuration Builder mode').click();
+  (await waitFor(() => byLabel(document, 'Open the builder panel'))).click();
+  const studio = await waitFor(() => byLabel(document, 'ISA Configuration Builder Studio'));
+  const profile = (id) =>
+    [...studio.querySelectorAll('button')].find((b) => b.textContent.startsWith(id));
+  const catalogFilter = () =>
+    studio.querySelector('input[placeholder="Filter mnemonic, extension, match..."]');
+  const extFilter = () => studio.querySelector('input[placeholder="Search 220+ extensions..."]');
+
+  profile('RVI20U64').click();
+  const catalog = await waitFor(catalogFilter);
+  const extensions = extFilter();
+  const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+  setValue.call(catalog, 'ADDW');
+  catalog.dispatchEvent(new window.Event('input', { bubbles: true }));
+  setValue.call(extensions, 'Zba');
+  extensions.dispatchEvent(new window.Event('input', { bubbles: true }));
+  assert.ok(await waitFor(() => studio.textContent.includes('1 / 53')), 'ADDW should match once');
+  assert.equal(extensions.value, 'Zba');
+
+  button(studio, 'Clear all').click();
+  (await waitFor(() => profile('RVI20U32'))).click();
+  assert.equal((await waitFor(catalogFilter)).value, '');
+  assert.equal(extFilter().value, '');
+  assert.ok(studio.textContent.includes('41 / 41'), 'expected the full RVI20U32 catalog');
+  noErrors(errors);
+});

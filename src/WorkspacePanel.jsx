@@ -1013,7 +1013,11 @@ export default function WorkspacePanel({
           {!isEmpty && (
             <button
               type="button"
-              onClick={onClear}
+              onClick={() => {
+                setCatalogQuery('');
+                setExtSearchQuery('');
+                onClear();
+              }}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
