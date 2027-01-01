@@ -135,6 +135,7 @@ test('a single number where UDB has a list loads and is listed as invalid', () =
 test('what the file lacks, misnames or adds is reported', () => {
   const r = importUdbConfig(
     doc({
+      arch_overlay: 'example-overlay.yaml',
       implemented_extensions: [
         { name: 'I' },
         { name: 'D', version: '= 9.9.9' },
@@ -151,8 +152,17 @@ test('what the file lacks, misnames or adds is reported', () => {
   assert.match(w, /Sm is not listed/);
   assert.match(w, /NOT_A_PARAM is not a UDB parameter/);
   assert.match(w, /SXLEN is set, but this configuration does not define it/);
+  assert.match(w, /arch_overlay.*not applied.*omitted on export/);
   assert.ok(!('CACHE_BLOCK_SIZE' in r.paramChoices), 'a blank TODO is not a value');
   assert.ok(r.ids.includes('F'));
+
+  const withoutOverlay = importUdbConfig(doc(), ALL);
+  assert.doesNotMatch(withoutOverlay.warnings.join('\n'), /arch_overlay/);
+
+  for (const value of ['', '   ', null]) {
+    const r = importUdbConfig(doc({ arch_overlay: value }), ALL);
+    assert.doesNotMatch(r.warnings.join('\n'), /arch_overlay/);
+  }
 });
 
 test('Sm spelled in another case is read as Sm and not reported missing', () => {
