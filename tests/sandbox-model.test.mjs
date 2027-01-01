@@ -36,6 +36,8 @@ import {
   allInstructionEncodings,
   serializeSandbox,
   deserializeSandbox,
+  serializeSandboxAsync,
+  deserializeSandboxAsync,
   normalizeSandboxExt,
 } from '../src/sandboxModel.js';
 import { buildMarchString } from '../src/marchUtils.js';
@@ -297,6 +299,54 @@ test('serializeSandbox and deserializeSandbox roundtrip preserved state accurate
   assert.equal(restored[0].id, 'Xaccelerator');
   assert.equal(restored[0].instructions.length, 1);
   assert.equal(restored[0].instructions[0].mnemonic, 'XMACC');
+});
+
+test('serializeSandbox and deserializeSandbox preserve UTF-8 characters', async () => {
+  const original = [
+    {
+      id: 'Xutf8',
+      name: 'Vector — em dash',
+      desc: 'Shift → left',
+      opcode: 0x0b,
+      instructions: [
+        {
+          mnemonic: 'XSHIFT',
+          encoding: '0000001----------000-----0001011',
+          variable_fields: ['rd', 'rs1', 'rs2'],
+          match: '0x0200000b',
+          mask: '0xfe00707f',
+          format: 'R',
+          notes: 'α + β → γ',
+        },
+      ],
+    },
+  ];
+
+  const serialized = serializeSandbox(original);
+  assert.ok(serialized.length > 0, 'serializeSandbox should encode non-Latin1 text');
+  const restored = deserializeSandbox(serialized);
+  assert.equal(restored.length, 1);
+  assert.equal(restored[0].name, 'Vector — em dash');
+  assert.equal(restored[0].desc, 'Shift → left');
+  assert.equal(restored[0].instructions[0].notes, 'α + β → γ');
+
+  const rawUtf8 = Buffer.from(JSON.stringify(original), 'utf8').toString('base64url');
+  const decodedSync = deserializeSandbox(rawUtf8);
+  assert.equal(decodedSync[0].name, 'Vector — em dash');
+
+  const savedCompression = globalThis.CompressionStream;
+  globalThis.CompressionStream = undefined;
+  try {
+    const serializedAsync = await serializeSandboxAsync(original);
+    assert.ok(serializedAsync.length > 0, 'uncompressed async fallback should encode non-Latin1 text');
+    const restoredAsync = await deserializeSandboxAsync(serializedAsync);
+    assert.equal(restoredAsync.length, 1);
+    assert.equal(restoredAsync[0].name, 'Vector — em dash');
+    assert.equal(restoredAsync[0].desc, 'Shift → left');
+    assert.equal(restoredAsync[0].instructions[0].notes, 'α + β → γ');
+  } finally {
+    globalThis.CompressionStream = savedCompression;
+  }
 });
 
 // ---------------------------------------------------------------------------

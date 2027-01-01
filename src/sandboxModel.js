@@ -856,6 +856,22 @@ function fromBase64Url(base64url) {
   return b64;
 }
 
+function encodeUtf8Base64Url(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 1024) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 1024));
+  }
+  return toBase64Url(btoa(binary));
+}
+
+function decodeUtf8Base64Url(value) {
+  const binary = atob(fromBase64Url(value));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
 /**
  * Serialize sandbox state to a compact URL parameter value.
  * Uses CompressionStream (deflate-raw) for high compression, falling back to JSON.
@@ -876,7 +892,7 @@ export async function serializeSandboxAsync(extensions) {
       }
       return 'c:' + toBase64Url(btoa(binaryStr));
     }
-    return toBase64Url(btoa(jsonStr));
+    return encodeUtf8Base64Url(jsonStr);
   } catch {
     return '';
   }
@@ -898,7 +914,7 @@ export async function deserializeSandboxAsync(value) {
       jsonStr = await new Response(stream).text();
     } else {
       // Fallback uncompressed
-      jsonStr = atob(fromBase64Url(value));
+      jsonStr = decodeUtf8Base64Url(value);
     }
 
     const parsed = JSON.parse(jsonStr);
@@ -913,7 +929,7 @@ export async function deserializeSandboxAsync(value) {
 export function serializeSandbox(extensions) {
   if (!extensions || extensions.length === 0) return '';
   try {
-    return toBase64Url(btoa(JSON.stringify(extensions)));
+    return encodeUtf8Base64Url(JSON.stringify(extensions));
   } catch {
     return '';
   }
@@ -926,7 +942,7 @@ export function deserializeSandbox(value) {
   // RISCVExplorer will resolve c: links after the initial render.
   if (value.startsWith('c:')) return [];
   try {
-    const jsonStr = atob(fromBase64Url(value));
+    const jsonStr = decodeUtf8Base64Url(value);
     const parsed = JSON.parse(jsonStr);
     if (!Array.isArray(parsed)) return [];
     return parsed.slice(0, MAX_EXTENSIONS).map(normalizeSandboxExt).filter(Boolean);
