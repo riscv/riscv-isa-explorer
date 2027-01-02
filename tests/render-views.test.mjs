@@ -1375,13 +1375,18 @@ test('re-locking stays released when the base cannot be restored (#790)', async 
   noErrors(view.errors);
 });
 
-test('switching RV32I to RV64I drops the Zcf that C needs only on RV32 (#900)', async () => {
-  const { window, document, errors } = await mount('https://example.test/');
-  byLabel(document, 'ISA Configuration Builder mode').click();
-  for (const id of ['RV32I', 'F', 'C']) {
-    (await waitFor(() => byLabel(document, `Add ${id} to ISA Configuration Builder`))).click();
-    await waitFor(() => savedBuilder(window)?.workspaceIds.includes(id));
+const builderWith = async (ids) => {
+  const view = await mount('https://example.test/');
+  byLabel(view.document, 'ISA Configuration Builder mode').click();
+  for (const id of ids) {
+    (await waitFor(() => byLabel(view.document, `Add ${id} to ISA Configuration Builder`))).click();
+    await waitFor(() => savedBuilder(view.window)?.workspaceIds.includes(id));
   }
+  return view;
+};
+
+test('switching RV32I to RV64I drops the Zcf that C needs only on RV32 (#900)', async () => {
+  const { window, document, errors } = await builderWith(['RV32I', 'F', 'C']);
   assert.ok(savedBuilder(window).workspaceIds.includes('Zcf'), 'C did not add Zcf on RV32I');
   byLabel(document, 'Add RV64I to ISA Configuration Builder').click();
   await waitFor(() => savedBuilder(window).workspaceIds.includes('RV64I'));
@@ -1400,5 +1405,29 @@ test('an RV32-only extension picked by hand still blocks the switch to RV64I (#9
   const ids = savedBuilder(window).workspaceIds;
   assert.ok(ids.includes('RV32I') && ids.includes('Zilsd'), 'the selection changed');
   assert.ok(!ids.includes('RV64I'), 'RV64I was added');
+  noErrors(errors);
+});
+
+test('F still blocks the switch to RV64E when only Zcf holds it (#900)', async () => {
+  const { window, document, errors } = await builderWith(['RV32I', 'F', 'C']);
+  const before = [...savedBuilder(window).workspaceIds].sort();
+  byLabel(document, 'Add RV64E to ISA Configuration Builder').click();
+  await waitFor(() => /RV64E is incompatible with F/.test(document.body.textContent));
+  assert.match(document.body.textContent, /RV64E is incompatible with F/);
+  assert.deepEqual([...savedBuilder(window).workspaceIds].sort(), before);
+  noErrors(errors);
+});
+
+test('a base swap that also auto-adds names what it dropped (#900)', async () => {
+  const { window, document, errors } = await builderWith(['RV64I', 'Svade']);
+  assert.ok(savedBuilder(window).workspaceIds.includes('Sv39'), 'Svade did not add Sv39 on RV64I');
+  byLabel(document, 'Add RV32I to ISA Configuration Builder').click();
+  await waitFor(() => savedBuilder(window).workspaceIds.includes('RV32I'));
+  const ids = savedBuilder(window).workspaceIds;
+  assert.ok(ids.includes('Sv32') && !ids.includes('Sv39'), 'Sv39 was not replaced by Sv32');
+  assert.match(
+    document.body.textContent,
+    /Auto-added: Sv32 \(Required dependency\)\. Previous base removed, along with Sv39\./,
+  );
   noErrors(errors);
 });

@@ -17,9 +17,10 @@ someone silently. Each release below records its catalogue size.
 
 - **The builder switches RV32I back to RV64I after C has added Zcf** (#900).
   With RV32I, F and C, C adds Zcf, which only RV32 supports. C held it, so it
-  could not be removed, and adding RV64I was refused. The swap now drops what
-  something else holds and the new base does not support, and says so. An
-  RV32-only extension picked by hand, such as Zilsd, still blocks the swap.
+  could not be removed, and adding RV64I was refused. A base swap now drops
+  what the new base does not support when something that stays holds it, and
+  the notice names it. Anything else, such as a Zilsd picked by hand, still
+  blocks the swap.
 
 ## [1.22.0] - 2026-12-29
 
